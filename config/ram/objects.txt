@@ -1,0 +1,11 @@
+; Object system. The slot layout at wObjects ($c100) is in docs/objects.md.
+c2a0 wObjectExtra ; 8 bytes per object slot: patrol limits, barrel settings. Byte 4 is the slot timer, minus 1 every second frame
+c5af wOpenedWalls ; one flag per bonus exit, set when a breakable wall (Doorway mode 1) is opened; no level has one
+c5ef wTrackSwitch ; 0 or 1, position of the track gates; toggled by track barrels and gates
+c5f4 wObjectExtraPtr ; low byte of the wObjectExtra block of the slot being updated
+de9c wDespawnSlot ; next slot for DespawnFarObject
+de9d wDespawnBanana ; next banana slot for the same check
+def7 wLetterTiles ; sprite tile of the KONG letters shown after a pickup
+def8 wLetterTimer ; how long they stay
+defd wPlatformObject ; low byte of the object slot the player stands on
+ffc7 hObjectCells ; map cell column and row the object in each slot was spawned from

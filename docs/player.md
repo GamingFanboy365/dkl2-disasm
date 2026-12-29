@@ -253,7 +253,7 @@ life, 9e turns floor collision off and 9f queues a sound.
 
 `UpdateObjectDistances` and `CheckObjectContacts` handle four of the eight objects per
 frame. Hit boxes are two bytes per sprite set at `1f:4e05`, four nibbles for the
-extents in units of 4 pixels, mirrored with the facing. The high nibble of the object
+extents in units of 2 pixels, mirrored with the facing. The high nibble of the object
 flags (`slot + $16`) is its contact type. It is copied to bits 4-7 of `wPlayerFlags2`
 and handled at `05:4ef7`:
 

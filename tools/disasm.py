@@ -20,7 +20,7 @@ from sm83 import decode  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIZE, BANK = 0x80000, 0x4000
 # Region kinds. The value says whether a region counts as "identified".
-KINDS = {"data", "ptrs", "ptrs_be", "words", "gfx", "tilemap", "packed", "text",
+KINDS = {"data", "farptrs", "ptrs", "ptrs_be", "words", "gfx", "tilemap", "packed", "text",
          "music", "header", "unused", "leftover", "code"}
 
 
@@ -284,6 +284,16 @@ class Project:
                 t = off(b, v) if 0x150 <= v < 0x8000 and (b or v < BANK) else None  # 0 is a null pointer
                 name = s.label(t) if k != "words" and t in s.emitted else f"${v:04x}"
                 f.write(f"\tdw {name}\n" if k != "ptrs_be" else f"\tdb HIGH({name}), LOW({name})\n")
+            return
+        if k == "farptrs" and (stop - o) % 3 == 0:
+            for x in range(o, stop, 3):
+                tb, v = d[x], d[x + 1] << 8 | d[x + 2]
+                t = off(tb, v) if 0x150 <= v < 0x8000 and tb < 32 and (tb or v < BANK) else None
+                if t in s.emitted and (v >= BANK) == bool(tb):
+                    n = s.label(t)
+                    f.write(f"\tdb BANK({n}), HIGH({n}), LOW({n})\n")
+                else:
+                    f.write(f"\tdb ${tb:02x}, ${d[x + 1]:02x}, ${d[x + 2]:02x}\n")
             return
         if stop - o >= 32 and len(set(d[o:stop])) == 1:
             f.write(f"\tds {stop - o}, ${d[o]:02x}\n")

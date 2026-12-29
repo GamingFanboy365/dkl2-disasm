@@ -118,8 +118,8 @@
 05:4ca9 InitLiquidLevel ; Liquid height from the level header, or near the player when a level is entered again
 05:4d11 UpdateBubbles
 05:4d7e UpdateBubble
-05:4dcf InitAnimalCounter ; $C5ED = $C5EE = 5
-05:4dd8 CheckAnimalCounter ; Spawns object $4A when $C5ED has changed.
+05:4dcf ResetRivalCount ; $C5ED = $C5EE = 5
+05:4dd8 CheckRivalCounter ; Spawns object $4A when $C5ED has changed.
 05:4def FinishPickups ; At level end, credits bananas and coins that were still flying to the counter.
 05:4e7c HandlePlayerContact ; Reacts to what touched the player ($DF1A bits 4-7) and to liquids: stomp, bounce, damage, barrel.
 05:4fa4 PlayerBounceOffEnemy
@@ -180,7 +180,7 @@
 05:67bb KRoolDefeated ; State 6
 05:67c7 KRoolEndLevel ; State 10
 05:67d8 ExplodeShots ; Turns every shot (metasprite sets $1A, $38) into an explosion.
-05:681d ObjectHandler5A ; Does nothing (object types $5D and $66)
+05:681d InitEmptyObject ; Does nothing (object types $5D and $66)
 05:681e EmptyRoutine_05_681e
 05:681f KRoolBeatenAgain ; State 12: Krocodile Kore ending, drops the DK Coin
 05:6a4f InitKrow ; Object $44; world 1 = Krow, other worlds = Kreepy Krow

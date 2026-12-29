@@ -40,8 +40,8 @@ c5d0 wLeafAnim
 c5d1 wLeafSpawnTimer
 c5d2 wLeaves ; six records of 4 bytes; bubbles use the same memory
 c5eb wLiquidY ; big endian
-c5ed wAnimalCount ; see CheckAnimalCounter
-c5ee wAnimalCountShown
+c5ed wRivalCount ; see CheckRivalCounter
+c5ee wRivalCountShown
 c5f8 wBonusSeconds ; BCD
 c5fa wBonusTimerTiles ; sprite tile, 0 = no timer
 c5fb wBonusSecondsShown

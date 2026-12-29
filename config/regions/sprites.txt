@@ -1,0 +1,469 @@
+; Metasprite sets and their tiles, see docs/sprites.md
+06:4000 4001 data BankNumber06 ; this bank's own number, read back to save and restore the mapped bank
+06:4001 419c farptrs MetaspriteSets ; 137 far pointers (bank, big-endian address) to metasprite sets, read at 00:21d5
+06:419c 4223 data KrookMetasprites ; set $00: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:4223 4240 leftover ; gap up to the next multiple of 32, never written: memory noise
+06:4240 4920 gfx KrookTiles ; set $00 frames 0-7, 8x16 sprites
+06:4920 49e1 data CatO9TailsMetasprites ; set $04/$05/$06: 12 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:49e1 4a00 leftover ; gap up to the next multiple of 32, never written: memory noise
+06:4a00 53c0 gfx CatO9TailsTiles ; set $04/$05/$06 frames 0-11, 8x16 sprites
+06:53c0 5476 data CatO9TailsSpinMetasprites ; set $07: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:5476 5480 leftover ; gap up to the next multiple of 32, never written: memory noise
+06:5480 5dc0 gfx CatO9TailsSpinTiles ; set $07 frames 0-10, 8x16 sprites
+06:5dc0 5e25 data KrockheadMetasprites ; set $1d: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:5e25 5e40 leftover ; gap up to the next multiple of 32, never written: memory noise
+06:5e40 6300 gfx KrockheadTiles ; set $1d frames 0-7, 8x16 sprites
+06:6300 6379 data StarBarrelMetasprites ; set $6e: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:6379 6380 leftover ; gap up to the next multiple of 32, never written: memory noise
+06:6380 6980 gfx StarBarrelTiles ; set $6e frames 0-7, 8x16 sprites
+06:6980 6990 data DoorwayMetasprites ; set $6f: 1 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:6990 69a0 leftover ; gap up to the next multiple of 32, never written: memory noise
+06:69a0 6a60 gfx DoorwayTiles ; set $6f frames 0, 8x16 sprites
+06:6a60 6a8b data WaterSplashMetasprites ; set $67: 4 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:6a8b 6aa0 leftover ; gap up to the next multiple of 32, never written: memory noise
+06:6aa0 6c80 gfx WaterSplashTiles ; set $67 frames 0-3, 8x16 sprites
+06:6c80 6cb8 data ShuriMetasprites ; set $31: 5 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:6cb8 6cc0 leftover ; gap up to the next multiple of 32, never written: memory noise
+06:6cc0 6f40 gfx ShuriTiles ; set $31 frames 0-4, 8x16 sprites
+06:6f40 6fc3 data FlitterMetasprites ; set $02: 10 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:6fc3 6fe0 leftover ; gap up to the next multiple of 32, never written: memory noise
+06:6fe0 7620 gfx FlitterTiles ; set $02 frames 0-9, 8x16 sprites
+06:7620 7634 data BonusBarrelMetasprites ; set $6d: 1 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:7634 7640 leftover ; gap up to the next multiple of 32, never written: memory noise
+06:7640 7740 gfx BonusBarrelTiles ; set $6d frames 0, 8x16 sprites
+06:7740 7782 data CannonAndCannonballsMetasprites ; set $75: 5 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:7782 77a0 leftover ; gap up to the next multiple of 32, never written: memory noise
+06:77a0 7900 gfx CannonAndCannonballsTiles ; set $75 frames 0-1, 8x16 sprites
+06:7900 7a20 unused CannonAndCannonballsUnusedTiles2_3 ; unused frames 2-3 of set $75
+06:7a20 7ac0 gfx CannonAndCannonballsTiles3 ; set $75 frames 4, 8x16 sprites
+06:7ac0 7b0d data MarioMetasprites ; set $7a: 6 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:7b0d 7b20 leftover ; gap up to the next multiple of 32, never written: memory noise
+06:7b20 7ec0 gfx MarioTiles ; set $7a frames 0-5, 8x16 sprites
+06:7ec0 7edd unused UnusedDebrisMetasprites ; unused: set $7c: 4 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:7edd 7ee0 leftover ; gap up to the next multiple of 32, never written: memory noise
+06:7ee0 7fe0 unused UnusedDebrisTiles ; unused: tiles of set $7c
+06:7fe0 8000 leftover ; end of bank, never written: memory noise
+07:4000 4001 data BankNumber07 ; this bank's own number, read back to save and restore the mapped bank
+07:4001 407a data KlingerMetasprites ; set $0a: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+07:407a 4080 leftover ; gap up to the next multiple of 32, never written: memory noise
+07:4080 4680 gfx KlingerTiles ; set $0a frames 0-7, 8x16 sprites
+07:4680 4720 data KlobberWalkMetasprites ; set $0b: 9 frames; count, then per frame sprites and tile pointer, then Y, X steps
+07:4720 4f60 gfx KlobberWalkTiles ; set $0b frames 0-8, 8x16 sprites
+07:4f60 4fcb data KlobberBarrelMetasprites ; set $0c: 6 frames; count, then per frame sprites and tile pointer, then Y, X steps
+07:4fcb 4fe0 leftover ; gap up to the next multiple of 32, never written: memory noise
+07:4fe0 5560 gfx KlobberBarrelTiles ; set $0c frames 0-5, 8x16 sprites
+07:5560 55d2 data KannonMetasprites ; set $0d: 5 frames; count, then per frame sprites and tile pointer, then Y, X steps
+07:55d2 55e0 leftover ; gap up to the next multiple of 32, never written: memory noise
+07:55e0 5ac0 gfx KannonTiles ; set $0d frames 0-4, 8x16 sprites
+07:5ac0 5aef data KannonHurtMetasprites ; set $0e: 2 frames; count, then per frame sprites and tile pointer, then Y, X steps
+07:5aef 5b00 leftover ; gap up to the next multiple of 32, never written: memory noise
+07:5b00 5d80 gfx KannonHurtTiles ; set $0e frames 0-1, 8x16 sprites
+07:5d80 5df7 data ClickClackWalkMetasprites ; set $1f: 10 frames; count, then per frame sprites and tile pointer, then Y, X steps
+07:5df7 5e00 leftover ; gap up to the next multiple of 32, never written: memory noise
+07:5e00 6380 gfx ClickClackWalkTiles ; set $1f frames 0-9, 8x16 sprites
+07:6380 63fb data ClickClackFlippedMetasprites ; set $20: 12 frames; count, then per frame sprites and tile pointer, then Y, X steps
+07:63fb 6400 leftover ; gap up to the next multiple of 32, never written: memory noise
+07:6400 6960 gfx ClickClackFlippedTiles ; set $20 frames 0-11, 8x16 sprites
+07:6960 69fc data DiddyCartMetasprites ; set $77: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
+07:69fc 6a00 leftover ; gap up to the next multiple of 32, never written: memory noise
+07:6a00 71a0 gfx DiddyCartTiles ; set $77 frames 0-10, 8x16 sprites
+07:71a0 7244 data DixieCartMetasprites ; set $78: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
+07:7244 7260 leftover ; gap up to the next multiple of 32, never written: memory noise
+07:7260 7a80 gfx DixieCartTiles ; set $78 frames 0-10, 8x16 sprites
+07:7a80 7b07 data NeekMetasprites ; set $18: 12 frames; count, then per frame sprites and tile pointer, then Y, X steps
+07:7b07 7b20 leftover ; gap up to the next multiple of 32, never written: memory noise
+07:7b20 8000 gfx NeekTiles ; set $18 frames 0-9, 8x16 sprites
+08:4000 4001 data BankNumber08 ; this bank's own number, read back to save and restore the mapped bank
+08:4001 4020 leftover ; gap up to the next multiple of 32, never written: memory noise
+08:4020 4160 gfx NeekTiles2 ; set $18 frames 10-11, 8x16 sprites
+08:4160 4228 data KRoolMetasprites ; set $0f: 7 frames; count, then per frame sprites and tile pointer, then Y, X steps
+08:4228 4240 leftover ; gap up to the next multiple of 32, never written: memory noise
+08:4240 4d60 gfx KRoolTiles ; set $0f frames 0-6, 8x16 sprites
+08:4d60 4dd9 data KingZingMetasprites ; set $12: 4 frames; count, then per frame sprites and tile pointer, then Y, X steps
+08:4dd9 4de0 leftover ; gap up to the next multiple of 32, never written: memory noise
+08:4de0 54a0 gfx KingZingTiles ; set $12 frames 0-3, 8x16 sprites
+08:54a0 553b data KongsFloatingMetasprites ; set $14: 10 frames; count, then per frame sprites and tile pointer, then Y, X steps
+08:553b 5540 leftover ; gap up to the next multiple of 32, never written: memory noise
+08:5540 5d00 gfx KongsFloatingTiles ; set $14 frames 0-9, 8x16 sprites
+08:5d00 5db0 data KrunchaWalkMetasprites ; set $15: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
+08:5db0 5dc0 leftover ; gap up to the next multiple of 32, never written: memory noise
+08:5dc0 66a0 gfx KrunchaWalkTiles ; set $15 frames 0-10, 8x16 sprites
+08:66a0 6715 data KrunchaAngryMetasprites ; set $16: 6 frames; count, then per frame sprites and tile pointer, then Y, X steps
+08:6715 6720 leftover ; gap up to the next multiple of 32, never written: memory noise
+08:6720 6d40 gfx KrunchaAngryTiles ; set $16 frames 0-5, 8x16 sprites
+08:6d40 6d54 data KrunchaHurtMetasprites ; set $17: 1 frames; count, then per frame sprites and tile pointer, then Y, X steps
+08:6d54 6d60 leftover ; gap up to the next multiple of 32, never written: memory noise
+08:6d60 6e60 gfx KrunchaHurtTiles ; set $17 frames 0, 8x16 sprites
+08:6e60 6eb2 data PuftupInflateMetasprites ; set $1a: 5 frames; count, then per frame sprites and tile pointer, then Y, X steps
+08:6eb2 6ec0 leftover ; gap up to the next multiple of 32, never written: memory noise
+08:6ec0 72e0 gfx PuftupInflateTiles ; set $1a frames 0-4, 8x16 sprites
+08:72e0 7345 data PuftupSwimMetasprites ; set $19: 10 frames; count, then per frame sprites and tile pointer, then Y, X steps
+08:7345 7360 leftover ; gap up to the next multiple of 32, never written: memory noise
+08:7360 77c0 gfx PuftupSwimTiles ; set $19 frames 0-9, 8x16 sprites
+08:77c0 77df data KongsHoneyWallMetasprites ; set $74: 2 frames; count, then per frame sprites and tile pointer, then Y, X steps
+08:77df 77e0 leftover ; gap up to the next multiple of 32, never written: memory noise
+08:77e0 7960 gfx KongsHoneyWallTiles ; set $74 frames 0-1, 8x16 sprites
+08:7960 79b6 data AnimalBarrelsMetasprites ; set $73: 5 frames; count, then per frame sprites and tile pointer, then Y, X steps
+08:79b6 79c0 leftover ; gap up to the next multiple of 32, never written: memory noise
+08:79c0 7e20 gfx AnimalBarrelsTiles ; set $73 frames 0-4, 8x16 sprites
+08:7e20 7e2c data NoAnimalSignMetasprites ; set $72: 1 frames; count, then per frame sprites and tile pointer, then Y, X steps
+08:7e2c 7e40 leftover ; gap up to the next multiple of 32, never written: memory noise
+08:7e40 7ec0 gfx NoAnimalSignTiles ; set $72 frames 0, 8x16 sprites
+08:7ec0 7ece data TreasureChestMetasprites ; set $1b: 1 frames; count, then per frame sprites and tile pointer, then Y, X steps
+08:7ece 7ee0 leftover ; gap up to the next multiple of 32, never written: memory noise
+08:7ee0 7f80 gfx TreasureChestTiles ; set $1b frames 0, 8x16 sprites
+08:7f80 8000 leftover ; end of bank, never written: memory noise
+09:4000 4001 data BankNumber09 ; this bank's own number, read back to save and restore the mapped bank
+09:4001 400f data DiddyCarryIdleMetasprites ; set $5a: 1 frames; count, then per frame sprites and tile pointer, then Y, X steps
+09:400f 4020 leftover ; gap up to the next multiple of 32, never written: memory noise
+09:4020 40c0 gfx DiddyCarryIdleTiles ; set $5a frames 0, 8x16 sprites
+09:40c0 4150 data KlamponMetasprites ; set $01: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
+09:4150 4160 leftover ; gap up to the next multiple of 32, never written: memory noise
+09:4160 4840 gfx KlamponTiles ; set $01 frames 0-10, 8x16 sprites
+09:4840 48b9 data DKBarrelMetasprites ; set $71: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+09:48b9 48c0 leftover ; gap up to the next multiple of 32, never written: memory noise
+09:48c0 4ec0 gfx DKBarrelTiles ; set $71 frames 0-7, 8x16 sprites
+09:4ec0 4f4a data FlotsamMetasprites ; set $1c: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
+09:4f4a 4f60 leftover ; gap up to the next multiple of 32, never written: memory noise
+09:4f60 55e0 gfx FlotsamTiles ; set $1c frames 0-10, 8x16 sprites
+09:55e0 569d data KlompMetasprites ; set $03: 10 frames; count, then per frame sprites and tile pointer, then Y, X steps
+09:569d 56a0 leftover ; gap up to the next multiple of 32, never written: memory noise
+09:56a0 5e20 gfx KlompTiles ; set $03 frames 0-7, 8x16 sprites
+09:5e20 5edb data SpinyMetasprites ; set $21: 12 frames; count, then per frame sprites and tile pointer, then Y, X steps
+09:5edb 5ee0 leftover ; gap up to the next multiple of 32, never written: memory noise
+09:5ee0 6840 gfx SpinyTiles ; set $21 frames 0-11, 8x16 sprites
+09:6840 68b3 data DixieWalkMetasprites ; set $22: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+09:68b3 68c0 leftover ; gap up to the next multiple of 32, never written: memory noise
+09:68c0 6e60 gfx DixieWalkTiles ; set $22 frames 0-7, 8x16 sprites
+09:6e60 6edb data DixieRunMetasprites ; set $23: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+09:6edb 6ee0 leftover ; gap up to the next multiple of 32, never written: memory noise
+09:6ee0 7500 gfx DixieRunTiles ; set $23 frames 0-7, 8x16 sprites
+09:7500 7585 data RattlyMetasprites ; set $76: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+09:7585 75a0 leftover ; gap up to the next multiple of 32, never written: memory noise
+09:75a0 7c60 gfx RattlyTiles ; set $76 frames 0-7, 8x16 sprites
+09:7c60 7c91 data CrateMetasprites ; set $6b: 4 frames; count, then per frame sprites and tile pointer, then Y, X steps
+09:7c91 7ca0 leftover ; gap up to the next multiple of 32, never written: memory noise
+09:7ca0 7ee0 gfx CrateTiles ; set $6b frames 0-3, 8x16 sprites
+09:7ee0 8000 leftover ; end of bank, never written: memory noise
+0a:4000 4001 data BankNumber0A ; this bank's own number, read back to save and restore the mapped bank
+0a:4001 4043 data DixieIdleMetasprites ; set $24: 5 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0a:4043 4060 leftover ; gap up to the next multiple of 32, never written: memory noise
+0a:4060 4380 gfx DixieIdleTiles ; set $24 frames 0-4, 8x16 sprites
+0a:4380 43ed data DixieHelicopterMetasprites ; set $25: 6 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0a:43ed 4400 leftover ; gap up to the next multiple of 32, never written: memory noise
+0a:4400 4500 gfx DixieHelicopterTiles ; set $25 frames 0, 8x16 sprites
+0a:4500 4600 unused DixieHelicopterUnusedTiles1 ; unused frame 1 of set $25
+0a:4600 49a0 gfx DixieHelicopterTiles3 ; set $25 frames 2-5, 8x16 sprites
+0a:49a0 4a97 data DixieJumpMetasprites ; set $26: 16 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0a:4a97 4aa0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0a:4aa0 4c00 unused DixieJumpUnusedTiles0_1 ; unused frames 0-1 of set $26
+0a:4c00 53c0 gfx DixieJumpTiles ; set $26 frames 2-11, 8x16 sprites
+0a:53c0 54a0 unused DixieJumpUnusedTiles12 ; unused frame 12 of set $26
+0a:54a0 5700 gfx DixieJumpTiles4 ; set $26 frames 13-15, 8x16 sprites
+0a:5700 5724 data DixieTurnMetasprites ; set $27: 3 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0a:5724 5740 leftover ; gap up to the next multiple of 32, never written: memory noise
+0a:5740 57e0 unused DixieTurnUnusedTiles0 ; unused frame 0 of set $27
+0a:57e0 5860 gfx DixieTurnTiles ; set $27 frames 1, 8x16 sprites
+0a:5860 58e0 unused DixieTurnUnusedTiles2 ; unused frame 2 of set $27
+0a:58e0 5949 data DixieClimbMetasprites ; set $28: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0a:5949 5960 leftover ; gap up to the next multiple of 32, never written: memory noise
+0a:5960 5e60 gfx DixieClimbTiles ; set $28 frames 0-7, 8x16 sprites
+0a:5e60 5e86 data DixieClimbTurnMetasprites ; set $29: 3 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0a:5e86 5ea0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0a:5ea0 5f40 gfx DixieClimbTurnTiles ; set $29 frames 0, 8x16 sprites
+0a:5f40 5fe0 unused DixieClimbTurnUnusedTiles1 ; unused frame 1 of set $29
+0a:5fe0 6060 gfx DixieClimbTurnTiles3 ; set $29 frames 2, 8x16 sprites
+0a:6060 6147 data DixieRollMetasprites ; set $2a: 16 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0a:6147 6160 leftover ; gap up to the next multiple of 32, never written: memory noise
+0a:6160 6220 unused DixieRollUnusedTiles0 ; unused frame 0 of set $2a
+0a:6220 6360 gfx DixieRollTiles ; set $2a frames 1-2, 8x16 sprites
+0a:6360 6420 unused DixieRollUnusedTiles3 ; unused frame 3 of set $2a
+0a:6420 6cc0 gfx DixieRollTiles4 ; set $2a frames 4-15, 8x16 sprites
+0a:6cc0 6d21 data DixieHangMetasprites ; set $2b: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0a:6d21 6d40 leftover ; gap up to the next multiple of 32, never written: memory noise
+0a:6d40 71c0 gfx DixieHangTiles ; set $2b frames 0-7, 8x16 sprites
+0a:71c0 71ea data DixieDuckMetasprites ; set $2c: 3 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0a:71ea 7200 leftover ; gap up to the next multiple of 32, never written: memory noise
+0a:7200 7400 gfx DixieDuckTiles ; set $2c frames 0-2, 8x16 sprites
+0a:7400 74d4 data SquitterRunMetasprites ; set $5d: 13 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0a:74d4 74e0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0a:74e0 7fa0 gfx SquitterRunTiles ; set $5d frames 0-12, 8x16 sprites
+0a:7fa0 8000 leftover ; end of bank, never written: memory noise
+0b:4000 4001 data BankNumber0B ; this bank's own number, read back to save and restore the mapped bank
+0b:4001 4051 data SquitterJumpMetasprites ; set $5e: 5 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0b:4051 4060 leftover ; gap up to the next multiple of 32, never written: memory noise
+0b:4060 4460 gfx SquitterJumpTiles ; set $5e frames 0-4, 8x16 sprites
+0b:4460 44d7 data DixieSwimMetasprites ; set $2d: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0b:44d7 44e0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0b:44e0 4ac0 gfx DixieSwimTiles ; set $2d frames 0-7, 8x16 sprites
+0b:4ac0 4b21 data DixieSpinMetasprites ; set $32: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0b:4b21 4b40 leftover ; gap up to the next multiple of 32, never written: memory noise
+0b:4b40 4fc0 gfx DixieSpinTiles ; set $32 frames 0-7, 8x16 sprites
+0b:4fc0 508c data DixieDieMetasprites ; set $33: 13 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0b:508c 50a0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0b:50a0 5ae0 gfx DixieDieTiles ; set $33 frames 0-12, 8x16 sprites
+0b:5ae0 5b27 data KlingerFallMetasprites ; set $34: 4 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0b:5b27 5b40 leftover ; gap up to the next multiple of 32, never written: memory noise
+0b:5b40 5ee0 gfx KlingerFallTiles ; set $34 frames 0-3, 8x16 sprites
+0b:5ee0 5ef4 data KongLettersMetasprites ; set $35: 1 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0b:5ef4 5f00 leftover ; gap up to the next multiple of 32, never written: memory noise
+0b:5f00 6000 gfx KongLettersTiles ; set $35 frames 0, 8x16 sprites
+0b:6000 6035 data BananaCoinMetasprites ; set $36: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0b:6035 6040 leftover ; gap up to the next multiple of 32, never written: memory noise
+0b:6040 6200 gfx BananaCoinTiles ; set $36 frames 0-7, 8x16 sprites
+0b:6200 6235 unused UnusedCoinMetasprites ; unused: set $39: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0b:6235 6240 leftover ; gap up to the next multiple of 32, never written: memory noise
+0b:6240 6400 unused UnusedCoinTiles ; unused: tiles of set $39
+0b:6400 6469 data DKCoinMetasprites ; set $38: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0b:6469 6480 leftover ; gap up to the next multiple of 32, never written: memory noise
+0b:6480 6980 gfx DKCoinTiles ; set $38 frames 0-7, 8x16 sprites
+0b:6980 69cf data KremkoinMetasprites ; set $37: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0b:69cf 69e0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0b:69e0 6d40 gfx KremkoinTiles ; set $37 frames 0-7, 8x16 sprites
+0b:6d40 6d61 data BananaBunchMetasprites ; set $3a: 4 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0b:6d61 6d80 leftover ; gap up to the next multiple of 32, never written: memory noise
+0b:6d80 6ec0 gfx BananaBunchTiles ; set $3a frames 0-3, 8x16 sprites
+0b:6ec0 6edb data ExtraLifeBalloonMetasprites ; set $3b: 2 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0b:6edb 6ee0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0b:6ee0 7020 gfx ExtraLifeBalloonTiles ; set $3b frames 0-1, 8x16 sprites
+0b:7020 707f data SmokePuffMetasprites ; set $3c: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0b:707f 7080 leftover ; gap up to the next multiple of 32, never written: memory noise
+0b:7080 74e0 gfx SmokePuffTiles ; set $3c frames 0-7, 8x16 sprites
+0b:74e0 762d data BarrelCannonMetasprites ; set $3d: 16 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0b:762d 7640 leftover ; gap up to the next multiple of 32, never written: memory noise
+0b:7640 7f20 gfx BarrelCannonTiles ; set $3d frames 0-7, 8x16 sprites
+0b:7f20 8000 leftover ; end of bank, never written: memory noise
+0c:4000 4001 data BankNumber0C ; this bank's own number, read back to save and restore the mapped bank
+0c:4001 4020 leftover ; gap up to the next multiple of 32, never written: memory noise
+0c:4020 4900 gfx BarrelCannonTiles2 ; set $3d frames 8-15, 8x16 sprites
+0c:4900 494c data TNTBarrelMetasprites ; set $3e: 5 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0c:494c 4960 leftover ; gap up to the next multiple of 32, never written: memory noise
+0c:4960 4c60 gfx TNTBarrelTiles ; set $3e frames 0-3, 8x16 sprites
+0c:4c60 4d20 unused TNTBarrelUnusedTiles4 ; unused frame 4 of set $3e
+0c:4d20 4d80 data DixiePickUpMetasprites ; set $3f: 7 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0c:4d80 5220 gfx DixiePickUpTiles ; set $3f frames 0-6, 8x16 sprites
+0c:5220 52af data DixieCarryMetasprites ; set $40: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0c:52af 52c0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0c:52c0 5a20 gfx DixieCarryTiles ; set $40 frames 0-7, 8x16 sprites
+0c:5a20 5aeb data DixieThrowMetasprites ; set $41: 12 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0c:5aeb 5b00 leftover ; gap up to the next multiple of 32, never written: memory noise
+0c:5b00 6560 gfx DixieThrowTiles ; set $41 frames 0-11, 8x16 sprites
+0c:6560 6594 data DixieCarryIdleMetasprites ; set $42: 3 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0c:6594 65a0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0c:65a0 6840 gfx DixieCarryIdleTiles ; set $42 frames 0-2, 8x16 sprites
+0c:6840 68a6 data ExplosionMetasprites ; set $43: 9 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0c:68a6 68c0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0c:68c0 6d60 gfx ExplosionTiles ; set $43 frames 0-8, 8x16 sprites
+0c:6d60 6d68 data HookMetasprites ; set $44: 1 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0c:6d68 6d80 leftover ; gap up to the next multiple of 32, never written: memory noise
+0c:6d80 6dc0 gfx HookTiles ; set $44 frames 0, 8x16 sprites
+0c:6dc0 6dfb data DixieHookMetasprites ; set $45: 4 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0c:6dfb 6e00 leftover ; gap up to the next multiple of 32, never written: memory noise
+0c:6e00 6ea0 unused DixieHookUnusedTiles0 ; unused frame 0 of set $45
+0c:6ea0 70e0 gfx DixieHookTiles ; set $45 frames 1-3, 8x16 sprites
+0c:70e0 70f2 data HotAirBalloonMetasprites ; set $46: 1 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0c:70f2 7100 leftover ; gap up to the next multiple of 32, never written: memory noise
+0c:7100 71e0 gfx HotAirBalloonTiles ; set $46 frames 0, 8x16 sprites
+0c:71e0 7259 data DiddyWalkMetasprites ; set $47: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0c:7259 7260 leftover ; gap up to the next multiple of 32, never written: memory noise
+0c:7260 7860 gfx DiddyWalkTiles ; set $47 frames 0-7, 8x16 sprites
+0c:7860 7885 data SquitterWebMetasprites ; set $63: 4 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0c:7885 78a0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0c:78a0 7a20 gfx SquitterWebTiles ; set $63 frames 0-3, 8x16 sprites
+0c:7a20 7a3c data SquawksEggMetasprites ; set $64: 5 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0c:7a3c 7a40 leftover ; gap up to the next multiple of 32, never written: memory noise
+0c:7a40 7b00 gfx SquawksEggTiles ; set $64 frames 0-4, 8x16 sprites
+0c:7b00 7b24 data KrookHookMetasprites ; set $65: 5 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0c:7b24 7b40 leftover ; gap up to the next multiple of 32, never written: memory noise
+0c:7b40 7c80 gfx KrookHookTiles ; set $65 frames 0-4, 8x16 sprites
+0c:7c80 7cc0 data GhostRopeMetasprites ; set $66: 7 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0c:7cc0 7f60 gfx GhostRopeTiles ; set $66 frames 0-6, 8x16 sprites
+0c:7f60 8000 leftover ; end of bank, never written: memory noise
+0d:4000 4001 data BankNumber0D ; this bank's own number, read back to save and restore the mapped bank
+0d:4001 402d data DiddyDuckMetasprites ; set $48: 3 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0d:402d 4040 leftover ; gap up to the next multiple of 32, never written: memory noise
+0d:4040 4260 gfx DiddyDuckTiles ; set $48 frames 0-2, 8x16 sprites
+0d:4260 42c9 data DiddyClimbMetasprites ; set $49: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0d:42c9 42e0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0d:42e0 47e0 gfx DiddyClimbTiles ; set $49 frames 0-7, 8x16 sprites
+0d:47e0 4806 data DiddyClimbTurnMetasprites ; set $4a: 3 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0d:4806 4820 leftover ; gap up to the next multiple of 32, never written: memory noise
+0d:4820 48a0 gfx DiddyClimbTurnTiles ; set $4a frames 0, 8x16 sprites
+0d:48a0 4940 unused DiddyClimbTurnUnusedTiles1 ; unused frame 1 of set $4a
+0d:4940 49e0 gfx DiddyClimbTurnTiles3 ; set $4a frames 2, 8x16 sprites
+0d:49e0 4a9a data DiddyCartwheelMetasprites ; set $4b: 13 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0d:4a9a 4aa0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0d:4aa0 53a0 gfx DiddyCartwheelTiles ; set $4b frames 0-12, 8x16 sprites
+0d:53a0 53d0 data DiddyHookMetasprites ; set $4c: 3 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0d:53d0 53e0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0d:53e0 54a0 unused DiddyHookUnusedTiles0 ; unused frame 0 of set $4c
+0d:54a0 5640 gfx DiddyHookTiles ; set $4c frames 1-2, 8x16 sprites
+0d:5640 568a data DiddyPickUpMetasprites ; set $4d: 5 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0d:568a 56a0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0d:56a0 5740 gfx DiddyPickUpTiles ; set $4d frames 0, 8x16 sprites
+0d:5740 5800 unused DiddyPickUpUnusedTiles1 ; unused frame 1 of set $4d
+0d:5800 58c0 gfx DiddyPickUpTiles3 ; set $4d frames 2, 8x16 sprites
+0d:58c0 5980 unused DiddyPickUpUnusedTiles3 ; unused frame 3 of set $4d
+0d:5980 5a40 gfx DiddyPickUpTiles5 ; set $4d frames 4, 8x16 sprites
+0d:5a40 5aab data DiddyCarryMetasprites ; set $4e: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0d:5aab 5ac0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0d:5ac0 5fe0 gfx DiddyCarryTiles ; set $4e frames 0-7, 8x16 sprites
+0d:5fe0 6088 data DiddyThrowMetasprites ; set $4f: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0d:6088 60a0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0d:60a0 6160 gfx DiddyThrowTiles ; set $4f frames 0, 8x16 sprites
+0d:6160 6220 unused DiddyThrowUnusedTiles1 ; unused frame 1 of set $4f
+0d:6220 6380 gfx DiddyThrowTiles3 ; set $4f frames 2-3, 8x16 sprites
+0d:6380 6440 unused DiddyThrowUnusedTiles4 ; unused frame 4 of set $4f
+0d:6440 65c0 gfx DiddyThrowTiles5 ; set $4f frames 5-6, 8x16 sprites
+0d:65c0 66a0 unused DiddyThrowUnusedTiles7 ; unused frame 7 of set $4f
+0d:66a0 6900 gfx DiddyThrowTiles7 ; set $4f frames 8-10, 8x16 sprites
+0d:6900 6957 data DiddySpinMetasprites ; set $50: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0d:6957 6960 leftover ; gap up to the next multiple of 32, never written: memory noise
+0d:6960 6d40 gfx DiddySpinTiles ; set $50 frames 0-7, 8x16 sprites
+0d:6d40 6ddc data DiddyDieMetasprites ; set $51: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0d:6ddc 6de0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0d:6de0 7580 gfx DiddyDieTiles ; set $51 frames 0-10, 8x16 sprites
+0d:7580 7632 data ZingerMetasprites ; set $1e: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0d:7632 7640 leftover ; gap up to the next multiple of 32, never written: memory noise
+0d:7640 7f40 gfx ZingerTiles ; set $1e frames 0-10, 8x16 sprites
+0d:7f40 8000 leftover ; end of bank, never written: memory noise
+0e:4000 4001 data BankNumber0E ; this bank's own number, read back to save and restore the mapped bank
+0e:4001 407e data DiddySwimMetasprites ; set $52: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0e:407e 4080 leftover ; gap up to the next multiple of 32, never written: memory noise
+0e:4080 46c0 gfx DiddySwimTiles ; set $52 frames 0-7, 8x16 sprites
+0e:46c0 47fe data RambiRunMetasprites ; set $53: 15 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0e:47fe 4800 leftover ; gap up to the next multiple of 32, never written: memory noise
+0e:4800 5740 gfx RambiRunTiles ; set $53 frames 0-12, 8x16 sprites
+0e:5740 5840 unused RambiRunUnusedTiles13 ; unused frame 13 of set $53
+0e:5840 5900 gfx RambiRunTiles3 ; set $53 frames 14, 8x16 sprites
+0e:5900 597d data RambiIdleMetasprites ; set $54: 6 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0e:597d 5980 leftover ; gap up to the next multiple of 32, never written: memory noise
+0e:5980 6020 gfx RambiIdleTiles ; set $54 frames 0-5, 8x16 sprites
+0e:6020 60b4 data RambiJumpMetasprites ; set $55: 7 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0e:60b4 60c0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0e:60c0 68a0 gfx RambiJumpTiles ; set $55 frames 0-6, 8x16 sprites
+0e:68a0 68b7 data DixieSwimTurnMetasprites ; set $56: 2 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0e:68b7 68c0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0e:68c0 69c0 gfx DixieSwimTurnTiles ; set $56 frames 0-1, 8x16 sprites
+0e:69c0 69d9 data DiddySwimTurnMetasprites ; set $57: 2 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0e:69d9 69e0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0e:69e0 6b00 gfx DiddySwimTurnTiles ; set $57 frames 0-1, 8x16 sprites
+0e:6b00 6b1b data DiddyTurnMetasprites ; set $58: 2 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0e:6b1b 6b20 leftover ; gap up to the next multiple of 32, never written: memory noise
+0e:6b20 6bc0 gfx DiddyTurnTiles ; set $58 frames 0, 8x16 sprites
+0e:6bc0 6c60 unused DiddyTurnUnusedTiles1 ; unused frame 1 of set $58
+0e:6c60 6ce0 data DiddyRunMetasprites ; set $59: 9 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0e:6ce0 7280 gfx DiddyRunTiles ; set $59 frames 0-7, 8x16 sprites
+0e:7280 7320 unused DiddyRunUnusedTiles8 ; unused frame 8 of set $59
+0e:7320 73c2 data DiddyIdleMetasprites ; set $5b: 13 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0e:73c2 73e0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0e:73e0 7b80 gfx DiddyIdleTiles ; set $5b frames 0-12, 8x16 sprites
+0e:7b80 7bd5 data TireMetasprites ; set $6c: 6 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0e:7bd5 7be0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0e:7be0 8000 gfx TireTiles ; set $6c frames 0-5, 8x16 sprites
+0f:4000 4001 data BankNumber0F ; this bank's own number, read back to save and restore the mapped bank
+0f:4001 40da data SquawksMetasprites ; set $5f: 14 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0f:40da 40e0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0f:40e0 4bc0 gfx SquawksTiles ; set $5f frames 0-13, 8x16 sprites
+0f:4bc0 4c84 data DiddyJumpMetasprites ; set $60: 13 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0f:4c84 4ca0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0f:4ca0 5660 gfx DiddyJumpTiles ; set $60 frames 0-12, 8x16 sprites
+0f:5660 576f data EnguardeMetasprites ; set $61: 16 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0f:576f 5780 leftover ; gap up to the next multiple of 32, never written: memory noise
+0f:5780 63c0 gfx EnguardeTiles ; set $61 frames 0-13, 8x16 sprites
+0f:63c0 64c0 unused EnguardeUnusedTiles14 ; unused frame 14 of set $61
+0f:64c0 6560 gfx EnguardeTiles3 ; set $61 frames 15, 8x16 sprites
+0f:6560 65dd data DiddyHangMetasprites ; set $5c: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0f:65dd 65e0 leftover ; gap up to the next multiple of 32, never written: memory noise
+0f:65e0 6c20 gfx DiddyHangTiles ; set $5c frames 0-7, 8x16 sprites
+0f:6c20 6d02 data SkullCartMetasprites ; set $62: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0f:6d02 6d20 leftover ; gap up to the next multiple of 32, never written: memory noise
+0f:6d20 7920 gfx SkullCartTiles ; set $62 frames 0-10, 8x16 sprites
+0f:7920 797b data SymbolBarrelsMetasprites ; set $70: 6 frames; count, then per frame sprites and tile pointer, then Y, X steps
+0f:797b 7980 leftover ; gap up to the next multiple of 32, never written: memory noise
+0f:7980 7b00 gfx SymbolBarrelsTiles ; set $70 frames 0-1, 8x16 sprites
+0f:7b00 7bc0 unused SymbolBarrelsUnusedTiles2 ; unused frame 2 of set $70
+0f:7bc0 7e00 gfx SymbolBarrelsTiles3 ; set $70 frames 3-5, 8x16 sprites
+0f:7e00 8000 leftover ; end of bank, never written: memory noise
+1b:4000 4001 data BankNumber1B ; this bank's own number, read back to save and restore the mapped bank
+1b:4001 4072 data ClapperIdleMetasprites ; set $85: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1b:4072 4080 leftover ; gap up to the next multiple of 32, never written: memory noise
+1b:4080 4600 gfx ClapperIdleTiles ; set $85 frames 0-7, 8x16 sprites
+1b:4600 4672 data ClapperBlowMetasprites ; set $86: 9 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1b:4672 4680 leftover ; gap up to the next multiple of 32, never written: memory noise
+1b:4680 4be0 gfx ClapperBlowTiles ; set $86 frames 0-8, 8x16 sprites
+1b:4be0 4c5f data RambiChargeMetasprites ; set $87: 6 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1b:4c5f 4c60 leftover ; gap up to the next multiple of 32, never written: memory noise
+1b:4c60 5320 gfx RambiChargeTiles ; set $87 frames 0-5, 8x16 sprites
+1b:5320 5580 gfx KlompTiles2 ; set $03 frames 8-9, 8x16 sprites
+1b:5580 55a2 data SinkingShipMetasprites ; set $88: 1 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1b:55a2 55c0 leftover ; gap up to the next multiple of 32, never written: memory noise
+1b:55c0 57a0 gfx SinkingShipTiles ; set $88 frames 0, 8x16 sprites
+1b:57a0 7000 leftover ; end of bank, never written: memory noise
+1d:4000 4001 data BankNumber1D ; this bank's own number, read back to save and restore the mapped bank
+1d:4001 4020 leftover ; gap up to the next multiple of 32, never written: memory noise
+1d:4020 40f6 data KleaverMetasprites ; set $11: 9 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1d:40f6 4100 leftover ; gap up to the next multiple of 32, never written: memory noise
+1d:4100 4ca0 gfx KleaverTiles ; set $11 frames 0-8, 8x16 sprites
+1d:4ca0 4cd5 data FallingFigureMetasprites ; set $79: 4 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1d:4cd5 4ce0 leftover ; gap up to the next multiple of 32, never written: memory noise
+1d:4ce0 4f60 gfx FallingFigureTiles ; set $79 frames 0-3, 8x16 sprites
+1d:4f60 4fbb data YoshiMetasprites ; set $7b: 6 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1d:4fbb 4fc0 leftover ; gap up to the next multiple of 32, never written: memory noise
+1d:4fc0 5440 gfx YoshiTiles ; set $7b frames 0-5, 8x16 sprites
+1d:5440 54a4 data KlubbaMetasprites ; set $7d: 3 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1d:54a4 54c0 leftover ; gap up to the next multiple of 32, never written: memory noise
+1d:54c0 5a60 gfx KlubbaTiles ; set $7d frames 0-2, 8x16 sprites
+1d:5a60 5a7b data BigCoinsMetasprites ; set $7e: 2 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1d:5a7b 5a80 leftover ; gap up to the next multiple of 32, never written: memory noise
+1d:5a80 5bc0 gfx BigCoinsTiles ; set $7e frames 0-1, 8x16 sprites
+1d:5bc0 5cbc data DonkeyKongMetasprites ; set $7f: 13 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1d:5cbc 5cc0 leftover ; gap up to the next multiple of 32, never written: memory noise
+1d:5cc0 6a00 gfx DonkeyKongTiles ; set $7f frames 0-12, 8x16 sprites
+1d:6a00 6a10 data ChequeredFlagMetasprites ; set $80: 1 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1d:6a10 6a20 leftover ; gap up to the next multiple of 32, never written: memory noise
+1d:6a20 6ae0 gfx ChequeredFlagTiles ; set $80 frames 0, 8x16 sprites
+1d:6ae0 6b49 data KrowEggMetasprites ; set $81: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1d:6b49 6b60 leftover ; gap up to the next multiple of 32, never written: memory noise
+1d:6b60 7060 gfx KrowEggTiles ; set $81 frames 0-7, 8x16 sprites
+1d:7060 70d3 data KrowEggShardsMetasprites ; set $82: 6 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1d:70d3 70e0 leftover ; gap up to the next multiple of 32, never written: memory noise
+1d:70e0 76e0 gfx KrowEggShardsTiles ; set $82 frames 0-5, 8x16 sprites
+1d:76e0 7733 data ScreechMetasprites ; set $83: 6 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1d:7733 7740 leftover ; gap up to the next multiple of 32, never written: memory noise
+1d:7740 7b40 gfx ScreechTiles ; set $83 frames 0-5, 8x16 sprites
+1d:7b40 7b56 data TrackGateMetasprites ; set $84: 1 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1d:7b56 7b60 leftover ; gap up to the next multiple of 32, never written: memory noise
+1d:7b60 7c80 gfx TrackGateTiles ; set $84 frames 0, 8x16 sprites
+1d:7c80 8000 leftover ; end of bank, never written: memory noise
+1e:4000 4001 data BankNumber1E ; this bank's own number, read back to save and restore the mapped bank
+1e:4001 4020 leftover ; gap up to the next multiple of 32, never written: memory noise
+1e:4020 40a8 data BarrelMetasprites ; set $6a: 9 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1e:40a8 40c0 leftover ; gap up to the next multiple of 32, never written: memory noise
+1e:40c0 43c0 gfx BarrelTiles ; set $6a frames 0-3, 8x16 sprites
+1e:43c0 4480 unused BarrelUnusedTiles4 ; unused frame 4 of set $6a
+1e:4480 4780 gfx BarrelTiles3 ; set $6a frames 5-8, 8x16 sprites
+1e:4780 4800 data MiniNeckyMetasprites ; set $2e: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1e:4800 4de0 gfx MiniNeckyTiles ; set $2e frames 0-10, 8x16 sprites
+1e:4de0 4ea8 data FunkyKongMetasprites ; set $69: 7 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1e:4ea8 4ec0 leftover ; gap up to the next multiple of 32, never written: memory noise
+1e:4ec0 59e0 gfx FunkyKongTiles ; set $69 frames 0-6, 8x16 sprites
+1e:59e0 5a68 data WrinklyKongMetasprites ; set $68: 9 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1e:5a68 5a80 leftover ; gap up to the next multiple of 32, never written: memory noise
+1e:5a80 6140 gfx WrinklyKongTiles ; set $68 frames 0-8, 8x16 sprites
+1e:6140 61a6 data LockjawSwimMetasprites ; set $2f: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1e:61a6 61c0 leftover ; gap up to the next multiple of 32, never written: memory noise
+1e:61c0 6600 gfx LockjawSwimTiles ; set $2f frames 0-10, 8x16 sprites
+1e:6600 6636 data LockjawBiteMetasprites ; set $30: 5 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1e:6636 6640 leftover ; gap up to the next multiple of 32, never written: memory noise
+1e:6640 68a0 gfx LockjawBiteTiles ; set $30 frames 0-4, 8x16 sprites
+1e:68a0 691a data CartKremlingMetasprites ; set $08: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1e:691a 6920 leftover ; gap up to the next multiple of 32, never written: memory noise
+1e:6920 6ea0 gfx CartKremlingTiles ; set $08 frames 0-10, 8x16 sprites
+1e:6ea0 6f0d data KRoolBlunderbussMetasprites ; set $09/$10: 4 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1e:6f0d 6f20 leftover ; gap up to the next multiple of 32, never written: memory noise
+1e:6f20 7520 gfx KRoolBlunderbussTiles ; set $09/$10 frames 0-3, 8x16 sprites
+1e:7520 75c1 data KrowMetasprites ; set $13: 6 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1e:75c1 75e0 leftover ; gap up to the next multiple of 32, never written: memory noise
+1e:75e0 7ec0 gfx KrowTiles ; set $13 frames 0-5, 8x16 sprites
+1e:7ec0 8000 leftover ; end of bank, never written: memory noise

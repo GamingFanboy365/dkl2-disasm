@@ -12,8 +12,9 @@ a config directory is loaded, so use whichever file fits the subject.
 | `entries/` | `bank:addr [bank]` (the bank mapped at `$4000` when bank-0 code is entered) |
 | `banks/` | `00:addr bank` (corrects the mapped bank from that bank-0 instruction on) |
 
-Region kinds: `data ptrs ptrs_be words gfx tilemap packed text music header unused leftover`.
-`ptrs` are little endian and `ptrs_be` big endian, both relative to the same bank.
+Region kinds: `data farptrs ptrs ptrs_be words gfx tilemap packed text music header unused leftover`.
+`ptrs` are little endian and `ptrs_be` big endian, both relative to the same bank;
+`farptrs` are 3 bytes, the bank and then a big endian address.
 `leftover` marks junk such as padding or stale build remains, `unused` marks
 finished content that the game never uses.
 

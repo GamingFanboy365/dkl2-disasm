@@ -1,0 +1,170 @@
+03:4000 4001 data BankNumber03 ; this bank's own number, read back to save and restore the mapped bank
+03:4001 411b farptrs ObjectInitTable ; 94 entries of bank, handler (big endian), indexed by init index; read at 00:2321 and 00:248d
+03:411b 4238 farptrs ObjectUpdateTable ; 95 entries of bank, handler (big endian), indexed by update index; read at 00:18ed
+03:4241 4253 data SinkingShipAnim ; object animation script
+03:4357 4365 data ScreechAnim ; object animation script
+03:4365 43c5 data ScreechPath ; 48 pairs: direction bits (0 right, 1 left, 2 up, 3 down), frames; $0f ends it; read at 03:42b4
+03:44df 44e3 data KrowEggAnim ; object animation script
+03:44e3 44f0 data EggRollAnim ; object animation script: turning egg
+03:44f0 44fc data EggBreakAnim ; object animation script: shell pieces
+03:458d 4590 data EggToThrowAnim ; object animation script
+03:45ad 45cb data KrowNeckyAnim ; object animation script
+03:45e1 4601 data KingZingZingerAnim ; object animation script
+03:4658 466a data ClapperAnim ; object animation script
+03:466a 468e data ClapperSpitAnim ; object animation script: state 1, sprite set $85
+03:46b1 46c3 data LostDiddyAnim ; object animation script: sprite set $51
+03:46c3 46d5 data LostDixieAnim ; object animation script: sprite set $33
+03:4758 475c data TrackGateAnim ; object animation script: still
+03:475c 4777 data TrackGateUpAnim ; object animation script: moves up
+03:4777 4792 data TrackGateDownAnim ; object animation script: moves down
+03:48f7 4901 data RivalCounterAnim ; object animation script
+03:4901 4902 data RivalCounterEndAnim ; object animation script: remove
+03:491b 492a data MarioAnim ; object animation script
+03:492a 4935 data YoshiAnim ; object animation script
+03:493e 494c data KlubbaAnim ; object animation script
+03:4ac0 4ac4 data RivalCarAnim ; object animation script
+03:4ac4 4aca data RivalCarAnim2 ; object animation script: two frames, then stop
+03:4aca 4ad1 data RivalCarDefeatAnim ; object animation script
+03:4b2d 4b31 data RivalRiderAnim ; object animation script
+03:4ba7 4bab data CoasterCarAnim ; object animation script
+03:4c10 4c12 data CoasterKongAnim ; object animation script
+03:4c12 4c13 data CoasterKongEndAnim ; object animation script: remove
+03:4c73 4c77 data GhostRopeAnim ; object animation script
+03:4cd6 4ce8 data DiddyIdleAnim ; object animation script: file cursor and ranking figure
+03:4cf1 4d10 data WrinklyAnim ; object animation script
+03:4d19 4d2c data FunkyShopAnim ; object animation script
+03:4d35 4d39 data CastActorAnim ; object animation script
+03:4d42 4d4d data PuffAnim ; object animation script
+03:4d56 4d62 data FallingFigureAnim ; object animation script
+03:4dcc 4dd3 data KannonAnim ; object animation script
+03:4dd3 4ddf data KannonFireAnim ; object animation script
+03:4ddf 4deb data KannonDefeatAnim ; object animation script
+03:4e08 4e21 data KrookThrowLoopAnim ; object animation script
+03:4edf 4ef4 data KrookWalkingAnim ; object animation script
+03:4ef4 4f00 data KrookTurnAnim ; object animation script
+03:4f00 4f0c data KrookDefeatAnim ; object animation script
+03:4f0c 4f28 data KrookThrowAnim ; object animation script
+03:50bd 50cf data KlobberAnim ; object animation script
+03:50cf 50e1 data KlobberWakeAnim ; object animation script: arms and legs come out
+03:50e1 50f2 data KlobberHideAnim ; object animation script: back into the barrel
+03:5100 5106 data SplashAnim ; object animation script
+03:518d 5197 data SquawksEggAnim ; object animation script
+03:52cc 52d0 data SquitterWebAnim ; object animation script
+03:52d0 52d1 data RemoveAnim ; object animation script: one byte: remove the object
+03:52d1 52da data WebOpenAnim ; object animation script: opens into the platform
+03:52da 52eb data WebCloseAnim ; object animation script: flashes and disappears
+03:539e 53a9 data KrookHookAnim ; object animation script
+03:53a9 53b7 data KrookHookFallAnim ; object animation script
+03:53b7 53b8 data KrookHookEndAnim ; object animation script: remove
+03:5429 542d data LightBarrelAnim ; object animation script
+03:542d 5436 data LightBarrelFlickerAnim ; object animation script: alternates with a plain barrel
+03:54a1 54a5 data KrockheadBarrelAnim ; object animation script
+03:54a5 54ae data KrockheadBarrelFlickerAnim ; object animation script: alternates with a plain barrel
+03:55cd 55d1 data KrockheadAnim ; object animation script
+03:55d1 55d5 data KrockheadSpringyAnim ; object animation script
+03:55d5 55e1 data KrockheadThrowAnim ; object animation script: snaps down and up
+03:56d7 56db data NoAnimalSignAnim ; object animation script
+03:579c 57a0 data DoorwayAnim ; object animation script
+03:57e2 57e6 data TrackBarrelCheckAnim ; object animation script
+03:57e6 57ea data TrackBarrelCrossAnim ; object animation script
+03:581a 581e data InvincibilityBarrelAnim ; object animation script
+03:5857 5864 data DkBarrelAnim ; object animation script
+03:58c9 58d6 data StarBarrelAnim ; object animation script
+03:58d6 5904 data StarBarrelLaunchAnim ; object animation script: shakes, then queues sound 3 on channel $de and breaks
+03:597b 597c data AnimalBarrelAnim ; object animation script
+03:597c 59b8 data AnimalBarrelChangeAnim ; object animation script: shakes sideways, then breaks
+03:5a3d 5a41 data LevelTargetAnim ; object animation script
+03:5a41 5a4d data LevelTargetHitAnim ; object animation script
+03:5afa 5b01 data HotAirBalloonAnim ; object animation script
+03:5b8a 5b94 data HookAnim ; object animation script
+03:5c08 5c1e data FireCannonballAnim ; object animation script
+03:5c1e 5c29 data PuffEndAnim ; object animation script: explosion cloud, then remove
+03:5c57 5c60 data KleaverFireballAnim ; object animation script
+03:5c60 5c61 data KleaverFireballEndAnim ; object animation script: remove
+03:5cbe 5cc2 data BouncingCannonballAnim ; object animation script
+03:5d18 5d1b data CrateAnim ; object animation script
+03:5de1 5de5 data CannonballAnim ; object animation script
+03:5e50 5e54 data BonusCannonAnim ; object animation script
+03:5f72 5f82 data ChestBreakAnim ; object animation script
+03:5f82 5f86 data ChestAnim ; object animation script
+03:5ff1 5ffc data FiredBarrelAnim ; object animation script
+03:6068 6076 data BarrelRollAnim ; object animation script
+03:608d 6090 data BarrelAnim ; object animation script
+03:60b8 60bb data TntBarrelAnim ; object animation script
+03:60bb 60cb data BarrelBreakAnim ; object animation script: barrels and crates fall apart
+03:6154 615b data BonusBarrelAnim ; object animation script
+03:6483 6484 data BarrelCannonAnim ; object animation script: stop: the handler sets the frame
+03:6519 6525 data LaunchTable ; 4 rows of 3: frames without gravity, frames without steering, speed (0 full, 1 three quarters, 2 half); read at 03:64a4
+03:6525 6537 data LaunchVectors ; X and Y speed for directions 0-8; 9-15 are mirrored; read at 03:64ec
+03:65d6 65e3 data BananaBunchAnim ; object animation script
+03:6601 6602 data LetterHiddenAnim ; object animation script: remove
+03:666c 666d data LetterAnim ; object animation script: stop
+03:672d 6738 data CoinSpinAnim ; object animation script
+03:6738 673c data CollectedCoinAnim ; object animation script: hollow DK Coin
+03:673c 6740 data CollectedKremkoinAnim ; object animation script: hollow Kremkoin
+03:6773 677d data RedBalloonAnim ; object animation script
+03:677d 678c data RedBalloonPopAnim ; object animation script: extra life
+03:6909 691b data ClickClackAnim ; object animation script
+03:691b 6927 data ClickClackTurnAnim ; object animation script
+03:6927 6938 data ClickClackLyingAnim ; object animation script: upside down
+03:6938 6944 data ClickClackDefeatAnim ; object animation script
+03:6944 6958 data ClickClackFlipAnim ; object animation script: stomped: turns over
+03:6958 696c data ClickClackWakeAnim ; object animation script: gets up again
+03:6987 6999 data NeekAnim ; object animation script
+03:6999 69a5 data NeekTurnAnim ; object animation script
+03:69a5 69af data NeekDefeatAnim ; object animation script
+03:69ee 6a00 data KlamponAnim ; object animation script
+03:6a00 6a0c data KlamponTurnAnim ; object animation script
+03:6a0c 6a18 data KlamponDefeatAnim ; object animation script
+03:6a18 6a29 data KlamponBiteAnim ; object animation script
+03:6a6a 6a7c data SpinyAnim ; object animation script
+03:6a7c 6a88 data SpinyTurnAnim ; object animation script
+03:6a88 6a94 data SpinyDefeatAnim ; object animation script
+03:6aaf 6ac1 data KlompAnim ; object animation script
+03:6ac1 6acd data KlompTurnAnim ; object animation script
+03:6acd 6ad9 data KlompDefeatAnim ; object animation script
+03:6b14 6b19 data FlitterHorizontalAnim ; object animation script
+03:6b19 6b26 data FlitterVerticalAnim ; object animation script
+03:6b26 6b32 data FlitterDefeatAnim ; object animation script
+03:6b32 6b3d data FlitterHorizontalTurnAnim ; object animation script
+03:6b90 6b95 data ZingerHorizontalAnim ; object animation script
+03:6b95 6ba2 data ZingerVerticalAnim ; object animation script
+03:6ba2 6baf data ZingerDefeatAnim ; object animation script
+03:6baf 6bba data ZingerHorizontalTurnAnim ; object animation script
+03:6c45 6c55 data MiniNeckyAnim ; object animation script
+03:6c55 6c70 data NeckyDiveAnim ; object animation script
+03:6c70 6c7b data NeckyDefeatAnim ; object animation script
+03:6cd4 6ce2 data ShuriAnim ; object animation script
+03:6ce2 6ced data ShuriLaunchAnim ; object animation script
+03:6ced 6cf8 data ShuriDefeatAnim ; object animation script
+03:6dda 6dea data LockjawAnim ; object animation script
+03:6dea 6df5 data LockjawDefeatAnim ; object animation script
+03:6df5 6e01 data LockjawTurnAnim ; object animation script
+03:6e01 6e2b data LockjawBiteAnim ; object animation script: state 5, sprite set $30
+03:6edb 6ee3 data PuftupInflateAnim ; object animation script
+03:6ee3 6ef5 data PuftupDeflateAnim ; object animation script
+03:6ef5 6f05 data PuftupSwimAnim ; object animation script
+03:6f05 6f25 data PuftupPulseAnim ; object animation script: inflates and deflates
+03:6f25 6f30 data PuftupDefeatAnim ; object animation script
+03:6f30 6f3c data PuftupTurnAnim ; object animation script
+03:6f5f 6f6f data FlotsamAnim ; object animation script
+03:6f6f 6f7a data FlotsamDefeatAnim ; object animation script
+03:6f7a 6f86 data FlotsamTurnAnim ; object animation script
+03:701c 702f data KaboingAnim ; object animation script
+03:702f 7039 data KaboingDefeatAnim ; object animation script
+03:708c 7099 data KlingerAnim ; object animation script
+03:7099 709d data KlingerDownAnim ; object animation script: slides down
+03:709d 70ab data KlingerDefeatAnim ; object animation script
+03:7103 7120 data KrunchaAnim ; object animation script
+03:7120 712b data KrunchaTurnAnim ; object animation script
+03:712b 7145 data KrunchaAngryAnim ; object animation script: sprite set $16 and a timer of $78
+03:7145 7153 data KrunchaDefeatAnim ; object animation script
+03:732d 733b data DiddyCarryLiftOffsets ; X, Y offset of a carried object for each player frame; read at 03:73b2
+03:733b 7341 data DiddyCarryHoldOffsets ; X, Y offset of a carried object for each player frame; read at 03:73b2
+03:7341 7351 data DiddyCarryWalkOffsets ; X, Y offset of a carried object for each player frame; read at 03:73b2
+03:7351 7365 data DiddyCarryThrowOffsets ; X, Y offset of a carried object for each player frame; X = $64 releases it; read at 03:73b2
+03:7365 7373 data DixieCarryLiftOffsets ; X, Y offset of a carried object for each player frame; read at 03:73b2
+03:7373 7379 data DixieCarryHoldOffsets ; X, Y offset of a carried object for each player frame; read at 03:73b2
+03:7379 7389 data DixieCarryWalkOffsets ; X, Y offset of a carried object for each player frame; read at 03:73b2
+03:7389 7399 data DixieCarryThrowOffsets ; X, Y offset of a carried object for each player frame; X = $64 releases it; read at 03:73b2
+03:7818 8000 leftover ; after the last routine: 16 bytes repeat the end of SetObjectAnim (an older build), the rest is memory noise; nothing reads it

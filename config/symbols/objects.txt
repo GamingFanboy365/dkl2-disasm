@@ -1,0 +1,220 @@
+; Object handlers of bank 3. "Class" is the contact class in the high nibble of slot byte $16,
+; "timer" the slot timer at $c2a4 + 8 * slot, which drops every second frame. See docs/objects.md.
+03:4238 InitSinkingShip ; object $60: the ship in the Krocodile Kore ending
+03:4240 UpdateSinkingShip ; object $60
+03:4253 InitScreech ; object $5f
+03:4260 UpdateScreech ; object $5f: waits until the player is Squawks, then flies the path at ScreechPath
+03:43c5 InitKrowEgg ; object $4e: param: 0 carried by the boss in slot 0, 1 and 2 falling
+03:43fa UpdateKrowEgg ; object $4e: falls, bounces towards the player and becomes object $50 on landing
+03:44fc InitKrowEggClimb ; object $4f: dropped on the rope climb
+03:4516 UpdateKrowEggClimb ; object $4f: breaks when the player is hit off the rope (state $17)
+03:4546 InitEggToThrow ; object $50: carriable
+03:454f UpdateEggToThrow ; object $50: breaks after three frames of its landing
+03:4590 InitKrowNecky ; object $5a: param = facing
+03:45a4 UpdateKrowNecky ; object $5a: dives like a Mini-Necky
+03:45cb InitKingZingZinger ; object $59: Zinger that appears from a puff and ends in one
+03:45d8 UpdateKingZingZinger ; object $59
+03:4601 InitClapper ; object $52: param = duration
+03:4617 UpdateClapper ; object $52: a stomp starts the countdown at $df6f that keeps the hazard cooled
+03:468e InitLostPartner ; object $51: the Kong that was hit, thrown off the screen
+03:46b0 UpdateLostPartner ; object $51
+03:46d5 InitTrackGate ; object $4d: param = switch state
+03:46f0 UpdateTrackGate ; object $4d: slides open or shut when the switch changes; hitting it also toggles the switch
+03:4792 InitBonusCoin ; object $53, $54: coin of a bonus room, hidden
+03:47ae UpdateBonusCoinDone ; update type $52: InitBonusCoin selects it when the coin was already collected. Ends the room once wBonusItemsLeft is 0
+03:47f2 UpdateBonusCoin ; object $53, $54: appears when wBonusItemsLeft is 0; collecting it wins the room
+03:4836 InitRaceDkCoin ; object $4b
+03:483b UpdateRaceDkCoin ; object $4b: hidden until wRivalCount is 0
+03:4858 InitRivalCounter ; object $4a: fixed screen position
+03:4880 UpdateRivalCounter ; object $4a: replaced when wRivalCount changes, else shows the number for a moment
+03:4902 InitRankingFigure ; object $48: param: 0 Mario, 1 Yoshi, 2 Diddy
+03:491a UpdateRankingFigure ; object $48
+03:4935 InitKlubba ; object $47: Klubba's Kiosk
+03:493d UpdateKlubba ; object $47
+03:494c InitRivalCar ; object $06: rival skull car: at most one exists; also spawns its rider, object $42
+03:49a3 UpdateRivalCar ; object $06: follows the track, matches the player's speed; once the rival is hit it falls away
+03:4ad1 InitRivalRider ; object $42: param = slot of its car
+03:4ae3 UpdateRivalRider ; object $42: copies the car's position and frame, disappears with it
+03:4b31 InitCoasterCar ; object $41: only while the player is not in a car yet
+03:4b48 UpdateCoasterCar ; object $41: when landed on, turns the player into character 7
+03:4bab InitCoasterKong ; object $40: the player's Kong drawn inside the coaster car
+03:4bc0 UpdateCoasterKong ; object $40: copies the player's position and frame
+03:4c13 InitGhostRope ; object $31: param = phase of its cycle
+03:4c25 UpdateGhostRope ; object $31: fades in and out with a 256-frame cycle of wFrameCounter; hidden = not climbable
+03:4c77 InitFileCursor ; object $30: starts at the slot of hSaveSlot
+03:4c92 UpdateFileCursor ; object $30: Up and Down move it between the slots
+03:4ce8 InitWrinkly ; object $2d: Kong Kollege
+03:4cf0 UpdateWrinkly ; object $2d
+03:4d10 InitFunkyShop ; object $2c: Funky's Flights
+03:4d18 UpdateFunkyShop ; object $2c
+03:4d2c InitCastActor ; object $3d: first character of the cast screen; CastLoop changes its sprite
+03:4d34 UpdateCastActor ; object $3d
+03:4d39 InitPuff ; object $3e: explosion cloud that removes itself
+03:4d41 UpdatePuff ; object $3e
+03:4d4d InitFallingFigure ; object $3f: sprite set $79, used once in the island ending
+03:4d55 UpdateFallingFigure ; object $3f
+03:4d62 InitKannon ; object $2e: params: facing, ammunition (0 cannonball, 1 barrel), delay
+03:4d8c UpdateKannon ; object $2e: fires object $49 or $2f each time its timer ends
+03:4deb InitKrookStanding ; object $29: param = facing
+03:4dfd UpdateKrookStanding ; object $29: only throws hooks
+03:4e21 InitKrookWalking ; object $25: walker that throws hooks
+03:4e2e UpdateKrookWalking ; object $25: throws when the player is within 50 (halved) pixels
+03:4e7d ThrowKrookHook ; at frame 6 of the throwing script
+03:4f28 InitKlobber ; object $24: starts as a plain barrel
+03:4f56 UpdateKlobber ; object $24: jumps up and runs at the player, pushes on contact; a hit turns it into a carriable barrel for a while
+03:4fe9 KlobberChase
+03:50af SetKlobberBarrelClass ; class 9 (carriable) for the Kongs, 7 for animals
+03:50f2 InitSplash ; object $2a: plays sound $27
+03:50ff UpdateSplash ; object $2a
+03:5106 InitSquawksEgg ; object $21: speed depends on the facing and speed of the player
+03:5146 UpdateSquawksEgg ; object $21: breaks on contact or when its timer ends
+03:5197 InitSquitterWeb ; object $22: aimed with Up and Down
+03:51f9 UpdateSquitterWeb ; object $22: Select opens it into a platform; older platforms are removed
+03:52eb InitKrookHook ; object $23: keeps the slot and start position of its Krook
+03:5318 UpdateKrookHook ; object $23: flies out, turns back and ends at the Krook; no effect once the Krook is beaten
+03:53b8 InitLightBarrel ; object $55: param = duration
+03:53e3 UpdateLightBarrel ; object $55: starts the countdown at $df6f that keeps the light on
+03:5436 InitKrockheadBarrel ; object $3c: param = duration
+03:5461 UpdateKrockheadBarrel ; object $3c: starts the countdown that raises the Krockheads
+03:54ae InitKrockhead ; object $1f: param: 0 stays up, 1 bobs, 2 only up while the countdown at $df6f runs
+03:54d8 InitKrockheadSpringy ; object $20
+03:54ea UpdateKrockhead ; object $1f: raises or lowers its frame, class platform only when up
+03:553a UpdateKrockheadSpringy ; object $20: throws the player upward when stood on
+03:5581 KrockheadSink ; lowers the Krockhead by 2 pixels while the player stands on it, raises it again afterwards
+03:55e1 InitNoAnimalSign ; object $1e: params: facing, reward object ($ff none), reward param, animal (0 any)
+03:5605 UpdateNoAnimalSign ; object $1e: passing it on an animal turns the player back into the lead Kong and spawns the reward
+03:56db InitDoorway ; object $1a: params: mode (0 invisible exit, 1 breakable wall, 2 picture only), exit number
+03:572d SetDoorwayExit ; state = exit number << 4
+03:573a UpdateDoorway ; object $1a: leaves the room when the player walks in; mode 1 must be opened by a strong attack first
+03:57a0 InitTrackBarrel ; object $4c: param: 0 check mark, 1 cross
+03:57b2 UpdateTrackBarrel ; object $4c: toggles the track switch at $c5ef once
+03:57ea InitInvincibilityBarrel ; object $1b
+03:57f2 UpdateInvincibilityBarrel ; object $1b: sets the player's invincibility timer
+03:581e InitDkBarrel ; object $1c
+03:5826 UpdateDkBarrel ; object $1c: brings back the partner Kong
+03:5864 InitStarBarrel ; object $19: when the level starts here, it is the barrel that shoots the player out
+03:5895 UpdateStarBarrel ; object $19: touch: hContinueLevel, letters and character are saved
+03:5904 InitAnimalBarrel ; object $1d: param = character 2-6; sprite frame = param - 2
+03:5930 UpdateAnimalBarrel ; object $1d: spins, then turns the player into the animal
+03:59b8 InitLevelTarget ; object $11
+03:59c0 UpdateLevelTarget ; object $11: bounces the player and ends the level after a fast enough landing
+03:5a4d InitHotAirBalloon ; object $10: platform
+03:5a5a UpdateHotAirBalloon ; object $10: carries the player; the player's X speed steers it
+03:5b01 InitHook ; object $0f: param bit 7 = invisible
+03:5b1a UpdateHook ; object $0f: releases the player and stays dead for a short time after a jump
+03:5b94 InitLaunchedCannonball ; object $58: flies up; class $d, so it hits bosses
+03:5bac UpdateLaunchedCannonball ; object $58
+03:5bad InitFireCannonball ; object $57
+03:5bba UpdateFireCannonball ; object $57: fire that shows a cannonball for a while; a jump attack sends the ball up as object $58
+03:5c29 InitKleaverFireball ; object $56: params: facing, X speed
+03:5c44 UpdateKleaverFireball ; object $56: ends when it hits the player
+03:5c61 InitBouncingCannonball ; object $5e: params: facing, bounce speed
+03:5c9e UpdateBouncingCannonball ; object $5e: bounces on the floor until it meets a wall
+03:5cc2 InitFiredCannonball ; object $49: params: facing, X speed
+03:5cdd UpdateFiredCannonball ; object $49: harmless for 10 timer steps after a hit
+03:5d01 InitCrate ; object $27
+03:5d0a UpdateCrate ; object $27: carriable
+03:5d1b InitCannonball ; object $3a: carriable; heavy
+03:5d2e UpdateCannonball ; object $3a: slides to a stop after a throw, sticks to a bonus cannon
+03:5dbc HitCannonball ; bounces off with a quarter of its speed, reversed
+03:5de5 InitBonusCannon ; object $3b: params: bonus exit, nonzero = invisible
+03:5df5 UpdateBonusCannon ; object $3b: needs a cannonball (update type $38), then works as a bonus barrel
+03:5e54 InitChest ; object $39: params: reward object, reward param, hits needed before the last
+03:5e78 UpdateChest ; object $39: carriable; each hit counts down, the last one drops the reward
+03:5efb HitChest ; counts a hit down, five timer steps apart
+03:5f44 DropChestReward ; at frame 2 of the breaking script
+03:5f86 InitFiredBarrel ; object $2f: params: facing, X speed
+03:5fa7 UpdateFiredBarrel ; object $2f: breaks on floor or player; in boss levels one that breaks in the air leaves a cannonball (object $3a)
+03:5ffc InitRollingBarrel ; object $28
+03:6007 UpdateRollingBarrel ; object $28: carriable; rolls on after a throw until it meets a wall or a hit
+03:6076 InitBarrel ; object $26
+03:607f UpdateBarrel ; object $26: carriable
+03:6090 InitTntBarrel ; object $0e: also the shared start of all carriable barrels: class 9
+03:60aa UpdateTntBarrel ; object $0e: carriable
+03:60cb InitBonusBarrel ; object $18: params: bonus exit, bit 7 of the second = invisible
+03:60f7 UpdateBonusBarrel ; object $18: takes the player in, then shoots into the bonus room
+03:615b InitBarrelCannon ; object $0d: see docs/objects.md for the parameters
+03:61b2 SetBarrelRangeX ; mode 1: horizontal limits
+03:61c7 SetBarrelRangeY ; mode 2: vertical limits
+03:61f6 UpdateBarrelCannon ; object $0d: moves, turns and fires the player inside
+03:6261 GetMapBlock ; reads a big endian position at HL, E = position / 32
+03:62d1 AutoFireBarrel ; aim mode $00: turns to its firing direction, then fires by itself
+03:62ee SwingBarrel ; aim mode $0c: turns back and forth between two directions
+03:6367 SpinBarrel ; aim mode $08: turns all the time
+03:63b1 PauseBarrelTurn ; stops a spinning barrel for a moment at its main directions
+03:63eb AimBarrel ; aim mode $04: Left and Right turn it
+03:643e TurnBarrelTowards ; B = wanted direction (0-15), A = frame mask that sets the turning speed; Z when reached
+03:6484 LaunchFromBarrel ; launches the player in the barrel's direction with a row of LaunchTable
+03:64ec GetLaunchVector ; X and Y speed for the barrel's direction
+03:6537 InitBananaBunch ; object $0b
+03:653f UpdateBananaBunch ; object $0b: once touched, spawns a flying banana every fourth frame, eleven in total
+03:65e3 InitKongLetter ; object $08: param = letter; stays hidden when the letter bit in wKongLetters is set
+03:6611 UpdateKongLetter ; object $08: when touched: queues the letter for the HUD and starts moving to it
+03:666d InitCoin ; object $09, $0a: param: 0 Banana Coin, 1 Kremkoin, 2 DK Coin. Coins already collected (hLevelFlags) turn into update type $45, which does nothing
+03:66c9 UpdateCoin ; object $09, $0a: collects the coin and records Kremkoin or DK Coin in hLevelFlags
+03:6740 InitRedBalloon ; object $0c: not tied to a map marker, so it returns after dying
+03:674e UpdateRedBalloon ; object $0c: pops when touched; its script adds the life
+03:678c InitClickClack ; object $2b: walker
+03:67ab UpdateClickClack ; object $2b: stomp: upside down and carriable, gets up after $64 timer steps
+03:6816 DefeatClickClack ; strong attack or thrown: falls off the screen
+03:68b0 LandClickClack ; back to upside down
+03:696c InitNeek ; object $01: walker; class 2: stomp or roll
+03:6979 UpdateNeek ; object $01: turns at its limits
+03:69af InitKlampon ; object $12: walker; class 3: stomp only
+03:69bc UpdateKlampon ; object $12: a roll makes it turn to the player and snap
+03:6a29 InitSpiny ; object $04: walker
+03:6a36 UpdateSpiny ; object $04: class 4 (roll only) when hit from behind its facing, else class 5
+03:6a94 InitKlomp ; object $05: walker; class 2
+03:6aa1 UpdateKlomp ; object $05: turns at its limits
+03:6ad9 InitFlitterVertical ; object $07: flies a vertical patrol
+03:6ae6 InitFlitterHorizontal ; object $13: flies a horizontal patrol
+03:6afb UpdateFlitterVertical ; object $07
+03:6b06 UpdateFlitterHorizontal ; object $13
+03:6b3d InitZingerVertical ; object $14: class 5: only strong attacks and thrown objects
+03:6b4a InitZingerHorizontal ; object $15
+03:6b5f InitZingerCircling ; object $38: params: facing, start angle, end angle, step, radius
+03:6b6c UpdateZingerVertical ; object $14
+03:6b77 UpdateZingerHorizontal ; object $15
+03:6b85 UpdateZingerCircling ; object $38
+03:6bba InitMiniNecky ; object $34: params: facing, dive trigger (0 near, 1 timer, 2 both)
+03:6be5 UpdateMiniNecky ; object $34: dives
+03:6c16 CheckNeckyDive ; dives when the player is within 40 (halved) pixels both ways
+03:6c7b InitShuri ; object $33: spins in place
+03:6c88 UpdateShuri ; object $33: launches itself away from its place at the player when near
+03:6cf8 InitLockjaw ; object $32: swimmer; remembers its start height
+03:6d2b UpdateLockjaw ; object $32: charges when the player is near, then returns to its height
+03:6e2b InitPuftupHorizontal ; object $35: swims a horizontal patrol
+03:6e40 InitPuftupVertical ; object $36: vertical patrol, inflates and deflates by direction
+03:6e4d InitPuftupStill ; object $37: params: facing, 0 = keeps inflating and deflating
+03:6e79 UpdatePuftupHorizontal ; object $35
+03:6e87 UpdatePuftupVertical ; object $36: shared by the vertical and the still Puftup | swaps between the swimming and the spiked script when the vertical direction changes
+03:6f3c InitFlotsam ; object $16: swims a horizontal patrol
+03:6f51 UpdateFlotsam ; object $16
+03:6f86 InitKaboing ; object $17: params: facing, turn before each jump, jump speed, X speed
+03:6fb8 UpdateKaboing ; object $17: jumps from its fourth frame, starts over on landing
+03:7039 InitKlinger ; object $02: climbs a rope up and down
+03:704c UpdateKlinger ; object $02: vertical patrol with separate up and down scripts
+03:70ab InitKruncha ; object $03: walker; clears its anger timer
+03:70c8 UpdateKruncha ; object $03: a stomp or roll only makes it angry: other sprite set, class 5, until the timer ends
+03:7153 UpdateCarriable ; A = 1: heavy sound, BC = breaking script, D and E = frame at rest and in the hands | State 0 rests, 1 carried, 2 thrown, 3 broken
+03:7185 DeadRet_03_7185 ; DEAD CODE: a lone RET behind an unconditional jump
+03:7399 StepObjectFrame ; moves the frame number one step towards B every fourth frame
+03:73b2 GetCarryOffset ; BC = table; returns the X and Y offset for the player's frame, mirrored with the facing
+03:73d0 AttachToPlayer ; position = player + offset B, C and stops the object
+03:740f PullToPlayer ; sets the speeds that bring the object to player + offset B, C within four frames
+03:7470 PlayAnimIfTouched ; BC = script; plays it and leaves the caller's handler when the object was touched
+03:7480 CheckDefeated ; BC = defeat script. Compares the contact bits with the object's class | Class 2 falls to a stomp or roll, 3 to a stomp, 4 to a roll, 5 and 6 to neither; strong attacks beat all | On a defeat, starts the script, throws the object away from the player and leaves the caller's handler
+03:74e4 InitVerticalPatrol ; DE = script, BC = params: facing, 0 = no patrol, top, bottom, speed down, speed up
+03:7513 InitWalker ; DE = script, BC = params: facing, movement (0 walk, 1 patrol, 2 patrol on the floor, 3 follow floor), left, right
+03:7556 UpdateVerticalPatrol ; reverses the Y speed at the limits, or at the liquid surface
+03:75c5 CheckTurnAround ; BC = turning script; plays it at a patrol limit, wall or ledge
+03:7637 InitCircularMotion ; DE = script, BC = params: facing, start angle, end angle, step, radius
+03:76ec UpdateCircularMotion ; new position = centre + angle and radius through 00:0617, reverses at the end angles
+03:774c ClearObjectTimer ; DEAD CODE: never called. Clears the slot's timer at $c2a4
+03:775d SetPatrolRangeX ; stores left and right limit as absolute map columns
+03:7765 SetPatrolRangeY ; same with rows, plus the two speeds; returns the first speed
+03:776d StorePatrolRangeX
+03:778d StorePatrolRangeY
+03:77b2 SpawnFromObject ; A = object, B and C = x and y offset (mirrored with the facing), D = speed, E = second param
+03:77fb SetObjectClass ; C = class (0-15), the high nibble of byte $16
+03:780b SetObjectAnim ; BC = animation script
