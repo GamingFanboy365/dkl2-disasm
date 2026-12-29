@@ -7,3 +7,4 @@ baserom*.gb
 build/
 asm/
 __pycache__/
+extracted/

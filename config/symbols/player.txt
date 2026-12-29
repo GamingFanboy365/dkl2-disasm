@@ -1,0 +1,348 @@
+; Bank 00 $0000-$1FFF: entry, level loop, player step, object step helpers.
+00:0100 EntryPoint
+00:0150 Start
+00:0156 InitGame ; continues here after the hardware setup at 00:3771
+00:0169 IntroSequence ; intro and title, then the main loop
+00:017e MainLoop ; one turn per started game: title, file select, then maps and levels
+00:0199 MapLoop ; world map, then the chosen level, until the lives run out
+00:01c0 PlayEnding ; wEndingRequested set by the last boss: run the ending screens
+00:01d2 RunDemoLevel ; runs the level loop from bank $05 and maps that bank again
+00:01db RunLevel ; loads level hLevel and runs it until the player leaves it | Entering and leaving bonus rooms also happens in here.
+00:025b EnterRoom ; common start for a level, a bonus room and the return from a bonus room
+00:028d LevelLoop ; one pass per frame until wExitLevel is set
+00:0354 LevelFinished ; left the level for good: save progress when it was completed, else lose a life
+00:0363 LevelFailed ; stores the bonus flags in SRAM and takes one life
+00:0383 ReturnFromBonus ; credits the bonus room in hLevelFlags and reloads the level next to its exit
+00:03e2 EnterBonus ; A = bonus exit number 0-2, looked up in wBonusRooms
+00:0431 RunFrameBehindRaster ; runs the player and objects early when the frame is already late | Only used when LY is past the split point that 00:34b7 waits for.
+00:0470 SetStatusBarLines ; derives the raster split lines from B (extra status bar height)
+00:047f SwapKongs ; Select on the ground swaps Diddy and Dixie when both are present
+00:04c4 SetPlayerCharacterFar ; A = character. Callable from any bank, refreshes the partner icon except for the skull cart
+00:04e0 UpdateFadeIn ; counts wFadeInTimer down, then restores the palettes
+00:0504 StartFadeIn ; blanks the palettes for 5 frames
+00:051b PlayQueuedSounds ; sends the four wSoundRequest bytes to the sound driver
+00:0552 PrintString ; DE = ASCII string ended by $ff, HL = tilemap, C = first font tile
+00:0578 FontTileTable ; tile offset for characters $20-$62, $ff = skip, $fe = blank
+00:05bb AutoWalkPlayer ; replaces the joypad with a walk to a fixed X, used by cutscene screens | The real input is kept in wRealPressed and wRealHeld.
+00:05ef ResetScreenObjects ; clears the object slots for screens that reuse the object engine
+00:0617 GetSinCos ; B = angle (256 per turn), C = right shift. Returns HL and BC = one component, DE = the other | Reads the 64 entry quarter wave at 1f:4280.
+00:0677 UpdatePlayerFrame ; whole player step for one frame, skipped while wFreezeTimer runs
+00:06a0 UpdatePlayer ; reads the buttons, runs the state handler, animation and physics
+00:06fe PlayerStateDone ; state handlers return here | Starts the animation of a new state (bit 7 of wPlayerState) and moves the player.
+00:0772 ApplyPlayerVelocity ; eases the velocity to its target and moves the player
+00:08a1 StepPlayerPosition ; adds the velocity to the 1/16 pixel position
+00:0915 StorePlayerPosition
+00:0991 CheckHoney ; sticky floor stops the kong, sticky wall starts the cling state
+00:09ec CheckWind ; starts the floating state while the wind of the level blows upwards
+00:0a34 CheckSteepSlope ; starts the slide state on a steep slope
+00:0a9b CheckRopes ; grabs vertical and horizontal ropes
+00:0b64 SlopeSpeedTable ; push per slope type for normal floors, then the same for ice
+00:0b84 SetTargetSpeed ; stores A as target X speed, negated when the player faces left
+00:0b91 MoveOnVerticalRope
+00:0cbb FlipAndStepAcross ; turns the kong round to the other side of a rope
+00:0ce3 MoveOnHorizontalRope
+00:0d3e DrawPlayer ; streams the tiles of a new frame and draws the metasprite | Also starts the death fall when the player drops below the screen.
+00:0e75 CheckObjectContacts ; tests the player against four of the eight objects per frame
+00:0f0d CheckObjectContact ; DE = object slot, BC = its relative position. Overlap goes to wPlayerFlags2 bits 4-7
+00:10df CheckHeldObjectContacts ; tests the held barrel and thrown objects against the other objects
+00:1185 PlacePlayer ; A = character, B = entry in wStartPositions. Sets the camera too
+00:11f9 ClampCameraStart ; HL = at least $20
+00:1208 ResetPlayerFar
+00:1211 LoadCharacterTables ; copies the handler and animation table pointers of the character
+00:122f FindFloor ; ground height under a start position
+00:1252 InitCharacter ; A = character. Loads state, death state and acceleration values
+00:1283 SwitchCharacterFar ; A = character. Callable from any bank
+00:1294 UpdatePlayerAnim ; runs the player animation script until it shows a frame, see docs/player.md
+00:1312 PlayerAnim_9D ; jump button hold time
+00:1319 PlayerAnim_94 ; unused: waits nn frames when A has been held for 5 frames or more
+00:132a PlayerAnim_86 ; unused: sets bit 0 of wPlayerFlags2 (read by nothing) and stops
+00:1334 PlayerAnim_85 ; next state
+00:1341 PlayerAnim_84 ; loop counter
+00:1348 PlayerAnim_88 ; target Y speed
+00:134f PlayerAnim_90 ; turn round
+00:135f PlayerAnim_80 ; jump
+00:1365 PlayerAnim_81 ; sprite set
+00:136c PlayerAnim_92 ; state to enter close to the ground
+00:1377 PlayerAnim_9B ; hide the player
+00:138b PlayerAnim_97 ; Y speed
+00:1392 PlayerAnim_91 ; X speed and target X speed
+00:13a5 PlayerAnim_89 ; target X speed
+00:13b5 PlayerAnim_87 ; unused: waits until the ground is near
+00:13cb PlayerAnim_83 ; loop
+00:13dd PlayerAnim_82 ; target X and Y speed
+00:13f0 PlayerAnim_93 ; conditional jump
+00:1416 PlayerAnim_9C ; wait
+00:1420 PlayerAnim_Frame ; bytes below $80: frame number and time
+00:1438 UpdateObjects ; object step of a level frame
+00:1458 CollectBananas ; tests five bananas per frame against the player
+00:1536 WorldToScreenFar ; far call to 05:4050
+00:1549 UpdateObjectDistances ; halved player-relative X and Y of four objects per frame, in hObjectDistances
+00:15a7 GetObjectDistance
+00:15bb GetAxisDistance ; clamps to a signed byte
+00:15ee ScanSpawnEdges ; looks for object markers in the map column or row that scrolled into range
+00:16a9 QueueSpawnRow
+00:16be QueueSpawnColumn
+00:16f1 SpawnQueuedObject ; spawns one queued map marker per frame | The object number is looked up in the marker list at SRAM $a400.
+00:1756 DespawnFarObject ; removes one object per frame when it is far outside the screen
+00:1808 DespawnFarBanana ; same for bananas, and allows them to spawn again
+00:1898 UpdateScreenActors ; player and objects for screens outside of levels
+00:18aa UpdateObjectSlotsFar
+00:18b0 UpdateObjectSlots ; runs the update handler of all eight objects from the table at 03:411b
+00:1904 ObjectHandlerDone ; object handlers return here: animation, velocity and collision
+00:1a37 AnimateBanana ; next frame of the shared banana tile
+00:1a60 UpdateObjectAnim ; object animation script, similar to the player's
+00:1ad5 ObjectAnim_80 ; jump
+00:1adb ObjectAnim_81 ; sprite set
+00:1ae4 ObjectAnim_85 ; new value of the object's state byte
+00:1aee ObjectAnim_9A ; extra life
+00:1afb ObjectAnim_96 ; removes the object
+00:1b0d ObjectAnim_90 ; turn round
+00:1b19 ObjectAnim_84 ; loop counter
+00:1b22 ObjectAnim_98 ; sets the object timer
+00:1b2c ObjectAnim_99 ; skips a byte unless the object timer is 0
+00:1b38 ObjectAnim_97 ; Y speed and target Y speed
+00:1b48 ObjectAnim_91 ; X speed and target X speed
+00:1b64 ObjectAnim_83 ; loop
+00:1b78 ObjectAnim_82 ; target X and Y speed
+00:1b96 ObjectAnim_93 ; conditional jump
+00:1bbc GetObjectTimerPtr ; DE = $c2a4 + 8 * slot
+00:1bc9 ObjectAnim_9C ; wait
+00:1bd5 ObjectAnim_9E ; turns floor collision off
+00:1be0 ObjectAnim_9F ; queues a sound
+00:1beb ObjectAnim_Frame
+00:1c04 SaveObjectAnimPtr
+00:1c10 UpdateBananaCounter ; loads changed digits and slides the counter in and out
+00:1ce4 HudMetaspriteLayout ; two sprites side by side
+00:1ce8 InitStatusBar ; hearts for the lives (at most 18) and the partner icon frame
+00:1d33 ShowCoinCounter ; A = old count
+00:1d55 DrawObjects ; bananas, then the object slots
+00:1d5c DrawObjectSlots ; order alternates every frame so that sprite overflow is shared
+00:1d9e DrawObject ; requests tiles for a new frame, then draws it
+00:1e6e DrawCollectedLetter ; K-O-N-G letter flying to the status bar
+00:1ef0 DrawCollectedCoin ; coin flying to its counter
+00:1f91 LetterMetaspriteLayout ; two sprites side by side
+00:1f95 StepTowards ; B, C = goal. Returns the step to it, at most 15 pixels per axis
+00:1fcf DrawBananas
+00:1fea DrawBanana
+; Bank 02 $4000-$5CFF: player states. X.. in comments = state number
+02:4000 BankNumber02
+02:4111 SquawksFly ; state 00: A flaps, B spits an egg. Parrot Chute Panic has its own falling control
+02:41b0 SquawksDescend ; no flapping in Parrot Chute Panic: Up and Down change the falling speed
+02:41dd SquawksShoot ; state 01: spawns the egg (object $21) on frame $0b
+02:4215 AnimalLaunched ; state 18 of Squawks and Enguarde: back to state 00 when the timers end
+02:42f6 EnguardeChargeUp ; state 03: Select held. Released after a full charge he dashes (state 04)
+02:4337 EnguardeSwim ; state 00: A stabs, Select charges, a near enemy makes him stab by himself
+02:4399 EnguardeVerticalMove
+02:440d EnguardeDrift ; states 01, 16 and 2b: no horizontal speed
+02:4430 EnguardeStab ; states 02 (stab) and 04 (charge dash)
+02:4517 RambiChargeUp ; state 0a: Select held. Released after a full charge he runs, else he stands
+02:454e RambiStand ; state 00
+02:45a3 RambiBounce ; state 15
+02:45a8 RambiChargeSpeed ; keeps full speed while bit 4 of wPlayerFlags3 is set
+02:45be RambiRun ; states 02 and 03
+02:46ba HoofedLand ; state 07 of Rambi and Squitter
+02:466f RambiAttack ; state 04, hops up a little on frame 9 when he stands on an object
+02:4691 RambiJump ; state 05
+02:46ab RambiFall ; state 06
+02:46d8 LimitSpeed ; HL = speed, limited to $23 either way
+02:47db SquitterRun ; states 02 and 03
+02:47e3 SquitterStand ; state 00
+02:4810 SquitterAttack ; state 04: does nothing, webs are handled at 05:603a
+02:491e RattlyJump ; states 03 and 05
+02:4923 RattlySuperCrouch ; state 02: Select held. Released after a full charge he jumps higher
+02:495f RattlyStand ; state 00, also moves him since he hops while walking
+02:49cf RattlyFall ; state 06
+02:49e0 RattlyLand ; state 07
+02:4ae5 CartRide ; state 00: frame and speed from the slope under the cart
+02:4b5d CartSpeedTable ; 4 rows of 11 slopes. Target Terror uses rows 0-2, other levels rows 1-3 | Row = Left held, nothing, Right held.
+02:4b8d CartJump ; state 05
+02:4ba4 CartInAir ; states 06, 15 and 16
+02:4bdf CartAirSpeedTable ; same row rule, one byte per row
+02:4bf8 CartFaceRight ; states 14 and 2b
+02:4ccd JumpControl ; state 05 of Diddy and Squitter
+02:4ccf JumpControlHeadHit ; B = state to enter when the head hits a ceiling
+02:4d25 FallControl ; state 06
+02:4f9d KongStand ; state 00
+02:4fd9 TurnRound ; state 01
+02:5039 KongWalk ; state 02
+02:50bb KongRun ; state 03
+02:5150 KongRoll ; state 04: Diddy's cartwheel and Dixie's spin. Stays level for a while after an edge
+02:5235 DixieJump ; state 05: B starts the helicopter spin
+02:52b1 DixieFall ; state 06
+02:52f2 KongLand ; state 07
+02:530d LimitSpeed2 ; copy of LimitSpeed
+02:5329 SlideDownSlope ; state 08
+02:534c DixieHelicopter ; state 09
+02:53b6 RopeWait ; state 0a
+02:53e8 RopeClimbUp ; state 0b
+02:5480 RopeClimbDown ; state 0c
+02:5513 RopeTurn ; state 0d
+02:5545 RopeHopOff ; state 0e
+02:5554 RopeEnterFromTop ; state 11
+02:555e HangWait ; state 0f
+02:5583 HangMove ; state 10
+02:560a Crouch ; state 12
+02:5629 CrouchRollSpeed ; gives the roll that starts from a crouch its first speed
+02:5646 StandUp ; state 13
+02:5659 Dying ; state 14
+02:5679 BounceControl ; state 15: thrown up by a stomped enemy
+02:56bf Knockback ; state 16
+02:56d1 InsideBarrel ; state 17
+02:56e3 LaunchedControl ; state 18: gravity and steering return when wLaunchTimer and wLaunchLockTimer end
+02:576b PickUp ; state 19
+02:577a CarryStand ; state 1a
+02:57e6 CarryWalk ; state 1b
+02:58a4 CarryJump ; state 1c
+02:58e6 CarryFall ; state 1d
+02:58f0 Throw ; state 1e
+02:5907 PutDown ; state 1f
+02:5916 CarryLand ; state 22
+02:5950 CarrySlide ; state 21
+02:5966 HangOnHook ; state 20: the kong hangs from a hook object
+02:5971 Swim ; state 23
+02:5a3b SwimTurn ; state 24
+02:5a44 PlayerStateNone ; states 2b and 2e: only the animation runs
+02:5a70 HoneyCling ; state 2c: stuck to a honey wall until a jump away from it
+02:5a94 WindFloat ; state 2d
+02:5b16 FindAttackTarget ; A = state, B and D = reach. Enters the state when an enemy is in front of Enguarde
+02:5b85 TryPickUp ; B held next to a barrel, crate or similar: enters state 19 and drops the caller
+02:5be5 ReleaseRopeFall
+02:5bf1 ReleaseRopeJump
+02:5c05 RopeJumpAway
+02:5c4d SlideFromSpin ; the spin ended on a steep slope
+02:5c5f UnhidePlayer
+02:5c6b CommonTransitions ; B = bit mask of allowed changes: | 0 fall, 1 jump, 2 roll, 3 turn, 4 run, 5 walk, 6 stand, 7 crouch
+02:4d3d Unused_JumpSpeedCheck ; unreachable: speed $2d for a running jump, state 06
+02:52c5 Unused_DixieJumpSpeedCheck ; unreachable: same with speed $28
+; Player animation scripts: character and state numbers that use them
+02:41da Anim_Squawks_Fly ; state Squawks 00
+02:420b Anim_Squawks_Shoot ; state Squawks 01
+02:4229 Anim_Squawks_Bounce ; state Squawks 15, Squawks 18
+02:4235 Anim_Squawks_Die ; state Squawks 14
+02:423d Anim_Squawks_Knockback ; state Squawks 16, Squawks 2b
+02:4312 Anim_Enguarde_ChargeUp ; state Enguarde 03
+02:432a Anim_Enguarde_Dash ; state Enguarde 04
+02:440a Anim_Enguarde_Swim ; state Enguarde 00
+02:4428 Anim_Enguarde_Turn ; state Enguarde 01
+02:4436 Anim_Enguarde_Stab ; state Enguarde 02
+02:4446 Anim_Enguarde_Bounce ; state Enguarde 15, Enguarde 18
+02:4453 Anim_Enguarde_Die ; state Enguarde 14
+02:445b Anim_Enguarde_Knockback ; state Enguarde 16, Enguarde 2b
+02:4532 Anim_Rambi_ChargeUp ; state Rambi 0a
+02:4589 Anim_Rambi_Stand ; state Rambi 00
+02:4599 Anim_Rambi_Turn ; state Rambi 01
+02:4668 Anim_Rambi_Run ; state Rambi 02, Rambi 03
+02:4687 Anim_Rambi_Attack ; state Rambi 04
+02:4697 Anim_Rambi_Jump ; state Rambi 05
+02:46b1 Anim_Rambi_Fall ; state Rambi 06
+02:46ed Anim_Rambi_Land ; state Rambi 07
+02:46f6 Anim_Rambi_Slide ; state Rambi 08
+02:46ff Anim_Rambi_Bounce ; state Rambi 15, Rambi 16
+02:470c Anim_Rambi_Launched ; state Rambi 18
+02:4717 Anim_Rambi_Die ; state Rambi 14
+02:471f Anim_Rambi_Puff ; state Rambi 2b
+02:47f1 Anim_Squitter_Stand ; state Squitter 00
+02:47ff Anim_Squitter_Turn ; state Squitter 01
+02:4809 Anim_Squitter_Run ; state Squitter 02, Squitter 03
+02:4811 Anim_Squitter_Attack ; state Squitter 04
+02:4813 Anim_Squitter_Jump ; state Squitter 05
+02:4827 Anim_Squitter_Fall ; state Squitter 06
+02:4830 Anim_Squitter_Land ; state Squitter 07
+02:483a Anim_Squitter_Slide ; state Squitter 08
+02:4843 Anim_Squitter_Bounce ; state Squitter 15, Squitter 16
+02:4850 Anim_Squitter_Launched ; state Squitter 18
+02:485b Anim_Squitter_Die ; state Squitter 14
+02:4862 Anim_Squitter_Puff ; state Squitter 2b
+02:4947 Anim_Rattly_SuperCrouch ; state Rattly 02
+02:499c Anim_Rattly_Stand ; state Rattly 00
+02:49ac Anim_Rattly_Turn ; state Rattly 01
+02:49b6 Anim_Rattly_Jump ; state Rattly 03, Rattly 05
+02:49d7 Anim_Rattly_Fall ; state Rattly 04, Rattly 06
+02:49f7 Anim_Rattly_Land ; state Rattly 07
+02:4a01 Anim_Rattly_Slide ; state Rattly 08
+02:4a0a Anim_Rattly_Bounce ; state Rattly 15, Rattly 16
+02:4a17 Anim_Rattly_Launched ; state Rattly 18
+02:4a22 Anim_Rattly_Die ; state Rattly 14
+02:4a29 Anim_Rattly_Puff ; state Rattly 2b
+02:4b89 Anim_Cart_Ride ; state Cart 00
+02:4b8e Anim_Cart_Jump ; state Cart 05
+02:4be3 Anim_Cart_InAir ; state Cart 06, Cart 15, Cart 16
+02:4bf1 Anim_Cart_Launched ; state Cart 18
+02:4bfe Anim_Cart_Die ; state Cart 14
+02:4c05 Anim_Cart_Puff ; state Cart 2b
+02:4d5c Anim_Diddy_Stand ; state Diddy 00
+02:4d71 Anim_Diddy_Turn ; state Diddy 01
+02:4d7b Anim_Diddy_Run ; state Diddy 03
+02:4d82 Anim_Diddy_Walk ; state Diddy 02
+02:4d89 Anim_Diddy_Crouch ; state Diddy 12
+02:4d94 Anim_Diddy_StandUp ; state Diddy 13
+02:4d9d Anim_Diddy_Roll ; state Diddy 04
+02:4db4 Anim_Diddy_RopeWait ; state Diddy 0a
+02:4dbd Anim_Diddy_RopeClimb ; state Diddy 0b, Diddy 0c
+02:4dc4 Anim_Diddy_RopeTurn ; state Diddy 0d
+02:4dd0 Anim_Diddy_Bounce ; state Diddy 15
+02:4ddf Anim_Diddy_Launched ; state Diddy 18
+02:4df2 Anim_Diddy_Hook ; state Diddy 20
+02:4dfc Anim_Diddy_Die ; state Diddy 14
+02:4e19 Anim_Diddy_PickUp ; state Diddy 19
+02:4e23 Anim_Diddy_CarryStand ; state Diddy 1a
+02:4e2a Anim_Diddy_CarryWalk ; state Diddy 1b
+02:4e31 Anim_Diddy_CarryJump ; state Diddy 1c
+02:4e3f Anim_Diddy_CarryFall ; state Diddy 1d
+02:4e47 Anim_Diddy_Throw ; state Diddy 1e
+02:4e59 Anim_Diddy_PutDown ; state Diddy 1f
+02:4e63 Anim_Diddy_CarryLand ; state Diddy 22
+02:4e6c Anim_Diddy_CarrySlide ; state Diddy 21
+02:4e75 Anim_Diddy_Swim ; state Diddy 23
+02:4e78 Anim_Diddy_SwimTurn ; state Diddy 24
+02:4e80 Anim_Diddy_HangWait ; state Diddy 0f
+02:4e87 Anim_Diddy_HangMove ; state Diddy 10
+02:4e8e Anim_Diddy_Jump ; state Diddy 05
+02:4ea6 Anim_Diddy_Fall ; state Diddy 06
+02:4eaf Anim_Diddy_Land ; state Diddy 07
+02:4eb8 Anim_Diddy_Slide ; state Diddy 08
+02:4ec1 Anim_Diddy_Knockback ; state Diddy 16
+02:4ece Anim_Diddy_RopeEnterTop ; state Diddy 11
+02:4ed5 Anim_Diddy_RopeHopOff ; state Diddy 0e
+02:4fc3 Anim_Dixie_Stand ; state Dixie 00
+02:5032 Anim_Dixie_Turn ; state Dixie 01
+02:50b4 Anim_Dixie_Walk ; state Dixie 02
+02:5149 Anim_Dixie_Run ; state Dixie 03
+02:5204 Anim_Dixie_Roll ; state Dixie 04
+02:5298 Anim_Dixie_Jump ; state Dixie 05
+02:52e4 Anim_Dixie_Fall ; state Dixie 06
+02:5322 Anim_Dixie_Land ; state Dixie 07
+02:5343 Anim_Dixie_Slide ; state Dixie 08
+02:53ac Anim_Dixie_Helicopter ; state Diddy 09, Dixie 09
+02:53e1 Anim_Dixie_RopeWait ; state Dixie 0a
+02:5479 Anim_Dixie_RopeClimb ; state Dixie 0b, Dixie 0c
+02:5539 Anim_Dixie_RopeTurn ; state Dixie 0d
+02:5546 Anim_Dixie_RopeHopOff ; state Dixie 0e
+02:5555 Anim_Dixie_RopeEnterTop ; state Dixie 11
+02:557a Anim_Dixie_HangWait ; state Dixie 0f
+02:5603 Anim_Dixie_HangMove ; state Dixie 10
+02:563d Anim_Dixie_Crouch ; state Dixie 12
+02:5650 Anim_Dixie_StandUp ; state Dixie 13
+02:565a Anim_Dixie_Die ; state Dixie 14
+02:56b0 Anim_Dixie_Bounce ; state Dixie 15
+02:56c0 Anim_Dixie_Knockback ; state Dixie 16
+02:56d7 Anim_Player_InBarrel ; Diddy 17, Dixie 17, Rambi 17, Squawks 17, Enguarde 17, Squitter 17, Rattly 17, Cart 17
+02:5758 Anim_Dixie_Launched ; state Dixie 18
+02:576c Anim_Dixie_PickUp ; state Dixie 19
+02:57d6 Anim_Dixie_CarryStand ; state Dixie 1a
+02:589d Anim_Dixie_CarryWalk ; state Dixie 1b
+02:58d8 Anim_Dixie_CarryJump ; state Dixie 1c
+02:58e8 Anim_Dixie_CarryFall ; state Dixie 1d
+02:58f1 Anim_Dixie_Throw ; state Dixie 1e
+02:5908 Anim_Dixie_PutDown ; state Dixie 1f
+02:5947 Anim_Dixie_CarryLand ; state Dixie 22
+02:595d Anim_Dixie_CarrySlide ; state Dixie 21
+02:5967 Anim_Dixie_Hook ; state Dixie 20
+02:5a38 Anim_Player_Swim ; Dixie 23, Rambi 23, Squawks 23, Squitter 23, Rattly 23, Cart 23
+02:5a3c Anim_Player_SwimTurn ; Dixie 24, Rambi 24, Squawks 24, Squitter 24, Rattly 24, Cart 24
+02:5a45 Anim_Kong_Puff ; state Diddy 2b, Dixie 2b
+02:5a56 Anim_Kong_TagIn ; state Diddy 2e, Dixie 2e
+02:5a7e Anim_Dixie_HoneyCling ; state Dixie 2c
+02:5a89 Anim_Diddy_HoneyCling ; state Diddy 2c
+02:5b02 Anim_Dixie_WindFloat ; state Dixie 2d
+02:5b0c Anim_Diddy_WindFloat ; state Diddy 2d

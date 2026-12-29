@@ -1,0 +1,98 @@
+; Player structure and level flow variables. Two-byte values are big endian. Negative Y is up.
+c5a0 wStartPositions ; 5 pairs of map tile X, Y: level start, continue barrel, outside bonus exit 0, 1, 2
+c5aa wBonusRooms ; bonus room number behind exits 0-2, $ff = none
+c5ae wExitType ; $ff = level left normally or lost, 0-2 = entering that bonus exit, 3 = bonus room over
+c5c2 wEndingRequested ; nonzero after a final boss: RunLevel's caller shows an ending
+c5c5 wWindType ; $ff = no wind, bit 7 = vertical wind, bits 0-6 = zone list
+c5c6 wWindZone ; wind of the zone the player is in, 0 = none
+c5c7 wWindSpeedAir ; added to the target X speed in the air
+c5c8 wWindSpeedGround ; same on the ground (wind speed / 8)
+c5f7 wRoomType ; 0-2 = bonus game types, 3 = warp, $fe = level after a bonus room, $ff = level
+c5fc wOnSolidObject ; 1 while the player stands on an object
+c5fd wExitTimer ; steps of 4 frames until the level ends, buttons are dead meanwhile
+decb wBananaAnimTimer
+decc wPlayerBox ; hit box extents +X, -X, +Y, -Y for the contact test. Reused for the negated position by the distance code
+ded5 wSpawnQueueIn ; queue of map markers to spawn: 8 entries of 4 bytes from $ded7
+ded6 wSpawnQueueOut
+dea3 wJumpHeldFrames ; frames A has been held, 0-$7f
+dea4 wPlayerHeld ; held buttons with Left and Right swapped when facing left: Right = forward, Left = back
+dea5 wPlayerPressed ; newly pressed buttons, swapped the same way
+df00 wPlayerCharacter ; 0 Diddy, 1 Dixie, 2 Rambi, 3 Squawks, 4 Enguarde, 5 Squitter, 6 Rattly, 7 skull cart
+df01 wPlayerSpriteBank ; metasprite layout of the current frame: bank, address (2), sprite count
+df02 wPlayerSpritePtr
+df04 wPlayerSpriteCount
+df05 wPlayerX
+df07 wPlayerY
+df09 wPlayerFacing ; bit 0: 1 = left
+df0a wPlayerFrame ; frame number, bit 7 = already loaded
+df0b wPlayerSpriteSet ; metasprite set, also the hit box number
+df0c wPlayerXSub ; 1/16 pixels
+df0d wPlayerYSub
+df0e wPlayerTargetXSpeed ; 1/16 pixels per frame
+df0f wPlayerTargetYSpeed ; + $46 when gravity is on, so $ba (-$46) means hover
+df10 wPlayerXSpeed
+df11 wPlayerYSpeed
+df12 wPlayerFlags ; 0 floor collision, 1 gravity, 2 on a rope, 3 on a horizontal rope, 4 can stomp, 5 rolling attack, 6 beats enemies on contact
+df13 wPlayerState ; bit 7 = just entered, start its animation
+df14 wPlayerSlope ; slope type under the player: bits 0-2 grade (4 and up = steep), 3 direction, 4 head hit a ceiling
+df15 wPlayerEnv ; 0 on ground, 1 wall, 2 horizontal rope, 3 vertical rope, 4 honey, 5 hazard, 6 rope below | On a rope this is the raw tile attribute.
+df16 wPlayerAnimPtr
+df18 wPlayerAnimTimer
+df19 wPlayerAnimLoop
+df1a wPlayerFlags2 ; 0 script op $86 ran, 1 blocked by a wall, 2 hidden, 4-7 contact type of the touched object
+df1b wPlayerGroundDist ; pixels to the ground, at most $60
+df1c wPlayerLandDist ; ground distance at which the state below is entered, 0 = off
+df1d wPlayerLandState
+df1e wPlayerSlopeSpeed ; push from SlopeSpeedTable
+df1f wPlayerLastSlope ; probably only written
+df20 wContactX ; relative X of the touched object, the sign gives the knockback direction
+df21 wContactY
+df22 wContactCooldown ; no contact tests while it runs
+df23 wKongLetters ; collected K-O-N-G letters, bits 0-3
+df24 wContactSlot ; low address byte of the barrel or hook that was touched
+df25 wLaunchTimer ; barrel launch: frames without gravity. Also the push timer of swimming and flying
+df26 wLaunchLockTimer ; barrel launch: frames without steering
+df27 wJumpHoldTimer ; upward speed is kept while it runs and A is held
+df28 wHeldObject ; low address byte of the carried object, $ff = none
+df29 wPlayerFlags3 ; 0 launched, 1 enemy hit, 2 enemy hit, 3 has turned, 4 Rambi charging at full speed
+df2a wPlayerUnderwater
+df2b wPlayerFrameCount ; counts every frame that is not a sprite upload frame
+df2c wRollAirTime ; frames a roll has been past an edge
+df2d wAccelGround ; high nibble = frame mask, low nibble = shift of the speed difference
+df2e wAccelAir
+df2f wPlayerDeathState ; always $14
+df30 wInvincibleTimer
+df31 wAnimSpeedTimer ; frames since the walk cycle advanced
+df56 wSoundRequest1 ; sound effect number for channel command $db, 0 = none
+df57 wSoundRequest2 ; same for $dc
+df58 wSoundRequest3 ; same for $dd
+df59 wSoundRequest4 ; same for $de
+df5a wExitLevel ; nonzero ends the level loop
+df5b wBananaTile ; tile number and bank bit of the banana frame
+df5d wStateTablePtr ; state handler table of the character
+df5f wAnimTablePtr ; animation table of the character
+df61 wRealPressed ; saved buttons during automatic walks. In levels: Y speed must be cleared after a grab from above
+df67 wPlayerControlLost ; 1 = dying, 2 = level cleared or left the map
+df69 wFreezeTimer ; frames the player step is skipped, set when a room starts
+df6a wFadeInTimer
+df6b wPartnerIconDirty ; redraw the partner icon
+df6e wLevelComplete ; level cleared or bonus game won
+df6f wRealHeld ; held buttons during automatic walks. In levels: a countdown in units of 16 frames
+df70 wAttackCooldown ; egg and web delay
+df7a wInBonusRoom ; 0 level, 1 bonus room. Direction for AutoWalkPlayer on other screens
+ffa4 hBonusParentLevel ; level a bonus room belongs to
+ffa5 hBonusExit ; which exit was used, 0-2
+ffa6 hLevel
+ffa7 hContinueLevel ; level whose continue barrel was hit, $ff = none
+ffa8 hContinueLetters ; wKongLetters at the continue barrel
+ffa9 hContinueCharacter
+ffaa hLives
+ffab hBananas ; BCD
+ffac hLeadKong ; 0 Diddy, 1 Dixie, also remembered while on an animal
+ffad hPartnerPresent ; 1 = second kong available, takes the next hit
+ffb7 hObjectDistances ; halved X, Y distance to the player for each of the 8 objects, $7f7f = none
+ffdf hBossLevel ; 1 in boss levels
+ffe9 hLevelFlags ; save byte of the level: 0 cleared, 3-5 bonus rooms won, 6 all bonus rooms, 7 cleared by Dixie
+ffea hBonusCount ; bonus rooms in this level
+ffed hSavedBananas ; hBananas while a star bonus uses the counter
+fffa hRopeRegrabTimer ; delay before the same rope object can be grabbed again

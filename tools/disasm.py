@@ -93,10 +93,11 @@ class Project:
             if any(s.kind[r[0]:r[1]]):
                 s.problems.append(f"{n}: overlaps another region, skipped")
                 continue
-            if r[3] in names and s.sym.get(r[0]) != r[3]:
+            if r[3] and r[3] in names and s.sym.get(r[0]) != r[3]:
                 s.problems.append(f"{n}: duplicate name {r[3]}, skipped")
                 continue
-            names.add(r[3])
+            if r[3]:
+                names.add(r[3])
             s.regions.append(r)
             s.kind[r[0]:r[1]] = [k] * (r[1] - r[0])
         s.regions.sort()
@@ -280,7 +281,7 @@ class Project:
         if k in ("ptrs", "ptrs_be", "words") and (stop - o) % 2 == 0:
             for x in range(o, stop, 2):
                 v = d[x] | d[x + 1] << 8 if k != "ptrs_be" else d[x] << 8 | d[x + 1]
-                t = off(b, v) if v < 0x8000 and (b or v < BANK) else None
+                t = off(b, v) if 0x150 <= v < 0x8000 and (b or v < BANK) else None  # 0 is a null pointer
                 name = s.label(t) if k != "words" and t in s.emitted else f"${v:04x}"
                 f.write(f"\tdw {name}\n" if k != "ptrs_be" else f"\tdb HIGH({name}), LOW({name})\n")
             return
