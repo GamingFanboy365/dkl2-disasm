@@ -13,7 +13,7 @@ part of a region whose purpose is described in `config/regions/`.
 | - of which unused content | 7,685 | | 1.47% |
 | - of which leftover filler | 57,108 | | 10.89% |
 | Functions named | 353 | 353 | 100.00% |
-| Jump targets named | 555 | 1,868 | 29.71% |
+| Jump targets named | 1,868 | 1,868 | 100.00% |
 | RAM variables named | 341 | | |
 
 | Bank | Code | Data | Unknown | Identified |

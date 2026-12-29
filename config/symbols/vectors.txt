@@ -1,0 +1,2 @@
+00:0040 VBlankInterrupt ; Only turns sprites back on for the next frame; the frame's work is done in the STAT interrupt and main loop.
+00:0048 StatInterrupt

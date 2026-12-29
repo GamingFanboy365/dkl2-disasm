@@ -30,7 +30,7 @@ df63 wFileMode ; 0 choose, 1 erase, 2 saved
 df64 wShopBought ; nonzero = service bought, leave the shop
 df65 wMenuCursorY
 df66 wShopOptionCount
-df7c wShopState ; 0 greeting or menu, nonzero = leaving. On the map 1 = flying with Funky
+df7c wShopState ; 0 greeting or menu, nonzero = leaving. On the map 1 = flying with Funky. CheckPlayerFloor and CheckObjectFloor also use df7c-df80 as a buffer for map cells
 df7d wShopPagesLeft ; messages still to show
 df7e wShopMessagePtr ; big endian
 df80 wShopRedraw
@@ -38,7 +38,7 @@ df81 wShopTimer ; frames until the next message
 ; Level HUD and effects
 c5d0 wLeafAnim
 c5d1 wLeafSpawnTimer
-c5d2 wLeaves ; six records of 4 bytes; bubbles use the same memory
+c5d2 wLeaves ; six records of 3 bytes; bubbles use the same memory
 c5eb wLiquidY ; big endian
 c5ed wRivalCount ; see CheckRivalCounter
 c5ee wRivalCountShown
@@ -71,7 +71,7 @@ ffe5 hDemoButtons
 fff0 hLiquidSpeedMask
 fff1 hRisingLiquid ; list number, $ff = liquid does not rise
 fff2 hRisingLiquidPtr ; big endian
-fff4 hLiquidTarget ; negated target height, big endian
+fff4 hLiquidTarget ; target height on the map, big endian (wLiquidY holds the negated value)
 fff6 hExitDelay ; frames until the level is left
 fff8 hTileAnimation ; 0 = none, 1-7 see AnimateTiles
 fff9 hCheats ; 0 = 50 lives, 1 = 40 Banana Coins, 2 = 47 Kremkoins

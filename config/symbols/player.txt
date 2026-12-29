@@ -80,8 +80,8 @@
 00:15a7 GetObjectDistance
 00:15bb GetAxisDistance ; clamps to a signed byte
 00:15ee ScanSpawnEdges ; looks for object markers in the map column or row that scrolled into range
-00:16a9 QueueSpawnRow
-00:16be QueueSpawnColumn
+00:16a9 QueueColumnMarker ; queues a marker found while scanning a map column (fixed X)
+00:16be QueueRowMarker ; queues a marker found while scanning a map row (fixed Y)
 00:16f1 SpawnQueuedObject ; spawns one queued map marker per frame | The object number is looked up in the marker list at SRAM $a400.
 00:1756 DespawnFarObject ; removes one object per frame when it is far outside the screen
 00:1808 DespawnFarBanana ; same for bananas, and allows them to spawn again

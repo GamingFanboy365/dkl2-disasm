@@ -1,0 +1,397 @@
+; Jump targets in bank 00, $0150-$1FFF. Format: see docs/CONTRIBUTING.md.
+
+; IntroSequence
+00:017c .storePalette ; $1b on a plain Game Boy, $e4 on a Super Game Boy
+
+; RunLevel
+00:01ff .normalLevel ; no boss: other SGB attributes and a taller picture
+00:020b .setUpStatusBar
+00:0238 .placePlayer ; B = start position, 0 = level start, 1 = continue barrel
+
+; end of the level loop
+00:037e DispatchBonusExit ; A = wExitType + 1: 0-2 enter that bonus exit, others return from the bonus room
+
+; ReturnFromBonus
+00:0399 .creditBonus ; C = flag of this bonus exit in hLevelFlags
+00:03a1 .countWonBonuses ; E = number of the three bonus flags that are set
+00:03a6 .nextBonusFlag
+00:03b2 .storeLevelFlags
+00:03b5 .checkStarRoom
+00:03c0 .reloadParentLevel ; the star room borrowed hBananas, all others left it alone
+
+; EnterBonus
+00:03ef .loadRoom ; an exit without a room falls back to room 0
+
+; RunFrameBehindRaster
+00:0441 .runLogic
+
+; SwapKongs
+00:0496 .checkPartner ; standing or swimming, so a swap is allowed
+
+; SetPlayerCharacterFar
+00:04db .restoreBank
+
+; UpdateFadeIn
+00:04f9 .restoreObjPalettes ; bit 7 of the level flags leaves the background palette alone
+
+; PlayQueuedSounds
+00:0529 .checkRequest2 ; numbered like the wSoundRequest bytes
+00:0537 .checkRequest3
+00:0545 .checkRequest4
+
+; PrintString
+00:0562 .readTile
+00:056d .specialChar ; $ff leaves the tile as it is, $fe blanks it
+00:0574 .putBlank
+
+; AutoWalkPlayer
+00:05df .walkRight ; after a bonus room: walk to X = $b4
+00:05e9 .arrived
+
+; ResetScreenObjects
+00:0607 .freeSlot
+00:0612 .clearTileSlot
+
+; GetSinCos
+00:0626 .lookUp
+00:0645 .secondQuadrant
+00:064e .lowerHalf ; angles from $80
+00:0659 .fourthQuadrant
+00:065c .negateDE ; third and fourth quadrant
+00:0661 .applyShift
+00:0665 .halveBoth
+00:0670 .return
+
+; UpdatePlayerFrame
+00:0680 .runStep
+
+; UpdatePlayer
+00:06af .readButtons
+00:06c7 .checkHeldLeft
+00:06cd .mirrorPressed
+00:06d7 .checkPressedLeft
+00:06dd .storeMirrored
+00:06de .callStateHandler ; B = held, C = pressed, both relative to the facing
+
+; PlayerStateDone
+00:0711 .checkRollState ; the hit flag in bit 1 survives only in state 04
+00:0719 .checkTurnState ; the turn flag in bit 3 survives only in state 01
+00:071f .checkNewState
+00:0745 .animate
+
+; ApplyPlayerVelocity
+00:0780 .checkWindPush ; D = push of the slope, 0 at a wall
+00:07b6 .addWind
+00:07b8 .pickAcceleration
+00:07cb .notCart
+00:07d7 .useAirAccel ; in the air or at a wall
+00:07d9 .loadAccel
+00:07e2 .easeXSpeed ; B = acceleration byte
+00:07f8 .computeXDelta ; the frame mask allows a change now
+00:0809 .xSignsDiffer ; the difference may overflow
+00:0816 .clampXDeltaPositive
+00:081c .scaleXDelta
+00:0827 .halveXDelta
+00:082c .ensureXStep ; at least +1, so that the target is reached
+00:0832 .storeXSpeed ; A = change, B = old speed. Then the jump hold timer
+00:0851 .checkJumpHeld
+00:0858 .keepYSpeed ; A is held (or Rattly's charged jump): no gravity yet
+00:085e .easeYSpeed
+00:086a .yTargetReady
+00:0874 .ySignsDiffer
+00:0881 .clampYDeltaPositive
+00:0887 .limitYDelta ; +4 to -3 per frame
+00:0896 .limitUpwardDelta
+00:089c .storeYSpeed
+
+; StepPlayerPosition
+00:08fa .checkPushingWall ; states 00-03, 1b and 23 up: a wall keeps the old position
+00:090f .blockedByWall ; moving the way he faces
+
+00:091f StorePlayerSurface ; copies the surface flags, slope and ground distance to the player and picks the slope push
+00:0934 .readSlopeSpeed
+00:094d .storeSlope
+00:0958 .storeGroundDistance
+00:0963 .checkCharacter
+00:0972 .noSlopeForCharacter ; Squawks, Enguarde and the cart are done here
+00:0979 .checkState
+00:098a .noSlopeForState ; states 23 and up are done here
+
+; CheckHoney
+00:09bc .useCarryStand
+00:09be .checkHoneyTile ; B = state to enter on a honey floor
+00:09dd .clingToWall
+
+; CheckWind
+00:0a0d .noUpdraft
+00:0a30 .checkStateRange ; states 05-09 can start to slide, 00-04 only when the target speed does not point down the slope (0 counts as right)
+
+; CheckSteepSlope
+00:0a63 .clearXSpeed
+
+00:0a69 CheckCarrySlide ; A = state. The same for jumping, falling and landing with a carried object
+00:0a75 .checkSlope
+
+; CheckRopes
+00:0ae8 .checkVerticalRope
+00:0b1e .checkHorizontalRope
+00:0b63 .done ; also the end of the honey, wind and surface steps
+
+; SetTargetSpeed
+00:0b8f .store
+
+; MoveOnVerticalRope
+00:0b9e .stepY
+00:0bae .addOffset
+00:0bd7 .checkTopEnd ; climbing over the top end becomes a jump
+00:0bf5 .checkRopeTile
+00:0c00 .pastRopeEnd
+00:0c14 .stopAtTop ; no rope above: the new Y is not stored
+00:0c1a .fallOffEnd
+00:0c2f .checkSideways
+00:0c42 .checkRopeAbove
+00:0c4f .grabHorizontalRope
+00:0c7e .checkRopeBehind
+00:0c8d .hopToRopeBehind
+00:0cb5 .setGroundDistance
+
+; FlipAndStepAcross
+00:0cd4 .storeRightX
+00:0cd6 .stepLeft
+00:0ce1 .storeLeftX
+
+; MoveOnHorizontalRope
+00:0cf0 .addOffset
+00:0d0c .pastRopeEnd ; the new X is not stored
+00:0d0e .checkVerticalRope ; one hangs below: change to it in the middle of the cell
+00:0d38 .setGroundDistance
+
+; DrawPlayer
+00:0d9a .sumTileCounts ; tiles of the frames before this one
+00:0da2 .storeLayout
+00:0db7 .checkVisible
+00:0dda .testBlink
+00:0de6 .draw
+00:0e2d .outsideVertically ; below the screen: starts the death timer
+00:0e4f .fellInLevel
+00:0e60 .checkDeadOffScreen ; a dead kong that has left the screen ends the level
+00:0e71 .popAndReturn
+
+; CheckObjectContacts
+00:0e87 .cooldownOver
+00:0e9f .loadHitBox
+00:0eac .readBox
+00:0ebc .storeBox
+00:0efa .testObject
+
+; CheckObjectContact
+00:0f12 .checkClass
+00:0f2a .checkDefeated
+00:0f38 .readDistance ; update handler $0d gets a small fixed box
+00:0f5a .checkPlatformClass
+00:0f78 .checkRopeObject ; class 8. Update handler $2f is a rope
+00:0fbb .checkStandOn
+00:0fd6 .rideObject ; A = 1 for a rope, 0 for a platform
+00:0fea .noContact
+00:0fec .testBoxes
+00:0ffe .readObjectBox
+00:100d .testX
+00:102b .objectOnLeft
+00:1041 .testY
+00:105f .objectAbove
+00:1074 .touched
+00:108e .markObject ; stomp and roll go to the contact bits of the object
+00:10ba .checkEarlierContact
+00:10cf .keepEarlier
+00:10d1 .recordContact
+
+; CheckHeldObjectContacts
+00:1101 .testHeldObject
+00:111f .hitNextSlot
+00:1127 .scanProjectiles
+00:112f .checkProjectile ; only contact class $d
+00:115b .hitHalfOfSlots ; four slots, the other four in the next frame
+00:117e .nextSlot
+
+; ClampCameraStart
+00:1204 .useMinimum
+
+; InitCharacter
+00:127a .loadAcceleration ; the pair for ice levels comes second
+
+; UpdatePlayerAnim
+00:12a0 .runScript
+00:12a6 .nextCommand
+00:12b4 .dispatch
+
+; player script commands
+00:1385 .hide
+00:139e .storeSpeeds
+00:13b1 .storeTarget
+00:13d8 .loopDone
+00:13e9 .storeTargets
+00:13fc .checkRunHeld ; condition 1: B held
+00:1409 .checkInAir ; condition 0: not on the ground
+00:141c PlayerAnim_96 ; stop
+00:1430 SavePlayerAnimPtr ; HL = where the script goes on
+
+; CollectBananas
+00:1476 .checkEnguarde ; DE = height of the test point above the feet
+00:147d .checkSwimState
+00:148a .useSwimHeight
+00:148d .storeTestY
+00:14ac .testBanana
+00:1518 .storeFlightStep ; the banana flies to the counter in steps of 1/32 of the way
+00:152b .missed
+00:152d .nextBanana
+
+; UpdateObjectDistances
+00:1586 .measureSlots
+
+; GetObjectDistance
+00:15ad .slotUsed
+
+; GetAxisDistance
+00:15da .storeFar
+00:15dc .positive
+00:15e3 .storePositive
+00:15e5 .negative
+00:15ec .storeNegative
+
+; ScanSpawnEdges
+00:162f .limitRows
+00:1635 .storeRowCount
+00:1653 .scanColumn ; BC = tile X of the column
+00:1660 .testColumnCell
+00:166a .useRightEdge
+00:167a .checkVerticalScroll
+00:168a .scanRow ; DE = tile Y of the row
+00:168f .testRowCell
+00:1699 .useBottomEdge
+
+00:16d0 EnqueueSpawnMarker ; HL = map cell. Adds it with wSpawnCellX/Y to the queue, then pops the caller's DE
+
+; SpawnQueuedObject
+00:1729 .searchMarker
+00:1737 .markerFound
+
+; DespawnFarObject
+00:1763 .checkSlot
+00:1784 .checkFlags
+00:1797 .checkSpawnCell ; bit 3 of the object flags: stays while its map cell is near
+00:17bf .checkX
+00:17e1 .checkY
+00:17fe .remove
+00:1806 .keep
+
+; DespawnFarBanana
+00:1815 .checkSlot
+00:181c .pointToSlot
+00:184b .checkY
+00:1868 .keep
+00:186a .remove
+00:1883 .bringBitDown ; clears the taken bit of this banana in SRAM
+00:1889 .putBitBack
+00:188d .storeTakenBits
+
+; UpdateScreenActors
+00:18a2 .updateSlots ; the old bank is on the stack
+
+; UpdateObjectSlots
+00:18b8 .updateSlot
+00:18dc .callHandler
+00:18ed .readHandler
+
+; ObjectHandlerDone
+00:1921 .xSignsDiffer ; the difference may overflow
+00:192e .clampXDeltaPositive
+00:1934 .scaleXDelta
+00:1941 .storeXSpeed
+00:194f .yTargetReady
+00:1959 .ySignsDiffer
+00:1966 .clampYDeltaPositive
+00:196c .limitYDelta ; +3 to -3 per frame
+00:197b .limitUpwardDelta
+00:1981 .storeYSpeed
+00:199c .stepY
+00:19af .collide
+00:19ed .storePosition
+00:19f7 .blockedByWall ; the position stays, except for update handler $05
+00:19fb .storeSurface
+00:1a23 .popSlot
+00:1a25 .nextSlot
+
+; UpdateObjectAnim
+00:1a6f .runScript
+00:1a77 .nextCommand
+00:1ad3 .stop
+
+; object script commands
+00:1af7 .resumeScript ; the lives do not go past $ff
+00:1b54 .storeSpeeds
+00:1b73 .loopDone
+00:1b8a .facingRight
+00:1b8f .storeTargets
+00:1ba2 .checkTimerOver ; condition 2
+00:1baf .checkTimerRunning ; condition 3
+
+; UpdateBananaCounter
+00:1c2d .uploadDigits
+00:1c60 .updateSlide
+00:1c77 .slideOut
+00:1c81 .draw
+00:1cbb .drawStarIcon
+00:1cc7 .drawStarFrame
+00:1cd5 .drawDigits
+
+; InitStatusBar
+00:1d04 .drawHearts
+00:1d0e .heartTop
+00:1d18 .heartBottom
+00:1d1c .drawIconFrame
+
+; ShowCoinCounter
+00:1d4a .startTimers
+
+; DrawObjectSlots
+00:1d6b .drawUpwards ; first slot to last
+00:1d81 .startAtLast
+00:1d89 .drawDownwards ; last slot to first
+00:1d99 .nextLowerSlot
+
+; DrawObject
+00:1dd6 .sumTileCounts ; tiles of the frames before this one
+00:1dde .storeLayout
+00:1df1 .checkVisible
+00:1e0e .drawLayout ; HL = slot + 3: bank, pointer and sprite count of the frame
+00:1e25 .findScreenPosition
+00:1e36 .projectPosition ; from map to screen coordinates
+00:1e5e .popLayout
+00:1e61 .drawSprites
+00:1e66 .offScreen
+00:1e6a .done
+
+; DrawCollectedLetter
+00:1e91 .flyToStatusBar
+00:1eb4 .arrived
+00:1ebf .shiftLetterBit
+00:1ec4 .addLetter
+00:1ee3 .drawLastFrame
+
+; DrawCollectedCoin
+00:1efe .collected
+00:1f17 .arrived ; adds 1 to the BCD counter, at most 99
+00:1f34 .startHold
+00:1f42 .holdAtCounter
+00:1f60 .checkNewerCoin ; a coin collected later has restarted wCoinTimer: this one goes
+00:1f6e .riseOffScreen
+00:1f7f .remove
+
+; StepTowards
+00:1fa4 .limitNegativeX
+00:1faa .stepY
+00:1fbd .limitNegativeY
+00:1fc3 .storeStep
+
+; DrawBananas
+00:1fd8 .drawSlot

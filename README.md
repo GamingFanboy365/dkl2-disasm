@@ -14,7 +14,7 @@ which rebuilds a byte-identical ROM.
 | - of which unused content | 7,685 | | 1.47% |
 | - of which leftover filler | 57,108 | | 10.89% |
 | Functions named | 353 | 353 | 100.00% |
-| Jump targets named | 555 | 1,868 | 29.71% |
+| Jump targets named | 1,868 | 1,868 | 100.00% |
 | RAM variables named | 341 | | |
 <!-- /progress -->
 
@@ -40,6 +40,6 @@ combine those with **your own copy** of the game to generate the full RGBDS sour
 | `tools/disasm.py` | generates `asm/` |
 | `tools/progress.py` | progress figures (`make progress`) |
 | `tools/cdl.c` | headless emulator that logs how each ROM byte is used |
-| `docs/` | engine, format and unused-content notes |
+| `docs/` | engine, formats, unused content and [bugs](docs/bugs.md) |
 
 See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for the config formats.

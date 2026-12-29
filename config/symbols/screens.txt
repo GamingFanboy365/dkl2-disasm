@@ -80,7 +80,7 @@
 05:414e SaveLevelCleared ; Sets the level's cleared flag, and after a world's last level the world flag. | Bit 7 (cleared by Dixie) is only written for levels, never for worlds.
 05:41b1 TickAnimationTimers
 05:41d7 BlockPlayerInput ; Clears the buttons while a level is ending or the player is dying.
-05:41eb HitObjectWith ; Tests object HL against object DE and marks both as hit; the box is larger while spinning. DE += $20
+05:41eb HitObjectWith ; Tests object HL against object DE and marks both as hit; the box is mirrored with the facing and larger for Dixie when the hitter is the object in the player's hands (wTemp0 bit 0). DE += $20
 05:42d8 InitLevelState
 05:4333 ApplyQueuedPlayerState ; Starts the player state queued at $DF1C once enough frames have passed (probably jump buffering).
 05:4352 UpdateCoinCounter ; The coin count that drops in after a pickup
@@ -123,8 +123,8 @@
 05:4def FinishPickups ; At level end, credits bananas and coins that were still flying to the counter.
 05:4e7c HandlePlayerContact ; Reacts to what touched the player ($DF1A bits 4-7) and to liquids: stomp, bounce, damage, barrel.
 05:4fa4 PlayerBounceOffEnemy
-05:501b PlayerGrabObject
-05:5050 PlayerEnterObject
+05:501b PlayerEnterBarrel ; contact class a: starts state $17 (inside a barrel)
+05:5050 PlayerGrabHook ; contact class b: starts state $20 (hanging from a hook)
 05:5096 PlayerKnockedBack
 05:50f4 PlayerHurt ; Loses the bonus, the second Kong or the life
 05:5204 UpdatePlayerAttackFlags ; Recomputes which kinds of contact defeat enemies ($DF12 bits 4-6).
@@ -148,7 +148,7 @@
 05:5c7f UpdateScrollTiles ; Camera pixels -> tile column and row at $DE84-$DE87
 05:5cb6 UpdateMapEdges ; Redraws the column or row that scrolled in; columns and rows alternate per frame.
 05:5d74 UpdateCamera ; Moves the camera towards the player, at most 4 pixels per frame, and clamps it to the map.
-05:5fc7 ClampCamera ; HL = position, A = map size in screens, B = minimum. A = 1 when it was clamped.
+05:5fc7 ClampCamera ; HL = position, A = map size in cells of 32 pixels, B = minimum. A = 1 when it was clamped.
 05:5ff0 TilesToPixelLimit
 05:6009 TickPlayTime ; BCD hours, minutes and seconds; stops at 99 hours.
 05:603a UpdateWebShot ; Squitter: B shoots a web (object $22), then a 34-frame delay.
@@ -235,7 +235,7 @@
 05:75bd BossInitScript ; HL = object, BC = script of (state, parameter) pairs
 05:75dd BossRunState ; DE = state table. Loads the next script pair when the state byte is $0F, then jumps to the state. | The state byte has bit 4 set on a state's first call.
 05:761b BossSpawnShot ; A = object, B and C = x and y offset (mirrored with the boss), D = speed, E = second parameter
-05:7664 BossSetPath ; BC and DE = flight paths for facing left and right
+05:7664 BossSetPath ; BC and DE = flight paths for facing right and left
 05:767f BossFollowPath ; Steers to the next (x, y) tile of the path. A = 1 at its end.
 05:770d ReadObjectTile
 05:771a BossJumpScript ; Moves the script pointer by the state's parameter, in pairs.

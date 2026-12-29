@@ -317,3 +317,14 @@ A hit (`05:50f4`) does nothing while `wInvincibleTimer` runs. Otherwise:
 bank 00 but are in use: bank 03 calls the first for objects on circular paths
 (`03:7678`, `03:7703`) and the second when the character changes (`03:4b7e`,
 `03:56c5`, `03:5978`).
+
+## Quirks in the code
+
+- `00:0c00`: when the player leaves a rope object, the code reads slot byte `$0d` (facing,
+  0 or 1) and tests whether it is below 3, which is always true. The contact code
+  (`00:0fa1`) makes the same test on byte `$0e` (frame), so this is probably an
+  off-by-one mistake in the original.
+- `00:0985`: the wall test in states 23 and up only loads a register that is
+  overwritten at once, so it has no effect.
+- `00:0a30`: a target speed of 0 counts as "right". From reading the code, a kong standing
+  on a steep slope starts to slide only when it pushes left (not tested in play).

@@ -16,7 +16,9 @@ scripts described here as JSON and CSV.
 |--:|---|
 | 00 | SRAM address of the "taken" flag of the map marker (`$DEAB`, a dummy, for objects made by code) |
 | 02 | member index, for markers that belong to a group |
-| 05, 06 | draw offset X, Y |
+| 03 | bank of the current metasprite |
+| 04, 05 | address of the current metasprite (big endian) |
+| 06 | number of hardware sprites in it |
 | 07 | first sprite tile (allocation) |
 | 08 | first sprite tile (upload target) |
 | 09 | X position |
@@ -27,7 +29,7 @@ scripts described here as JSON and CSV.
 | 10, 11 | X, Y fraction in 1/16 pixel |
 | 12, 13 | target X, Y speed |
 | 14, 15 | X, Y speed. Each frame X moves 1/8 of the way to its target, Y at most 3 |
-| 16 | bit 0 terrain collision, bit 1 gravity (`$46` is added to the target Y speed), bit 2 blocks a second turn at a patrol limit, high nibble contact class |
+| 16 | bit 0 terrain collision, bit 1 gravity (`$46` is added to the target Y speed), bit 2 blocks a second turn at a patrol limit, bit 3 keeps the object while its map cell is within the 7 x 7 cells around the camera (`00:1797`), high nibble contact class |
 | 17 | contact bits, see below |
 | 18 | slope type under the object |
 | 19 | terrain result: bit 0 on the ground, bit 1 at a wall |

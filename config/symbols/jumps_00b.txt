@@ -1,0 +1,345 @@
+; Jump targets in bank 00 $2000-$3fff, bank 01 and bank 04
+
+; bananas and metasprites
+00:2022 .drawSprite ; BC = tile and attributes, D = X, E = Y on screen
+00:2055 .oamFull
+00:205a .return
+00:205d .drawStar ; bonus game type 1: a star of two sprites instead of a banana
+00:2069 .drawStarFrame
+00:2077 MoveCollectedBanana ; a banana with byte 7 set moves in screen coordinates: position 3-4 += speed 5-6 | drawn until it leaves the screen, then the slot is freed and the banana counted
+00:2094 .leftScreen
+00:20b4 .countBanana
+00:20c8 .addOne ; BCD
+00:20fd .noRoom
+00:2103 .buildSprites ; SP = end of the new sprites, they are pushed from last to first
+00:2132 .nextSprite
+00:213e .nextTile ; also skips the push when X is off screen
+00:2148 .flipped
+00:214c .nextFlippedSprite
+00:215a .nextFlippedTile
+00:2164 .restoreStack
+00:2179 .hideFourSprites
+00:21e4 .returnLastFrame
+
+; spawning and removing objects
+00:2213 .copyEntry ; 8 bytes to hSpawnEntry
+00:2231 .notTaken ; bit 0 of the record is clear: look for a free slot
+00:2241 .checkSlot
+00:224d .foundSlot
+00:2274 .gotTiles ; fill in the slot
+00:22f2 .storeY ; low bits 0 in the set entry use hSpawnYOffset instead
+00:2300 .clearRest
+00:232b .runInit ; jump to the init routine of the object type
+00:2353 .nextBanana
+00:235c .shiftFlags
+00:2363 .realignFlags ; rotate back what the loop above rotated
+00:2384 .checkSlot
+00:2390 .foundSlot
+00:23d8 .return
+00:23ec .restoreBank
+00:2400 .checkSlot
+00:240c .foundSlot
+00:2433 .gotTiles ; fill in the slot
+00:246e .clearRest
+00:2497 .runInit ; jump to the init routine of the object type
+00:24bf .notHolding
+00:24ef .checkDefeated ; contact bit 4: a defeated object stays "taken" and counts for the bonus goal
+00:2516 .clearMarkerFlag ; let the map marker spawn the object again
+00:252a .rotateToMember ; bring the flag of group member B to bit 0 | the outer loop comes back here too, so the flags of members 1 to B are all cleared
+00:2534 .storeFlags
+00:253b .freeSlot
+00:2558 .freeObjectSlot
+00:2563 .freeTileSlot
+00:2571 .freeBananaSlot
+00:257d .resetDistance
+00:25a1 .scanRow
+00:25be .spawnQueued ; up to 8 markers per row
+
+; sprite tile slots
+00:25e8 .checkSize
+00:25f5 .checkPair ; 20 tiles need both slots of a pair
+00:25fe .nextPair
+00:2607 .takePair
+00:260c .findSingle
+00:2613 .checkHalfUsedPair ; 10 tiles: first try pairs with one slot in use
+00:2625 .checkFreePair
+00:2633 .takeFreeHalf
+00:263a .takeSingle
+00:263f .findQuad
+00:2646 .checkQuad ; 40 tiles need two free pairs in a row
+00:265a .takeQuad
+00:2662 .getFirstTile
+00:266a .return
+00:2685 .findSlot
+00:2691 .foundSlot
+00:269f .release ; A slots, as noted in the first one
+00:26a1 .clearSlot
+00:26a5 .return
+
+; collision
+00:26c3 .addMoveX
+00:26de .checkStepHeight ; a step of 6 pixels or more is a wall
+00:26f6 .checkSteepSlope ; walking up a steep slope is blocked too
+00:270e .blocked
+00:2716 .storeSurface
+00:2730 .noFloorTest ; terrain collision is off for this object
+00:2741 .probeAhead ; but keep the attributes 8 pixels in front of it
+00:2754 .addProbeOffset
+00:2757 .readAttribute
+00:27a0 .addMoveX
+00:27b3 .checkStepHeight ; the skull cart climbs up to 9 pixels
+00:27c8 .checkKongStep ; everyone else up to 5, and no steep slopes
+00:27e5 .storeSurface
+00:27ff .retryWithoutX ; too high: test again at the old X
+00:2826 .stopAtWall
+00:2848 .noCollision
+00:2852 .objectInAir ; CollideObject found no floor
+00:286e .inAir
+00:2876 .checkRide ; wPlatformObject is valid while the timer at $defc runs
+00:28c2 .checkRopeColumn ; still in the 16-pixel column of the rope object at $c5ca
+00:28d3 ApplyMove ; shared end of the collision routines: pops L = Y and H = X movement, X, Y | out: BC = new X, DE = new Y
+00:28d6 .moveY
+00:28de .addY
+00:28e1 .moveX
+00:28e9 .addX
+00:2915 .belowMap ; fell out of the level
+00:2924 .outsideMap
+00:292a .insideMap
+00:293a .startColumn ; buffer 5 cells, from the one above the player down
+00:2940 .copyCell
+00:2953 .atMapBottom
+00:2956 .repeatLastCell
+00:295a .checkCountdown
+00:296c .swapWaterCell ; while the countdown at $df6f runs, cells from $3a up count as cell $3d (probably frozen water)
+00:2977 .nextCell
+00:297a .readAttributes
+00:29ab .startAbove
+00:29ae .checkCell ; the pushed value is the height of this cell relative to the player's
+00:29b4 .nextCellDown
+00:29c3 .foundFloor
+00:29e6 .checkReach ; is the surface within this frame's Y movement?
+00:2a00 .checkCeiling
+00:2a0a .checkCeilingAbove
+00:2a15 .noSurface
+00:2a1a .foundCeiling
+00:2a34 .notReached
+00:2a6a .belowMap
+00:2a74 .outsideMap
+00:2a7a .insideMap
+00:2a8a .startColumn ; buffer 3 cells, from the one above the object down
+00:2a90 .copyCell
+00:2aa3 .atMapBottom
+00:2aa6 .repeatLastCell
+00:2aaa .checkCells
+00:2ab7 .checkOwnCell
+00:2ac7 .noFloor
+00:2acf .foundFloor
+00:2ae5 .checkReach
+00:2afb .notReached
+00:2b3e .checkRightEdge
+00:2b45 .checkRow
+00:2b6f .useLastRow
+00:2b71 .findCell
+00:2b97 .insideMap
+00:2b9a .inLeftEdgeCell ; only its right half can be entered
+00:2ba4 .inRightEdgeCell ; only its left half can be entered
+00:2bae .belowMap
+00:2bb1 .outsideMap
+00:2bda .readProfile
+00:2bfb .found
+00:2bfe .noFloor
+00:2c28 .readProfile
+00:2c43 .clampHeight
+00:2c4a .found ; carry is set on both ways here
+00:2c4c .noCeiling
+00:2c87 .storeRopeProbes ; riding a rope object: B replaces the map attributes
+00:2c96 .probeMap
+00:2cd2 .readNeighbours
+00:2d0f .readRowAbove
+
+; tile requests and scrolling
+00:2d48 .checkRequest
+00:2d56 .queueRequest
+00:2d78 .markDone
+00:2d7a .nextRequest
+00:2d87 .savePosition
+00:2dc6 .drawRow
+00:2e0b .patchWrap
+00:2e36 .restoreTile
+00:2e85 .patchWrap
+00:2eaa .restoreTile
+00:2ed4 .copyRowStart
+00:2edc .addRowTile
+00:2ef5 .copyColumnStart
+00:2efd .addColumnTile
+00:2f4b .expandCell
+00:2fae .expandCell
+
+; level loading
+00:3003 .bonusRoom
+00:3016 .readHeader
+00:308f .startMusic
+00:30b7 .loadBubble ; one bubble tile and an empty one
+00:30c8 .readWindOrLiquid
+00:30d9 .readWind
+00:30da .storeWindType
+00:30ea .readPositions
+00:3104 .copyPositions ; start positions and bonus room numbers
+00:3111 .countBonusRoom
+00:3117 .nextExit ; warps (bit 7) do not count
+00:311f .bonusPosition
+00:3124 .copyStart
+00:312f .clearRest
+00:3152 .loadBananaTiles
+00:31ad .findSet
+00:31ca .restoreMarker ; marker value back from the map, terrain byte into it
+00:31eb .done
+00:321a .addRowPointer
+00:3230 .addSpareRow
+00:324a .saveMarkers
+00:3253 .nextCell
+00:326b .buildPageIndex
+00:3278 .indexPage
+00:3286 .storeIndex
+00:3289 .skipPageMarkers
+00:3297 .done
+00:32df .readPointer
+00:3305 .clearRequest
+
+; VRAM queue
+00:33a3 .checkSpace
+00:33b0 .addRequest
+00:33cc .markContinuation
+00:33d1 .endQueue
+00:33ee .setTileCount ; A = tiles left for VBlank
+00:3402 .takeFirstEntry ; and end the HBlank stage there
+00:340a .patchTile
+00:341a .nextContinuation
+00:3424 .patchHeader
+00:3445 .nextTile
+00:3449 .appendExit
+00:346c .addTile
+00:3471 .copyStart
+00:3479 .addStep
+00:34c4 .runExtraLogic
+00:34e5 .continueTile
+00:34ed .delay ; as long as the header of a new request takes
+00:34f3 .start
+00:34fa .nextTile
+00:3514 .copyTile
+00:353e .tilesDone
+00:3542 .waitVBlank ; STAT mode 1
+00:3553 .storePhase
+00:358a .return
+00:358d .liquidSurface
+
+; screens and hardware
+00:35d7 CopyFontTiles ; shared end of the font loaders: copy 2 * (DE + 1) bytes from BC to HL, then restore the pushed bank
+00:3773 .waitVBlank
+00:3782 .clearWram
+00:378d .clearHram
+00:3799 .clearVram
+00:37c4 .copyDmaRoutine
+00:37d3 .wait
+00:3880 .countJumpFrame
+00:3891 .checkDemo
+00:38a1 .replayDemo
+00:38b3 .nextDemoEntry
+00:38de .store
+00:38e8 .store
+00:38f2 .store
+00:38fb .loop
+00:3907 .copyBytes
+00:3923 .copyBytes
+00:393c .nextBit
+00:3941 .doubleFactor
+00:394a .loop
+00:395e .waitVBlank
+00:398c .waitFrame
+00:39eb .start
+
+; decompression
+00:3a39 .nextByte
+00:3a3f .childNode
+00:3a40 .nextBit
+00:3a43 .readBit
+00:3a4e .checkChildFlag
+00:3a66 .countTile
+00:3a92 .drawRow
+00:3a94 .drawTile
+00:3ac1 .decodeRow
+00:3ac2 .decodeTile
+00:3ae1 .drawRow
+00:3ae3 .drawTile
+00:3b09 .testFirstBit
+00:3b13 .testDecrement
+00:3b1e .previousTile
+00:3b27 .firstBitSet
+00:3b2e .testLiteral
+00:3b3a .literal
+00:3b41 .literalBit0
+00:3b4b .literalBit1
+00:3b55 .literalBit2
+00:3b5f .literalBit3
+00:3b69 .literalBit4
+00:3b73 .literalBit5
+00:3b7d .literalBit6
+00:3b87 .literalBit7
+00:3b97 .nextCode
+00:3bae .ascendingRun ; BE bb n
+00:3bc4 .writeAscending
+00:3bcb .pairRun ; BF b1 b2 n
+00:3beb .writePair
+00:3bf8 .highCodes ; C to F
+00:3c16 .readLength
+00:3c27 .copyFromOutput
+00:3c3d .copyByte
+00:3c47 .longNibbleRun ; D h bb
+00:3c68 .shortNibbleRun ; E h n, or E E = end
+00:3c79 .writeNibbleRun
+00:3c81 .nextNibble
+00:3c8d DecompressByteRun ; code F of DecompressMap, a run of one byte: F bb n or F bb n m
+00:3ca5 .longRun
+00:3cb0 .setCount
+00:3cb4 .writeByte
+00:3cc6 .lowNibble
+00:3cce .lowNibble
+
+; sound driver
+01:407e .setLength
+01:40b1 .delayOver
+01:40c5 .chooseDirection
+01:40cf .addChange
+01:41f2 .checkEnvelope
+01:41fa .checkFrequencyLow
+01:4202 .checkFrequencyHigh
+01:420d .nextChannel
+01:4257 .savePosition
+01:4285 .useTrackVolume
+01:4288 .storeVolume
+01:42aa .setLength
+01:42cd .delayOver
+01:42d8 .chooseDirection
+01:42e6 .forward
+01:42e8 .signExtend
+01:42ed .addChange
+01:434f .writeEnvelope
+01:439a ApplyPan ; set the rNR51 bits in A, keep those in B
+01:44c5 ReturnFromSection ; repeat the section on top of the channel stack, or leave it after the last pass
+01:4540 StoreLoopStart ; L = loop counter offset: store the count and the address that follows
+01:454e RepeatLoop ; L = loop counter offset: count down and jump back to its start
+
+; Super Game Boy
+04:40de .foundSgb
+04:40df .storeResult
+04:4122 .nextByte
+04:4126 .nextBit
+04:412e .sendBit
+04:4148 .padBit
+04:4151 .stopBit
+04:418a .nextRow
+04:418c .nextTile
+04:41bb .delay
+04:41fe .clearVram
+04:4226 SgbSendTableEntry ; send packet A of the pointer table HL
+04:4423 .copyRow ; 5 bytes, 2 bits per character

@@ -1,0 +1,337 @@
+; Jump targets of the object handlers in bank 3. Distances come from hObjectDistances:
+; negative X = the object is left of the player, negative Y = above.
+03:4299 .started
+03:42b2 .nextStep ; next pair of ScreechPath
+03:42d5 .checkLeft
+03:42db .storeXSpeed
+03:42e6 .checkDown
+03:42ec .storeYSpeed
+03:42fc .storeFacing
+03:42fe .playerIsKong ; Squawks was lost: Screech stops for good
+03:4311 .stop
+03:4319 .reachedEnd ; Screech wins, the player falls
+03:43ef .startAnim
+03:442a .checkFalling
+03:443d .checkFloor
+03:445c .stopBouncing ; stomped, or the bounce became too weak
+03:4469 .bounce
+03:4475 .storeXSpeed
+03:447b .becomeThrowable ; replaced by object $50
+03:44a9 .releasedByKrow
+03:44b1 .startFall
+03:4571 .checkThrown
+03:4581 .updateCarriable
+03:462c .checkStomp
+03:4637 .setClass
+03:46ad .startAnim
+03:46ff .checkHit
+03:4714 .clearHit
+03:4720 .harmless
+03:4722 .setClass
+03:473c .opensWhenOn ; param 0: open while the switch is 1; any other param: open while it is 0
+03:4740 .open
+03:474c .close
+03:47a7 .hide
+03:47c6 .checkTouched
+03:4807 .updateCoin
+03:482f .itemsRemain
+03:484c .raceWon
+03:4892 .countUnchanged
+03:48c9 .queueDigit
+03:48e6 .blink
+03:4952 .countCars
+03:4960 .nextSlot
+03:4996 .alreadyExists
+03:49ba .checkState
+03:49e3 .checkJump
+03:49fb .followSlope
+03:4a10 .slopeToFrame
+03:4a17 .limitFrame
+03:4a1d .setFrame
+03:4a2a .chooseExtraSpeed ; D is added to the player's speed
+03:4a41 .aheadOfPlayer
+03:4a52 .checkBoostTimer ; faster for a while after the player was hit
+03:4a5a .matchPlayerSpeed
+03:4a6e .playerInCar
+03:4a74 .storeXSpeed
+03:4a7f .setFallSpeed
+03:4a87 .jumping ; state 1. A forgotten "ld l, a" makes this test the state instead of the terrain result, so it always ends at once
+03:4a99 .inAir ; state 2
+03:4aa8 .levelOut ; frame moves towards 8
+03:4abd .previousFrame
+03:4b28 .carGone
+03:4b45 .alreadyInCar
+03:4b91 .becomeCoasterKong ; this slot turns into object $40
+03:4bdb .copyPosition
+03:4bfa .copyFrame
+03:4c46 .fadeIn
+03:4c5d .fadeOut
+03:4c6c .hide
+03:4c85 .checkMiddleSlot
+03:4c8b .storeY
+03:4ca3 .checkUp
+03:4cb0 .checkDown
+03:4cbc .storeSlot
+03:4cc5 .checkMiddleSlot
+03:4ccb .moveToSlot
+03:4cd3 .moveDown
+03:4db3 .fire
+03:4e62 .checkHeight
+03:4e72 .playerOnLeft
+03:4e77 .startThrow
+03:4eac .spawnHook
+03:4ed4 .setHookSpeed
+03:4f8a .resetWakeTimer
+03:4f8d .updateCarriable
+03:4f99 .checkBreak
+03:4fbe .checkWake
+03:4fcb .wakeIfNear
+03:5019 .recoil
+03:5025 .hideInBarrel
+03:5033 .run
+03:5043 .checkWall ; while the player is knocked back HL still points to the contact bits, so a stomp bit is tested instead
+03:5052 .runToPlayer
+03:506b .speedUpRight
+03:506d .runLeft
+03:507e .speedUpLeft
+03:5080 .hiding ; state 2
+03:509a .waking ; state 1
+03:50ba .setClass
+03:5124 .addPlayerSpeed
+03:517c .checkTimer
+03:51b1 .facingLeft
+03:51b8 .storeXSpeed
+03:51ec .checkUp
+03:51f2 .storeYSpeed
+03:5219 .checkCeiling
+03:5240 .stopVertical
+03:5248 .checkHit
+03:5259 .checkTimer
+03:525d .remove
+03:5263 .checkSelect
+03:526c .closeOldPlatforms
+03:5286 .nextSlot
+03:52b5 .platformOpen
+03:52bf .close
+03:533c .checkKrook
+03:5361 .krookGone
+03:5364 .flyBack
+03:538e .speedUpRight
+03:5398 .finish
+03:53dd .countdownIdle
+03:5410 .notTouched
+03:541a .checkCountdown
+03:545b .countdownIdle
+03:548d .notTouched
+03:550c .bob
+03:5514 .rise
+03:5527 .sink
+03:5533 .hide
+03:5574 .launchPlayer
+03:55ab .checkPlayerGone
+03:5625 .facingRight
+03:562a .checkPassed
+03:5638 .checkAnimal
+03:5652 .acceptAnimal
+03:567e .spawnReward
+03:5698 .checkCoasterCar
+03:56c3 .changeToKong
+03:56f7 .pictureMode
+03:5708 .wallMode
+03:571b .storeState
+03:5722 .startAnim
+03:576a .enter
+03:5778 .breakWall
+03:57ac .crossMark
+03:5879 .launchPlayer
+03:588f .notStartPoint
+03:58c8 .return
+03:5940 .checkSpinDone
+03:596c .setHover ; Enguarde does not sink
+03:5978 .setCharacter
+03:59e7 .checkFalling
+03:5a72 .checkRider
+03:5a8d .crouching
+03:5a96 .checkPlayerPosition
+03:5abb .checkCenter
+03:5abf .letPlayerWalk ; the balloon stays still
+03:5ac7 .steer ; the player is held in place, the speed goes to the balloon
+03:5adb .checkLeft
+03:5ae1 .storePlayerTarget
+03:5ae2 .copyPlayerSpeed
+03:5b0f .setClass
+03:5b3b .holdPlayer
+03:5b5a .checkHangFrame
+03:5b7b .dropDown
+03:5b86 .startCooldown
+03:5bc4 .ignoreHits
+03:5bcf .cannonballShown
+03:5be4 .checkHit
+03:5c71 .storeXSpeed
+03:5c84 .storeBounceSpeed
+03:5cba .hitWall
+03:5cf8 .checkRearm
+03:5d6e .updateCarriable
+03:5d8a .thrown
+03:5e15 .findCannonball
+03:5e23 .nextSlot
+03:5e2c .load
+03:5e40 .loaded
+03:5e4e .return
+03:5ea6 .thrown
+03:5ed7 .slowDownLeft
+03:5ee1 .stop
+03:5f2e .break
+03:5fbe .break
+03:6023 .thrown
+03:6045 .rolling
+03:6054 .checkWall
+03:60ea .setClass
+03:611f .copyPosition
+03:616a .storeSettings
+03:61d9 FinishBarrelInit ; B and C = X and Y speed, D = direction at rest
+03:6217 .show
+03:621f .move
+03:6241 .checkFarLimit ; right or bottom
+03:6248 .checkNearLimit ; left or top
+03:624e .moveVertically
+03:6279 ReverseBarrel ; HL = speed that changes its sign
+03:627d .locateState
+03:6283 UpdateBarrelState ; HL = state: 0 empty, 1 the player is inside, 2 and up count the frames after firing
+03:6296 .copyPosition
+03:62e9 .resetDelay
+03:62fd .fire
+03:630c .checkPause
+03:6324 .turn
+03:634f .atRestDirection
+03:635a .atFiringDirection
+03:6377 .fire
+03:6386 .checkPause
+03:639e .turn
+03:63d0 .checkStraight
+03:63e3 .pause
+03:63e8 .neverPauses
+03:6404 .checkInput
+03:6418 .aimRight
+03:6420 .aimLeft
+03:6426 .turn
+03:6432 RearmBarrel ; $17 frames after firing the barrel can be entered again
+03:6463 .turnClockwise
+03:646a .turnCounterclockwise
+03:6471 .negativeDifference
+03:6477 .compareOnly ; not a turning frame
+03:64d2 .halfSpeed
+03:64d6 .storeSpeeds
+03:6508 .mirrored
+03:655c .spawnBananas
+03:6576 .findFreeSlot
+03:6580 .initBanana
+03:65b2 .storeSpeed
+03:65c7 .finished
+03:65f2 .shiftToLetter
+03:65f7 .testLetter
+03:6602 .showLetter
+03:663e .moveToHud
+03:666b .return
+03:6689 .notDkCoin
+03:669b .checkExit1
+03:66a5 .checkExit2
+03:66a9 .notCollected
+03:66af .dkCoinCollected
+03:66bc .kremkoinCollected
+03:66ef .checkBossKremkoin
+03:66fa .moveToHud
+03:672c .return
+03:6772 .return
+03:67ea .walk
+03:67f0 .turningOver ; state 1
+03:6807 .gettingUp ; state 2
+03:6837 .startAnim
+03:683d WaitClickClackUp ; walks again once the script is done
+03:6859 UpdateClickClackLying ; state 3: upside down, resting, carried or thrown
+03:687a .checkPlayerAttack
+03:6881 .carriable
+03:6883 .setClass
+03:6886 .checkHit
+03:689f .checkWakeTimer
+03:68cb .startAnim
+03:68d7 UpdateClickClackCarriable ; leaves the ground again on landing: defeated at a wall or by a hit, else it gets up
+03:69e8 .walk
+03:6a53 .setClass
+03:6c09 .checkTimer
+03:6c32 .belowPlayer
+03:6c34 .checkDistanceX
+03:6c3c .checkRange
+03:6c3f .dive
+03:6cb7 .belowPlayer
+03:6cb9 .checkDistanceX
+03:6cc4 .checkRange
+03:6cc7 .launch
+03:6d6b .awayFromStartHeight
+03:6d74 .storeYSpeed
+03:6d96 .checkDistanceY
+03:6da6 .playerOnLeft
+03:6dab .startCharge
+03:6dc3 .charging
+03:6e6e .keepsPulsing
+03:6ebe .checkMovingUp
+03:6ed3 .staysInflated
+03:6fe8 .jump
+03:6ff6 .storeXSpeed
+03:6ffd .checkLanding
+03:7015 .checkDefeat
+03:7077 .checkMovingUp
+03:70e2 .clearHit
+03:70fa .setClass
+03:7186 UpdateCarriedObject ; state 1. HL = state, DE = frame numbers, BC = breaking script
+03:71a5 .breakAtPlayer
+03:71b6 .checkPlayerState
+03:71fc .lifting
+03:7220 .chooseLiftTable
+03:7230 .pullUp
+03:723b .putDown
+03:7262 .alignWithPlayer
+03:7270 .standing
+03:727c .attach
+03:728f .walking
+03:729d .throwing
+03:72b2 .followThrow
+03:72bd .release
+03:72e9 .storeXSpeed
+03:72f5 UpdateThrownObject ; state 2: breaks on the ground or on a hit
+03:7307 .break
+03:7325 .lightSound
+03:732a .startAnim
+03:73af .previousFrame
+03:73ce .done
+03:73df .addX
+03:73f6 .addY
+03:741e .aimX
+03:744c .aimY
+03:74b1 .notClass2
+03:74ba .rollOnly
+03:74bf .stompOnly
+03:74c4 .defeat
+03:74e1 .alreadyDefeated
+03:74fb .turnAtRopeEnds
+03:74fe .storeParams
+03:752a .checkRangeOnly
+03:7533 .checkRangeOnFloor
+03:753a .storeRange
+03:753f .probeAhead ; no collision: the terrain result describes the map cell 8 pixels ahead
+03:754a .startAnim
+03:7590 .checkTop
+03:7596 .checkRope ; reverses once when bit 4 (vertical rope) of the terrain result is clear
+03:75a5 .leftRope
+03:75bc .moveUp
+03:75c0 .moveDown
+03:75e3 .checkCellAhead
+03:75f0 .checkRange
+03:7621 .checkLeftLimit
+03:7625 .turn
+03:7744 .reverse
+03:7749 .storeAngle
+03:77c3 .storeSpeed
+03:77d0 .extendX
+03:77d8 .checkFacing
+03:77e2 .addPosition

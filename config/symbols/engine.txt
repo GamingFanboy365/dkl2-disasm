@@ -14,7 +14,7 @@
 00:2598 SpawnInitialObjects ; walk the camera down 8 rows so that the edge scanner sees the whole screen
 00:25dd AllocSpriteTiles ; reserve sprite tiles: A bit 0 = 10 tiles, bit 1 = 20 tiles, else 40 | out: A = first tile, 0 = none free, 1 when A was 0 (no tiles needed)
 00:267a FreeSpriteTiles ; release the sprite tiles that start at tile A
-00:26a9 CollideObject ; move an object by D (X) and L (Y) and collide it with the map
+00:26a9 CollideObject ; move an object by D (X) and E (Y); BC = X, HL = Y position and collide it with the map
 00:2770 CollidePlayer ; CollideObject for the player, with slopes, ceilings and rides on platforms
 00:28ed CheckPlayerFloor ; look for a surface under the player's feet | out: carry = found, A = Y correction, DE = surface flags
 00:2a37 CheckObjectFloor ; look for a surface under an object | out: carry = found, A = Y correction, DE = surface flags
