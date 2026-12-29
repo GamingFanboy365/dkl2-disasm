@@ -18,7 +18,13 @@ Region kinds: `data farptrs ptrs ptrs_be words gfx tilemap packed text music hea
 `leftover` marks junk such as padding or stale build remains, `unused` marks
 finished content that the game never uses.
 
-Names: `PascalCase` for ROM labels, `wName` for WRAM, `hName` for HRAM, `sName`
+`rowsN` (for example `rows8`) is data printed N bytes per line, for tables of records.
+
+Jump targets inside a routine get local names starting with a dot, such as
+`00:0238 .placePlayer`. They belong to the nearest global label above them and only need to
+be unique there. Other routines refer to them as `RunLevel.placePlayer`.
+
+Names: `PascalCase` for ROM labels, `.camelCase` for local ones, `wName` for WRAM, `hName` for HRAM, `sName`
 for SRAM. A region needs evidence (the code that reads it, or a decoder that
 consumes it exactly), and unexplained bytes stay unlisted so the percentage stays honest.
 

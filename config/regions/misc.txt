@@ -1,0 +1,3 @@
+; Small leftovers between other areas
+04:7f98 7fa4 unused UnusedRamp ; six descending values, each twice; no code or pointer refers to it, purpose unknown
+1c:6ff8 6ff9 leftover ; zero byte between two packed blocks

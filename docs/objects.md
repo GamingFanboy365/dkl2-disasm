@@ -320,7 +320,7 @@ of the spawn routines were traced for ids.
 - **No-animal signs** for Squawks and Enguarde (`10:64c8`, `10:64d0`) and one with a DK Coin
   as reward (`10:64a0`).
 - **Chests** with a DK Coin (`10:6468`) or a hook (`10:6460`) inside.
-- 157 of the 372 spawn records are never placed. Most of the others are plain
+- 154 of the 368 spawn records are never placed (see [levels.md](levels.md)). Most of the others are plain
   variants of ranges, facings and barrel directions.
 - **Barrel sprite**: frame 2 of sprite set `$70`, a barrel with a minus sign, is not shown by any script or handler in bank 03.
 - **Animation command `$88`** occurs in three scripts (`03:4ac4`, `03:5ff1`, `03:6068`), but the interpreter has no

@@ -7,7 +7,7 @@ DESCRIPTION = "object types with handlers and sprite sets, spawn records, animat
 TYPES = (0x1F, 0x4001, 0x61)     # 4 bytes each: sprite memory class, init index, update index, unused
 INIT, UPDATE = 0x4001, 0x411B    # bank 3: bank, handler (big endian)
 SETS = (0x10, 0x4955, 0x27)      # spawn record sets: bank, pointer (big endian)
-SETS_END = 0x65A8                # end of the last set's object records
+SETS_END = 0x6588                # end of the last set's object records
 
 # id: (name, first animation scripts as bank:address, meaning of spawn bytes 2 and up)
 WALK = ("flip", "patrol: 0 off, 1 X range, 2 X range and floor, 3 follows terrain", "left", "right")

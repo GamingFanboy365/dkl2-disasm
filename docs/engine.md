@@ -265,3 +265,8 @@ recording. No reader is known.
 
 The gaps between blocks and at the ends of banks hold random bytes with a regular
 column bias, typical of memory that was never written.
+
+## Unreferenced ramp
+
+`04:7f98`-`7fa3`, right after the demo recording, holds six descending values, each
+stored twice. No instruction or pointer refers to it and its purpose is unknown.

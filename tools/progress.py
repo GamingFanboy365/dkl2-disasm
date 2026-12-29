@@ -14,7 +14,12 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from disasm import BANK, ROOT, SIZE, build, loc  # noqa: E402
 
-AUTO = re.compile(r"^(Func|Jump|Data)_[0-9a-f]{2}_[0-9a-f]{4}$")
+AUTO = re.compile(r"^(Func|Data)_[0-9a-f]{2}_[0-9a-f]{4}$")
+
+
+def pct(n, total):
+    """Percentage rounded down, so 100.00% always means every last one."""
+    return f"{n * 10000 // max(1, total) / 100:.2f}%"
 
 
 def bar(p, w=20):
@@ -39,15 +44,18 @@ def main():
     funcs = {t for t, rs in p.refs.items() if t in p.code and any(p.code[r].flow in ("call", "rst") for r in rs)}
     fn = sum(1 for t in funcs if t in p.sym and not AUTO.match(p.sym[t]))
     ram = len(p.ram)
+    jumps = {t for t in p.refs if t in p.code} - funcs - {e for e, _ in p.entries}
+    jn = sum(1 for t in jumps if t in p.sym)
     done = 100 * (tc + td) / SIZE
-    out = [f"**{done:.2f}% identified** `{bar(done)}`", "",
+    out = [f"**{pct(tc + td, SIZE)} identified** `{bar(done)}`", "",
            "| Metric | Done | Total | % |", "|---|--:|--:|--:|",
-           f"| ROM bytes identified | {tc + td:,} | {SIZE:,} | {done:.2f}% |",
+           f"| ROM bytes identified | {tc + td:,} | {SIZE:,} | {pct(tc + td, SIZE)} |",
            f"| - disassembled code | {tc:,} | | {100 * tc / SIZE:.2f}% |",
            f"| - described data | {td:,} | | {100 * td / SIZE:.2f}% |",
            f"| - of which unused content | {unused:,} | | {100 * unused / SIZE:.2f}% |",
            f"| - of which leftover filler | {junk:,} | | {100 * junk / SIZE:.2f}% |",
-           f"| Functions named | {fn:,} | {len(funcs):,} | {100 * fn / max(1, len(funcs)):.2f}% |",
+           f"| Functions named | {fn:,} | {len(funcs):,} | {pct(fn, len(funcs))} |",
+           f"| Jump targets named | {jn:,} | {len(jumps):,} | {pct(jn, len(jumps))} |",
            f"| RAM variables named | {ram:,} | | |"]
     text = "\n".join(out)
     print(text)
@@ -57,7 +65,7 @@ def main():
              "| Bank | Code | Data | Unknown | Identified |", "|---|--:|--:|--:|---|"]
         for b, c, d, u in rows:
             q = 100 * (c + d) / BANK
-            t.append(f"| `{b:02X}` | {c:,} | {d:,} | {u:,} | `{bar(q, 10)}` {q:.1f}% |")
+            t.append(f"| `{b:02X}` | {c:,} | {d:,} | {u:,} | `{bar(q, 10)}` {int(q * 10) / 10}% |")
         os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
         open(os.path.join(ROOT, "docs", "PROGRESS.md"), "w", encoding="utf-8").write("\n".join(t) + "\n")
         rp = os.path.join(ROOT, "README.md")
