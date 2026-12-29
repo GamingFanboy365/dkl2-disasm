@@ -1,0 +1,5 @@
+; Code entry points that recursive descent cannot find by itself.
+; bank:address [bank mapped at $4000 when entering bank-0 code]
+00:0040 ; VBlank interrupt
+00:0048 ; STAT interrupt
+00:0100 ; cartridge entry

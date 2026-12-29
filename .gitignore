@@ -1,0 +1,9 @@
+baserom*.gb
+*.gb
+*.gbc
+*.o
+*.map
+*.sym
+build/
+asm/
+__pycache__/
