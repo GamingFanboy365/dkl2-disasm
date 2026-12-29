@@ -67,7 +67,7 @@
 1f:49f5 4a35 gfx PartnerIconBlankTiles ; empty status icon, read at 05:446b
 1f:4a35 4a75 gfx SparkleTiles ; title screen sparkle, read at 00:3637
 1f:4a75 4ab5 gfx LeafTiles ; drifting leaf, 4 frames, read at 05:4c19
-1f:4ab5 4ad5 gfx SmallCircleTiles ; 8x8 particle in two shadings, SGB then DMG, read at 00:30ac
+1f:4ab5 4ad5 gfx BubbleTiles ; 8x8 bubble in two shadings, SGB then DMG, loaded only in levels with liquid, read at 00:30ac
 1f:4ad5 4c75 gfx FontLettersTiles ; A-Z, read at 00:35d1
 1f:4c75 4d15 gfx FontDigitsTiles ; 0-9, read at 00:35f0
 1f:4d15 4e05 gfx FontPunctuationTiles ; punctuation, read at 00:3601

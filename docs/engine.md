@@ -104,7 +104,7 @@ set. It follows the tables listed in the header of bank `10`:
 | `10:400d` | bonus room headers | `00:3013` |
 
 The header is read in this order: map, tileset (blocks, collision and tiles), object
-set, effect flags, song, particle type, then with effect bit 6 a moving-floor
+set, effect flags, song, liquid surface row, then with effect bit 6 a rising-liquid
 number, otherwise a wind zone list, then start positions.
 
 Cells with bit 7 set are object markers, not terrain. A list of replacement bytes

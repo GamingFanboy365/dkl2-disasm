@@ -61,7 +61,7 @@ RAW = [
     ("partner_icon_blank", 0x49F5, 4, True),
     ("sparkle", 0x4A35, 4, True),
     ("leaf", 0x4A75, 4, False),
-    ("small_circle", 0x4AB5, 2, False),
+    ("bubble", 0x4AB5, 2, False),
     ("font_letters", 0x4AD5, 26, False),
     ("font_digits", 0x4C75, 10, False),
     ("font_punctuation", 0x4D15, 15, False),

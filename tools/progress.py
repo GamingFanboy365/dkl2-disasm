@@ -27,7 +27,8 @@ def main():
     iscode = bytearray(SIZE)
     for o, i in p.code.items():
         iscode[o:o + i.size] = b"\1" * i.size
-    unused = sum(1 for k in p.kind if k in ("unused", "leftover"))
+    unused = p.kind.count("unused")
+    junk = p.kind.count("leftover")
     rows, tc, td = [], 0, 0
     for b in range(32):
         r = range(b * BANK, (b + 1) * BANK)
@@ -44,7 +45,8 @@ def main():
            f"| ROM bytes identified | {tc + td:,} | {SIZE:,} | {done:.2f}% |",
            f"| - disassembled code | {tc:,} | | {100 * tc / SIZE:.2f}% |",
            f"| - described data | {td:,} | | {100 * td / SIZE:.2f}% |",
-           f"| - of which unused | {unused:,} | | {100 * unused / SIZE:.2f}% |",
+           f"| - of which unused content | {unused:,} | | {100 * unused / SIZE:.2f}% |",
+           f"| - of which leftover filler | {junk:,} | | {100 * junk / SIZE:.2f}% |",
            f"| Functions named | {fn:,} | {len(funcs):,} | {100 * fn / max(1, len(funcs)):.2f}% |",
            f"| RAM variables named | {ram:,} | | |"]
     text = "\n".join(out)

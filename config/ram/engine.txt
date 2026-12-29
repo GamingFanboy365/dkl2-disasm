@@ -82,7 +82,7 @@ df68 wSpawningInitial ; 1 while InitObjects runs
 df71 wObjectSet ; bank and address of the object set of the level
 df74 wUnusedTablePtr ; only written by dead code
 df77 wCollisionTable ; bank and address of the tileset's collision table
-df7b wParticleType ; per level byte: $ff = none, else selects the falling or rising particles
+df7b wLiquidRow ; map row of the liquid surface from the level header, $ff = no liquid
 ff80 hOamDma ; copy of OamDmaRoutine
 ffa0 hVramQueuePos ; offset of the entry being copied in HBlank
 ffd7 hSpawnEntry ; 8-byte object set entry of the object being spawned
@@ -91,6 +91,6 @@ ffe6 hSplitLine ; first line of the blank bar at the bottom ($80 minus the extra
 ffe7 hHBlankTiles ; tiles that the HBlank stage copies
 ffe8 hMaxQueueTiles ; tiles that fit in one frame: hHBlankTiles + 9
 ffeb hLiquidSplit ; 1 = the next STAT interrupt is at the liquid surface, not at the bottom bar
-ffec hHasAutoFloor ; 1 when wLevelEffects bit 6 is set
+ffec hHasRisingLiquid ; 1 when bit 6 of the level flags is set: the liquid moves by itself
 ffee hSplitPalette ; background palette below the split
 ffef hSplitPaletteNormal ; value restored after a fade-in

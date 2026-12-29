@@ -1,0 +1,480 @@
+; Bank 10: room headers, object placement and collision. See docs/levels.md
+10:4000 4001 data BankNumber10 ; this bank's own number
+10:4001 4011 ptrs_be LevelDataPointers ; the eight tables below: headers, maps, tiles, metatiles and collision, object lists, level object sets, room headers, room object sets
+10:4011 406d ptrs_be LevelHeaderPointers ; 46 levels, read at 00:301a
+10:406d 4081 data Level00_MainbraceMayhem ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4081 4095 data Level01_TopsailTrouble ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4095 40a9 data Level02_SlimeClimb ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:40a9 40bd data Level03_PiratePanic ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:40bd 40d1 data Level04_GangplankGalley ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:40d1 40e5 data Level05_RattleBattle ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:40e5 40f9 data Level06_ArcticAbyss ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:40f9 410d data Level07_ClappersCavern ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:410d 4121 data Level08_BlackIceBattle ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4121 4135 data Level09_KannonsKlaim ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4135 4149 data Level0A_SquawkssShaft ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4149 415d data Level0B_WindyWell ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:415d 4171 data Level0C_GhostlyGrove ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4171 4185 data Level0D_GustyGlade ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4185 4199 data Level0E_WebWoods ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4199 41ad data Level0F_BrambleBlast ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:41ad 41c1 data Level10_BrambleScramble ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:41c1 41d5 data Level11_ScreechsSprint ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:41d5 41e9 data Level12_JungleJinx ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:41e9 41fd data Level13_KlobberKarnage ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:41fd 4211 data Level14_AnimalAntics ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4211 4225 data Level15_TargetTerror ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4225 4239 data Level16_RicketyRace ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4239 424d data Level17_KrazyKoaster ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:424d 4261 data Level18_HotheadHop ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4261 4275 data Level19_RedhotRide ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4275 4289 data Level1A_FieryFurnace ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4289 429d data Level1B_BarrelBayou ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:429d 42b1 data Level1C_KrockheadKlamber ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:42b1 42c5 data Level1D_MudholeMarsh ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:42c5 42d9 data Level1E_DungeonDanger ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:42d9 42ed data Level1F_ChainLinkChamber ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:42ed 4301 data Level20_ToxicTower ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4301 4315 data Level21_HornetHole ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4315 4329 data Level22_RambiRumble ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4329 433d data Level23_ParrotChutePanic ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:433d 4351 data Level24_LockjawsLocker ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4351 4365 data Level25_LavaLagoon ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4365 4379 data Level26_GlimmersGalleon ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4379 438d data Level27_KrowsNest ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:438d 43a1 data Level28_KleaversKiln ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:43a1 43b5 data Level29_KingZingSting ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:43b5 43c9 data Level2A_KreepyKrow ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:43c9 43dd data Level2B_StrongholdShowdown ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:43dd 43f1 data Level2C_KrocodileKore ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:43f1 4405 data Level2D_KRoolDuel ; level header: map, tileset, object set, flags, music, liquid row, wind, start, halfway, 3 exits, 3 rooms
+10:4405 4487 ptrs_be RoomHeaderPointers ; 65 bonus and warp rooms, read at 00:3174
+10:4487 4493 data Room00_MainbraceMayhemWarp ; room header, warp
+10:4493 449f data Room01_MainbraceMayhemBonus ; room header, collect the stars
+10:449f 44ab data Room02_TopsailTroubleBonus ; room header, destroy them all
+10:44ab 44b7 data Room03_SlimeClimbBonus ; room header, find the token
+10:44b7 44c3 unused Room04_Unused04 ; UNUSED room header: no level leads here, placeholder that points at the warp room map
+10:44c3 44cf data Room05_PiratePanicWarp ; room header, warp
+10:44cf 44db data Room06_PiratePanicBonus ; room header, find the token
+10:44db 44e7 data Room07_GangplankGalleyBonus ; room header, destroy them all
+10:44e7 44f3 data Room08_RattleBattleBonus ; room header, find the token
+10:44f3 44ff unused Room09_Unused09 ; UNUSED room header: no level leads here, placeholder that points at the warp room map
+10:44ff 450b data Room0A_ArcticAbyssBonus1 ; room header, find the token
+10:450b 4517 data Room0B_ArcticAbyssBonus2 ; room header, collect the stars
+10:4517 4523 data Room0C_ClappersCavernBonus ; room header, find the token
+10:4523 452f data Room0D_BlackIceBattleBonus ; room header, find the token
+10:452f 453b unused Room0E_Unused0E ; UNUSED room header: no level leads here, placeholder that points at the warp room map
+10:453b 4547 data Room0F_KannonsKlaimBonus ; room header, find the token
+10:4547 4553 data Room10_SquawkssShaftBonus1 ; room header, destroy them all
+10:4553 455f data Room11_SquawkssShaftBonus2 ; room header, destroy them all
+10:455f 456b data Room12_WindyWellBonus ; room header, collect the stars
+10:456b 4577 unused Room13_Unused13 ; UNUSED room header: no level leads here, placeholder that points at the warp room map
+10:4577 4583 data Room14_GhostlyGroveBonus ; room header, find the token
+10:4583 458f data Room15_GustyGladeBonus1 ; room header, collect the stars
+10:458f 459b data Room16_GustyGladeBonus2 ; room header, destroy them all
+10:459b 45a7 data Room17_WebWoodsBonus ; room header, find the token
+10:45a7 45b3 unused Room18_Unused18 ; UNUSED room header: no level leads here, placeholder that points at the warp room map
+10:45b3 45bf data Room19_BrambleBlastBonus1 ; room header, find the token
+10:45bf 45cb data Room1A_BrambleBlastBonus2 ; room header, destroy them all
+10:45cb 45d7 data Room1B_BrambleScrambleBonus ; room header, collect the stars
+10:45d7 45e3 data Room1C_ScreechsSprintBonus ; room header, find the token
+10:45e3 45ef unused Room1D_Unused1D ; UNUSED room header: no level leads here, placeholder that points at the warp room map
+10:45ef 45fb data Room1E_JungleJinxBonus ; room header, find the token
+10:45fb 4607 data Room1F_KlobberKarnageBonus ; room header, collect the stars
+10:4607 4613 data Room20_AnimalAnticsBonus ; room header, collect the stars
+10:4613 461f unused Room21_Unused21 ; UNUSED room header: no level leads here, placeholder that points at the warp room map
+10:461f 462b unused Room22_Unused22 ; UNUSED room header: no level leads here, placeholder that points at the warp room map
+10:462b 4637 data Room23_TargetTerrorBonus1 ; room header, find the token
+10:4637 4643 unused Room24_Unused24 ; UNUSED room header: no level leads here
+10:4643 464f data Room25_TargetTerrorBonus2 ; room header, find the token
+10:464f 465b data Room26_KrazyKoasterBonus ; room header, collect the stars
+10:465b 4667 unused Room27_Unused27 ; UNUSED room header: no level leads here, placeholder that points at the warp room map
+10:4667 4673 data Room28_HotheadHopBonus1 ; room header, find the token
+10:4673 467f data Room29_HotheadHopBonus2 ; room header, destroy them all
+10:467f 468b data Room2A_RedhotRideBonus ; room header, collect the stars
+10:468b 4697 data Room2B_FieryFurnaceBonus ; room header, find the token
+10:4697 46a3 unused Room2C_Unused2C ; UNUSED room header: no level leads here, placeholder that points at the warp room map
+10:46a3 46af data Room2D_BarrelBayouBonus1 ; room header, destroy them all
+10:46af 46bb data Room2E_BarrelBayouBonus2 ; room header, find the token
+10:46bb 46c7 data Room2F_KrockheadKlamberBonus ; room header, find the token
+10:46c7 46d3 data Room30_MudholeMarshBonus1 ; room header, collect the stars
+10:46d3 46df data Room31_MudholeMarshBonus2 ; room header, find the token
+10:46df 46eb data Room32_DungeonDangerBonus1 ; room header, find the token
+10:46eb 46f7 data Room33_DungeonDangerBonus2 ; room header, collect the stars
+10:46f7 4703 data Room34_ChainLinkChamberBonus1 ; room header, collect the stars
+10:4703 470f data Room35_ChainLinkChamberBonus2 ; room header, destroy them all
+10:470f 471b data Room36_ToxicTowerBonus ; room header, find the token
+10:471b 4727 data Room37_HornetHoleBonus ; room header, find the token
+10:4727 4733 data Room38_RambiRumbleBonus1 ; room header, destroy them all
+10:4733 473f data Room39_RambiRumbleBonus2 ; room header, collect the stars
+10:473f 474b data Room3A_ParrotChutePanicBonus1 ; room header, find the token
+10:474b 4757 data Room3B_ParrotChutePanicBonus2 ; room header, destroy them all
+10:4757 4763 data Room3C_LockjawsLockerWarp ; room header, warp
+10:4763 476f data Room3D_LavaLagoonBonus1 ; room header, find the token
+10:476f 477b data Room3E_LavaLagoonBonus2 ; room header, find the token
+10:477b 4787 data Room3F_GlimmersGalleonBonus1 ; room header, collect the stars
+10:4787 4793 data Room40_GlimmersGalleonBonus2 ; room header, find the token
+10:4793 48e0 data MapPointers ; 111 far pointers (bank, address big endian) to compressed maps, read at 00:32e5
+10:48e0 4907 data TilesetTilePointers ; 13 far pointers to Huffman tiles, read at 00:32e5
+10:4907 4955 data TilesetBlockTable ; 13 entries: metatiles (address little endian, bank), collision (bank, address big endian), read at 00:32ad
+10:4955 49ca data ObjectListPointers ; 39 far pointers to lists of 8-byte object records, read at 00:32e5
+10:49ca 49f1 data LevelObjectSetPointers ; 13 far pointers, one object set for the levels of each world or theme
+10:49f1 4a18 data RoomObjectSetPointers ; 13 far pointers, object sets for bonus and warp rooms
+10:4a18 4af9 data LevelObjects_Rigging ; 75 object ids, 3 bytes each: metatile under the object, object list, record
+10:4af9 4be0 data LevelObjects_ShipDeck ; 77 object ids, 3 bytes each: metatile under the object, object list, record
+10:4be0 4cee data LevelObjects_Ice ; 90 object ids, 3 bytes each: metatile under the object, object list, record
+10:4cee 4e02 data LevelObjects_Mine ; 92 object ids, 3 bytes each: metatile under the object, object list, record
+10:4e02 4eec data LevelObjects_Forest ; 78 object ids, 3 bytes each: metatile under the object, object list, record
+10:4eec 4fbe data LevelObjects_Bramble ; 70 object ids, 3 bytes each: metatile under the object, object list, record
+10:4fbe 507b data LevelObjects_Jungle ; 63 object ids, 3 bytes each: metatile under the object, object list, record
+10:507b 5156 data LevelObjects_RollerCoaster ; 73 object ids, 3 bytes each: metatile under the object, object list, record
+10:5156 52a0 data LevelObjects_Volcano ; 110 object ids, 3 bytes each: metatile under the object, object list, record
+10:52a0 53f0 data LevelObjects_Marsh ; 112 object ids, 3 bytes each: metatile under the object, object list, record
+10:53f0 54d4 data LevelObjects_Dungeon ; 76 object ids, 3 bytes each: metatile under the object, object list, record
+10:54d4 564e data LevelObjects_Beehive ; 126 object ids, 3 bytes each: metatile under the object, object list, record
+10:564e 5732 data LevelObjects_ShipHold ; 76 object ids, 3 bytes each: metatile under the object, object list, record
+10:5732 576e data RoomObjects_Rigging ; 20 object ids, 3 bytes each: metatile under the object, object list, record
+10:576e 57aa data RoomObjects_ShipDeck ; 20 object ids, 3 bytes each: metatile under the object, object list, record
+10:57aa 57d7 data RoomObjects_Ice ; 15 object ids, 3 bytes each: metatile under the object, object list, record
+10:5822 5855 data RoomObjects_Mine ; 17 object ids, 3 bytes each: metatile under the object, object list, record
+10:5906 5936 data RoomObjects_Forest ; 16 object ids, 3 bytes each: metatile under the object, object list, record
+10:5885 58ac data RoomObjects_Bramble ; 13 object ids, 3 bytes each: metatile under the object, object list, record
+10:57d7 57fe data RoomObjects_Jungle ; 13 object ids, 3 bytes each: metatile under the object, object list, record
+10:596c 59b7 data RoomObjects_RollerCoaster ; 25 object ids, 3 bytes each: metatile under the object, object list, record
+10:5855 5885 data RoomObjects_Volcano ; 16 object ids, 3 bytes each: metatile under the object, object list, record
+10:58ac 5906 data RoomObjects_Marsh ; 30 object ids, 3 bytes each: metatile under the object, object list, record
+10:57fe 5822 data RoomObjects_Dungeon ; 12 object ids, 3 bytes each: metatile under the object, object list, record
+10:5936 596c data RoomObjects_Beehive ; 18 object ids, 3 bytes each: metatile under the object, object list, record
+10:59b7 5a02 data RoomObjects_ShipHold ; 25 object ids, 3 bytes each: metatile under the object, object list, record
+10:5a02 5a08 leftover JunkObjectIds ; two impossible object ids (one names list 128 of 39), never referenced
+10:5a08 5a48 data ObjectList00 ; 8 records: Neek
+10:5a48 5a88 data ObjectList01 ; 8 records: Kruncha
+10:5a88 5ac8 data ObjectList02 ; 8 records: Spiny
+10:5ac8 5b08 data ObjectList03 ; 8 records: Klomp
+10:5b08 5b48 data ObjectList04 ; 8 records: Klampon
+10:5b48 5b50 data ObjectList05 ; 1 records: rival coaster car
+10:5b50 5bc0 data ObjectList06 ; 14 records: Kaboing
+10:5bc0 5bc8 data ObjectList07 ; 1 records: Klobber
+10:5bc8 5bd8 data ObjectList08 ; 2 records: Click-Clack
+10:5bd8 5c18 data ObjectList09 ; 8 records: Kannon
+10:5c18 5c40 data ObjectList10 ; 5 records: Krook (standing), Krook (walking)
+10:5c40 5c70 data ObjectList11 ; 6 records: Klinger
+10:5c70 5cb0 data ObjectList12 ; 8 records: Flitter, Flitter (horizontal)
+10:5cb0 5d60 data ObjectList13 ; 22 records: Zinger, Zinger (horizontal), Zinger (circling)
+10:5d60 5d68 data ObjectList14 ; 1 records: Neek
+10:5d68 5d98 data ObjectList15 ; 6 records: Mini-Necky
+10:5d98 5dc8 data ObjectList16 ; 6 records: Flotsam
+10:5dc8 5de8 data ObjectList17 ; 4 records: Lockjaw
+10:5de8 5df0 data ObjectList18 ; 1 records: Shuri
+10:5df0 5e70 data ObjectList19 ; 16 records: Puftup (horizontal), Puftup (vertical), Puftup (still)
+10:5e70 5e90 data ObjectList20 ; 4 records: KONG letter
+10:5e90 5ed8 data ObjectList21 ; 9 records: DK Coin, coin, race DK Coin, bonus DK Coin, bonus coin
+10:5ed8 5ff0 data ObjectList22 ; 35 records: TNT barrel, hook, red balloon, banana bunch, hot-air balloon, level target, bonus barrel, star barrel, invincibility barrel, DK barrel, animal barrel, ghost rope, barrel, crate, rolling barrel, Krockhead barrel, player coaster car, track switch barrel, track gate
+10:5ff0 6060 data ObjectList23 ; 14 records: bananas or stars
+10:6060 6160 data ObjectList24 ; 32 records: barrel cannon
+10:6160 61a0 data ObjectList25 ; 8 records: barrel cannon
+10:61a0 61c0 data ObjectList26 ; 4 records: barrel cannon
+10:61c0 62c0 data ObjectList27 ; 32 records: barrel cannon
+10:62c0 6320 data ObjectList28 ; 12 records: barrel cannon
+10:6320 6360 data ObjectList29 ; 8 records: barrel cannon
+10:6360 63b0 data ObjectList30 ; 10 records: doorway
+10:63b0 63d0 data ObjectList31 ; 4 records: Krockhead, Krockhead (springy)
+10:63d0 6470 data ObjectList32 ; 20 records: chest
+10:6470 6490 data ObjectList33 ; 4 records: bonus cannon, cannonball
+10:6490 64e8 data ObjectList34 ; 11 records: no-animal sign
+10:64e8 6518 data ObjectList35 ; 6 records: King K. Rool, King Zing, Kleaver, Krow, Donkey Kong, Screech
+10:6518 6538 data ObjectList36 ; 4 records: Clapper
+10:6538 6568 data ObjectList37 ; 6 records: light barrel
+10:6568 6588 data ObjectList38 ; 4 records: ghost rope
+10:6588 66a8 data Collision_Rigging ; 72 metatiles, two halves of (floor profile and height, flags) each, read at 00:2bc4
+10:66a8 6870 data Collision_ShipDeck ; 114 metatiles, two halves of (floor profile and height, flags) each, read at 00:2bc4
+10:6870 6968 data Collision_Ice ; 62 metatiles, two halves of (floor profile and height, flags) each, read at 00:2bc4
+10:6968 6a54 data Collision_Mine ; 59 metatiles, two halves of (floor profile and height, flags) each, read at 00:2bc4
+10:6a54 6bf0 data Collision_Forest ; 103 metatiles, two halves of (floor profile and height, flags) each, read at 00:2bc4
+10:6bf0 6cb8 data Collision_Bramble ; 50 metatiles, two halves of (floor profile and height, flags) each, read at 00:2bc4
+10:6cb8 6e14 data Collision_Jungle ; 87 metatiles, two halves of (floor profile and height, flags) each, read at 00:2bc4
+10:6e14 6f70 data Collision_RollerCoaster ; 87 metatiles, two halves of (floor profile and height, flags) each, read at 00:2bc4
+10:6f70 7138 data Collision_Volcano ; 114 metatiles, two halves of (floor profile and height, flags) each, read at 00:2bc4
+10:7138 724c data Collision_Marsh ; 69 metatiles, two halves of (floor profile and height, flags) each, read at 00:2bc4
+10:724c 7318 data Collision_Dungeon ; 51 metatiles, two halves of (floor profile and height, flags) each, read at 00:2bc4
+10:7318 74d8 data Collision_Beehive ; 112 metatiles, two halves of (floor profile and height, flags) each, read at 00:2bc4
+10:74d8 7630 data Collision_ShipHold ; 86 metatiles, two halves of (floor profile and height, flags) each, read at 00:2bc4
+10:7630 8000 leftover Junk10 ; end of bank, never written: memory noise
+
+; Metatiles. The 16 tiles of metatile n are at base + n + $100 * (row * 4 + column),
+; so several tilesets sit side by side in the 16 pages of each block.
+11:4000 40f8 tilemap Metatiles11_4000 ; row 0, column 0 of the metatiles of: forest, mine, ship hold
+11:40f8 4100 leftover Junk11_40f8 ; unused columns: memory noise
+11:4100 41f8 tilemap Metatiles11_4100 ; row 0, column 1 of the metatiles of: forest, mine, ship hold
+11:41f8 4200 leftover Junk11_41f8 ; unused columns: memory noise
+11:4200 42f8 tilemap Metatiles11_4200 ; row 0, column 2 of the metatiles of: forest, mine, ship hold
+11:42f8 4300 leftover Junk11_42f8 ; unused columns: memory noise
+11:4300 43f8 tilemap Metatiles11_4300 ; row 0, column 3 of the metatiles of: forest, mine, ship hold
+11:43f8 4400 leftover Junk11_43f8 ; unused columns: memory noise
+11:4400 44f8 tilemap Metatiles11_4400 ; row 1, column 0 of the metatiles of: forest, mine, ship hold
+11:44f8 4500 leftover Junk11_44f8 ; unused columns: memory noise
+11:4500 45f8 tilemap Metatiles11_4500 ; row 1, column 1 of the metatiles of: forest, mine, ship hold
+11:45f8 4600 leftover Junk11_45f8 ; unused columns: memory noise
+11:4600 46f8 tilemap Metatiles11_4600 ; row 1, column 2 of the metatiles of: forest, mine, ship hold
+11:46f8 4700 leftover Junk11_46f8 ; unused columns: memory noise
+11:4700 47f8 tilemap Metatiles11_4700 ; row 1, column 3 of the metatiles of: forest, mine, ship hold
+11:47f8 4800 leftover Junk11_47f8 ; unused columns: memory noise
+11:4800 48f8 tilemap Metatiles11_4800 ; row 2, column 0 of the metatiles of: forest, mine, ship hold
+11:48f8 4900 leftover Junk11_48f8 ; unused columns: memory noise
+11:4900 49f8 tilemap Metatiles11_4900 ; row 2, column 1 of the metatiles of: forest, mine, ship hold
+11:49f8 4a00 leftover Junk11_49f8 ; unused columns: memory noise
+11:4a00 4af8 tilemap Metatiles11_4a00 ; row 2, column 2 of the metatiles of: forest, mine, ship hold
+11:4af8 4b00 leftover Junk11_4af8 ; unused columns: memory noise
+11:4b00 4bf8 tilemap Metatiles11_4b00 ; row 2, column 3 of the metatiles of: forest, mine, ship hold
+11:4bf8 4c00 leftover Junk11_4bf8 ; unused columns: memory noise
+11:4c00 4cf8 tilemap Metatiles11_4c00 ; row 3, column 0 of the metatiles of: forest, mine, ship hold
+11:4cf8 4d00 leftover Junk11_4cf8 ; unused columns: memory noise
+11:4d00 4df8 tilemap Metatiles11_4d00 ; row 3, column 1 of the metatiles of: forest, mine, ship hold
+11:4df8 4e00 leftover Junk11_4df8 ; unused columns: memory noise
+11:4e00 4ef8 tilemap Metatiles11_4e00 ; row 3, column 2 of the metatiles of: forest, mine, ship hold
+11:4ef8 4f00 leftover Junk11_4ef8 ; unused columns: memory noise
+11:4f00 4ff8 tilemap Metatiles11_4f00 ; row 3, column 3 of the metatiles of: forest, mine, ship hold
+11:4ff8 5000 leftover Junk11_4ff8 ; unused columns: memory noise
+11:5000 50e2 tilemap Metatiles11_5000 ; row 0, column 0 of the metatiles of: beehive, volcano
+11:50e2 5100 leftover Junk11_50e2 ; unused columns: memory noise
+11:5100 51e2 tilemap Metatiles11_5100 ; row 0, column 1 of the metatiles of: beehive, volcano
+11:51e2 5200 leftover Junk11_51e2 ; unused columns: memory noise
+11:5200 52e2 tilemap Metatiles11_5200 ; row 0, column 2 of the metatiles of: beehive, volcano
+11:52e2 5300 leftover Junk11_52e2 ; unused columns: memory noise
+11:5300 53e2 tilemap Metatiles11_5300 ; row 0, column 3 of the metatiles of: beehive, volcano
+11:53e2 5400 leftover Junk11_53e2 ; unused columns: memory noise
+11:5400 54e2 tilemap Metatiles11_5400 ; row 1, column 0 of the metatiles of: beehive, volcano
+11:54e2 5500 leftover Junk11_54e2 ; unused columns: memory noise
+11:5500 55e2 tilemap Metatiles11_5500 ; row 1, column 1 of the metatiles of: beehive, volcano
+11:55e2 5600 leftover Junk11_55e2 ; unused columns: memory noise
+11:5600 56e2 tilemap Metatiles11_5600 ; row 1, column 2 of the metatiles of: beehive, volcano
+11:56e2 5700 leftover Junk11_56e2 ; unused columns: memory noise
+11:5700 57e2 tilemap Metatiles11_5700 ; row 1, column 3 of the metatiles of: beehive, volcano
+11:57e2 5800 leftover Junk11_57e2 ; unused columns: memory noise
+11:5800 58e2 tilemap Metatiles11_5800 ; row 2, column 0 of the metatiles of: beehive, volcano
+11:58e2 5900 leftover Junk11_58e2 ; unused columns: memory noise
+11:5900 59e2 tilemap Metatiles11_5900 ; row 2, column 1 of the metatiles of: beehive, volcano
+11:59e2 5a00 leftover Junk11_59e2 ; unused columns: memory noise
+11:5a00 5ae2 tilemap Metatiles11_5a00 ; row 2, column 2 of the metatiles of: beehive, volcano
+11:5ae2 5b00 leftover Junk11_5ae2 ; unused columns: memory noise
+11:5b00 5be2 tilemap Metatiles11_5b00 ; row 2, column 3 of the metatiles of: beehive, volcano
+11:5be2 5c00 leftover Junk11_5be2 ; unused columns: memory noise
+11:5c00 5ce2 tilemap Metatiles11_5c00 ; row 3, column 0 of the metatiles of: beehive, volcano
+11:5ce2 5d00 leftover Junk11_5ce2 ; unused columns: memory noise
+11:5d00 5de2 tilemap Metatiles11_5d00 ; row 3, column 1 of the metatiles of: beehive, volcano
+11:5de2 5e00 leftover Junk11_5de2 ; unused columns: memory noise
+11:5e00 5ee2 tilemap Metatiles11_5e00 ; row 3, column 2 of the metatiles of: beehive, volcano
+11:5ee2 5f00 leftover Junk11_5ee2 ; unused columns: memory noise
+11:5f00 5fe2 tilemap Metatiles11_5f00 ; row 3, column 3 of the metatiles of: beehive, volcano
+11:5fe2 6000 leftover Junk11_5fe2 ; unused columns: memory noise
+11:6000 60f6 tilemap Metatiles11_6000 ; row 0, column 0 of the metatiles of: jungle, roller coaster, rigging
+11:60f6 6100 leftover Junk11_60f6 ; unused columns: memory noise
+11:6100 61f6 tilemap Metatiles11_6100 ; row 0, column 1 of the metatiles of: jungle, roller coaster, rigging
+11:61f6 6200 leftover Junk11_61f6 ; unused columns: memory noise
+11:6200 62f6 tilemap Metatiles11_6200 ; row 0, column 2 of the metatiles of: jungle, roller coaster, rigging
+11:62f6 6300 leftover Junk11_62f6 ; unused columns: memory noise
+11:6300 63f6 tilemap Metatiles11_6300 ; row 0, column 3 of the metatiles of: jungle, roller coaster, rigging
+11:63f6 6400 leftover Junk11_63f6 ; unused columns: memory noise
+11:6400 64f6 tilemap Metatiles11_6400 ; row 1, column 0 of the metatiles of: jungle, roller coaster, rigging
+11:64f6 6500 leftover Junk11_64f6 ; unused columns: memory noise
+11:6500 65f6 tilemap Metatiles11_6500 ; row 1, column 1 of the metatiles of: jungle, roller coaster, rigging
+11:65f6 6600 leftover Junk11_65f6 ; unused columns: memory noise
+11:6600 66f6 tilemap Metatiles11_6600 ; row 1, column 2 of the metatiles of: jungle, roller coaster, rigging
+11:66f6 6700 leftover Junk11_66f6 ; unused columns: memory noise
+11:6700 67f6 tilemap Metatiles11_6700 ; row 1, column 3 of the metatiles of: jungle, roller coaster, rigging
+11:67f6 6800 leftover Junk11_67f6 ; unused columns: memory noise
+11:6800 68f6 tilemap Metatiles11_6800 ; row 2, column 0 of the metatiles of: jungle, roller coaster, rigging
+11:68f6 6900 leftover Junk11_68f6 ; unused columns: memory noise
+11:6900 69f6 tilemap Metatiles11_6900 ; row 2, column 1 of the metatiles of: jungle, roller coaster, rigging
+11:69f6 6a00 leftover Junk11_69f6 ; unused columns: memory noise
+11:6a00 6af6 tilemap Metatiles11_6a00 ; row 2, column 2 of the metatiles of: jungle, roller coaster, rigging
+11:6af6 6b00 leftover Junk11_6af6 ; unused columns: memory noise
+11:6b00 6bf6 tilemap Metatiles11_6b00 ; row 2, column 3 of the metatiles of: jungle, roller coaster, rigging
+11:6bf6 6c00 leftover Junk11_6bf6 ; unused columns: memory noise
+11:6c00 6cf6 tilemap Metatiles11_6c00 ; row 3, column 0 of the metatiles of: jungle, roller coaster, rigging
+11:6cf6 6d00 leftover Junk11_6cf6 ; unused columns: memory noise
+11:6d00 6df6 tilemap Metatiles11_6d00 ; row 3, column 1 of the metatiles of: jungle, roller coaster, rigging
+11:6df6 6e00 leftover Junk11_6df6 ; unused columns: memory noise
+11:6e00 6ef6 tilemap Metatiles11_6e00 ; row 3, column 2 of the metatiles of: jungle, roller coaster, rigging
+11:6ef6 6f00 leftover Junk11_6ef6 ; unused columns: memory noise
+11:6f00 6ff6 tilemap Metatiles11_6f00 ; row 3, column 3 of the metatiles of: jungle, roller coaster, rigging
+11:6ff6 7000 leftover Junk11_6ff6 ; unused columns: memory noise
+11:7000 70f4 tilemap Metatiles11_7000 ; row 0, column 0 of the metatiles of: ice, ship deck, marsh
+11:70f4 7100 leftover Junk11_70f4 ; unused columns: memory noise
+11:7100 71f4 tilemap Metatiles11_7100 ; row 0, column 1 of the metatiles of: ice, ship deck, marsh
+11:71f4 7200 leftover Junk11_71f4 ; unused columns: memory noise
+11:7200 72f4 tilemap Metatiles11_7200 ; row 0, column 2 of the metatiles of: ice, ship deck, marsh
+11:72f4 7300 leftover Junk11_72f4 ; unused columns: memory noise
+11:7300 73f4 tilemap Metatiles11_7300 ; row 0, column 3 of the metatiles of: ice, ship deck, marsh
+11:73f4 7400 leftover Junk11_73f4 ; unused columns: memory noise
+11:7400 74f4 tilemap Metatiles11_7400 ; row 1, column 0 of the metatiles of: ice, ship deck, marsh
+11:74f4 7500 leftover Junk11_74f4 ; unused columns: memory noise
+11:7500 75f4 tilemap Metatiles11_7500 ; row 1, column 1 of the metatiles of: ice, ship deck, marsh
+11:75f4 7600 leftover Junk11_75f4 ; unused columns: memory noise
+11:7600 76f4 tilemap Metatiles11_7600 ; row 1, column 2 of the metatiles of: ice, ship deck, marsh
+11:76f4 7700 leftover Junk11_76f4 ; unused columns: memory noise
+11:7700 77f4 tilemap Metatiles11_7700 ; row 1, column 3 of the metatiles of: ice, ship deck, marsh
+11:77f4 7800 leftover Junk11_77f4 ; unused columns: memory noise
+11:7800 78f4 tilemap Metatiles11_7800 ; row 2, column 0 of the metatiles of: ice, ship deck, marsh
+11:78f4 7900 leftover Junk11_78f4 ; unused columns: memory noise
+11:7900 79f4 tilemap Metatiles11_7900 ; row 2, column 1 of the metatiles of: ice, ship deck, marsh
+11:79f4 7a00 leftover Junk11_79f4 ; unused columns: memory noise
+11:7a00 7af4 tilemap Metatiles11_7a00 ; row 2, column 2 of the metatiles of: ice, ship deck, marsh
+11:7af4 7b00 leftover Junk11_7af4 ; unused columns: memory noise
+11:7b00 7bf4 tilemap Metatiles11_7b00 ; row 2, column 3 of the metatiles of: ice, ship deck, marsh
+11:7bf4 7c00 leftover Junk11_7bf4 ; unused columns: memory noise
+11:7c00 7cf4 tilemap Metatiles11_7c00 ; row 3, column 0 of the metatiles of: ice, ship deck, marsh
+11:7cf4 7d00 leftover Junk11_7cf4 ; unused columns: memory noise
+11:7d00 7df4 tilemap Metatiles11_7d00 ; row 3, column 1 of the metatiles of: ice, ship deck, marsh
+11:7df4 7e00 leftover Junk11_7df4 ; unused columns: memory noise
+11:7e00 7ef4 tilemap Metatiles11_7e00 ; row 3, column 2 of the metatiles of: ice, ship deck, marsh
+11:7ef4 7f00 leftover Junk11_7ef4 ; unused columns: memory noise
+11:7f00 7ff4 tilemap Metatiles11_7f00 ; row 3, column 3 of the metatiles of: ice, ship deck, marsh
+11:7ff4 8000 leftover Junk11_7ff4 ; unused columns: memory noise
+14:6000 6065 tilemap Metatiles14_6000 ; row 0, column 0 of the metatiles of: bramble, dungeon
+14:6065 6100 leftover Junk14_6065 ; unused columns: memory noise
+14:6100 6165 tilemap Metatiles14_6100 ; row 0, column 1 of the metatiles of: bramble, dungeon
+14:6165 6200 leftover Junk14_6165 ; unused columns: memory noise
+14:6200 6265 tilemap Metatiles14_6200 ; row 0, column 2 of the metatiles of: bramble, dungeon
+14:6265 6300 leftover Junk14_6265 ; unused columns: memory noise
+14:6300 6365 tilemap Metatiles14_6300 ; row 0, column 3 of the metatiles of: bramble, dungeon
+14:6365 6400 leftover Junk14_6365 ; unused columns: memory noise
+14:6400 6465 tilemap Metatiles14_6400 ; row 1, column 0 of the metatiles of: bramble, dungeon
+14:6465 6500 leftover Junk14_6465 ; unused columns: memory noise
+14:6500 6565 tilemap Metatiles14_6500 ; row 1, column 1 of the metatiles of: bramble, dungeon
+14:6565 6600 leftover Junk14_6565 ; unused columns: memory noise
+14:6600 6665 tilemap Metatiles14_6600 ; row 1, column 2 of the metatiles of: bramble, dungeon
+14:6665 6700 leftover Junk14_6665 ; unused columns: memory noise
+14:6700 6765 tilemap Metatiles14_6700 ; row 1, column 3 of the metatiles of: bramble, dungeon
+14:6765 6800 leftover Junk14_6765 ; unused columns: memory noise
+14:6800 6865 tilemap Metatiles14_6800 ; row 2, column 0 of the metatiles of: bramble, dungeon
+14:6865 6900 leftover Junk14_6865 ; unused columns: memory noise
+14:6900 6965 tilemap Metatiles14_6900 ; row 2, column 1 of the metatiles of: bramble, dungeon
+14:6965 6a00 leftover Junk14_6965 ; unused columns: memory noise
+14:6a00 6a65 tilemap Metatiles14_6a00 ; row 2, column 2 of the metatiles of: bramble, dungeon
+14:6a65 6b00 leftover Junk14_6a65 ; unused columns: memory noise
+14:6b00 6b65 tilemap Metatiles14_6b00 ; row 2, column 3 of the metatiles of: bramble, dungeon
+14:6b65 6c00 leftover Junk14_6b65 ; unused columns: memory noise
+14:6c00 6c65 tilemap Metatiles14_6c00 ; row 3, column 0 of the metatiles of: bramble, dungeon
+14:6c65 6d00 leftover Junk14_6c65 ; unused columns: memory noise
+14:6d00 6d65 tilemap Metatiles14_6d00 ; row 3, column 1 of the metatiles of: bramble, dungeon
+14:6d65 6e00 leftover Junk14_6d65 ; unused columns: memory noise
+14:6e00 6e65 tilemap Metatiles14_6e00 ; row 3, column 2 of the metatiles of: bramble, dungeon
+14:6e65 6f00 leftover Junk14_6e65 ; unused columns: memory noise
+14:6f00 6f65 tilemap Metatiles14_6f00 ; row 3, column 3 of the metatiles of: bramble, dungeon
+14:6f65 7000 leftover Junk14_6f65 ; unused columns: memory noise
+14:5ede 6000 leftover Junk14_5ede ; gap before the metatiles: memory noise
+14:7000 8000 leftover Junk14_7000 ; end of bank: memory noise
+
+; Maps: width, height, LZ stream (00:3b92), then one object id per marked cell.
+16:4000 4001 data BankNumber16 ; this bank's own number
+16:4001 4484 packed Map15_TargetTerror ; 255x9 cells, 112 objects
+16:4484 48d8 packed Map16_RicketyRace ; 255x10 cells, 89 objects
+16:48d8 4d71 packed Map00_MainbraceMayhem ; 30x66 cells, 164 objects
+16:4d71 529a packed Map01_TopsailTrouble ; 30x84 cells, 156 objects
+16:529a 52b8 packed Map27_KrowsNest ; 6x5 cells, 1 objects
+16:52b8 534d packed Map28_KleaversKiln ; 27x9 cells, 7 objects
+16:534d 56ec packed Map03_PiratePanic ; 189x14 cells, 92 objects
+16:56ec 5aeb packed Map04_GangplankGalley ; 227x14 cells, 130 objects
+16:5aeb 63f6 packed Map24_LockjawsLocker ; 76x41 cells, 178 objects
+16:63f6 6c36 packed Map25_LavaLagoon ; 147x23 cells, 157 objects
+16:6c36 6fa3 packed Map09_KannonsKlaim ; 15x109 cells, 102 objects
+16:6fa3 7411 packed Map0A_SquawkssShaft ; 19x156 cells, 145 objects
+16:7411 7852 packed Map18_HotheadHop ; 251x10 cells, 95 objects
+16:7852 7bef packed Map19_RedhotRide ; 226x10 cells, 95 objects
+17:4000 402e packed RoomMap00_MainbraceMayhemWarp ; 8x6 cells, 4 objects
+17:402e 40b3 packed RoomMap01_MainbraceMayhemBonus ; 16x13 cells, 19 objects
+17:40b3 4141 packed RoomMap02_TopsailTroubleBonus ; 15x14 cells, 10 objects
+17:4141 41be packed RoomMap03_SlimeClimbBonus ; 21x14 cells, 5 objects
+17:41be 41f9 packed RoomMap05_PiratePanicWarp ; 9x7 cells, 7 objects; also the map of the ten placeholder rooms
+17:41f9 4264 packed RoomMap06_PiratePanicBonus ; 20x13 cells, 1 objects
+17:4264 42c0 packed RoomMap07_GangplankGalleyBonus ; 33x11 cells, 7 objects
+17:42c0 434a packed RoomMap08_RattleBattleBonus ; 16x17 cells, 22 objects
+17:434a 43d6 packed RoomMap0A_ArcticAbyssBonus1 ; 11x16 cells, 7 objects
+17:43d6 448b packed RoomMap0B_ArcticAbyssBonus2 ; 17x13 cells, 25 objects
+17:448b 4531 packed RoomMap0C_ClappersCavernBonus ; 29x7 cells, 6 objects
+17:4531 460f packed RoomMap0D_BlackIceBattleBonus ; 13x24 cells, 11 objects
+17:460f 46a9 packed RoomMap0F_KannonsKlaimBonus ; 12x20 cells, 10 objects
+17:46a9 473f packed RoomMap10_SquawkssShaftBonus1 ; 12x20 cells, 11 objects
+17:473f 47c5 packed RoomMap11_SquawkssShaftBonus2 ; 9x21 cells, 6 objects
+17:47c5 482d packed RoomMap12_WindyWellBonus ; 20x8 cells, 31 objects
+17:482d 4894 packed RoomMap28_HotheadHopBonus1 ; 18x9 cells, 3 objects
+17:4894 4915 packed RoomMap29_HotheadHopBonus2 ; 26x9 cells, 5 objects
+17:4915 4987 packed RoomMap2A_RedhotRideBonus ; 19x9 cells, 22 objects
+17:4987 4a1e packed RoomMap2B_FieryFurnaceBonus ; 29x9 cells, 13 objects
+17:4a1e 4af3 packed RoomMap19_BrambleBlastBonus1 ; 17x20 cells, 12 objects
+17:4af3 4b8e packed RoomMap1A_BrambleBlastBonus2 ; 21x15 cells, 9 objects
+17:4b8e 4c47 packed RoomMap1B_BrambleScrambleBonus ; 21x15 cells, 32 objects
+17:4c47 4d02 packed RoomMap1C_ScreechsSprintBonus ; 26x15 cells, 7 objects
+17:4d02 4d41 packed RoomMap2D_BarrelBayouBonus1 ; 10x8 cells, 5 objects
+17:4d41 4da3 packed RoomMap2E_BarrelBayouBonus2 ; 16x8 cells, 8 objects
+17:4da3 4e48 packed RoomMap2F_KrockheadKlamberBonus ; 28x8 cells, 13 objects
+17:4e48 4ecf packed RoomMap30_MudholeMarshBonus1 ; 25x8 cells, 6 objects
+17:4ecf 4fb1 packed RoomMap31_MudholeMarshBonus2 ; 37x8 cells, 30 objects
+17:4fb1 5066 packed RoomMap14_GhostlyGroveBonus ; 29x8 cells, 24 objects
+17:5066 50cb packed RoomMap15_GustyGladeBonus1 ; 21x7 cells, 13 objects
+17:50cb 5138 packed RoomMap16_GustyGladeBonus2 ; 24x7 cells, 6 objects
+17:5138 5191 packed RoomMap17_WebWoodsBonus ; 20x7 cells, 4 objects
+17:5191 51ff packed RoomMap37_HornetHoleBonus ; 17x16 cells, 3 objects
+17:51ff 526b packed RoomMap38_RambiRumbleBonus1 ; 19x12 cells, 9 objects
+17:526b 52f3 packed RoomMap39_RambiRumbleBonus2 ; 41x12 cells, 11 objects
+17:52f3 535f packed RoomMap3A_ParrotChutePanicBonus1 ; 15x14 cells, 8 objects
+17:535f 53e6 packed RoomMap3B_ParrotChutePanicBonus2 ; 18x14 cells, 12 objects
+17:53e6 54f7 packed RoomMap23_TargetTerrorBonus1 ; 54x12 cells, 10 objects
+17:54f7 55e7 unused RoomMap24_Unused ; UNUSED roller coaster bonus: 51x12 cells, 31 objects
+17:55e7 56b1 packed RoomMap25_TargetTerrorBonus2 ; 43x12 cells, 11 objects
+17:56b1 57c7 packed RoomMap26_KrazyKoasterBonus ; 56x11 cells, 35 objects
+17:57c7 57f7 packed RoomMap3C_LockjawsLockerWarp ; 8x6 cells, 3 objects
+17:57f7 5915 packed RoomMap3D_LavaLagoonBonus1 ; 21x15 cells, 19 objects
+17:5915 59ca packed RoomMap3E_LavaLagoonBonus2 ; 26x10 cells, 6 objects
+17:59ca 5a87 packed RoomMap3F_GlimmersGalleonBonus1 ; 12x15 cells, 41 objects
+17:5a87 5bb0 packed RoomMap40_GlimmersGalleonBonus2 ; 21x15 cells, 24 objects
+17:5bb0 5c08 packed RoomMap1E_JungleJinxBonus ; 25x6 cells, 8 objects
+17:5c08 5c72 packed RoomMap1F_KlobberKarnageBonus ; 20x9 cells, 17 objects
+17:5c72 5cdb packed RoomMap20_AnimalAnticsBonus ; 22x8 cells, 25 objects
+17:5cdb 5d49 packed RoomMap32_DungeonDangerBonus1 ; 18x8 cells, 4 objects
+17:5d49 5db8 packed RoomMap33_DungeonDangerBonus2 ; 18x8 cells, 19 objects
+17:5db8 5e46 packed RoomMap34_ChainLinkChamberBonus1 ; 20x12 cells, 17 objects
+17:5e46 5ebf packed RoomMap35_ChainLinkChamberBonus2 ; 25x9 cells, 5 objects
+17:5ebf 5f56 packed RoomMap36_ToxicTowerBonus ; 21x9 cells, 14 objects
+17:5f56 5f80 packed Map2D_KRoolDuel ; 8x7 cells, 1 objects
+17:5f80 5fc6 packed Map29_KingZingSting ; 12x10 cells, 2 objects
+17:5fc6 63e0 packed Map1B_BarrelBayou ; 245x9 cells, 118 objects
+17:63e0 6424 packed Map2A_KreepyKrow ; 6x22 cells, 2 objects
+18:4000 466c packed Map02_SlimeClimb ; 30x121 cells, 230 objects
+18:466c 4adb packed Map05_RattleBattle ; 228x14 cells, 119 objects
+18:4adb 50ad packed Map21_HornetHole ; 76x47 cells, 179 objects
+18:50ad 57d9 packed Map22_RambiRumble ; 70x61 cells, 244 objects
+18:57d9 5c68 packed Map1C_KrockheadKlamber ; 222x9 cells, 120 objects
+18:5c68 6156 packed Map1D_MudholeMarsh ; 254x9 cells, 126 objects
+18:6156 6d33 packed Map26_GlimmersGalleon ; 85x51 cells, 244 objects
+18:6d33 745e packed Map0F_BrambleBlast ; 79x63 cells, 235 objects
+18:745e 7c71 packed Map10_BrambleScramble ; 70x64 cells, 224 objects
+19:4000 452a packed Map0C_GhostlyGrove ; 255x11 cells, 178 objects
+19:452a 49ed packed Map0D_GustyGlade ; 255x11 cells, 90 objects
+19:49ed 4ec7 packed Map0E_WebWoods ; 255x11 cells, 118 objects
+19:4ec7 53d7 packed Map17_KrazyKoaster ; 255x13 cells, 84 objects
+19:53d7 59d4 packed Map23_ParrotChutePanic ; 19x213 cells, 195 objects
+19:59d4 60a7 packed Map06_ArcticAbyss ; 71x40 cells, 152 objects
+19:60a7 65f2 packed Map07_ClappersCavern ; 252x12 cells, 133 objects
+19:65f2 6c68 packed Map1E_DungeonDanger ; 32x87 cells, 88 objects
+19:6c68 734d packed Map1F_ChainLinkChamber ; 16x171 cells, 171 objects
+19:734d 7ba8 packed Map20_ToxicTower ; 19x202 cells, 198 objects
+19:7ba8 7bcf packed Map2B_StrongholdShowdown ; 9x5 cells, 1 objects
+1a:4000 4001 data BankNumber1A ; this bank's own number
+1a:4001 449f packed Map1A_FieryFurnace ; 255x10 cells, 144 objects
+1a:449f 4915 packed Map12_JungleJinx ; 255x13 cells, 123 objects
+1a:4915 4db9 packed Map13_KlobberKarnage ; 255x13 cells, 172 objects
+1a:4db9 5203 packed Map14_AnimalAntics ; 233x13 cells, 124 objects
+1a:5203 590d packed Map11_ScreechsSprint ; 91x56 cells, 200 objects
+1a:590d 5fa9 packed Map08_BlackIceBattle ; 17x159 cells, 172 objects
+1a:5fa9 5fd4 packed Map2C_KrocodileKore ; 8x7 cells, 1 objects
+1a:5fd4 63da packed Map0B_WindyWell ; 11x162 cells, 116 objects
+16:7bef 7c03 leftover OldTail16 ; repeats the last 15 bytes of the previous map: tail of an older, longer build; the last 5 bytes are probably from a still older one
+16:7c03 8000 leftover Junk16 ; end of bank, never written: memory noise
+17:6424 642f leftover OldTail17 ; last bytes of the previous map repeated twice (3 and 8 bytes): tails of older, longer builds of it
+17:642f 8000 leftover Junk17 ; end of bank, never written: memory noise
+18:7c71 8000 leftover Junk18 ; end of bank, never written: memory noise
+19:7bcf 7bdf leftover OldTail19 ; repeats the last 16 bytes of the previous map shifted: tail of an older, longer build
+19:7bdf 8000 leftover Junk19 ; end of bank, never written: memory noise
+1a:63da 8000 leftover Junk1A ; end of bank, never written: memory noise

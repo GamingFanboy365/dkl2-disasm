@@ -66,7 +66,7 @@ class Canvas:
         path.parent.mkdir(parents=True, exist_ok=True)
         raw = bytearray()
         for row in self.px:
-            line = bytes(v for v in row for _ in range(scale))
+            line = bytes(row) if scale == 1 else bytes(v for v in row for _ in range(scale))
             raw += (b"\0" + line) * scale
 
         def chunk(t, d):
