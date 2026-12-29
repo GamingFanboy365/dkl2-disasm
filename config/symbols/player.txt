@@ -141,7 +141,7 @@
 02:45a8 RambiChargeSpeed ; keeps full speed while bit 4 of wPlayerFlags3 is set
 02:45be RambiRun ; states 02 and 03
 02:46ba HoofedLand ; state 07 of Rambi and Squitter
-02:466f RambiAttack ; state 04, hops up a little on frame 9 when he stands on an object
+02:466f RambiAttack ; state 04, hops up a little on frame 9 unless he stands on an object
 02:4691 RambiJump ; state 05
 02:46ab RambiFall ; state 06
 02:46d8 LimitSpeed ; HL = speed, limited to $23 either way

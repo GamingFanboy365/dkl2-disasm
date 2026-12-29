@@ -82,5 +82,5 @@ Bits 1 and 6 are recomputed each time a map is opened (`UpdateWorldFlags`, 02:77
 - **A world is never marked as cleared by Dixie.** For levels, 05:414e stores the leading Kong in bit 7. The world
   code at 05:4194-41a0 only sets bit 0. The map does check bit 7 of the world flags (02:7732), so cleared worlds
   always show the Diddy marker.
-- **Debug leftover:** 02:5ea8 clears slot 1 and then writes 1 to `$A00D`-`$A03E`, which marks all worlds and the
+- **Debug leftover:** 02:5ea5 clears slot 1 and then writes 1 to `$A00D`-`$A03E`, which marks all worlds and the
   first 42 levels as cleared. Nothing calls it. It does not update the checksum.

@@ -9,12 +9,12 @@ which rebuilds a byte-identical ROM.
 | Metric | Done | Total | % |
 |---|--:|--:|--:|
 | ROM bytes identified | 524,288 | 524,288 | 100.00% |
-| - disassembled code | 49,230 | | 9.39% |
-| - described data | 475,058 | | 90.61% |
+| - disassembled code | 49,233 | | 9.39% |
+| - described data | 475,055 | | 90.61% |
 | - of which unused content | 7,685 | | 1.47% |
 | - of which leftover filler | 57,108 | | 10.89% |
 | Functions named | 353 | 353 | 100.00% |
-| Jump targets named | 156 | 1,868 | 8.35% |
+| Jump targets named | 555 | 1,868 | 29.71% |
 | RAM variables named | 341 | | |
 <!-- /progress -->
 

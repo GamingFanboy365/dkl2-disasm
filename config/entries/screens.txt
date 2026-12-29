@@ -1,5 +1,5 @@
 ; Bank 02 menus: dead code (see docs/screens.md, docs/save.md)
-02:5ea8 ; unreferenced
+02:5ea5 ; unreferenced
 02:630b ; unreferenced second entry of ShowKongKollege
 ; Bank 05: tile animation handlers (table at 05:4497)
 05:44d6

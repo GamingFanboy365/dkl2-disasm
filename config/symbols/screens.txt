@@ -2,7 +2,7 @@
 02:5d00 ShowGameOver ; Game over: a swinging picture scrolls down, then buttons A, B or Start leave.
 02:5d59 GameOverSwingLoop
 02:5e3b GameOverWaitLoop
-02:5ea8 DebugUnlockSlot1 ; UNUSED. Erases save slot 1, then writes 1 to 50 flag bytes from $A00D, marking worlds and levels as cleared.
+02:5ea5 DebugUnlockSlot1 ; UNUSED. Selects and erases save slot 1, then writes 1 to 50 flag bytes from $A00D, marking worlds and levels as cleared.
 02:5ec1 AutoSaveAfterEnding ; Saves to the current slot without showing a screen (called when an ending starts).
 02:5ecc ShowFileSelect ; File select: Select toggles choose/erase, A, B or Start confirms.
 02:5ed5 SaveAndShowFile ; Kong Kollege save: writes the slot, then shows the file screen with the "saved" caption.

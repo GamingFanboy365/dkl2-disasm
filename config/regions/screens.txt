@@ -1,6 +1,6 @@
 ; Bank $02
 02:5e89 5e8d data GameOverFade ; four background palettes, read by 02:5e6d
-02:5e8d 5ea8 data GameOverSwing ; (speed, delay, frames) triples, ended by 0 frames; read by 02:5dba
+02:5e8d 5ea5 rows3 GameOverSwing ; frames per vertical step (sign gives the direction), frames per sideways step, duration; ended by duration 0; read by 02:5dba
 02:5ff8 5ffe ptrs_be FileCaptions ; indexed by wFileMode in DrawFileCaption
 02:5ffe 6025 text FileCaptionText ; three strings
 02:6152 6174 tilemap FileSlotRows ; two rows of 17 tiles, 16 are used

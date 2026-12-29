@@ -136,7 +136,7 @@ command with seven colours. World maps choose one through 02:71de. Packets 16 an
 
 | Address | What |
 |---|---|
-| 02:5ea8 | Marks worlds and levels in slot 1 as cleared. Probably a test routine |
+| 02:5ea5 | Marks worlds and levels in slot 1 as cleared. Probably a test routine |
 | 02:630b | Second entry of Kong Kollege with a different start state |
 | 02:67e7 | Third option type in shops: price and a pointer to a message to buy. Every option is of type 0 or `$FF` |
 | 02:7b2d | The Lost World has a map entrance name, but no entrance node. It repeats the name of the Flying Krock |
@@ -148,3 +148,11 @@ command with seven colours. World maps choose one through 02:71de. Packets 16 an
 | 04:7f8a-7f97 | The last 7 pairs of the demo |
 
 Save data without effect is listed in [save.md](save.md#bugs-and-unused-data).
+
+## Smaller map details
+
+- `02:7562` `GetOpenDirections` tests Select and then runs only a `nop`, probably a
+  disabled debug option.
+- `02:75fb`: from an uncleared level, the path to a shop is open only when the shop comes
+  earlier in the node list.
+- `02:752c`: Klubba's node on the main map shows the completion marks of the Lost World.
