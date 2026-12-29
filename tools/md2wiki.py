@@ -5,19 +5,23 @@
 
 The Markdown pages are the single source. HTML comments of the form
 <!-- infobox key=value; key=value --> and <!-- category Name --> become a
-MediaWiki infobox table and category links. Kaboing--Technical.md becomes the
-subpage "Kaboing/Technical".
+MediaWiki infobox table and category links. The level 1
+heading is the page title: a technical page is a subpage, "Kaboing/Technical".
 """
 import pathlib
 import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "docs" / "wiki"
-TITLE = {"Home": "Donkey Kong Land 2 disassembly"}
 
 
 def title(stem):
-    return TITLE.get(stem, stem.replace("--", "/").replace("-", " "))
+    """The level 1 heading of a page is its title."""
+    p = ROOT / "github" / (stem + ".md")
+    m = p.exists() and re.search(r"^# (.+)", p.read_text(encoding="utf-8"), re.M)
+    if not m:
+        sys.exit(f"link to a page that does not exist: {stem}.md")
+    return m[1].strip()
 
 
 def inline(s):
