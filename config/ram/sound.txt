@@ -1,0 +1,69 @@
+; Sound driver state. Each channel has a page: $db00 pulse 1, $dc00 pulse 2, $dd00 wave, $de00 noise, all with the layout given for the first.
+daf6 wSndTempoClock ; wSndTempo is added every frame
+daf7 wSndTempo ; ticks per 256 frames
+daf8 wSndTickFlag ; bit 7 set when the clock overflowed: this frame is a tick
+dafb wSndSweep ; rNR10 while channel 1 has no sound effect
+db00 wSndChannel1 ; pulse 1 channel page
+dc00 wSndChannel2 ; pulse 2 channel page
+dd00 wSndChannel3 ; wave channel page
+de00 wSndChannel4 ; noise channel page, up to $de62
+db05 wSndStack ; five entries of 5 bytes: count, return address, target
+db1e wSndStackTop ; offset of the current stack entry, 0 = empty
+db1f wSndTrackActive
+db20 wSndNoteTicks ; ticks left
+db21 wSndTrackPtr
+db23 wSndDuty ; rNRx1
+db24 wSndEnvelope ; rNRx2
+db25 wSndFrequency ; rNRx3 and rNRx4; bit 14 = hardware length enable
+db27 wSndFixedLength ; 0 = every note has a length byte
+db28 wSndTranspose ; semitones
+db29 wSndUnused29 ; cleared by InitSong, otherwise untouched
+db2a wSndVolume ; volume nibble of the current note, 0 during rests
+db2b wSndBaseVolume ; volume nibble of the track
+db2c wSndSlidePeriod ; frames per step, 0 = no slide
+db2d wSndSlideDelta
+db2e wSndSlideReversed ; steps left with the sign reversed
+db2f wSndSlideDelay
+db30 wSndSlideCounter
+db31 wSndSlideSteps
+db32 wSndVibratoSteps ; steps per direction, 0 = off
+db33 wSndVibratoCounter
+db34 wSndVibratoPeriod ; frames per step
+db35 wSndVibratoDelta
+db36 wSndVibratoStep ; steps left in this direction
+db37 wSndVibratoCopy37 ; written with the period or delay, never read
+db38 wSndVibratoCopy38 ; written with the change, never read
+db39 wSndEffectActive ; nonzero while a sound effect owns the channel; the track keeps running silently
+db3a wSndEffectSpeed
+db3b wSndEffectClock ; speed is added each frame, a carry is one effect tick
+db3c wSndEffectTicks
+db3d wSndEffectFixedLength
+db3e wSndEffectVolume
+db3f wSndEffectBaseVolume
+db40 wSndEffectPtr
+db42 wSndEffectSlidePeriod
+db43 wSndEffectSlideDelta
+db44 wSndEffectSlideReversed
+db45 wSndEffectSlideDelay
+db46 wSndEffectSlideCounter
+db47 wSndEffectSlideSteps
+db48 wSndEffectVibratoSteps
+db49 wSndEffectVibratoStep
+db4a wSndEffectVibratoDelta
+db4b wSndEffectVibratoCounter
+db4c wSndEffectVibratoPeriod
+db4d wSndEffectDuty
+db4e wSndEffectEnvelope
+db4f wSndEffectFrequency
+db51 wSndWriteMask ; bits 0-3: registers to write this frame
+db52 wSndShadow ; rNRx1 to rNRx4
+db56 wSndTrigger ; $80 is merged into the next rNRx4 write
+db57 wSndAlternatingVolume ; two volume nibbles, swapped at every note
+db58 wSndRepeatNote
+db59 wSndRepeatCount
+db5a wSndTranspose2
+db5b wSndLoopACount
+db5c wSndLoopAStart
+db5e wSndLoopBCount
+db5f wSndLoopBStart
+db61 wSndOnceReturn ; return address of the call without nesting

@@ -1,0 +1,91 @@
+; Sound driver tables, songs and sound effects. Ranges come from executing every track (tools/extractors/music.py).
+01:4000 4001 data BankNumber01 ; this bank's own number
+01:43bd 43c1 data PanMasks ; rNR51 mask that clears each channel, read at 01:43b9
+01:4601 4683 words NoteFrequencies ; frequency by note index: 0 = rest, 1-$3c = C2-B6 (one octave lower on the wave channel), $3d-$40 empty
+01:4683 46a1 words NoiseSettings ; note indexes $41-$4f: rNR43 in the low byte
+01:46f2 4782 data Waveforms ; nine 32-sample waveforms, 16 bytes each
+01:4782 47e2 unused UnlistedSoundEffects ; nine complete sound effects missing from SoundEffects; the $00 of SilentTrack ends the last one
+01:47e2 47e3 music SilentTrack ; end command, all four tracks of the empty song ids
+01:47e3 4800 leftover CommandTablePadding ; zeros up to the page boundary that the command lookups need
+01:4800 480a ptrs EffectCommands ; sound effect commands $00-$08, even numbers only; read at 01:4096
+01:480a 48ae ptrs SongCommands ; song commands $00-$51, read at 01:424c; $30 and $42 are null
+01:48ae 4900 ptrs SoundEffects ; sound effects $01-$29, read at 01:4017
+01:4900 490d unused SoundEffect29 ; never requested
+01:490d 4924 unused SoundEffect28 ; never requested
+01:4924 492d music SoundEffect27 ; requested at 03:50f4
+01:492d 4942 unused SoundEffect26 ; never requested
+01:4942 4961 unused SoundEffect25 ; never requested
+01:4961 497c unused SoundEffect24 ; never requested
+01:497c 4997 unused SoundEffect23 ; never requested
+01:4997 49a6 unused SoundEffect22 ; never requested
+01:49a6 49b3 music SoundEffect21 ; Krow drops an egg
+01:49b3 49d2 unused SoundEffect20 ; never requested
+01:49d2 49f1 unused SoundEffect1F ; never requested
+01:49f1 4ae6 unused SoundEffect1E ; never requested
+01:4ae6 4af5 unused SoundEffect1D ; never requested
+01:4af5 4b02 unused SoundEffect1C ; never requested
+01:4b02 4b11 unused SoundEffect1B ; never requested
+01:4b11 4b1e music SoundEffect1A ; enemy or animal bounce, roll
+01:4b1e 4b33 unused SoundEffect19 ; never requested
+01:4b33 4b4c unused SoundEffect18 ; never requested
+01:4b4c 4b5f unused SoundEffect17 ; never requested
+01:4b5f 4b66 unused SoundEffect16 ; never requested
+01:4b66 4b73 unused SoundEffect15 ; never requested
+01:4b73 4b88 unused SoundEffect14 ; never requested
+01:4b88 4b8f unused SoundEffect13 ; never requested
+01:4b8f 4b96 music SoundEffect12 ; requested at 03:57ca, 03:5814, 03:5841, 03:6767
+01:4b96 4bb3 unused SoundEffect11 ; never requested
+01:4bb3 4bc0 unused SoundEffect10 ; never requested
+01:4bc0 4bcd unused SoundEffect0F ; never requested
+01:4bcd 4bf4 music SoundEffect0E ; balloon or life, Kongs swapped, cheat accepted
+01:4bf4 4c07 unused SoundEffect0D ; never requested
+01:4c07 4c1a unused SoundEffect0C ; never requested
+01:4c1a 4c2d unused SoundEffect0B ; never requested
+01:4c2d 4c39 unused SoundEffect0A ; never requested
+01:4c39 4c56 music SoundEffect09 ; pause and others
+01:4c56 4c8f music SoundEffect08 ; K-O-N-G letter collected
+01:4c8f 4cac music SoundEffect07 ; banana collected, egg spat
+01:4cac 4cbe music SoundEffect06 ; player knocked back
+01:4cbe 4ccb music SoundEffect05 ; requested at 03:5405 and 03:5482
+01:4ccb 4cdc music SoundEffect04 ; "not enough" at shops, Kong hurt and others
+01:4cdc 4ced music SoundEffect03 ; explosion
+01:4ced 4d64 unused SoundEffect02 ; never requested
+01:4d64 4d71 unused SoundEffect01 ; never requested
+01:4d71 4d97 data SongTempos ; ticks per 256 frames for songs $00-$25
+01:4d97 4ec7 ptrs Songs ; four track pointers per song; $d000-$da7f are in the block copied from 1f:754e
+01:4ec7 4f97 music Song25 ; song $25: game over
+01:4f97 52d7 music Song23 ; song $23: the seven boss levels, $27-$2d
+01:52d7 54d2 music Song1F ; song $1f: Lost World map
+01:54d2 5786 music Song1E ; song $1e: levels 06, 07, 08
+01:5786 5a86 music Song1B ; song $1b: levels 1e, 1f, 20
+01:5a86 5c8d music Song1A ; song $1a: file select
+01:5c8d 5f31 music Song18 ; song $18: levels 15, 16, 17
+01:5f31 6220 music Song16 ; song $16: levels 0f, 10, 11, 12, 13, 14
+01:6220 6278 music Song15 ; song $15: bonus won
+01:6278 62d2 music Song14 ; song $14: bonus lost
+01:62d2 6320 music Song12 ; song $12: boss beaten
+01:6320 6461 music Song11 ; song $11: race against a rival bird that follows a recorded path (object update $5d, probably Screech's Sprint)
+01:6461 6928 music Song10 ; song $10: levels 09, 0a, 0b, 18, 19, 1a
+01:6928 6b88 music Song0E ; song $0e: levels 21, 22, 23
+01:6b88 6d6a music Song0D ; song $0d: Funky's Flights and flying over the map
+01:6d6a 6f32 music Song0C ; song $0c: Kong Kollege
+01:6f32 70a3 music Song0B ; song $0b: levels 0c, 0d, 0e, 1b, 1c, 1d
+01:70a3 70a7 unused Song0B_UnusedSection ; four notes and a section end that nothing calls
+01:70a7 70f7 music Song0B_Part2 ; song $0b: levels 0c, 0d, 0e, 1b, 1c, 1d
+01:70f7 75fe music Song09 ; song $09: level $03
+01:75fe 78a0 music Song07 ; song $07: levels 00, 01, 02, 04, 05, 24, 25, 26
+01:78a0 78f6 music Song06 ; song $06: Kong lost, race lost
+01:78f6 79bb music Song05 ; song $05: title screen
+01:79bb 79c5 unused Song05_UnusedSection ; section calling three others, never called
+01:79c5 7bbc music Song05_Part2 ; song $05: title screen
+01:7bbc 7e64 music Song04 ; song $04: world map
+01:7e64 7f2a music Song02 ; song $02: Video Game Heroes, race won, Stronghold Showdown's captured DK
+01:7f2a 8000 leftover Junk01 ; no song or pointer reaches it; looks like uninitialised memory
+1f:754e 778e music Song13 ; song $13: bonus stages and their introduction
+1f:778e 79e5 unused Song19 ; song $19: UNUSED, no code or header requests it
+1f:79e5 7b97 music Song1C ; song $1c: Klubba's Kiosk
+1f:7b97 7db2 music Song24 ; song $24: cast
+1f:7db2 7f27 music Song08 ; song $08: staff credits
+1f:7f27 7f55 unused Song08_UnusedSection ; percussion section that nothing calls
+1f:7f55 7fc3 music Song08_Part2 ; song $08: staff credits
+1f:7fc3 8000 leftover Junk1F ; after the last song; looks like uninitialised memory. The copy to $d000 includes 11 bytes of it

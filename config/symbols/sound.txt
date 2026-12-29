@@ -1,0 +1,246 @@
+; Sound driver (bank $01) and song tracks. HL/BC page $db-$de selects the channel. See docs/sound.md.
+01:4001 JumpInitSong ; far entry of the driver: start song A
+01:4004 JumpUpdateSound ; far entry of the driver: run one frame
+01:4007 JumpInitSoundHardware ; UNUSED far entry, nothing calls it
+01:400a StartSoundEffect ; A = 2 * (id - 1) + 1, B = page of the channel ($db-$de) | Reads the speed byte and the instrument header.
+01:4022 StartSoundEffectNoSweepReset
+01:4031 UpdateSoundEffect ; one frame of the effect on channel page H
+01:4063 StartEffectNote ; A = volume nibble (0 for a rest)
+01:4089 WriteEffectShadows
+01:4091 RunEffectCommand ; push the handler from EffectCommands and return into it with DE = operands
+01:40a2 RunEffectSlide ; frames without a tick: pitch slide, then vibrato
+01:40e3 RunEffectVibrato
+01:4114 EffectCmd_End ; $00: free the channel and silence it
+01:411b EffectCmd_Instrument ; $02 duty, envelope, flags: bit 6 = hardware length enable, bits 0-5 = fixed note length
+01:4134 SaveEffectPosition ; store DE + 1 and make the next byte run on the next frame
+01:4144 EffectCmd_Slide ; $06 delay, frames per step - 1, steps, frequency change per step, number of first steps with the sign reversed
+01:415e EffectCmd_Vibrato ; $04 steps per direction, negated change per step, delay, frames per step
+01:4172 EffectCmd_Sweep ; $08 value for rNR10. UNUSED: no effect contains it
+01:4177 InitSong ; A = song: sets the tempo and the start of its four tracks
+01:4196 InitSongChannel
+01:41c2 UpdateSoundDriver ; one frame: advance the tempo, run the tracks and effects, then write the APU registers
+01:41cd UpdateChannel
+01:41e6 WriteChannelRegisters ; copies the registers marked in wSndWriteMask from the shadows
+01:4220 UpdateTrack ; on a tick counts the current note down and reads the next one; otherwise runs slide and vibrato
+01:423a ReadTrack
+01:423f ReadTrackByte ; $00-$51 = command, $80 = rest, above = note
+01:4254 JumpHL ; commands return here, DE = next byte
+01:4255 ReadNote
+01:425c PlayNote ; A = note: add both transpositions and look up the frequency
+01:4289 StartNote ; mark for output unless an effect owns the channel, then load the length
+01:42ae PlayRest
+01:42bf RunSlide
+01:42fd RunVibrato
+01:4327 RunTrackEffects
+01:4334 TriggerNote
+01:433c WriteTrackShadows
+01:4341 WriteShadows ; HL = duty, envelope, frequency; C = volume nibble | Clears envelope bit 3 when the volume is 0.
+01:435a SongCmd_Sweep ; $09 value written to rNR10 every frame while channel 1 has no effect | UNUSED: no song contains it.
+01:4361 SongCmd_Slide ; $0e/$0f frames per step, steps, frequency change, number of first steps with the sign reversed, delay | Applies to the next note only.
+01:4379 SongCmd_SlideSimple ; $10 steps, delay, frequency change; one step per frame
+01:438d SongCmd_Waveform ; $3b offset into Waveforms
+01:4395 SongCmd_PanLeft ; $06 left only | UNUSED: no song contains it.
+01:43a2 SongCmd_PanRight ; $07 right only | UNUSED: no song contains it.
+01:43a9 SongCmd_PanCenter ; $08 both sides
+01:43ae GetPanMask ; A = rNR51 bits of channel page B, B = the inverse mask
+01:43c1 SongCmd_End ; $00 stop the track
+01:43cc SilenceChannel
+01:43d9 SongCmd_Jump ; $01 jump, big-endian address
+01:43e0 SongCmd_JumpBack ; $02 jump back: address of the operand + operand - 256. An unread $00 follows each use
+01:43e9 SongCmd_Duty50Env ; $35 envelope, with this duty
+01:43ed SongCmd_Duty25Env ; $34 envelope, with this duty
+01:43f1 SongCmd_Duty12Env ; $33 envelope, with this duty
+01:43f2 SetDutyAndEnvelope
+01:43ff SongCmd_Envelope ; $3f envelope
+01:440b SongCmd_Duty ; $40 duty | UNUSED: no song contains it.
+01:4412 SongCmd_Instrument ; $03 duty, envelope, flags (bit 6 = hardware length enable)
+01:4428 SongCmd_DutyEnv ; $2a duty, envelope | UNUSED: no song contains it.
+01:4437 SongCmd_CallX1 ; $26 address: play a section this many times
+01:443b SongCmd_CallX2 ; $27 address: play a section this many times
+01:443f SongCmd_CallX3 ; $31 address: play a section this many times
+01:4443 SongCmd_CallX4 ; $28 address: play a section this many times
+01:4447 SongCmd_CallX6 ; $29 address: play a section this many times
+01:444b SongCmd_CallX8 ; $2d address: play a section this many times
+01:444f SongCmd_CallX16 ; $2f address: play a section this many times
+01:4453 SongCmd_Call ; $04 count, address: play a section count times
+01:4456 CallSection ; C = repeat count: push count, return address and target on the channel stack
+01:446d SongCmd_CallOnce ; $49 address: call without repeat or nesting | UNUSED: no song contains it.
+01:447b SongCmd_TransposeOffOnceReturn ; $4e | UNUSED: no song contains it.
+01:4486 SongCmd_PanCenterOnceReturn ; $4d | UNUSED: no song contains it.
+01:4496 SongCmd_BothOffOnceReturn ; $4c | UNUSED: no song contains it.
+01:449b SongCmd_LengthOffOnceReturn ; $4b | UNUSED: no song contains it.
+01:44a0 SongCmd_OnceReturn ; $4a | UNUSED: no song contains it.
+01:44a7 SongCmd_TransposeOffReturn ; $48 | UNUSED: no song contains it.
+01:44ae SongCmd_PanCenterReturn ; $3e | UNUSED: no song contains it.
+01:44ba SongCmd_BothOffReturn ; $39 | UNUSED: no song contains it.
+01:44bf SongCmd_LengthOffReturn ; $32 | UNUSED: no song contains it.
+01:44c4 SongCmd_Return ; $05 end of a section
+01:44d2 PopSection
+01:44de SongCmd_Length1 ; $2c | UNUSED: no song contains it.
+01:44e2 SongCmd_Length2 ; $2b
+01:44e6 SongCmd_Length6 ; $38
+01:44ea SongCmd_Length8 ; $2e
+01:44ee SongCmd_Length4 ; $41
+01:44f2 SongCmd_Length ; $0a fixed length for all following notes, which then have no length byte
+01:44f4 SetFixedLength
+01:44f9 SongCmd_BothOff ; $43 fixed length and alternating volume off | UNUSED: no song contains it.
+01:4503 SongCmd_LengthOff ; $0b back to a length byte per note
+01:4509 SongCmd_VibratoDelayed ; $16 as vibrato, then the delay
+01:4513 SongCmd_Vibrato ; $0c steps per direction, frames per step, frequency change per step | UNUSED: no song contains it.
+01:452d SongCmd_VibratoOff ; $0d
+01:4533 SongCmd_Transpose2 ; $45 second transposition, semitones | UNUSED: no song contains it.
+01:453a SongCmd_LoopB ; $51 count | UNUSED: no song contains it.
+01:453e SongCmd_LoopA ; $46 count | UNUSED: no song contains it.
+01:4548 SongCmd_LoopBEnd ; $3a | UNUSED: no song contains it.
+01:454c SongCmd_LoopAEnd ; $47 | UNUSED: no song contains it.
+01:4556 SongCmd_RepeatNote ; $44 note, count | UNUSED: no song contains it.
+01:4565 SongCmd_AltVolume48 ; $3d | UNUSED: no song contains it.
+01:4569 SongCmd_AltVolume5a ; $3c | UNUSED: no song contains it.
+01:456d SongCmd_AltVolume ; $36 two volume nibbles, swapped at each note or rest
+01:456f SetAlternatingVolume
+01:457b SongCmd_Volume1 ; $17 | UNUSED: no song contains it.
+01:457f SongCmd_Volume3 ; $19 | UNUSED: no song contains it.
+01:4583 SongCmd_Volume4 ; $1a
+01:4587 SongCmd_Volume5 ; $1b | UNUSED: no song contains it.
+01:458b SongCmd_Volume6 ; $1c
+01:458f SongCmd_Volume7 ; $1d | UNUSED: no song contains it.
+01:4593 SongCmd_Volume8 ; $1e | UNUSED: no song contains it.
+01:4597 SongCmd_Volume9 ; $1f | UNUSED: no song contains it.
+01:459b SongCmd_VolumeA ; $20 | UNUSED: no song contains it.
+01:459f SongCmd_VolumeB ; $21 | UNUSED: no song contains it.
+01:45a3 SongCmd_VolumeC ; $22 | UNUSED: no song contains it.
+01:45a7 SongCmd_VolumeD ; $23 | UNUSED: no song contains it.
+01:45ab SongCmd_VolumeE ; $24 | UNUSED: no song contains it.
+01:45af SongCmd_VolumeF ; $25 | UNUSED: no song contains it.
+01:45b3 SongCmd_Volume2 ; $18 | UNUSED: no song contains it.
+01:45b5 SetVolume
+01:45be SongCmd_AltVolumeOff ; $37
+01:45c4 SongCmd_Tempo ; $11 tempo | UNUSED: no song contains it.
+01:45cb SongCmd_TempoAdd ; $12 add to the tempo | UNUSED: no song contains it.
+01:45d7 SongCmd_TransposeOff ; $4f | UNUSED: no song contains it.
+01:45dd SongCmd_TransposeOctave ; $50 up one octave
+01:45e3 SongCmd_Transpose ; $13 semitones | UNUSED: no song contains it.
+01:45ea SongCmd_TransposeAdd ; $14 add semitones
+01:45f2 SongCmd_TransposeAll ; $15 semitones, on all four tracks | UNUSED: no song contains it.
+01:46a1 InitSoundHardware ; UNUSED: silence, full volume, then load waveform 1. Only reached through JumpInitSoundHardware
+01:46b2 LoadWaveform ; A = offset into Waveforms: copy 16 bytes to wave RAM with the channel off
+01:478d UnlistedEffect_478d
+01:4796 UnlistedEffect_4796
+01:479d UnlistedEffect_479d
+01:47aa UnlistedEffect_47aa
+01:47b1 UnlistedEffect_47b1
+01:47b8 UnlistedEffect_47b8
+01:47c5 UnlistedEffect_47c5
+01:47d0 UnlistedEffect_47d0
+01:4ec7 Song25_Pulse1 ; Song $25: game over
+01:4f16 Song25_Pulse2
+01:4f3b Song25_Wave
+01:4f7b Song25_Noise
+01:4f97 Song23_Pulse1 ; Song $23: the seven boss levels, $27-$2d
+01:50b6 Song23_Pulse2
+01:51ba Song23_Wave
+01:5232 Song23_Noise
+01:52d7 Song1F_Pulse1 ; Song $1f: Lost World map
+01:538c Song1F_Pulse2
+01:53f3 Song1F_Wave
+01:547e Song1F_Noise
+01:54d2 Song1E_Pulse1 ; Song $1e: levels 06, 07, 08
+01:55dc Song1E_Pulse2
+01:5675 Song1E_Wave
+01:572e Song1E_Noise
+01:5786 Song1B_Pulse1 ; Song $1b: levels 1e, 1f, 20
+01:587d Song1B_Pulse2
+01:59a6 Song1B_Wave
+01:5a3f Song1B_Noise
+01:5a86 Song1A_Pulse1 ; Song $1a: file select
+01:5b60 Song1A_Pulse2
+01:5bab Song1A_Wave
+01:5c4f Song1A_Noise
+01:5c8d Song18_Pulse1 ; Song $18: levels 15, 16, 17
+01:5dc0 Song18_Pulse2
+01:5e34 Song18_Wave
+01:5eb2 Song18_Noise
+01:5f31 Song16_Pulse1 ; Song $16: levels 0f, 10, 11, 12, 13, 14
+01:6147 Song16_Pulse2
+01:615d Song16_Wave
+01:61d9 Song16_Noise
+01:6220 Song15_Pulse1 ; Song $15: bonus won
+01:6237 Song15_Pulse2
+01:624e Song15_Wave
+01:6265 Song15_Noise
+01:6278 Song14_Pulse1 ; Song $14: bonus lost
+01:628d Song14_Pulse2
+01:62a2 Song14_Wave
+01:62bd Song14_Noise
+01:62d2 Song12_Pulse1 ; Song $12: boss beaten
+01:62e9 Song12_Pulse2
+01:62f6 Song12_Wave
+01:6309 Song12_Noise
+01:6320 Song11_Pulse1 ; Song $11: race against a rival bird that follows a recorded path (object update $5d, probably Screech's Sprint)
+01:6394 Song11_Pulse2
+01:63dc Song11_Wave
+01:642c Song11_Noise
+01:6461 Song10_Pulse1 ; Song $10: levels 09, 0a, 0b, 18, 19, 1a
+01:659c Song10_Pulse2
+01:6662 Song10_Wave
+01:6821 Song10_Noise
+01:6928 Song0E_Pulse1 ; Song $0e: levels 21, 22, 23
+01:6a3f Song0E_Pulse2
+01:6af5 Song0E_Wave
+01:6b3f Song0E_Noise
+01:6b88 Song0D_Pulse1 ; Song $0d: Funky's Flights and flying over the map
+01:6c30 Song0D_Pulse2
+01:6ca1 Song0D_Wave
+01:6d12 Song0D_Noise
+01:6d6a Song0C_Pulse1 ; Song $0c: Kong Kollege
+01:6e24 Song0C_Pulse2
+01:6e88 Song0C_Wave
+01:6eee Song0C_Noise
+01:6f32 Song0B_Pulse1 ; Song $0b: levels 0c, 0d, 0e, 1b, 1c, 1d
+01:6fc1 Song0B_Pulse2
+01:703c Song0B_Wave
+01:70b4 Song0B_Noise
+01:70f7 Song09_Pulse1 ; Song $09: level $03
+01:7313 Song09_Pulse2
+01:7438 Song09_Wave
+01:752a Song09_Noise
+01:75fe Song07_Pulse1 ; Song $07: levels 00, 01, 02, 04, 05, 24, 25, 26
+01:76ab Song07_Pulse2
+01:779c Song07_Wave
+01:7824 Song07_Noise
+01:78a0 Song06_Pulse1 ; Song $06: Kong lost, race lost
+01:78b9 Song06_Pulse2
+01:78c8 Song06_Wave
+01:78df Song06_Noise
+01:78f6 Song05_Pulse1 ; Song $05: title screen
+01:79d2 Song05_Pulse2
+01:7af3 Song05_Wave
+01:7b99 Song05_Noise
+01:7bbc Song04_Pulse1 ; Song $04: world map
+01:7c88 Song04_Pulse2
+01:7d2f Song04_Wave
+01:7dd4 Song04_Noise
+01:7e64 Song02_Pulse1 ; Song $02: Video Game Heroes, race won, Stronghold Showdown's captured DK
+01:7ed2 Song02_Pulse2
+01:7ee9 Song02_Wave
+01:7f04 Song02_Noise
+1f:754e Song13_Pulse1 ; Song $13: bonus stages and their introduction
+1f:768a Song13_Pulse2
+1f:76e5 Song13_Wave
+1f:7746 Song13_Noise
+1f:778e Song19_Pulse1 ; Song $19: UNUSED, no code or header requests it
+1f:784c Song19_Pulse2
+1f:78c7 Song19_Wave
+1f:7959 Song19_Noise
+1f:79e5 Song1C_Pulse1 ; Song $1c: Klubba's Kiosk
+1f:7a65 Song1C_Pulse2
+1f:7ae8 Song1C_Wave
+1f:7b60 Song1C_Noise
+1f:7b97 Song24_Pulse1 ; Song $24: cast
+1f:7c8f Song24_Pulse2
+1f:7d1c Song24_Wave
+1f:7d79 Song24_Noise
+1f:7db2 Song08_Pulse1 ; Song $08: staff credits
+1f:7e42 Song08_Pulse2
+1f:7eb0 Song08_Wave
+1f:7f55 Song08_Noise
