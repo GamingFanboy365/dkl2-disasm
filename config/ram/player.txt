@@ -92,7 +92,7 @@ ffac hLeadKong ; 0 Diddy, 1 Dixie, also remembered while on an animal
 ffad hPartnerPresent ; 1 = second kong available, takes the next hit
 ffb7 hObjectDistances ; halved X, Y distance to the player for each of the 8 objects, $7f7f = none
 ffdf hBossLevel ; 1 in boss levels
-ffe9 hLevelFlags ; save byte of the level: 0 cleared, 3-5 bonus rooms won, 6 all bonus rooms, 7 cleared by Dixie
+ffe9 hLevelFlags ; save byte of the level: 0 cleared, 3-5 bonus rooms won, 6 all bonus rooms, 7 cleared by Dixie, 1 DK Coin, 2 boss Kremkoin
 ffea hBonusCount ; bonus rooms in this level
 ffed hSavedBananas ; hBananas while a star bonus uses the counter
 fffa hRopeRegrabTimer ; delay before the same rope object can be grabbed again

@@ -10,8 +10,8 @@ SETS = (0x10, 0x4955, 0x27)      # spawn record sets: bank, pointer (big endian)
 SETS_END = 0x6588                # end of the last set's object records
 
 # id: (name, first animation scripts as bank:address, meaning of spawn bytes 2 and up)
-WALK = ("flip", "patrol: 0 off, 1 X range, 2 X range and floor, 3 follows terrain", "left", "right")
-FLY_Y = ("flip", "patrol: 0 off, 1 Y range", "top", "bottom", "speed down", "speed up")
+WALK = ("flip", "turns: 0 at walls, 1 at X range, 2 at X range on the floor, 3 where the flat floor ends", "left", "right")
+FLY_Y = ("flip", "0 patrols the Y range, 1 broken rope mode (never placed)", "top", "bottom", "speed up", "speed down")
 TIMER = ("duration in units of 64 frames",)
 OBJECTS = {
     0x00: ("Banana formation", (), ("count", "offsets")),

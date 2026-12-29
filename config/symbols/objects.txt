@@ -97,7 +97,7 @@
 03:5904 InitAnimalBarrel ; object $1d: param = character 2-6; sprite frame = param - 2
 03:5930 UpdateAnimalBarrel ; object $1d: spins, then turns the player into the animal
 03:59b8 InitLevelTarget ; object $11
-03:59c0 UpdateLevelTarget ; object $11: bounces the player and ends the level after a fast enough landing
+03:59c0 UpdateLevelTarget ; object $11: bounces the player and ends the level when landed on, in state $07, $15 or $1c and not moving up
 03:5a4d InitHotAirBalloon ; object $10: platform
 03:5a5a UpdateHotAirBalloon ; object $10: carries the player; the player's X speed steers it
 03:5b01 InitHook ; object $0f: param bit 7 = invisible
@@ -151,19 +151,19 @@
 03:65e3 InitKongLetter ; object $08: param = letter; stays hidden when the letter bit in wKongLetters is set
 03:6611 UpdateKongLetter ; object $08: when touched: queues the letter for the HUD and starts moving to it
 03:666d InitCoin ; object $09, $0a: param: 0 Banana Coin, 1 Kremkoin, 2 DK Coin. Coins already collected (hLevelFlags) turn into update type $45, which does nothing
-03:66c9 UpdateCoin ; object $09, $0a: collects the coin and records Kremkoin or DK Coin in hLevelFlags
+03:66c9 UpdateCoin ; object $09, $0a: collects the coin. In hLevelFlags a DK Coin sets bit 1 and a Kremkoin sets bit 2, the latter only in boss levels
 03:6740 InitRedBalloon ; object $0c: not tied to a map marker, so it returns after dying
 03:674e UpdateRedBalloon ; object $0c: pops when touched; its script adds the life
 03:678c InitClickClack ; object $2b: walker
 03:67ab UpdateClickClack ; object $2b: stomp: upside down and carriable, gets up after $64 timer steps
-03:6816 DefeatClickClack ; strong attack or thrown: falls off the screen
-03:68b0 LandClickClack ; back to upside down
+03:6816 DefeatClickClack ; by a roll or strong attack, or thrown against a wall or into something: falls off the screen
+03:68b0 StartClickClackWake ; gets up again: its timer ended, or it landed after a throw. Leaves the hands of the player
 03:696c InitNeek ; object $01: walker; class 2: stomp or roll
 03:6979 UpdateNeek ; object $01: turns at its limits
 03:69af InitKlampon ; object $12: walker; class 3: stomp only
 03:69bc UpdateKlampon ; object $12: a roll makes it turn to the player and snap
 03:6a29 InitSpiny ; object $04: walker
-03:6a36 UpdateSpiny ; object $04: class 4 (roll only) when hit from behind its facing, else class 5
+03:6a36 UpdateSpiny ; object $04: class 4 (a roll beats it) while it faces the player, else class 5
 03:6a94 InitKlomp ; object $05: walker; class 2
 03:6aa1 UpdateKlomp ; object $05: turns at its limits
 03:6ad9 InitFlitterVertical ; object $07: flies a vertical patrol
@@ -178,7 +178,7 @@
 03:6b85 UpdateZingerCircling ; object $38
 03:6bba InitMiniNecky ; object $34: params: facing, dive trigger (0 near, 1 timer, 2 both)
 03:6be5 UpdateMiniNecky ; object $34: dives
-03:6c16 CheckNeckyDive ; dives when the player is within 40 (halved) pixels both ways
+03:6c16 CheckNeckyDive ; dives when it is above the player and within 40 (halved) pixels both ways
 03:6c7b InitShuri ; object $33: spins in place
 03:6c88 UpdateShuri ; object $33: launches itself away from its place at the player when near
 03:6cf8 InitLockjaw ; object $32: swimmer; remembers its start height
@@ -204,15 +204,15 @@
 03:740f PullToPlayer ; sets the speeds that bring the object to player + offset B, C within four frames
 03:7470 PlayAnimIfTouched ; BC = script; plays it and leaves the caller's handler when the object was touched
 03:7480 CheckDefeated ; BC = defeat script. Compares the contact bits with the object's class | Class 2 falls to a stomp or roll, 3 to a stomp, 4 to a roll, 5 and 6 to neither; strong attacks beat all | On a defeat, starts the script, throws the object away from the player and leaves the caller's handler
-03:74e4 InitVerticalPatrol ; DE = script, BC = params: facing, 0 = no patrol, top, bottom, speed down, speed up
-03:7513 InitWalker ; DE = script, BC = params: facing, movement (0 walk, 1 patrol, 2 patrol on the floor, 3 follow floor), left, right
-03:7556 UpdateVerticalPatrol ; reverses the Y speed at the limits, or at the liquid surface
-03:75c5 CheckTurnAround ; BC = turning script; plays it at a patrol limit, wall or ledge
+03:74e4 InitVerticalPatrol ; DE = script, BC = params: facing, mode (0 patrol range, 1 rope), top, bottom, speed up, speed down
+03:7513 InitWalker ; DE = script, BC = params: facing, movement (0 turns at walls, 1 at the range, 2 at the range with terrain collision, 3 where the flat floor ends), left, right
+03:7556 UpdateVerticalPatrol ; reverses the Y speed at the limits. Mode 1 is meant to do it at the ends of a rope, but its terrain bit is never filled in, so it reverses only once
+03:75c5 CheckTurnAround ; BC = turning script; plays it at a patrol limit, a wall, or where the cell ahead has no flat floor
 03:7637 InitCircularMotion ; DE = script, BC = params: facing, start angle, end angle, step, radius
 03:76ec UpdateCircularMotion ; new position = centre + angle and radius through 00:0617, reverses at the end angles
 03:774c ClearObjectTimer ; DEAD CODE: never called. Clears the slot's timer at $c2a4
 03:775d SetPatrolRangeX ; stores left and right limit as absolute map columns
-03:7765 SetPatrolRangeY ; same with rows, plus the two speeds; returns the first speed
+03:7765 SetPatrolRangeY ; same with rows, plus the up and down speeds; returns the up speed
 03:776d StorePatrolRangeX
 03:778d StorePatrolRangeY
 03:77b2 SpawnFromObject ; A = object, B and C = x and y offset (mirrored with the facing), D = speed, E = second param

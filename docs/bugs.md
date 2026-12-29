@@ -20,6 +20,7 @@ The others follow from the code but were not triggered in play.
 | `00:0c00` | Reads the facing byte where the frame byte was probably meant, so the test is always true and the player always falls off a rope object |
 | `00:0985` | The wall test for states 23 and up only sets a register that is overwritten at once |
 | `00:2516` `RemoveObject` | Clearing the "taken" flag of group member *n* clears those of members 1 to *n*. It is not known whether any placed object has such an index |
+| `03:7596` | Vertical patrol mode 1 (follow a rope) tests a terrain bit that is never filled in for these objects. In an emulator a Klinger using it turned round once and then slid out of the map. Only two records use the mode (`10:5c50`, `10:5c68`) and neither is placed |
 | `03:4746`, `03:474f` | Two `cp $02` tests of the track gate can never matter because of the zero tests before them |
 | `03:4a87` | A missing `ld l, a` makes the rival car test its state instead of the terrain, so its jump state always ends on the next update |
 | `03:5043` | Klobber tests the stomp bit where the wall bit was probably meant |

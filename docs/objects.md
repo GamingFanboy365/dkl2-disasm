@@ -29,7 +29,7 @@ scripts described here as JSON and CSV.
 | 10, 11 | X, Y fraction in 1/16 pixel |
 | 12, 13 | target X, Y speed |
 | 14, 15 | X, Y speed. Each frame X moves 1/8 of the way to its target, Y at most 3 |
-| 16 | bit 0 terrain collision, bit 1 gravity (`$46` is added to the target Y speed), bit 2 blocks a second turn at a patrol limit, bit 3 keeps the object while its map cell is within the 7 x 7 cells around the camera (`00:1797`), high nibble contact class |
+| 16 | bit 0 terrain collision, bit 1 gravity (`$46` is added to the target Y speed), bit 2 selects the turning test: patrol range for walkers, rope for vertical patrols, bit 3 keeps the object while its map cell is within the 7 x 7 cells around the camera (`00:1797`), high nibble contact class |
 | 17 | contact bits, see below |
 | 18 | slope type under the object |
 | 19 | terrain result: bit 0 on the ground, bit 1 at a wall |
@@ -40,7 +40,8 @@ scripts described here as JSON and CSV.
 | 1f | state |
 
 Bits of byte 17: 0 touched, 1 by a stomp, 2 by a roll, 3 by a strong attack (thrown
-object, animal charge, invincibility), 4 defeated, 5 invisible, 6 motionless.
+object, animal charge, invincibility), 4 defeated, 5 invisible, 6 probe: without terrain
+collision (bit 0 of byte 16), bytes 18 and 19 describe the map cell 8 pixels ahead in the facing direction (`00:2741`).
 
 Every slot has 8 more bytes at `wObjectExtra` (`$C2A0`). Patrolling objects keep their limits
 there, barrel cannons their settings. Byte 4 is always the *slot timer*, which
@@ -118,13 +119,26 @@ it then drops its return address, so the rest of the caller's handler does not r
 | Parameter | Meaning |
 |---|---|
 | facing | added to the facing set by the animation script |
-| movement | 0 walk on, 1 turn at the range limits, 2 the same while standing on the floor, 3 turn at walls and ledges |
+| movement | when it turns, see below |
 | left, right | range as signed cell offsets from the marker |
 
-`CheckTurnAround` (`03:75c5`) plays the turning script at a limit, wall or ledge.
+| Movement | Terrain collision and gravity | Turns |
+|--:|---|---|
+| 0 | yes | at walls. It climbs slopes and falls off ledges |
+| 1 | no, moves on a fixed line | at the range limits |
+| 2 | yes | at the range limits |
+| 3 | no, moves on a fixed line | where the cell 8 pixels ahead has no flat floor: at walls, slopes and ledges |
 
-**Vertical patrol** (`03:74e4`, `03:7556`): facing, 0 = still, top and bottom as
-cell offsets, speed down, speed up. **Circular motion** (`03:7637`, `03:76ec`): facing, start angle,
+All four were run in an emulator. `CheckTurnAround` (`03:75c5`) makes the test and plays the turning script.
+Flying and swimming types turn gravity off again after `InitWalker`.
+
+**Vertical patrol** (`03:74e4`, `03:7556`): facing, mode, top and bottom as
+cell offsets, speed up, speed down. Mode 0 patrols between top and bottom, and with both speeds 0 the object stays
+in place. Mode 1 ignores the range and is meant to turn where the vertical rope ends (bit 4 of byte 19). Nothing fills in that
+byte for these objects, so a test Klinger reversed once and then slid out of the map. Only two Klinger records
+use mode 1 (`10:5c50`, `10:5c68`), and neither is placed.
+
+**Circular motion** (`03:7637`, `03:76ec`): facing, start angle,
 end angle, step, radius. Equal start and end angles give a full circle.
 
 **Carriable objects** all use `UpdateCarriable` (`03:7153`). State 0 rests, 1 is carried, 2 thrown
@@ -187,13 +201,13 @@ Classes as above. "Source" is *map* for types with spawn records, otherwise the 
 
 | Id | Name | Init | Update | Sprite sets | Class | Source | Parameters |
 |--:|---|---|---|---|---|---|---|
-| 01 | Neek | `03:696c` InitNeek | `03:6979` UpdateNeek | 18 | 2 | map | flip; patrol: 0 off, 1 X range, 2 X range and floor, 3 follows terrain; left; right |
-| 02 | Klinger | `03:7039` InitKlinger | `03:704c` UpdateKlinger | 0a | 2 | map | flip; patrol: 0 off, 1 Y range; top; bottom; speed down; speed up |
-| 03 | Kruncha | `03:70ab` InitKruncha | `03:70c8` UpdateKruncha | 15 | 6; angry 5 | map | flip; patrol: 0 off, 1 X range, 2 X range and floor, 3 follows terrain; left; right |
-| 04 | Spiny | `03:6a29` InitSpiny | `03:6a36` UpdateSpiny | 21 | 4 or 5 | map | flip; patrol: 0 off, 1 X range, 2 X range and floor, 3 follows terrain; left; right |
-| 05 | Klomp | `03:6a94` InitKlomp | `03:6aa1` UpdateKlomp | 03 | 2 | map | flip; patrol: 0 off, 1 X range, 2 X range and floor, 3 follows terrain; left; right |
+| 01 | Neek | `03:696c` InitNeek | `03:6979` UpdateNeek | 18 | 2 | map | flip; turns: 0 at walls, 1 at X range, 2 at X range on the floor, 3 where the flat floor ends; left; right |
+| 02 | Klinger | `03:7039` InitKlinger | `03:704c` UpdateKlinger | 0a | 2 | map | flip; 0 patrols the Y range, 1 broken rope mode (never placed); top; bottom; speed up; speed down |
+| 03 | Kruncha | `03:70ab` InitKruncha | `03:70c8` UpdateKruncha | 15 | 6; angry 5 | map | flip; turns: 0 at walls, 1 at X range, 2 at X range on the floor, 3 where the flat floor ends; left; right |
+| 04 | Spiny | `03:6a29` InitSpiny | `03:6a36` UpdateSpiny | 21 | 4 facing the player, else 5 | map | flip; turns: 0 at walls, 1 at X range, 2 at X range on the floor, 3 where the flat floor ends; left; right |
+| 05 | Klomp | `03:6a94` InitKlomp | `03:6aa1` UpdateKlomp | 03 | 2 | map | flip; turns: 0 at walls, 1 at X range, 2 at X range on the floor, 3 where the flat floor ends; left; right |
 | 06 | Rival coaster car | `03:494c` InitRivalCar | `03:49a3` UpdateRivalCar | 62 | e | map | - |
-| 07 | Flitter (vertical) | `03:6ad9` InitFlitterVertical | `03:6afb` UpdateFlitterVertical | 02 | 2 | map | flip; patrol: 0 off, 1 Y range; top; bottom; speed down; speed up |
+| 07 | Flitter (vertical) | `03:6ad9` InitFlitterVertical | `03:6afb` UpdateFlitterVertical | 02 | 2 | map | flip; 0 patrols the Y range, 1 broken rope mode (never placed); top; bottom; speed up; speed down |
 | 08 | KONG letter | `03:65e3` InitKongLetter | `03:6611` UpdateKongLetter | 35 | 0 | map | letter 0-3 |
 | 09 | Coin | `03:666d` InitCoin | `03:66c9` UpdateCoin | 36 37 38 | 0 | map | 0 Banana Coin, 1 Kremkoin, 2 DK Coin |
 | 0a | DK Coin | `03:666d` InitCoin | `03:66c9` UpdateCoin | 38 | 0 | map | always 2 |
@@ -204,11 +218,11 @@ Classes as above. "Source" is *map* for types with spawn records, otherwise the 
 | 0f | Hook | `03:5b01` InitHook | `03:5b1a` UpdateHook | 44 | b | map | bit 7 invisible |
 | 10 | Hot-air balloon | `03:5a4d` InitHotAirBalloon | `03:5a5a` UpdateHotAirBalloon | 46 | 8 | map | - |
 | 11 | Level target | `03:59b8` InitLevelTarget | `03:59c0` UpdateLevelTarget | 6c | 0 | map | - |
-| 12 | Klampon | `03:69af` InitKlampon | `03:69bc` UpdateKlampon | 01 | 3 | map | flip; patrol: 0 off, 1 X range, 2 X range and floor, 3 follows terrain; left; right |
-| 13 | Flitter (horizontal) | `03:6ae6` InitFlitterHorizontal | `03:6b06` UpdateFlitterHorizontal | 02 | 2 | map | flip; patrol: 0 off, 1 X range, 2 X range and floor, 3 follows terrain; left; right |
-| 14 | Zinger (vertical) | `03:6b3d` InitZingerVertical | `03:6b6c` UpdateZingerVertical | 1e | 5 | map | flip; patrol: 0 off, 1 Y range; top; bottom; speed down; speed up |
-| 15 | Zinger (horizontal) | `03:6b4a` InitZingerHorizontal | `03:6b77` UpdateZingerHorizontal | 1e | 5 | map | flip; patrol: 0 off, 1 X range, 2 X range and floor, 3 follows terrain; left; right |
-| 16 | Flotsam | `03:6f3c` InitFlotsam | `03:6f51` UpdateFlotsam | 1c | 2 | map | flip; patrol: 0 off, 1 X range, 2 X range and floor, 3 follows terrain; left; right |
+| 12 | Klampon | `03:69af` InitKlampon | `03:69bc` UpdateKlampon | 01 | 3 | map | flip; turns: 0 at walls, 1 at X range, 2 at X range on the floor, 3 where the flat floor ends; left; right |
+| 13 | Flitter (horizontal) | `03:6ae6` InitFlitterHorizontal | `03:6b06` UpdateFlitterHorizontal | 02 | 2 | map | flip; turns: 0 at walls, 1 at X range, 2 at X range on the floor, 3 where the flat floor ends; left; right |
+| 14 | Zinger (vertical) | `03:6b3d` InitZingerVertical | `03:6b6c` UpdateZingerVertical | 1e | 5 | map | flip; 0 patrols the Y range, 1 broken rope mode (never placed); top; bottom; speed up; speed down |
+| 15 | Zinger (horizontal) | `03:6b4a` InitZingerHorizontal | `03:6b77` UpdateZingerHorizontal | 1e | 5 | map | flip; turns: 0 at walls, 1 at X range, 2 at X range on the floor, 3 where the flat floor ends; left; right |
+| 16 | Flotsam | `03:6f3c` InitFlotsam | `03:6f51` UpdateFlotsam | 1c | 2 | map | flip; turns: 0 at walls, 1 at X range, 2 at X range on the floor, 3 where the flat floor ends; left; right |
 | 17 | Kaboing | `03:6f86` InitKaboing | `03:6fb8` UpdateKaboing | 00 | 2 | map | flip; 1 = turns before each jump; jump speed; X speed |
 | 18 | Bonus barrel | `03:60cb` InitBonusBarrel | `03:60f7` UpdateBonusBarrel | 6d | 0 | map | bonus exit; $80 = invisible |
 | 19 | Star barrel | `03:5864` InitStarBarrel | `03:5895` UpdateStarBarrel | 6e | 0 | map | 1 = player continues facing left |
@@ -223,24 +237,24 @@ Classes as above. "Source" is *map* for types with spawn records, otherwise the 
 | 22 | Squitter's web | `03:5197` InitSquitterWeb | `03:51f9` UpdateSquitterWeb | 63 | d, open 8 | code 05:6086 | - |
 | 23 | Krook's hook | `03:52eb` InitKrookHook | `03:5318` UpdateKrookHook | 65 | 5 | code 03:4eb8 | - |
 | 24 | Klobber | `03:4f28` InitKlobber | `03:4f56` UpdateKlobber | 6a | 9 or 7; running e | map | - |
-| 25 | Krook (walking) | `03:4e21` InitKrookWalking | `03:4e2e` UpdateKrookWalking | 06 | 2 | map | flip; patrol: 0 off, 1 X range, 2 X range and floor, 3 follows terrain; left; right |
+| 25 | Krook (walking) | `03:4e21` InitKrookWalking | `03:4e2e` UpdateKrookWalking | 06 | 2 | map | flip; turns: 0 at walls, 1 at X range, 2 at X range on the floor, 3 where the flat floor ends; left; right |
 | 26 | Barrel | `03:6076` InitBarrel | `03:607f` UpdateBarrel | 6a | 9 | map | - |
 | 27 | Crate | `03:5d01` InitCrate | `03:5d0a` UpdateCrate | 6b | 9 | map | - |
 | 28 | Rolling barrel | `03:5ffc` InitRollingBarrel | `03:6007` UpdateRollingBarrel | 6a | 9 | map | - |
 | 29 | Krook (standing) | `03:4deb` InitKrookStanding | `03:4dfd` UpdateKrookStanding | 07 | 2 | map | flip |
 | 2a | Splash | `03:50f2` InitSplash | `03:50ff` UpdateSplash | 67 | 0 | code 02:5a1b, 05:60db | - |
-| 2b | Click-Clack | `03:678c` InitClickClack | `03:67ab` UpdateClickClack | 1f | 2; upside down 9 | map | flip; patrol: 0 off, 1 X range, 2 X range and floor, 3 follows terrain; left; right |
+| 2b | Click-Clack | `03:678c` InitClickClack | `03:67ab` UpdateClickClack | 1f | 2; upside down 9 | map | flip; turns: 0 at walls, 1 at X range, 2 at X range on the floor, 3 where the flat floor ends; left; right |
 | 2c | Funky Kong (shop) | `03:4d10` InitFunkyShop | `03:4d18` UpdateFunkyShop | 69 | 0 | code 02:64a2 | - |
 | 2d | Wrinkly Kong | `03:4ce8` InitWrinkly | `03:4cf0` UpdateWrinkly | 68 | 0 | code 02:6377 | - |
 | 2e | Kannon | `03:4d62` InitKannon | `03:4d8c` UpdateKannon | 0d | 2 | map | flip; 0 cannonballs, 1 barrels; delay |
 | 2f | Fired barrel | `03:5f86` InitFiredBarrel | `03:5fa7` UpdateFiredBarrel | 6a | 3 | code 03:4dbb (Kannon), 05:66d5 | flip; X speed |
 | 30 | File cursor | `03:4c77` InitFileCursor | `03:4c92` UpdateFileCursor | 5b | 0 | code 02:5f54 | - |
 | 31 | Ghost rope | `03:4c13` InitGhostRope | `03:4c25` UpdateGhostRope | 66 | 8 | map | phase |
-| 32 | Lockjaw | `03:6cf8` InitLockjaw | `03:6d2b` UpdateLockjaw | 2f | 2 | map | flip; patrol: 0 off, 1 X range, 2 X range and floor, 3 follows terrain; left; right |
+| 32 | Lockjaw | `03:6cf8` InitLockjaw | `03:6d2b` UpdateLockjaw | 2f | 2 | map | flip; turns: 0 at walls, 1 at X range, 2 at X range on the floor, 3 where the flat floor ends; left; right |
 | 33 | Shuri | `03:6c7b` InitShuri | `03:6c88` UpdateShuri | 31 | 2 | map | - |
 | 34 | Mini-Necky | `03:6bba` InitMiniNecky | `03:6be5` UpdateMiniNecky | 2e | 2 | map | flip; dive: 0 when the player is near, 1 after a delay, 2 both |
-| 35 | Puftup (horizontal) | `03:6e2b` InitPuftupHorizontal | `03:6e79` UpdatePuftupHorizontal | 19 | 2 | map | flip; patrol: 0 off, 1 X range, 2 X range and floor, 3 follows terrain; left; right |
-| 36 | Puftup (vertical) | `03:6e40` InitPuftupVertical | `03:6e87` UpdatePuftupVertical | 1a | 2 | map | flip; patrol: 0 off, 1 Y range; top; bottom; speed down; speed up |
+| 35 | Puftup (horizontal) | `03:6e2b` InitPuftupHorizontal | `03:6e79` UpdatePuftupHorizontal | 19 | 2 | map | flip; turns: 0 at walls, 1 at X range, 2 at X range on the floor, 3 where the flat floor ends; left; right |
+| 36 | Puftup (vertical) | `03:6e40` InitPuftupVertical | `03:6e87` UpdatePuftupVertical | 1a | 2 | map | flip; 0 patrols the Y range, 1 broken rope mode (never placed); top; bottom; speed up; speed down |
 | 37 | Puftup (still) | `03:6e4d` InitPuftupStill | `03:6e87` UpdatePuftupVertical | 1a 19 | 2 | map | flip; 0 inflates and deflates |
 | 38 | Zinger (circling) | `03:6b5f` InitZingerCircling | `03:6b85` UpdateZingerCircling | 1e | 5 | map | flip; start angle; end angle; step; radius |
 | 39 | Chest | `03:5e54` InitChest | `03:5e78` UpdateChest | 1b | 9 | map | reward id; reward parameter; extra hits |
@@ -291,7 +305,12 @@ Notes on single types:
 - **Bonus prizes (`$53`, `$54`)** stay invisible until `wBonusItemsLeft` is 0. Taking one wins the room.
 - **Kruncha** cannot be defeated by stomping or rolling. It switches to sprite set `$16`
   and class 5 until its timer ends.
-- **Click-Clack** lies upside down after a stomp, can be carried, and gets up when `$64` timer steps have passed.
+- **Spiny** changes its class with its facing: a roll works from the front, but not from behind.
+- **Mini-Necky** only dives by distance when it is above the player and within 40 (halved) pixels both ways.
+- **Level target** has no height or speed threshold. It needs a player in state 07, 15 or 1c who is not moving up
+  and not standing on an object.
+- **Click-Clack** lies upside down after a stomp, can be carried, and gets up when `$64` timer steps have
+  passed or when it lands after a throw.
 - **Klobber** waits as a barrel, then chases the player. A hit turns it into a carriable barrel for a while.
 - **Krockhead** parameter: 0 always up, 1 bobs, 2 up only during the shared countdown. The
   springy type throws the player.
