@@ -1,0 +1,96 @@
+; Engine variables. Two-byte values are big endian unless noted.
+a400 sMapMarkers ; 3 bytes per object marker of the current map: cell address low byte, object set entry, taken flags. $ff ends the list
+c000 wOamBuffer ; sprite list for OAM DMA
+c0b0 wTileRequests ; 8 deferred sprite tile requests of 6 bytes: state, tile count, first tile, bank, address
+c100 wObjects ; 8 object slots of 32 bytes, first byte $ff = free
+c200 wBananas ; 20 banana slots of 8 bytes, first byte $ff = free
+c2e0 wSpriteTileSlots ; 12 slots of 10 sprite tiles: 0 = free, else slots in this allocation (0 for the rest of it)
+c300 wVramQueueCount ; tiles queued for this frame
+c301 wVramQueue ; 6 bytes per tile: 0 = own header, 1 = continues the previous tile, $ff = end; bank; destination and source (little endian)
+c3c0 wVramCopy ; generated code: 9 unrolled tile copies of 51 bytes, run in VBlank
+c5cc wSpriteAttr ; temporary for DrawMetasprite
+c5cd wSpriteTile ; temporary for DrawMetasprite
+c5c3 wNoMapCollision ; nonzero on screens without a level map
+c5f3 wScreenScrollY ; vertical scroll of menu screens above the split
+c5f5 wMapWidth ; level map size in cells of 32 pixels
+c5f6 wMapHeight
+c5f9 wBonusItemsLeft ; BCD
+c600 wMapRows ; one pointer per row, four spare rows, then the level map itself
+db80 wMarkerPageIndex ; per page from $c6 on: number of markers before that page, to search sMapMarkers faster
+dbd0 wBlockTable ; block definitions of the tileset: address low, high, bank
+dbd8 wScrollBuffer ; tile numbers of the row or column to draw
+dc80 wRowCopy ; generated code that writes 23 tiles of a row
+dc86 wRowCopyDest ; operand inside wRowCopy: tilemap address (little endian)
+dd80 wColumnCopy ; generated code that writes 19 tiles of a column
+dd87 wColumnCopyDest ; operand inside wColumnCopy: tilemap address (little endian)
+de80 wCameraX
+de82 wCameraY
+de84 wCameraTileX
+de86 wCameraTileY
+de88 wLastCameraTileX
+de8a wLastCameraTileY
+de8c wBgColumn ; camera tile X modulo 32
+de8d wBgRow ; camera tile Y modulo 32
+de8e wScrollEdge ; nonzero when a row or column is ready: bit 0 right or down, bit 1 left or up
+de8f wSpriteOriginX ; world to OAM offset, camera adjusted
+de91 wSpriteOriginY
+de95 wSpawnScanAxis ; alternates between scanning a new column and a new row for markers
+de96 wCameraCellX
+de97 wCameraCellY
+de98 wLastCameraCellX
+de99 wLastCameraCellY
+de9a wSpawnCellX ; map cell of the marker being spawned
+de9b wSpawnCellY
+de9e wFrameCounter
+de9f wTilemapBits ; tilemap decoder: remaining bits of the current byte
+dea0 wTilemapBitCount
+dea1 wJoyHeld ; 7-0: down, up, left, right, start, select, B, A
+dea2 wJoyPressed
+dea6 wRandomState ; 4 bytes
+deaa wRandomSeed ; probably never written, so the generator always starts the same way
+deab wTemp0 ; scratch used all over the engine
+deac wTemp1
+dead wSpriteCount ; sprites for DrawMetasprite, tiles for DecompressTiles
+deae wSavedSp ; stack pointer (little endian) while it is used as a data pointer
+deb0 wVramQueueTail ; address of the next free queue entry
+deb4 wUpdatePhase ; 0-2, advanced once per completed VRAM copy; spreads work over three frames
+deb5 wTileRequestNext
+deb7 wTileRequestCount ; only ever cleared here
+deba wVramQueueTemp
+debb wOamIndex ; low byte of the next free OAM entry, $ff = full
+debc wMoveX ; movement passed to CollideObject and CollidePlayer
+debd wMoveY
+debe wSurfaceFlags ; result: bit 0 on a surface, bits 1-7 from the collision attribute
+debf wSurfaceAttribute
+dec0 wSurfaceSlope ; slope type under the feet, 0-31
+dec1 wCellX ; pixel position inside the map cell, 0-31
+dec2 wCellY
+dec3 wProbeCenter ; collision attributes around the player
+dec4 wProbeLeft
+dec5 wProbeRight
+dec6 wProbeBelow
+dec7 wProbeAbove
+dec8 wProbeAboveLeft
+dec9 wProbeAboveRight
+deca wGroundDistance ; pixels to the surface, at most $60
+ded0 wSpriteAttrExtra ; attribute bits added to every sprite of a metasprite
+ded1 wBananaCounterY ; slides the banana counter in and out
+ded2 wBananaCounterTimer
+ded3 wLastBananas ; counter value whose digits are in VRAM
+ded4 wLastLives ; life meter value that is on screen
+df68 wSpawningInitial ; 1 while InitObjects runs
+df71 wObjectSet ; bank and address of the object set of the level
+df74 wUnusedTablePtr ; only written by dead code
+df77 wCollisionTable ; bank and address of the tileset's collision table
+df7b wParticleType ; per level byte: $ff = none, else selects the falling or rising particles
+ff80 hOamDma ; copy of OamDmaRoutine
+ffa0 hVramQueuePos ; offset of the entry being copied in HBlank
+ffd7 hSpawnEntry ; 8-byte object set entry of the object being spawned
+ffe0 hSpawnYOffset ; default from TilesetSpawnYOffset
+ffe6 hSplitLine ; first line of the blank bar at the bottom ($80 minus the extra height)
+ffe7 hHBlankTiles ; tiles that the HBlank stage copies
+ffe8 hMaxQueueTiles ; tiles that fit in one frame: hHBlankTiles + 9
+ffeb hLiquidSplit ; 1 = the next STAT interrupt is at the liquid surface, not at the bottom bar
+ffec hHasAutoFloor ; 1 when wLevelEffects bit 6 is set
+ffee hSplitPalette ; background palette below the split
+ffef hSplitPaletteNormal ; value restored after a fade-in

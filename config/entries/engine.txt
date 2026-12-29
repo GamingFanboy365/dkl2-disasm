@@ -1,0 +1,10 @@
+; Dead code in bank 00, found between live functions
+00:3188 ; unused table loader
+00:3689 ; unused SGB colour setup
+00:3935 ; unused multiply
+00:3956 ; unused LCD switch-off
+00:39d7 ; unreachable xor a
+00:3aad ; unused tilemap decoder
+00:3ad6 ; unused mirrored tilemap decoder
+00:3cc8 ; unreachable nibble reader tail
+00:37cd ; copied to HRAM and run there

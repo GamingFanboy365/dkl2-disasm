@@ -1,0 +1,128 @@
+; Bank 00 $20d0-$3fff: engine services, and bank 04: Super Game Boy code
+00:20d0 DrawMetasprite ; append A 8x16 sprites to the OAM buffer | HL = first tile, attributes; BC = list of Y, X offsets; DE = Y, X on screen | the offset list is popped off the stack pointer with interrupts disabled
+00:216f ClearOamBuffer ; hide all 40 sprites (Y = 0 plus an $ff end mark) and restart the OAM index
+00:2190 RequestSpriteTiles ; fill a deferred tile request at BC for animation set D, frame E, destination tile L
+00:21c5 GetSpriteTileSet ; read the bank $06 far-pointer table for set D and clamp frame E to its last frame | out: HL = frame table, A - 1 = last frame
+00:21e6 SpawnFromMap ; spawn what a map marker stands for: A = marker value, B = object set, DE = its SRAM record
+00:2340 SpawnBananaGroup ; marker type 0: a group of up to 8 bananas, one "taken" bit each in the SRAM record
+00:2374 SpawnBanana ; put one banana from the group in a free slot of wBananas
+00:23dd SpawnObjectFar ; SpawnObject for callers in any bank: restores the mapped bank | out: A = slot low byte, or $ff when there was no room
+00:23f3 SpawnObject ; create object type A at X = BC, Y = DE in a free slot of wObjects
+00:24ae CheckHeldObject ; forget wHeldObject once its slot has been freed | a kong still in a carrying state (19-1f) then goes back to standing
+00:24d4 RemoveObject ; free the object in slot HL, its sprite tiles and its map marker flag
+00:2546 InitObjects ; empty all object, item and tile slots, then spawn everything around the start position
+00:2598 SpawnInitialObjects ; walk the camera down 8 rows so that the edge scanner sees the whole screen
+00:25dd AllocSpriteTiles ; reserve sprite tiles: A bit 0 = 10 tiles, bit 1 = 20 tiles, else 40 | out: A = first tile, 0 = none free, 1 when A was 0 (no tiles needed)
+00:267a FreeSpriteTiles ; release the sprite tiles that start at tile A
+00:26a9 CollideObject ; move an object by D (X) and L (Y) and collide it with the map
+00:2770 CollidePlayer ; CollideObject for the player, with slopes, ceilings and rides on platforms
+00:28ed CheckPlayerFloor ; look for a surface under the player's feet | out: carry = found, A = Y correction, DE = surface flags
+00:2a37 CheckObjectFloor ; look for a surface under an object | out: carry = found, A = Y correction, DE = surface flags
+00:2afe FlatFloor ; screens without a level map (wNoMapCollision): everything stands where it is
+00:2b18 LocateMapCell ; find the map cell for X = BC, Y = DE and the current collision table | out: A = 0 inside, 1 left or right edge, 2 just below the map, 3 outside; BC = cell, HL = table
+00:2bb4 GetFloorHeight ; distance from the current pixel row to the floor profile of map cell BC | out: carry = there is a floor here, A = distance
+00:2c02 GetHangHeight ; the same for profiles with attribute bit 1 set
+00:2c50 ProbePlayerSurroundings ; read the attributes of the map halves around the player into wProbe*
+00:2d2f GetCellAttribute ; attribute byte of map cell BC, HL = collision table
+00:2d3d ProcessTileRequests ; pass waiting sprite tile requests to the VRAM queue until it is full
+00:2d90 DrawInitialMap ; set the scroll registers, build the copy routines and draw all 19 visible rows
+00:2dda PrepareScrollCopy ; patch the generated copy routine for this frame: column on even frames, row on odd ones
+00:2e21 RestoreColumnCopy ; undo the wrap patch in wColumnCopy (or, on odd frames, in wRowCopy)
+00:2e5c PrepareRowCopy ; patch wRowCopy with the map address and the place where the row wraps
+00:2e9d RestoreRowCopy ; undo the wrap patch in wRowCopy
+00:2ecc BuildScrollCopies ; generate wRowCopy and wColumnCopy from their templates
+00:2f12 RunScrollCopy ; run the generated routine if a new edge is waiting
+00:2f22 BuildColumn ; expand 6 map cells into 24 tiles of a column in wScrollBuffer | BC = tile X, DE = tile Y
+00:2f83 BuildRow ; expand 7 map cells into 28 tiles of a row in wScrollBuffer | BC = tile X, DE = tile Y
+00:2fd1 GetMapCell ; HL = level map cell that contains tile X = BC, tile Y = DE
+00:2fed LoadLevel ; load everything for level A (bit 7 set: bonus room A & $7f) from the bank $10 tables
+00:3162 LoadBonusParameters ; read the goal, timer and count of bonus room A | must run before LoadLevel
+00:3188 LoadUnusedObjectTable ; unused: looks up entry A of the table at 10:4009 and keeps its far pointer
+00:31a0 LoadObjectSet ; load object set A, and put the marker bits back into the map
+00:31f0 LoadMap ; decompress level map A, build the row pointers and save its object markers to SRAM
+00:329c LoadTilesetPointers ; copy the block and collision far pointers of tileset A
+00:32c3 LoadTilesetTiles ; decompress the tiles of tileset A to $9000
+00:32d6 GetFarPointer ; HL = entry A of the far-pointer table HL in bank D, and map its bank | A, D = bank
+00:32f0 InitTileRequests ; empty the deferred tile request list
+00:330d UpdateLevelVideo ; one level frame: scroll edges, tile copies, split line, scroll registers
+00:333d InitLevelVideo ; set up the queue and interrupts and draw the level
+00:334c UpdateScreenVideo ; frame update for menu screens, which do not scroll
+00:3371 UpdateScreenVideoNoSplit ; the same without the wait for line 120
+00:3389 InitScreenVideo ; set up the queue and interrupts for menu screens
+00:3395 QueueVramCopy ; queue E tiles from D:HL to VRAM address BC | out: A = 0 queued, $ff no room this frame
+00:33e4 BuildVramCopy ; patch the generated code with the queue entries that the HBlank stage will not reach
+00:3456 ClearVramQueue ; empty the queue
+00:3467 InitVramCopy ; generate the unrolled 9 x 8 tile copy code in wVramCopy
+00:34b1 WaitAndCopy ; run the frame's video work at the split line
+00:34b7 WaitAndCopyLevel ; the same, but first runs an extra logic step if the frame is already late
+00:34cc WaitSplitLine ; wait for the line before the split, sleep until the STAT interrupt, copy
+00:34da RunVramCopies ; OAM DMA, then one queued tile per scanline in HBlank, then wVramCopy in VBlank | every path takes exactly one scanline, so no STAT polling is needed
+00:354a FinishVramCopy ; end of the generated code: advance the 3-step update phase and restore the stack
+00:3560 EnableSplitInterrupt ; STAT interrupt at line hSplitLine
+00:357a SplitHandler ; at the bottom bar: blank the background and hide sprites | at a liquid surface (hLiquidSplit): switch BGP to $5b and set the next interrupt to the bottom bar
+00:35a1 DisableSplitInterrupt ; mask the STAT interrupt
+00:35ac EnableVBlankInterrupt ; clear a stale request and unmask VBlank
+00:35b7 DisableVBlankInterrupt ; mask VBlank
+00:35c2 WaitForLine ; busy-wait until LY = B
+00:35c8 LoadFontLetters ; copy the 26 letters to HL
+00:35e7 LoadFontDigits ; copy the 10 small digits to HL
+00:35f8 LoadFontPunctuation ; copy the 15 punctuation tiles to HL
+00:3609 AnimateCoins ; every 8 frames queue the next 8 tiles of the spinning coins from WRAM
+00:362e SetupTitleGraphics ; title screen sparkle tiles and SGB colours
+00:365b SetLogoColors ; SGB colours of the logo screen
+00:3673 SetMapColors ; SGB palette B for a world map
+00:3689 SetMenuColorsUnused ; unused: SGB palette 4 with attributes 0, already covered by SetupMenuRoom
+00:36a1 SetupKioskRoom ; Klubba's Kiosk: SGB colours and the player's start position
+00:36bd SetupFunkyRoom ; Funky's Flights: SGB colours and the player's start position
+00:36d9 SetupMenuRoom ; other walkable screens: SGB colours and the player's start position
+00:36f2 PlacePlayerInRoom ; put the player at X = BC, Y = DE, with no wind, water or slippery floor
+00:3721 CallBank5_64d3 ; call 05:64d3 from bank 2
+00:372f SetCreditsColors ; SGB palette 1 with attributes 0
+00:3747 LoadMusicData ; copy the block at 1f:754e to $d000
+00:3760 CallFileSelectInput ; call 05:40a6 from bank 2
+00:3771 InitHardware ; clear RAM and VRAM, set the registers and install the OAM DMA routine
+00:37cd OamDmaRoutine ; copied to $ff80 | waits 39 x 4 cycles for the transfer from $c000
+00:37db Random ; 32-bit shift-register generator | out: A = random byte
+00:3805 SeedRandom ; spread wRandomSeed over the generator state
+00:381a SoftReset ; A+B+Select+Start: silence, blank and restart after the hardware setup
+00:3839 ReadJoypad ; update wJoyHeld and wJoyPressed, handle soft reset, or replay the demo recording
+00:38d7 SetBgPalette ; BGP = B, inverted on a Super Game Boy
+00:38e1 SetObjPalette0 ; OBP0 = B, inverted on a Super Game Boy
+00:38eb SetObjPalette1 ; OBP1 = B, inverted on a Super Game Boy
+00:38f5 ClearBgMap ; zero 1020 bytes from $9800 (the last 4 are left alone)
+00:3903 CopyTiles ; copy D tiles (up to 63) from BC to HL
+00:3917 CopyTilesLong ; copy D tiles (up to 255) from BC to HL
+00:3935 MultiplyUnused ; unused: HL = A * C, 8 x 8 bits
+00:3949 ClearMemory ; zero D * 8 bytes at HL
+00:3956 DisableLcdUnused ; unused: turn the LCD off after line 144
+00:3966 DisableLcd ; set BGP to A and turn the LCD off in VBlank
+00:3982 EnableLcd ; turn the LCD on
+00:3988 FadeOut ; shift the background palette to white in 4 steps of 30 frames
+00:39a4 UpdateSound ; run the sound driver for one frame
+00:39b5 PlayMusic ; start song A and reset the sound registers
+00:39d7 StrayXorA ; unused: one unreachable xor a in front of PlaySound1
+00:39d8 PlaySound1 ; play sound effect L on the track at $db00
+00:39da PlaySoundOnTrack ; play sound effect L on the track at B * 256
+00:39f3 PlaySound2 ; play sound effect L on the track at $dc00
+00:39f7 PlaySound3 ; play sound effect L on the track at $dd00
+00:39fb PlaySound4 ; play sound effect L on the track at $de00
+00:39ff StopSound ; switch sound off and clear the four track areas
+00:3a23 DecompressTiles ; Huffman-decode tiles from A:HL to DE; $9800 wraps to $8800 | reads the stream through the stack pointer with interrupts disabled
+00:3a7e DrawTilemap ; decode a delta-coded tilemap from A:BC into the 32-wide map at HL
+00:3aad DecodeTilemapUnused ; unused: decode a tilemap to HL without gaps between rows
+00:3ad6 DrawTilemapMirroredUnused ; unused: decode a tilemap right to left with $80 added to each tile
+00:3afb ReadTilemapEntry ; next tile number: E in, E out
+00:3b92 DecompressMap ; LZ-decode a level map from A:DE to HL
+00:3c7f CopyLowNibbles ; output A bytes with high nibble B and low nibbles from the stream
+00:3cbb ReadNibble ; next nibble of the stream at DE, high one first (C holds the mask)
+00:3cc8 ReadNibbleOld ; unused: unreachable tail of another version of ReadNibble
+04:40a2 DetectSgb ; look for a Super Game Boy with MLT_REQ, then send the DATA_SND patches | sets hNoSGB
+04:4115 SgbSendPacket ; send the packet at HL: a length byte, then the data
+04:4118 SgbSendBytes ; send A bytes from HL as one packet, padded with zero bits to 16 bytes
+04:4159 SgbSendPacketWait ; send the packet at HL and wait
+04:4160 SgbTransfer ; decompress the block at HL to VRAM, show it, and send transfer packet DE
+04:41b8 SgbWait ; delay C * 1750 loop turns
+04:41c7 SgbLoadBorder ; send the border tiles, map and palettes with the screen frozen
+04:421d SgbSetAttributes ; colour areas: send ATTR packet B
+04:4232 SgbSetPalette ; send palette packet B
+04:43fd SgbSetAttributeMap ; build and send the 6-packet ATTR_CHR block for map A

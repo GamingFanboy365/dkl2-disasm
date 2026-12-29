@@ -1,0 +1,47 @@
+; Bank 02 menus: dead code (see docs/screens.md, docs/save.md)
+02:5ea8 ; unreferenced
+02:630b ; unreferenced second entry of ShowKongKollege
+; Bank 05: tile animation handlers (table at 05:4497)
+05:44d6
+05:44db
+05:4506
+05:452a
+05:4547
+05:4a3a ; unreferenced
+; Bank 05: boss handlers, via the object handler table at 03:4001
+05:681d ; handler $5a (object types $5d and $66)
+; K. Rool states (table 05:65bd)
+05:67a8
+05:67bb
+05:672f
+05:6769
+05:67c7
+05:66f7
+05:681f
+05:6780
+; Krow states (table 05:6a87)
+05:6c4c
+05:6b4d
+; Kreepy Krow states (table 05:6d0a)
+05:6d7a
+05:6dcd
+05:6e43
+05:6dee
+05:6d5e
+05:6d20
+05:6ee2
+; Kleaver states (table 05:6f93)
+05:6fea
+05:7070
+05:70c5
+05:70d7
+05:70e1
+05:70f3
+05:7162
+05:7174
+05:7189
+; King Zing states (table 05:72df)
+05:73a9
+05:73fb
+05:72e9
+05:740d

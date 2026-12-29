@@ -1,0 +1,245 @@
+; Bank $02, $5D00-end: game over, file select, saving, shops and world maps
+02:5d00 ShowGameOver ; Game over: a swinging picture scrolls down, then buttons A, B or Start leave.
+02:5d59 GameOverSwingLoop
+02:5e3b GameOverWaitLoop
+02:5ea8 DebugUnlockSlot1 ; UNUSED. Erases save slot 1, then writes 1 to 50 flag bytes from $A00D, marking worlds and levels as cleared.
+02:5ec1 AutoSaveAfterEnding ; Saves to the current slot without showing a screen (called when an ending starts).
+02:5ecc ShowFileSelect ; File select: Select toggles choose/erase, A, B or Start confirms.
+02:5ed5 SaveAndShowFile ; Kong Kollege save: writes the slot, then shows the file screen with the "saved" caption.
+02:5ee2 FileSelectScreen ; A = 1 when only showing the saved file
+02:5f71 FileSelectLoop
+02:5fcb CloseFileSelect ; Stops interrupts and sound, fades and turns the LCD off.
+02:5fe2 DrawFileCaption ; Prints caption wFileMode (choose, erase, saved).
+02:6025 DrawFileSlots
+02:6041 DrawFileSlot ; HL = slot in the buffer at $C600, DE = tilemap position. Empty slots (0 percent) get no figures.
+02:6083 CopyFileRow ; Copies 16 tile numbers from HL to DE.
+02:608c DrawFileKremkoins ; Slot byte +$0A
+02:6097 DrawFileDKCoins ; Slot byte +$0B
+02:60a0 DrawFileBigDigits ; Two BCD digits made of 8x16 tiles.
+02:60c3 DrawFileTime ; Hours and minutes from slot bytes +$06 and +$07.
+02:60d7 DrawFileTwoDigits
+02:60e8 DrawFilePercent ; Counts bits 0, 3, 4 and 5 of the 50 level flags in BCD, scales 97 to 100. | Returns A = 1 when the slot is empty.
+02:6174 CopyTallDigits ; Builds ten 8x16 digits from the 8x8 font, centred with blank rows.
+02:618b ClearHalfTile
+02:6195 LoadAllSlots ; Copies the main copies of the three slots from SRAM to the buffer at $C600.
+02:61b3 SaveCurrentGame ; Working save + progress variables -> slot hSaveSlot, checksum, then all three copies.
+02:61e2 WriteSlot ; Recomputes the checksum of the slot in the buffer at $C600 and writes its three copies.
+02:6212 WriteSlotCopy ; HL = slot in WRAM, BC = SRAM destination, 80 bytes.
+02:622b EraseSlot ; Zeroes slot hSaveSlot in WRAM, then writes it out.
+02:6245 LoadSelectedSlot ; Slot -> working save and progress variables. | The map node is thrown away: the game resumes on the main map at the saved world.
+02:6282 VerifySaves ; Boot check of the three slots.
+02:6291 VerifySlot ; Intended to repair a slot from its backups. | BUG: CopySaveSlot pops its own return address as the destination, so nothing is ever repaired.
+02:62cc CopySaveSlot ; Copies 80 bytes from HL to BC. BUG: BC is overwritten with the return address, so the writes hit ROM.
+02:62e0 CheckSlotChecksum ; Z set when the 16-bit sum of 78 bytes matches the header at HL.
+02:6308 ShowKongKollege ; Kong Kollege (map node type $81): save for 2 Banana Coins, free the first time per world.
+02:630b ShowKongKollegeRepeat ; UNUSED entry with A = 1, which would skip the greeting and pop two saved registers.
+02:643b ShowFunkysFlights ; Funky's Flights (map node type $80): 2 Banana Coins, free once unlocked per world. Returns 1 when flying.
+02:6550 InitMenuVideo
+02:6565 ShowKlubbasKiosk ; Klubba's Kiosk (map node type $82): 47 Kremkoins open the Lost World. | Inside the Lost World it only leads back to the main map.
+02:6683 SwapCoinCounters ; Swaps Banana Coins and Kremkoins, so the shop code charges Kremkoins for Klubba.
+02:668e SpawnKremkoinIcon
+02:6695 SpawnBananaCoinIcon
+02:66ac DrawShopCoins ; Coin count next to the icon; digits are copied to VRAM only when it changed.
+02:6710 StartFarewell ; HL = shop header; uses its second message list.
+02:6712 StartRandomMessage ; HL -> pointer to four messages; picks one from the frame counter.
+02:6743 DrawShopOptions ; Prints the option lines; the free variant replaces the first one when wShopFree is set.
+02:6796 UpdateShop ; Moves the cursor and handles the chosen option, or runs the current message.
+02:67df MoveShopCursorDown
+02:67e7 SelectShopOption ; Option type 0 = the shop's service, $FF = leave. | Anything else is an UNUSED type: byte 1 = price, then a pointer to a message to buy.
+02:684f ShopTooExpensive ; Third message list, "not enough" sound
+02:6886 RunShopMessage
+02:68ce DrawShopMessage ; Prints 1-3 lines, vertically centred.
+02:6ff1 ShowWorldMapPlane ; World map after Funky's Flights: the Kongs ride the plane, all nodes selectable.
+02:6ff5 ShowWorldMap ; World map hWorld, node hMapNode. Returns with hLevel set, or loops into shops and other worlds.
+02:70ad WorldMapLoop
+02:7199 EnterMapLevel ; Node type bits 0-5 = level, bit 6 = last level of the world
+02:71ca GetNodeType ; wMapNodeType = type of the current node
+02:71e6 LoadWorldMap ; Tiles, tilemap, sprites and fonts of the current world map
+02:7297 AutoWalkAfterLevel ; Presses one direction from LevelExitDirections after the level was cleared.
+02:72b2 AnimateMapKongs ; Copies one 64-byte piece of the animated walking graphics per frame.
+02:72f2 SetMapScrollTarget ; HL = node; its last byte holds the scroll column and row (0, 1, 2).
+02:7329 UpdateMapPlayer ; Movement between nodes, sprites, direction arrows and the name of the node.
+02:7562 GetOpenDirections ; Bits 0-3 of $DEAC = left, right, up, down can be walked
+02:75a6 IsPathOpen ; A = path; open if this node is cleared or the destination is
+02:760c DrawMapNodes
+02:7616 DrawMapNodeTree ; Recursively draws the nodes reachable from node A; B = node, C = where it came from
+02:76a1 GetPathTarget ; A = path. Returns the target node, or the caller's node when the path is closed
+02:76f2 DrawMapNodeMarker ; Marker by type: shops, open or cleared by Diddy/Dixie, boss, not cleared
+02:7750 UpdateWorldFlags ; Recomputes bit 1 (all DK Coins) and bit 6 (all Kremkoins) of worlds 1-7.
+
+; Bank $05: session set-up, level HUD and effects, scrolling, endings, menus
+05:4001 InitPlayerState ; Resets the player object's movement, state and timers.
+05:4050 WorldToScreen ; HL = object position (x, y words). Returns D = screen x, E = screen y.
+05:406e ShowEnding ; Ending scene by level ($2C or $2D), rankings, cast, then staff credits
+05:4090 StartSession ; After file select: 5 lives, no bananas and no Banana Coins, then applies the cheats. | The Banana Coin count that was just loaded from the save is lost here.
+05:40a6 CheckCheatInput ; File select: with Left or Right held, collects button presses in wCheatBuffer and compares them.
+05:40fc MatchCheat ; DE = length and buttons. A = 1 when the buffer is equal.
+05:4115 CheatNoMatch
+05:4118 ClearCheatBuffer
+05:412c ApplyCheats ; hCheats bit 0 = 50 lives, bit 1 = 40 Banana Coins, bit 2 = 47 Kremkoins
+05:414e SaveLevelCleared ; Sets the level's cleared flag, and after a world's last level the world flag. | Bit 7 (cleared by Dixie) is only written for levels, never for worlds.
+05:41b1 TickAnimationTimers
+05:41d7 BlockPlayerInput ; Clears the buttons while a level is ending or the player is dying.
+05:41eb HitObjectWith ; Tests object HL against object DE and marks both as hit; the box is larger while spinning. DE += $20
+05:42d8 InitLevelState
+05:4333 ApplyQueuedPlayerState ; Starts the player state queued at $DF1C once enough frames have passed (probably jump buffering).
+05:4352 UpdateCoinCounter ; The coin count that drops in after a pickup
+05:4408 UpdateLifeHearts ; Adds one heart to the status bar per frame until the count is right.
+05:4430 UpdateKongIcon ; Face of the second Kong in the status bar, or blank
+05:4478 TickRidePlatform ; Counts $DEFC down, then clears bit 1 of $DF1A (probably standing on a moving object).
+05:4487 AnimateTiles ; Dispatches on hTileAnimation, set by the level header.
+05:44a5 AnimateTilesFourFrames ; Type 1 and 2: four frames to $8DE0, 8 frames each, slower while $DF6F runs
+05:44d6 AnimateTilesPauseHigh ; Type 5: same as type 3, but writes $8E00
+05:44db AnimateTilesPause ; Type 3: a short cycle followed by a pause, to $8DB0
+05:44de AnimateTilesPauseCommon
+05:4506 AnimateTilesTwoFrames ; Type 4: two frames to $8D70
+05:452a AnimateTilesLoop ; Type 6: four frames to $8D70
+05:4547 AnimateTilesPauseBottom ; Type 7: a short cycle, then a pause, to $8E00
+05:4570 InitRisingLiquid ; hRisingLiquid = offset into RisingLiquidLists, $FF for none
+05:4597 UpdateRisingLiquid ; Raises the liquid to the level of the zone that the player has reached.
+05:469a UpdateLiquidSplit ; Sets the scanline where the palette changes to "under the liquid".
+05:4733 InitBonusTimer ; Reserves sprite tiles for the bonus stage timer.
+05:4747 UpdateBonusTimer ; Counts bonus seconds (BCD, 64 frames each); at zero the bonus is lost.
+05:47fc UpdateKongLetters ; K-O-N-G letters; when all four are collected they fly off and give a life.
+05:48e3 GiveLetterLife
+05:4944 PlayLetterSound
+05:494c DrawKongLetter ; A = x, B = tile offset
+05:4963 WaitLevelExit ; Runs the frame loop until hExitDelay is 0.
+05:497d TickExitDelay
+05:498c TickLevelEndDelay ; wLevelEndDelay counts down every 4 frames, then ends the level.
+05:49a1 ClearLevelRam ; Clears the object area, $DE80-$DEFD and $DF50-$DF81.
+05:49c6 HandlePause ; Start pauses. Select while paused leaves a level that is already cleared.
+05:4a3a DebugWinLevel ; UNUSED. Ends the level as if its goal had been reached.
+05:4a43 UpdateWind ; Moves the wind speed towards the target of the current wind mode.
+05:4a97 UpdateWindZone ; Looks up the wind mode for the player's position. $C5C5 = list, bit 7 = vertical, $FF = none
+05:4b55 InitWindLeaves
+05:4b6c UpdateWindLeaves ; Drifting leaves of the windy levels
+05:4c56 UpdateWindLeaf
+05:4ca9 InitLiquidLevel ; Liquid height from the level header, or near the player when a level is entered again
+05:4d11 UpdateBubbles
+05:4d7e UpdateBubble
+05:4dcf InitAnimalCounter ; $C5ED = $C5EE = 5
+05:4dd8 CheckAnimalCounter ; Spawns object $4A when $C5ED has changed.
+05:4def FinishPickups ; At level end, credits bananas and coins that were still flying to the counter.
+05:4e7c HandlePlayerContact ; Reacts to what touched the player ($DF1A bits 4-7) and to liquids: stomp, bounce, damage, barrel.
+05:4fa4 PlayerBounceOffEnemy
+05:501b PlayerGrabObject
+05:5050 PlayerEnterObject
+05:5096 PlayerKnockedBack
+05:50f4 PlayerHurt ; Loses the bonus, the second Kong or the life
+05:5204 UpdatePlayerAttackFlags ; Recomputes which kinds of contact defeat enemies ($DF12 bits 4-6).
+05:52db ShowIslandSinking ; Ending after K. Rool Duel: Crocodile Isle sinks with explosions.
+05:5435 ShowVideoGameHeroes ; Ranking by DK Coins on a podium
+05:54f3 SetRanking ; Under 30 DK Coins = third, 30-39 = second, 40 = first (against fixed scores of 39 and 29, BCD)
+05:555a DrawRankingScore
+05:5569 SpawnRankingFigure ; A = figure, BC = x, DE = y
+05:5570 AddRankingRival39
+05:5576 AddRankingRival29
+05:557d AddRankingPlayer
+05:5584 DrawRankingCoins
+05:5596 DrawRankingCoin
+05:55a3 ShowCast ; Characters walk past the Kongs' cabin with their names.
+05:5634 CastLoop
+05:58a5 ShowStaffCredits ; Scrolling credits, one text row every 8 lines
+05:5949 PutCreditChars ; Writes the next three characters of the line.
+05:596b WaitCreditFrame
+05:597e ScrollBlankCreditRows ; A = number of empty rows
+05:59a1 UpdateSoundKeepRegs
+05:5c7f UpdateScrollTiles ; Camera pixels -> tile column and row at $DE84-$DE87
+05:5cb6 UpdateMapEdges ; Redraws the column or row that scrolled in; columns and rows alternate per frame.
+05:5d74 UpdateCamera ; Moves the camera towards the player, at most 4 pixels per frame, and clamps it to the map.
+05:5fc7 ClampCamera ; HL = position, A = map size in screens, B = minimum. A = 1 when it was clamped.
+05:5ff0 TilesToPixelLimit
+05:6009 TickPlayTime ; BCD hours, minutes and seconds; stops at 99 hours.
+05:603a UpdateWebShot ; Squitter: B shoots a web (object $22), then a 34-frame delay.
+05:608a CheckPlayerInLiquid ; Sets $DF2A when below the surface; Kongs start swimming and splash.
+05:60e4 ShowTitle ; Title screen; starts the demo after 34 x 64 frames without input.
+05:613d TitleLoop
+05:6185 StartDemo ; Plays level $16 with the recorded input at 04:7F54, then shows the title again.
+05:61cb UpdateTitleSparkle
+05:621f ShowCopyright
+05:62ca ShowBonusIntro ; Bonus stage goal: find the token, collect the stars, or destroy them all
+05:63e0 ShowShipSinking ; Ending after Krocodile Kore: K. Rool's ship sinks.
+05:64d3 ConfirmErase ; "Delete game" question. B = 0 when Start was pressed, $FF otherwise
+
+; Bank $05: boss engine and bosses. States get HL = state byte, BC = script RAM, E bit 4 = first call.
+05:658a InitKRool ; Object $43; Krocodile Kore uses a second script.
+05:65ac UpdateKRool
+05:65d9 KRoolWait ; State 0: param = frames
+05:65fd KRoolRun ; State 1: param = speed, until the other side of the arena
+05:664c KRoolStateNone
+05:664e KRoolInhale ; State 3: wind pulls the player for 120 frames; a hit by an object ends it.
+05:6687 EndInhale
+05:66a9 KRoolShoot ; State 4: param = row of KRoolShots
+05:66f7 KRoolShootAimed ; State 11: param = height
+05:672f KRoolVulnerable ; State 7
+05:6747 KRoolDropDK ; State 8: spawns object $5C, param = variant
+05:6769 KRoolDropBarrel ; State 9: spawns object $1C
+05:6780 KRoolDropKremkoin ; State 13: only if it was not collected before
+05:67a8 KRoolHurt ; State 5
+05:67bb KRoolDefeated ; State 6
+05:67c7 KRoolEndLevel ; State 10
+05:67d8 ExplodeShots ; Turns every shot (metasprite sets $1A, $38) into an explosion.
+05:681d ObjectHandler5A ; Does nothing (object types $5D and $66)
+05:681e EmptyRoutine_05_681e
+05:681f KRoolBeatenAgain ; State 12: Krocodile Kore ending, drops the DK Coin
+05:6a4f InitKrow ; Object $44; world 1 = Krow, other worlds = Kreepy Krow
+05:6a6f UpdateKrow
+05:6a9b KrowWait ; State 0
+05:6ab7 KrowDropEgg ; State 1: flies to a point, then spawns object $4E
+05:6aeb KrowReturn ; State 6
+05:6b21 KrowCross ; State 2
+05:6b4d KrowSwoopLast ; State 9
+05:6b54 KrowSwoop ; State 3: next state when hit
+05:6bbc KrowWaitForEggs ; State 4: loops until fewer than two other objects are left
+05:6bd4 KrowThrowEgg ; State 5: spawns object $4F above the player
+05:6c1f KrowDropEggOnPlayer ; State 7
+05:6c4c KrowDefeated ; State 8
+05:6c64 BossDefeatedReward ; Ends the level and drops the boss coin (object 9).
+05:6ce0 InitKreepyKrow
+05:6cf9 UpdateKreepyKrow
+05:6d20 KreepyKrowMove ; State 6
+05:6d5e KreepyKrowDropEgg ; State 5
+05:6d7a KreepyKrowSwoop ; State 1
+05:6dcd KreepyKrowSwoopFast ; State 2
+05:6dee KreepyKrowGhosts ; State 4: spawns four objects $5A from alternating sides
+05:6e43 KreepyKrowClimb ; State 3: throws eggs while the player climbs to the next arena.
+05:6ee2 KreepyKrowDefeated ; State 7
+05:6f69 InitKleaver ; Object $46
+05:6f82 UpdateKleaver
+05:6fa9 KleaverEnter ; State 0
+05:6fea KleaverStun ; State 1 (probably)
+05:6ffc KleaverShoot ; State 2: a fireball, or object $2F when no barrel (set $38) is on screen
+05:7070 KleaverCharge ; State 3: param = speed
+05:70c5 KleaverHurt ; State 4
+05:70d7 KleaverShake ; State 5: sets $DF6F for 32 frames
+05:70e1 KleaverRecover ; State 6
+05:70f3 KleaverChase ; State 7: follows the player until hit or out of time
+05:7162 KleaverStateA ; State 8
+05:7174 KleaverDefeated ; State 9
+05:7189 KleaverPause ; State 10
+05:7290 InitKingZing ; Object $45
+05:72a9 UpdateKingZing ; Also spawns object $59 every 128 frames in some phases.
+05:72e9 KingZingStartSpikes ; State 3
+05:72f5 KingZingFly ; State 0: param = flight path
+05:73a9 KingZingChase ; State 1: param = speed, flashes while it cannot be hurt
+05:73fb KingZingHurt ; State 2
+05:740d KingZingDefeated ; State 4
+05:748e InitCapturedDK ; Object $5B, Stronghold Showdown: DK tied to a rope
+05:74ad UpdateCapturedDK
+05:74c4 CapturedDKHang
+05:74d1 CapturedDKDescend ; State 1 (probably lowers DK)
+05:74de CapturedDKLeave ; State 2: DK is pulled up and the level ends.
+05:7535 InitRopeDK ; Object $5C, K. Rool Duel: DK on a rope
+05:7569 UpdateRopeDK ; Does nothing; the animation script moves him.
+05:75bd BossInitScript ; HL = object, BC = script of (state, parameter) pairs
+05:75dd BossRunState ; DE = state table. Loads the next script pair when the state byte is $0F, then jumps to the state. | The state byte has bit 4 set on a state's first call.
+05:761b BossSpawnShot ; A = object, B and C = x and y offset (mirrored with the boss), D = speed, E = second parameter
+05:7664 BossSetPath ; BC and DE = flight paths for facing left and right
+05:767f BossFollowPath ; Steers to the next (x, y) tile of the path. A = 1 at its end.
+05:770d ReadObjectTile
+05:771a BossJumpScript ; Moves the script pointer by the state's parameter, in pairs.
+05:7732 BossTurnAround
+05:7745 BossStop
+05:7751 BossSetAnimation ; BC = animation script
+05:775e BossSetHitMode ; C = high nibble of object byte +$16 (5 = can touch the player, 0 = off)

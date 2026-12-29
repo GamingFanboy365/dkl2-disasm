@@ -1,0 +1,117 @@
+; Bank $02
+02:5e89 5e8d data GameOverFade ; four background palettes, read by 02:5e6d
+02:5e8d 5ea8 data GameOverSwing ; (speed, delay, frames) triples, ended by 0 frames; read by 02:5dba
+02:5ff8 5ffe ptrs_be FileCaptions ; indexed by wFileMode in DrawFileCaption
+02:5ffe 6025 text FileCaptionText ; three strings
+02:6152 6174 tilemap FileSlotRows ; two rows of 17 tiles, 16 are used
+02:670c 6710 data ShopDigitLayout ; sprite offsets (y, x) for the two digits
+02:6936 6943 data FunkyShop ; shop header: greeting, farewell and refusal lists, option count, options, free option
+02:6943 697f text FunkyOptions ; option records: type, text
+02:697f 6987 ptrs_be FunkyGreetings
+02:6987 6a14 text ; line count, then lines ended by $FF
+02:6a14 6a1c ptrs_be FunkyFarewells
+02:6a1c 6a8f text
+02:6a8f 6a97 ptrs_be FunkyRefusals
+02:6a97 6b5d text
+02:6b5d 6b6a data KollegeShop ; same layout as FunkyShop
+02:6b6a 6ba6 text KollegeOptions
+02:6ba6 6bae ptrs_be KollegeGreetings
+02:6bae 6c51 text
+02:6c51 6c59 ptrs_be KollegeFarewells
+02:6c59 6cc4 text ; two lines have no $FF and end on the next control byte instead
+02:6cc4 6ccc ptrs_be KollegeRefusals
+02:6ccc 6d8e text
+02:6d8e 6d9b data KlubbaShop ; same layout as FunkyShop
+02:6d9b 6dd7 text KlubbaOptions
+02:6dd7 6ddf ptrs_be KlubbaGreetings
+02:6ddf 6e8a text
+02:6e8a 6e92 ptrs_be KlubbaFarewells
+02:6e92 6f28 text
+02:6f28 6f30 ptrs_be KlubbaRefusals
+02:6f30 6ff1 text
+02:71de 71e6 data WorldPalettes ; SGB palette per world
+02:7556 755a data MapPlayerLayout ; sprite offsets (y, x)
+02:755a 7562 data MapArrowLayout ; sprite offset for left, right, up, down
+02:774c 7750 data MapMarkerLayout ; sprite offsets (y, x)
+02:77ad 77dd data WorldMapGraphics ; per world: bank and big endian pointer of the tiles, then of the tilemap
+02:77dd 77fd ptrs_be WorldMapLayouts ; per world: node list, path list
+02:77fd 7835 data WorldNodes0 ; nodes of 8 bytes: type, x, y, path left/right/up/down, scroll position
+02:7835 787d data WorldPaths0 ; paths of 6 bytes: target node, waypoint count, two (x, y) waypoints
+02:787d 78bd data WorldNodes1
+02:78bd 7925 data WorldNodes2
+02:7925 7973 data WorldPathsShared ; 13 paths without waypoints, path n leads to node n
+02:7973 79c3 data WorldNodes3
+02:79c3 7a03 data WorldNodes4
+02:7a03 7a57 data WorldPaths4
+02:7a57 7a9f data WorldNodes5
+02:7a9f 7adf data WorldNodes6
+02:7adf 7aff data WorldNodes7
+02:7aff 7b1d data WorldPaths7
+02:7b1d 7b31 ptrs_be PlaceNames ; map node types $80-$89
+02:7b31 7bc1 text PlaceNameText ; two strings per name
+02:7bc1 7c1d ptrs_be LevelNames ; 46 levels
+02:7c1d 7eeb text LevelNameText ; two strings per name
+02:7eeb 7f19 data LevelExitDirections ; per level: button pressed for the player after clearing it
+; Bank $05
+05:4000 4001 data BankNumber05 ; every switchable code bank starts with its own number
+05:411d 412c data CheatCodes ; three codes: length 4, then buttons
+05:4404 4408 data CoinCounterLayout ; sprite offsets (y, x)
+05:4497 44a5 ptrs_be TileAnimations ; type 0 is never reached
+05:4631 4635 ptrs_be RisingLiquidLists
+05:4635 467b data RisingLiquid0 ; (player y / 32, liquid y / 32, speed mask), ended by $FF
+05:467b 469a data RisingLiquid1
+05:47f8 47fc data BonusTimerLayout ; sprite offsets (y, x)
+05:495f 4963 data KongLetterLayout ; sprite offsets (y, x)
+05:4ae1 4ae7 ptrs_be WindListsX ; indexed by $C5C5
+05:4ae7 4b11 data WindZones0 ; (end of zone in 16-pixel units, wind mode)
+05:4b11 4b15 data WindZonesNone
+05:4b15 4b1b ptrs_be WindListsY
+05:4b1b 4b55 data WindZonesY
+05:4ca7 4ca9 data LeafLayout
+05:4dcd 4dcf data BubbleLayout
+05:5405 5435 data SinkingExplosions ; (delay, x, y), then $FF and the last (x, y)
+05:5741 58a5 text CastList ; metasprite set, flags, name; $FF starts a heading, $FE ends the list
+05:59ab 5c7f text StaffCredits ; line count, then (blank rows, column, text)
+05:6203 6213 data TitleSparkles ; eight (y, x) positions
+05:6213 621f data TitleSparkleTiles ; 12 animation steps
+05:62a0 62ca text CopyrightText
+05:63a7 63e0 text BonusIntroText ; destroy, collect, find
+05:6561 658a text ConfirmEraseText
+; bosses
+05:65bd 65d9 ptrs_be KRoolStates
+05:66e7 66f7 data KRoolShots ; (horizontal speed, object) pairs, see KRoolShoot
+05:680b 681d data ShotExplosionAnim ; animation script
+05:685d 691d data KRoolScript ; (state, parameter) pairs
+05:691d 69d3 data KRoolScriptKore ; Krocodile Kore
+05:69d3 6a4f data KRoolAnims ; animation scripts, all reached from $69D3-$6A45
+05:6a87 6a9b ptrs_be KrowStates
+05:6ae5 6aeb data KrowEggPaths ; paths are (x, y) tiles ended by $FF; two per table, by facing
+05:6b1b 6b21 data KrowReturnPaths
+05:6b3f 6b4d data KrowCrossPaths
+05:6bae 6bbc data KrowSwoopPaths
+05:6c15 6c1f data KrowThrowPaths
+05:6c8b 6cc1 data KrowScript
+05:6cc1 6ce0 data KrowAnims
+05:6d0a 6d20 ptrs_be KreepyKrowStates ; states 8 and 9 are null
+05:6d58 6d5e data KreepyKrowMovePaths
+05:6dc0 6dcd data KreepyKrowSwoopPath
+05:6de1 6dee data KreepyKrowFastPath
+05:6ed9 6ee2 data KreepyKrowClimbPath
+05:6f22 6f58 data KreepyKrowScript
+05:6f58 6f69 data KreepyKrowGhostAnim
+05:6f93 6fa9 ptrs_be KleaverStates
+05:6fe4 6fea data KleaverEnterPaths
+05:7193 71c3 data KleaverScript
+05:71c3 7290 data KleaverAnims
+05:72df 72e9 ptrs_be KingZingStates
+05:7356 737f data KingZingPath0
+05:737f 7398 data KingZingPath1
+05:7398 73a9 data KingZingPath2
+05:7428 7446 data KingZingScript
+05:7446 748e data KingZingAnims
+05:74be 74c4 ptrs_be CapturedDKStates
+05:7500 7508 data CapturedDKScript
+05:7508 7535 data CapturedDKAnims
+05:756a 75bd data RopeDKAnims
+02:7f19 8000 leftover ; random-looking bytes, no reference found
+05:776e 8000 leftover ; mostly runs of set or clear bits, no reference found

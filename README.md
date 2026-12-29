@@ -4,16 +4,16 @@ A work-in-progress disassembly of *Donkey Kong Land 2* (Game Boy, USA/Europe),
 which rebuilds a byte-identical ROM.
 
 <!-- progress -->
-**9.24% identified** `█░░░░░░░░░░░░░░░░░░░`
+**31.86% identified** `██████░░░░░░░░░░░░░░`
 
 | Metric | Done | Total | % |
 |---|--:|--:|--:|
-| ROM bytes identified | 48,453 | 524,288 | 9.24% |
-| - disassembled code | 44,850 | | 8.55% |
-| - described data | 3,603 | | 0.69% |
-| - of which unused | 277 | | 0.05% |
-| Functions named | 69 | 347 | 19.88% |
-| RAM variables named | 97 | | |
+| ROM bytes identified | 167,017 | 524,288 | 31.86% |
+| - disassembled code | 46,316 | | 8.83% |
+| - described data | 120,701 | | 23.02% |
+| - of which unused | 15,840 | | 3.02% |
+| Functions named | 311 | 347 | 89.63% |
+| RAM variables named | 263 | | |
 <!-- /progress -->
 
 Per-bank figures are in [docs/PROGRESS.md](docs/PROGRESS.md).

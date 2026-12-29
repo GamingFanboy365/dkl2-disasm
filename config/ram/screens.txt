@@ -1,0 +1,77 @@
+; Menus, world maps, saving, HUD and cutscenes. Several addresses are shared: menus and levels never run together.
+; Save RAM: three slots of 80 bytes, each kept in three copies (docs/save.md)
+a000 sSaveSlots ; main copies of slots 1-3, 80 bytes each
+a100 sSaveBackup1 ; written with every save, but never successfully read back
+a200 sSaveBackup2 ; same
+a300 sGame ; working save of the running game, same layout as a slot
+a30d sWorldFlags ; 8 bytes: 0 cleared, 1 all DK Coins, 2 Funky used, 3 Kong Kollege used, 4 Klubba paid (world 0), 6 all Kremkoins. Bit 7 (cleared by Dixie) is read by the map but never set.
+a315 sLevelFlags ; 50 bytes, 46 used: 0 cleared, 1 DK Coin, 3-5 bonus stages won, 6 all bonus stages won, 7 first cleared by Dixie
+cf00 wMapSaveCopy ; copy of sGame while a map is shown
+cf0d wMapWorldFlags
+cf15 wMapLevelFlags
+d100 wCheatBuffer ; count, then up to 10 buttons
+; World map
+c5b2 wMapNodeType ; type byte of the current node. In shops wShopFree
+c5b3 wMapX ; position of the Kongs on the map, in pixels
+c5b4 wMapY
+c5b5 wMapAtNode ; 1 = standing on a node. In shops the price (BCD)
+c5b6 wMapFacing ; 1 = the Kongs face left
+c5b7 wMapScrollX ; scroll target
+c5b8 wMapScrollY
+c5b9 wMapNodesPtr ; big endian
+c5bb wMapPathsPtr ; big endian
+c5bd wMapWaypointCount
+c5be wMapWaypoints ; up to two (x, y) pairs
+c5c4 wMenuCursor ; also the frame counter of TickPlayTime
+df6c wMapKongFrame ; animated walking tiles: next piece
+df6d wMapKongStep
+; Menus and shops
+df63 wFileMode ; 0 choose, 1 erase, 2 saved
+df64 wShopBought ; nonzero = service bought, leave the shop
+df65 wMenuCursorY
+df66 wShopOptionCount
+df7c wShopState ; 0 greeting or menu, nonzero = leaving. On the map 1 = flying with Funky
+df7d wShopPagesLeft ; messages still to show
+df7e wShopMessagePtr ; big endian
+df80 wShopRedraw
+df81 wShopTimer ; frames until the next message
+; Level HUD and effects
+c5d0 wLeafAnim
+c5d1 wLeafSpawnTimer
+c5d2 wLeaves ; six records of 4 bytes; bubbles use the same memory
+c5eb wLiquidY ; big endian
+c5ed wAnimalCount ; see CheckAnimalCounter
+c5ee wAnimalCountShown
+c5f8 wBonusSeconds ; BCD
+c5fa wBonusTimerTiles ; sprite tile, 0 = no timer
+c5fb wBonusSecondsShown
+df50 wCoinTimer ; frames until the coin counter changes
+df51 wCoinCount ; value to show, BCD
+df52 wCoinCountShown
+df53 wCoinCounterTimer
+df54 wCoinCounterTiles ; sprite tile, 0 = no counter
+df55 wCoinCounterReady
+df62 wLevelHeaderFlags ; from the level header; bit 6 = palette split at the liquid surface
+; HRAM
+ffa1 hNoSGB ; 0 on a Super Game Boy
+ffa3 hSaveSlot ; offset of the slot in use: $00, $50 or $A0
+ffae hWorld ; 0 main map, 1-7
+ffaf hMapNode
+ffb0 hPlayHours ; play time, BCD
+ffb1 hPlayMinutes
+ffb2 hPlaySeconds
+ffb3 hBananaCoins ; BCD
+ffb4 hKremkoins ; BCD
+ffb5 hDKCoins ; BCD
+ffb6 hSavedUnused ; saved and loaded, no other access found
+ffe1 hDemoActive
+ffe2 hDemoPtr ; big endian, in bank $04
+ffe4 hDemoFrames ; frames left for the current buttons
+ffe5 hDemoButtons
+fff0 hLiquidSpeedMask
+fff1 hRisingLiquid ; list number, $ff = liquid does not rise
+fff2 hRisingLiquidPtr ; big endian
+fff4 hLiquidTarget ; negated target height, big endian
+fff6 hExitDelay ; frames until the level is left
+fff8 hTileAnimation ; 0 = none, 1-7 see AnimateTiles
+fff9 hCheats ; 0 = 50 lives, 1 = 40 Banana Coins, 2 = 47 Kremkoins

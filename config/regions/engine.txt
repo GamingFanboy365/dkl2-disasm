@@ -1,0 +1,145 @@
+; Engine: asset blocks reached from bank 00 / bank 04 loaders. Every packed range comes from
+; tools/extractors/compression.py. Huffman blocks include their zero look-ahead byte.
+04:44e0 5235 packed SgbBorderTiles1 ; Huffman, 256 tiles: first CHR_TRN block, SNES 4bpp tiles, sent at 04:41dd
+04:5235 5d7f packed SgbBorderTiles2 ; Huffman, 230 tiles: second CHR_TRN block, sent at 04:41e6
+04:5d7f 63b7 packed SgbBorderMap ; Huffman, 134 tiles: PCT_TRN block: 32 x 32 SNES map and three palettes, sent at 04:41ef
+04:6400 6496 packed MapGangplankGalleonMap ; delta tilemap, 20 x 16: world map 1, via the table at 02:77ad
+04:6496 6623 packed MapKrazyKremlandMap ; delta tilemap, 20 x 27: world map 3, via the table at 02:77ad
+04:6623 6703 packed MapKremCauldronMap ; delta tilemap, 28 x 16: world map 2, via the table at 02:77ad
+04:6703 6770 packed GameOverMap ; delta tilemap, 17 x 16: background of the same screen
+04:6770 70a8 packed GameOverTiles ; Huffman, 216 tiles: loaded at 02:5d14
+04:70a8 722f packed CoinsSpinningTiles ; Huffman, 32 tiles: two spinning coins, 4 frames each, loaded at 02:5f01
+04:722f 72e2 packed KongKollegeMap ; delta tilemap, 20 x 16: background of the same screen
+04:72e2 78c9 packed KongKollegeTiles ; Huffman, 127 tiles: loaded at 02:633b
+04:78c9 7941 packed FunkyFlightsMap ; delta tilemap, 20 x 15: background of the same screen
+04:7941 7ef5 packed FunkyFlightsTiles ; Huffman, 132 tiles: loaded at 02:6466
+04:7ef5 7f54 packed VideoGameHeroesMap ; delta tilemap, 15 x 14: background of the same screen
+12:4001 4ae7 packed Tileset00Tiles ; Huffman, 224 tiles: level tileset 0, via the bank 10 table at 00:32d3
+12:4ae7 5449 packed Tileset01Tiles ; Huffman, 219 tiles: level tileset 1, via the bank 10 table at 00:32d3
+12:5449 5e6a packed Tileset03Tiles ; Huffman, 202 tiles: level tileset 3, via the bank 10 table at 00:32d3
+12:5e6a 68ad packed Tileset04Tiles ; Huffman, 223 tiles: level tileset 4, via the bank 10 table at 00:32d3
+12:68ad 7373 packed Tileset06Tiles ; Huffman, 206 tiles: level tileset 6, via the bank 10 table at 00:32d3
+13:4001 4b67 packed Tileset05Tiles ; Huffman, 224 tiles: level tileset 5, via the bank 10 table at 00:32d3
+13:4b67 55a0 packed Tileset02Tiles ; Huffman, 224 tiles: level tileset 2, via the bank 10 table at 00:32d3
+13:55a0 60b7 packed Tileset07Tiles ; Huffman, 226 tiles: level tileset 7, via the bank 10 table at 00:32d3
+13:60b7 6a2b packed Tileset08Tiles ; Huffman, 221 tiles: level tileset 8, via the bank 10 table at 00:32d3
+13:6a2b 75bc packed Tileset09Tiles ; Huffman, 226 tiles: level tileset 9, via the bank 10 table at 00:32d3
+14:4001 4abc packed Tileset10Tiles ; Huffman, 225 tiles: level tileset 10, via the bank 10 table at 00:32d3
+14:4abc 5511 packed Tileset11Tiles ; Huffman, 225 tiles: level tileset 11, via the bank 10 table at 00:32d3
+14:5511 5ede packed Tileset12Tiles ; Huffman, 224 tiles: level tileset 12, via the bank 10 table at 00:32d3
+15:4001 407a packed TitleMap ; delta tilemap, 20 x 18: background of the same screen
+15:407a 4b7e packed TitleTiles ; Huffman, 239 tiles: loaded at 05:6101
+15:4b7e 4bcd packed LogosMap ; delta tilemap, 9 x 17: background of the same screen
+15:4bcd 5889 packed MapCrocodileIsleTiles ; Huffman, 255 tiles: world map 0, via the table at 02:77ad
+15:5889 6266 packed MapGangplankGalleonTiles ; Huffman, 223 tiles: world map 1, via the table at 02:77ad
+15:6266 6e37 packed MapKremCauldronTiles ; Huffman, 248 tiles: world map 2, via the table at 02:77ad
+15:6e37 7b65 packed MapKrazyKremlandTiles ; Huffman, 253 tiles: world map 3, via the table at 02:77ad
+15:7b65 7c30 packed MapGloomyGulchMap ; delta tilemap, 20 x 16: world map 4, via the table at 02:77ad
+15:7c30 7ce0 packed FileSelectMap ; delta tilemap, 20 x 16: background of the same screen
+1b:7000 7938 packed MapGloomyGulchTiles ; Huffman, 227 tiles: world map 4, via the table at 02:77ad
+1b:7938 7cfb packed EndingTiles ; Huffman, 101 tiles: loaded at 05:63f9
+1b:7cfb 7dc2 packed EndingMap ; delta tilemap, 20 x 18: background of the same screen
+1c:4000 4767 packed KlubbasKioskTiles ; Huffman, 155 tiles: loaded at 02:659c and 05:55bc
+1c:4767 481a packed KlubbasKioskMap ; delta tilemap, 20 x 15: background of the same screen
+1c:481a 4fd5 packed MapLostWorldTiles ; Huffman, 176 tiles: world map 6, via the table at 02:77ad
+1c:4fd5 5086 packed MapLostWorldMap ; delta tilemap, 20 x 16: world map 6, via the table at 02:77ad
+1c:5086 5573 packed BonusFindTheTokenTiles ; Huffman, 124 tiles: loaded at 05:6334
+1c:5573 55e7 packed BonusFindTheTokenMap ; delta tilemap, 20 x 14: background of the same screen
+1c:55e7 5a5b packed BonusDestroyThemAllTiles ; Huffman, 107 tiles: loaded at 05:62f1
+1c:5a5b 5aae packed BonusDestroyThemAllMap ; delta tilemap, 20 x 10: background of the same screen
+1c:5aae 5fa2 packed BonusCollectTheStarsTiles ; Huffman, 122 tiles: loaded at 05:6313
+1c:5fa2 6006 packed BonusCollectTheStarsMap ; delta tilemap, 15 x 15: background of the same screen
+1c:6006 6458 packed VideoGameHeroesTiles ; Huffman, 132 tiles: loaded at 05:544e
+1c:6458 6ff8 packed MapKRoolsKeepTiles ; Huffman, 236 tiles: world map 5, via the table at 02:77ad
+1c:6ff9 75ea packed FileSelectTiles ; Huffman, 137 tiles: loaded at 02:5f0c
+1c:75ea 763d packed MapStripTiles ; Huffman, 6 tiles: map status strip, loaded at 02:727a
+1c:763d 7b12 packed MapIconsTiles ; Huffman, 112 tiles: 7 animated map icons of 4 frames, loaded at 02:7263
+1f:430d 438d gfx Animation1Tiles ; animated tiles 1, 4 frames of 2, read at 05:44c8
+1f:438d 442d gfx Animation24Tiles ; animated tiles 2 and 4, 5 frames of 2, read at 05:44f9
+1f:442d 44ad gfx Animation3Tiles ; animated tiles 3, 2 frames of 4, read at 05:451c
+1f:44ad 452d gfx Animation5Tiles ; animated tiles 5, 4 frames of 2, read at 05:4539
+1f:452d 45cd gfx Animation6Tiles ; animated tiles 6, 5 frames of 2, read at 05:4562
+1f:45cd 470d gfx Digits8x16Tiles ; digits 0-9 for counters, 8x16, read at 00:1c38
+1f:470d 472d gfx HeartTiles ; heart of the life meter, read at 00:1ced
+1f:472d 47ad gfx BananaTiles ; spinning banana, 4 frames 8x16, read at 00:3157
+1f:47b5 4835 gfx StarTiles ; bonus star, read at 00:3147
+1f:4835 49f5 gfx PartnerIconsTiles ; seven 16x16 status icons, by character, read at 05:445d
+1f:49f5 4a35 gfx PartnerIconBlankTiles ; empty status icon, read at 05:446b
+1f:4a35 4a75 gfx SparkleTiles ; title screen sparkle, read at 00:3637
+1f:4a75 4ab5 gfx LeafTiles ; drifting leaf, 4 frames, read at 05:4c19
+1f:4ab5 4ad5 gfx SmallCircleTiles ; 8x8 particle in two shadings, SGB then DMG, read at 00:30ac
+1f:4ad5 4c75 gfx FontLettersTiles ; A-Z, read at 00:35d1
+1f:4c75 4d15 gfx FontDigitsTiles ; 0-9, read at 00:35f0
+1f:4d15 4e05 gfx FontPunctuationTiles ; punctuation, read at 00:3601
+1f:6000 6121 packed MapCrocodileIsleMap ; delta tilemap, 20 x 32: world map 0, via the table at 02:77ad
+1f:6121 627c packed MapKRoolsKeepMap ; delta tilemap, 20 x 32: world map 5, via the table at 02:77ad
+1f:627c 642a packed MapDiddyTiles ; Huffman, 32 tiles: Diddy map marker, loaded at 02:7258
+1f:642a 65e1 packed MapDixieTiles ; Huffman, 32 tiles: Dixie map marker, loaded at 02:7258
+1f:65e1 6684 packed MapAlternateMarkerTiles ; Huffman, 12 tiles: map marker used when $df7c is set, loaded three times from 02:7229
+1f:6684 66ca packed MapArrowsTiles ; Huffman, 8 tiles: map direction arrows, loaded at 02:7218
+1f:66ca 6a6f packed LogosTiles ; Huffman, 89 tiles: loaded at 05:6236
+1f:6a6f 74b9 packed MapFlyingKrockTiles ; Huffman, 240 tiles: world map 7, via the table at 02:77ad
+1f:74b9 754e packed MapFlyingKrockMap ; delta tilemap, 20 x 16: world map 7, via the table at 02:77ad
+; Small tables and templates in bank 00
+00:2073 2077 data BonusBananaLayout ; Y, X offset pairs for DrawMetasprite, read at 00:2069
+00:20ce 20d0 data BananaLayout ; Y, X offset pair for DrawMetasprite
+00:266e 267a data SpriteTileSlots ; first tile of each of the 12 sprite tile slots, read at 00:2662 and 00:2680
+00:2e4f 2e53 data ColumnCopyStep ; template code for one tile of wColumnCopy, read at 00:2efd
+00:2e53 2e5c data ColumnCopyStart ; template code for the head of wColumnCopy, read at 00:2ef0
+00:2ec1 2ec4 data RowCopyStep ; template code for one tile of wRowCopy, read at 00:2edc
+00:2ec4 2ecc data RowCopyStart ; template code for the head of wRowCopy, read at 00:2ecf
+00:349e 34a9 data VramCopyStart ; template code for the head of one tile in wVramCopy, read at 00:346e
+00:34a9 34ae data VramCopyStep ; template code for two bytes, repeated 8 times, read at 00:3479
+00:34ae 34b1 data VramCopyEnd ; template jump to FinishVramCopy, read at 00:3449 and 00:3491
+00:3d00 3e00 data HuffmanBranch0 ; per node: child node or output byte for a 0 bit, read at 00:3a51
+00:3e00 3f00 data HuffmanBranch1 ; the same for a 1 bit
+00:3f00 4000 data HuffmanFlags ; bit 3 / bit 7: the 0 / 1 branch leads to another node, read at 00:3a45
+; Super Game Boy packets
+04:4000 4001 data BankNumber04 ; this bank's own number, read back to save and restore the mapped bank
+04:4001 4089 data SgbSoundPatches ; 8 DATA_SND packets, sent at 04:40e5
+04:4089 408c data SgbPacketIconEnable ; ICON_EN 1, sent at 04:4108
+04:408c 408f data SgbPacketOnePlayer ; MLT_REQ 0, sent at 04:40e2
+04:408f 4092 data SgbPacketTwoPlayers ; MLT_REQ 1, sent at 04:40a2 for detection
+04:4092 4095 data SgbPacketUnfreeze ; MASK_EN 0, sent at 04:4217
+04:4095 4098 data SgbPacketFreeze ; MASK_EN 2 (black), sent at 04:41cc
+04:4098 409b data SgbPacketAttractionOff ; ATRC_EN 1, sent at 04:410e
+04:409b 40a2 unused SgbPacketDataSndUnused ; DATA_SND of one zero byte to 00:1700, nothing refers to it
+04:423d 4240 data SgbPacketTiles1 ; CHR_TRN 0, sent at 04:41da
+04:4240 4243 data SgbPacketTiles2 ; CHR_TRN 1, sent at 04:41e3
+04:4243 4245 data SgbPacketMap ; PCT_TRN, sent at 04:41e9
+04:4245 4251 ptrs_be SgbAttributePointers ; 6 entries for SgbSetAttributes, read at 04:4223
+04:4251 425a data SgbAttributes0 ; whole screen palette 0
+04:425a 4269 data SgbAttributes1 ; three ATTR_BLK areas
+04:4269 426d data SgbAttributes2 ; ATTR_BLK
+04:426d 4276 data SgbAttributes3 ; ATTR_BLK
+04:4276 427a data SgbAttributes4 ; ATTR_BLK
+04:427a 4283 data SgbAttributes5 ; ATTR_BLK
+04:4283 42ad ptrs_be SgbPalettePointers ; 21 entries for SgbSetPalette, read at 04:4238
+04:42ad 43fd data SgbPalettes ; 21 packets of 16 bytes: length, PAL01 or PAL23, seven RGB555 colours
+04:4484 4486 ptrs_be SgbAttributeMapPointers ; 1 entry, read at 04:4415
+04:4486 44e0 data SgbTitleAttributeMap ; 20 x 18 palette numbers, 2 bits each, copied at 04:4423
+04:7f54 7f98 data DemoInput ; attract mode recording: held buttons, frames; replayed at 00:38bf in level $16
+; Bank 1F tables read by the engine
+1f:4300 430d data TilesetSpawnYOffset ; per tileset: Y offset inside a map cell for objects whose set entry gives none, read at 00:305d
+1f:47ad 47b5 data BananaFrames ; 8 steps: tile (bits 7-1) and X flip (bit 0), read at 00:1a48
+1f:4f15 4f22 data TilesetAnimations ; animated tile routine (0 = none) per tileset, read at 00:3040
+1f:4000 4001 data BankNumber1f ; this bank's own number
+1f:4001 4185 data ObjectTypes ; 97 entries of 4 bytes: sprite tile need (see AllocSpriteTiles), init handler, update handler, start flags; read at 00:2269, 00:2314 and 00:231a
+1f:4185 4200 leftover ; gap before the next table, never written: memory noise
+1f:4200 4280 data FloorProfiles ; 8 profiles of 16 pixel columns, added to a tile's base height; read at 00:2bef and 00:2c3d
+1f:4280 4300 data QuarterSine ; 64 pairs of cosine, sine (0-255) covering 90 degrees, read at 00:0633
+1f:4e05 4f15 data HitBoxes ; 136 entries of 2 bytes by metasprite set: right/left and bottom/top nibbles in units of 2 pixels, read at 00:0eb5
+; Gaps and bank ends that were never written: random bytes with the bias of blank memory, read by nothing
+00:3cd0 3d00 leftover ; between the last function and the Huffman tables
+04:63b7 6400 leftover ; gap before the next block
+04:7fa4 8000 leftover ; end of bank
+12:7373 8000 leftover ; end of bank
+13:75bc 8000 leftover ; end of bank
+15:7ce0 8000 leftover ; end of bank
+1b:7dc2 8000 leftover ; end of bank
+1c:7b12 8000 leftover ; end of bank
+1f:4f22 6000 leftover ; gap before the next block
+12:4000 4001 data BankNumber12 ; this bank's own number
+13:4000 4001 data BankNumber13 ; this bank's own number
+14:4000 4001 data BankNumber14 ; this bank's own number
+15:4000 4001 data BankNumber15 ; this bank's own number
