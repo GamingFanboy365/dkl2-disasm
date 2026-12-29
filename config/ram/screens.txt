@@ -1,13 +1,13 @@
 ; Menus, world maps, saving, HUD and cutscenes. Several addresses are shared: menus and levels never run together.
 ; Save RAM: three slots of 80 bytes, each kept in three copies (docs/save.md)
-a000 sSaveSlots ; main copies of slots 1-3, 80 bytes each
+a000 sSaveSlots:240 ; main copies of slots 1-3, 80 bytes each
 a100 sSaveBackup1 ; written with every save, but never successfully read back
 a200 sSaveBackup2 ; same
 a300 sGame ; working save of the running game, same layout as a slot
 a30d sWorldFlags ; 8 bytes: 0 cleared, 1 all DK Coins, 2 Funky used, 3 Kong Kollege used, 4 Klubba paid (world 0), 6 all Kremkoins. Bit 7 (cleared by Dixie) is read by the map but never set.
 a315 sLevelFlags ; 50 bytes, 46 used: 0 cleared, 1 DK Coin, 3-5 bonus stages won, 6 all bonus stages won, 7 first cleared by Dixie
 cf00 wMapSaveCopy ; copy of sGame while a map is shown
-cf0d wMapWorldFlags
+cf0d wMapWorldFlags:8
 cf15 wMapLevelFlags
 d100 wCheatBuffer ; count, then up to 10 buttons
 ; World map
@@ -32,14 +32,14 @@ df65 wMenuCursorY
 df66 wShopOptionCount
 df7c wShopState ; 0 greeting or menu, nonzero = leaving. On the map 1 = flying with Funky. CheckPlayerFloor and CheckObjectFloor also use df7c-df80 as a buffer for map cells
 df7d wShopPagesLeft ; messages still to show
-df7e wShopMessagePtr ; big endian
+df7e wShopMessagePtr:2 ; big endian
 df80 wShopRedraw
 df81 wShopTimer ; frames until the next message
 ; Level HUD and effects
 c5d0 wLeafAnim
 c5d1 wLeafSpawnTimer
 c5d2 wLeaves ; six records of 3 bytes; bubbles use the same memory
-c5eb wLiquidY ; big endian
+c5eb wLiquidY:2 ; big endian
 c5ed wRivalCount ; see CheckRivalCounter
 c5ee wRivalCountShown
 c5f8 wBonusSeconds ; BCD
@@ -71,7 +71,7 @@ ffe5 hDemoButtons
 fff0 hLiquidSpeedMask
 fff1 hRisingLiquid ; list number, $ff = liquid does not rise
 fff2 hRisingLiquidPtr ; big endian
-fff4 hLiquidTarget ; target height on the map, big endian (wLiquidY holds the negated value)
+fff4 hLiquidTarget:2 ; target height on the map, big endian (wLiquidY holds the negated value)
 fff6 hExitDelay ; frames until the level is left
 fff8 hTileAnimation ; 0 = none, 1-7 see AnimateTiles
 fff9 hCheats ; 0 = 50 lives, 1 = 40 Banana Coins, 2 = 47 Kremkoins

@@ -215,7 +215,7 @@
 05:70d7 KleaverShake ; State 5: sets $DF6F for 32 frames
 05:70e1 KleaverRecover ; State 6
 05:70f3 KleaverChase ; State 7: follows the player until hit or out of time
-05:7162 KleaverStateA ; State 8
+05:7162 KleaverShudder ; State 8, bobs down and up while shaking
 05:7174 KleaverDefeated ; State 9
 05:7189 KleaverPause ; State 10
 05:7290 InitKingZing ; Object $45
@@ -228,7 +228,7 @@
 05:748e InitCapturedDK ; Object $5B, Stronghold Showdown: DK tied to a rope
 05:74ad UpdateCapturedDK
 05:74c4 CapturedDKHang
-05:74d1 CapturedDKDescend ; State 1 (probably lowers DK)
+05:74d1 CapturedDKMove ; State 1, moves him slowly sideways
 05:74de CapturedDKLeave ; State 2: DK is pulled up and the level ends.
 05:7535 InitRopeDK ; Object $5C, K. Rool Duel: DK on a rope
 05:7569 UpdateRopeDK ; Does nothing; the animation script moves him.

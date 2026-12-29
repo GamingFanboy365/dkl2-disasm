@@ -1,0 +1,195 @@
+; Animation and boss scripts: starts inside a region and jump targets. See docs/animation.md
+02:422b .loop
+02:4323 .loop
+02:432f .dash
+02:4448 .loop
+02:4545 .loop
+02:458e .loop
+02:46f8 .loop
+02:47f6 .loop
+02:483c .loop
+02:4959 .loop
+02:49a1 .loop
+02:4a03 .loop
+02:4d61 .loop
+02:4d90 .loop
+02:4da1 .rolling
+02:4db9 .loop
+02:4dd2 .loop
+02:4de1 .loop
+02:4e06 .falling
+02:4e12 .onGround ; the last frames, five times
+02:4e6e .loop
+02:4eba .loop
+02:4fc8 .idle
+02:4fd2 .pause ; frame 0 ten times
+02:521d .spinInAir ; rolled off a ledge: Dixie spins until she lands
+02:52eb .loop
+02:5345 .loop
+02:53ae .loop
+02:557f .loop
+02:5664 .falling
+02:5672 .onGround
+02:56b2 .loop
+02:56c7 .loop
+02:575a .loop
+02:57db .loop
+02:595f .loop
+02:5a61 .smoke
+02:5b05 .loop
+02:5b0f .loop
+03:4249 .wait
+03:435c .loop
+03:44e5 .loop
+03:45b6 .flyIn
+03:45eb .fly
+03:465a .loop
+03:465c .pause
+03:4676 .hold
+03:4682 .blow
+03:4768 .move
+03:4783 .move
+03:48fc .show
+03:491d .loop
+03:492c .loop
+03:4940 .loop
+03:4944 .pause
+03:4cd8 .loop
+03:4cf6 .loop
+03:4cf8 .twice ; two rounds before the second half
+03:4d1b .loop
+03:4d5b .loop
+03:4e16 .wait
+03:4ee6 .loop
+03:4f1c .wait
+03:50c1 KlobberWalkAnim ; after it woke up, state $81
+03:50c3 .loop
+03:518f .loop
+03:52e1 .flicker
+03:53a0 .loop
+03:53ae .loop
+03:5859 .loop
+03:58cb .loop
+03:5b8e .hold
+03:5c17 .wait
+03:5c59 .loop
+03:5ff5 .loop
+03:606f .loop
+03:6778 .loop
+03:6910 .loop
+03:692c .loop
+03:698e .loop
+03:69f5 .loop
+03:6a1f .bite
+03:6a71 .loop
+03:6ab6 .loop
+03:6b1b .loop
+03:6b97 .loop
+03:6c4c .loop
+03:6cdb .loop
+03:6ce6 .loop
+03:6de1 .loop
+03:6eec .loop
+03:6efc .loop
+03:6f08 .loop
+03:6f0c .swim
+03:6f66 .loop
+03:708e .loop
+03:7108 .loop
+03:710f .step
+05:6863 .firstRound
+05:6879 .secondRound
+05:6893 .thirdRound
+05:68bd .fourthRound
+05:68ef .fifthRound
+05:6991 .lastRound
+05:69da .hold
+05:69ea KRoolBeatenAgainAnim ; end of Krocodile Kore: falls down and stays there
+05:69f0 KRoolShootAnim
+05:69fa KRoolRunAnim
+05:69ff KRoolTurnAnim ; at the other side of the arena
+05:6a0b KRoolDefeatAnim ; ends with him being thrown out of the arena
+05:6a12 .twitch
+05:6a24 .wait
+05:6a34 .flyAway
+05:6a3d KRoolStandAnim
+05:6a41 KRoolInhaleAnim
+05:6a45 KRoolVulnerableAnim ; hit while he inhaled
+05:6a49 .hold
+05:6c8d .firstDrop
+05:6c93 .firstSwoop
+05:6c99 .secondDrop
+05:6c9f .secondSwoop
+05:6ca3 .firstThrow
+05:6cad .thirdSwoop
+05:6cb1 .secondThrow
+05:6cbb .lastSwoop
+05:6cc3 .loop
+05:6ccc KrowDefeatAnim ; also used by Kreepy Krow
+05:6cda .hold
+05:6f24 .firstRound
+05:6f30 .secondRound
+05:6f40 .thirdRound
+05:6f4c .fourthRound
+05:71c5 .loop
+05:71d6 KleaverShootAnim
+05:71d8 .swing
+05:71f9 KleaverChargeAnim
+05:71fc .loop
+05:7206 KleaverBobAnim ; moves down and up again while it shakes, state 8
+05:720b .down
+05:7219 .up
+05:722c KleaverHurtAnim
+05:7231 .sink
+05:7242 KleaverStunAnim
+05:724a KleaverRecoverAnim ; pulls back, then rushes to the other side and rises
+05:725f .rush
+05:7273 .rise
+05:7281 KleaverDefeatAnim ; sinks and is gone
+05:7286 .sink
+05:7448 .loop
+05:744f KingZingHurtAnim
+05:7457 .retreat
+05:7467 KingZingDefeatAnim
+05:746d .sink
+05:7488 .fall
+05:750f .swing
+05:7519 CapturedDKMoveAnim ; state 1: a slow sideways movement
+05:751e .move
+05:7528 CapturedDKLeaveAnim ; pulled up
+05:752d .rise
+05:7571 .lower
+05:757c .hang
+05:7587 .rise
+05:758e RopeDKFallAnim ; second variant: lowered, then drops
+05:7595 .lower
+05:75a0 .hang
+
+; Records inside tables that code points to directly
+00:0b74 .ice ; levels with bit 0 of the header flags
+02:4b68 .otherLevels ; the first two rows are for Target Terror only
+02:4be0 .otherLevels ; overlaps the entries of Target Terror
+02:6163 .lowerRow
+02:77e1 .world1
+05:4122 .coinCode
+05:4127 .kremkoinCode
+05:62b5 .secondLine
+05:63ba .collectTheStars
+05:63cd .findTheToken
+05:656f .pressStart
+05:657e .confirm
+05:6ae8 .facingLeft
+05:6b1e .facingRight
+05:6b46 .facingLeft
+05:6bb5 .facingLeft
+05:6c1a .facingRight
+05:6d5b .lowerArena ; parameter 0
+05:6fe7 .facingRight
+10:4003 .maps
+10:4005 .tilesetTiles
+10:4007 .tilesetBlocks
+10:4009 .objectLists
+10:400b .levelObjectSets
+10:400d .roomHeaders
+10:400f .roomObjectSets
+1f:4ac5 .dmg

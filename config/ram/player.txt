@@ -11,7 +11,7 @@ c5f7 wRoomType ; 0-2 = bonus game types, 3 = warp, $fe = level after a bonus roo
 c5fc wOnSolidObject ; 1 while the player stands on an object
 c5fd wExitTimer ; steps of 4 frames until the level ends, buttons are dead meanwhile
 decb wBananaAnimTimer
-decc wPlayerBox ; hit box extents +X, -X, +Y, -Y for the contact test. Reused for the negated position by the distance code
+decc wPlayerBox:4 ; hit box extents +X, -X, +Y, -Y for the contact test. Reused for the negated position by the distance code
 ded5 wSpawnQueueIn ; queue of map markers to spawn: 8 entries of 4 bytes from $ded7
 ded6 wSpawnQueueOut
 dea3 wJumpHeldFrames ; frames A has been held, 0-$7f
@@ -21,8 +21,8 @@ df00 wPlayerCharacter ; 0 Diddy, 1 Dixie, 2 Rambi, 3 Squawks, 4 Enguarde, 5 Squi
 df01 wPlayerSpriteBank ; metasprite layout of the current frame: bank, address (2), sprite count
 df02 wPlayerSpritePtr
 df04 wPlayerSpriteCount
-df05 wPlayerX
-df07 wPlayerY
+df05 wPlayerX:2
+df07 wPlayerY:2
 df09 wPlayerFacing ; bit 0: 1 = left
 df0a wPlayerFrame ; frame number, bit 7 = already loaded
 df0b wPlayerSpriteSet ; metasprite set, also the hit box number
@@ -90,7 +90,7 @@ ffaa hLives
 ffab hBananas ; BCD
 ffac hLeadKong ; 0 Diddy, 1 Dixie, also remembered while on an animal
 ffad hPartnerPresent ; 1 = second kong available, takes the next hit
-ffb7 hObjectDistances ; halved X, Y distance to the player for each of the 8 objects, $7f7f = none
+ffb7 hObjectDistances:16 ; halved X, Y distance to the player for each of the 8 objects, $7f7f = none
 ffdf hBossLevel ; 1 in boss levels
 ffe9 hLevelFlags ; save byte of the level: 0 cleared, 3-5 bonus rooms won, 6 all bonus rooms, 7 cleared by Dixie, 1 DK Coin, 2 boss Kremkoin
 ffea hBonusCount ; bonus rooms in this level

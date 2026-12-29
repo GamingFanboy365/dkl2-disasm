@@ -3,7 +3,7 @@ RGBASM  ?= rgbasm
 RGBLINK ?= rgblink
 PYTHON  ?= python3
 ROM     := build/dkl2.gb
-CONFIG  := $(wildcard config/*.txt config/*/*.txt)
+CONFIG  := $(wildcard config/*.txt config/*/*.txt config/macros.inc)
 SHA1    := 89cc4f01653a6105ee5c00e10fc65aa1437fd320
 
 .PHONY: all check progress test clean

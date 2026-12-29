@@ -1,0 +1,21 @@
+; Variables that were still printed as numbers. `Name:N` is a variable of N bytes, see docs/CONTRIBUTING.md
+c5c9 wOnGhostRope ; 1 = the object in wPlatformObject is a ghost rope, 0 = a platform
+c5ca wGhostRopeColumn ; X position of that rope (low byte, rounded down to 16)
+c5cb wHeldRopeObject ; object slot of the ghost rope being climbed, $ff = none
+c5ce wScrollDeltaX ; pixels the camera moved this frame
+c5cf wScrollDeltaY
+c5ea wLeafSpeedX ; horizontal speed of the leaves, times 4
+c5f0 wBossPathPtr:2 ; next point of the boss flight path (big endian)
+c5f2 wBossPathRestart ; $ff = the speed to the next point still has to be set
+d000 wMusicOrTiles ; music copied from bank $1f, or unpacked coin and map icon tiles
+dc88 wRowCopySteps ; first of the generated tile writes in wRowCopy
+dd89 wColumnCopySteps ; first of the generated tile writes in wColumnCopy
+de93 wCameraLookAhead ; horizontal camera offset in front of the player, quarter pixels, changes slowly
+de94 wCameraLookDown ; vertical camera offset: distance to the ground when it is near, otherwise shrinks to 0
+deb8 wLastRequestTile ; written at 00:2d5b, no read found
+def9 wLetterY ; Y position of the KONG letters, slides in and out
+defa wDespawnCellX ; copy of wCameraCellX used while objects are removed
+defb wDespawnCellY ; copy of wCameraCellY
+defc wRideTimer ; set to 4 while the player touches a moving platform, see TickRidePlatform
+fff7 hCameraHoldY ; nonzero on ropes, on platforms and in some levels: the camera ignores jumps
+fffb hCameraHoldTimer ; set to $0b by a jump; the camera ignores a fall while it runs

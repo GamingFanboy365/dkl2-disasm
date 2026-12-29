@@ -14,7 +14,7 @@ part of a region whose purpose is described in `config/regions/`.
 | - of which leftover filler | 57,108 | | 10.89% |
 | Functions named | 353 | 353 | 100.00% |
 | Jump targets named | 1,868 | 1,868 | 100.00% |
-| RAM variables named | 341 | | |
+| RAM variables named | 361 | | |
 
 | Bank | Code | Data | Unknown | Identified |
 |---|--:|--:|--:|---|

@@ -1,0 +1,118 @@
+; 16-bit operands that are not what their value looks like. Without a bank the operand is
+; printed as a number. With a bank it is an address in that bank, which is mapped later on.
+; ---- plain numbers
+00:11b8 ; -80, keeps the camera left of the player
+00:11e6 ; -80
+00:15f4 ; -4
+00:1611 ; -4
+00:17c8 ; -48
+00:17e7 ; -48
+00:1834 ; -48
+00:1851 ; -48
+00:2751 ; -8, probe offset
+02:41ff ; -12
+03:4ea9 ; -7
+03:4eb0 ; -12
+03:567b ; -32
+03:568e ; -16
+03:56a5 ; -30
+03:56b7 ; -20
+05:4eae ; -5, distance to the liquid surface
+05:5ec5 ; -85
+05:606c ; -5
+05:607e ; -6
+05:609b ; -4
+05:6e26 ; Y position of the ghost
+05:7086 ; -176
+05:7090 ; -704
+; ---- addresses in a bank that is mapped before they are used
+00:0eac 1f ; shared graphics, tables and music
+00:0fec 1f ; shared graphics, tables and music
+00:1a48 1f ; shared graphics, tables and music
+00:1c98 1f ; shared graphics, tables and music
+00:1c38 1f ; shared graphics, tables and music
+00:1c52 1f ; shared graphics, tables and music
+00:1ced 1f ; shared graphics, tables and music
+00:2256 1f ; shared graphics, tables and music
+00:2414 1f ; shared graphics, tables and music
+00:3034 1f ; shared graphics, tables and music
+00:3056 1f ; shared graphics, tables and music
+00:30ac 1f ; shared graphics, tables and music
+00:30b4 1f ; shared graphics, tables and music
+00:3147 1f ; shared graphics, tables and music
+00:3157 1f ; shared graphics, tables and music
+00:35d1 1f ; shared graphics, tables and music
+00:35f0 1f ; shared graphics, tables and music
+00:3601 1f ; shared graphics, tables and music
+00:3637 1f ; shared graphics, tables and music
+00:3750 1f ; shared graphics, tables and music
+02:66c7 1f ; shared graphics, tables and music
+02:66e5 1f ; shared graphics, tables and music
+02:7213 1f ; shared graphics, tables and music
+02:7221 1f ; shared graphics, tables and music
+02:722c 1f ; shared graphics, tables and music
+02:7237 1f ; shared graphics, tables and music
+02:7249 1f ; shared graphics, tables and music
+02:7250 1f ; shared graphics, tables and music
+03:48cf 1f ; shared graphics, tables and music
+05:4397 1f ; shared graphics, tables and music
+05:43ba 1f ; shared graphics, tables and music
+05:445d 1f ; shared graphics, tables and music
+05:446b 1f ; shared graphics, tables and music
+05:44c8 1f ; shared graphics, tables and music
+05:44f9 1f ; shared graphics, tables and music
+05:451c 1f ; shared graphics, tables and music
+05:4539 1f ; shared graphics, tables and music
+05:4562 1f ; shared graphics, tables and music
+05:47b0 1f ; shared graphics, tables and music
+05:47d3 1f ; shared graphics, tables and music
+05:4c19 1f ; shared graphics, tables and music
+05:52ff 1f ; shared graphics, tables and music
+05:6231 1f ; shared graphics, tables and music
+00:1214 02 ; player code and tables
+00:1258 02 ; player code and tables
+00:18ed 03 ; object code
+00:2321 03 ; object code
+00:248d 03 ; object code
+00:21c7 06 ; sprites
+00:21ed 10 ; level data
+00:2ffa 10 ; level data
+00:3013 10 ; level data
+00:316d 10 ; level data
+00:3189 10 ; level data
+00:31a1 10 ; level data
+00:31aa 10 ; level data
+00:31f1 10 ; level data
+00:32a3 10 ; level data
+00:32c4 10 ; level data
+02:5d0f 04 ; screen graphics
+02:5d1c 04 ; screen graphics
+02:5efc 04 ; screen graphics
+02:6336 04 ; screen graphics
+02:6343 04 ; screen graphics
+02:6461 04 ; screen graphics
+02:646e 04 ; screen graphics
+05:5456 04 ; screen graphics
+05:5462 04 ; screen graphics
+05:61ae 04 ; screen graphics
+02:5f2f 15 ; screen graphics
+05:52f5 15 ; screen graphics
+05:60fc 15 ; screen graphics
+05:610f 15 ; screen graphics
+05:623e 15 ; screen graphics
+05:63f4 1b ; ending
+05:6401 1b ; ending
+02:5f07 1c ; screen graphics
+02:6597 1c ; screen graphics
+02:65a4 1c ; screen graphics
+02:725e 1c ; screen graphics
+02:7275 1c ; screen graphics
+05:5449 1c ; screen graphics
+05:55b7 1c ; screen graphics
+05:55c4 1c ; screen graphics
+05:62ec 1c ; screen graphics
+05:62f9 1c ; screen graphics
+05:630e 1c ; screen graphics
+05:631b 1c ; screen graphics
+05:632f 1c ; screen graphics
+05:633c 1c ; screen graphics

@@ -81,8 +81,8 @@
 1f:6a6f 74b9 packed MapFlyingKrockTiles ; Huffman, 240 tiles: world map 7, via the table at 02:77ad
 1f:74b9 754e packed MapFlyingKrockMap ; delta tilemap, 20 x 16: world map 7, via the table at 02:77ad
 ; Small tables and templates in bank 00
-00:2073 2077 data BonusBananaLayout ; Y, X offset pairs for DrawMetasprite, read at 00:2069
-00:20ce 20d0 data BananaLayout ; Y, X offset pair for DrawMetasprite
+00:2073 2077 rows2 BonusBananaLayout ; Y, X offset pairs for DrawMetasprite, read at 00:2069
+00:20ce 20d0 rows2 BananaLayout ; Y, X offset pair for DrawMetasprite
 00:266e 267a data SpriteTileSlots ; first tile of each of the 12 sprite tile slots, read at 00:2662 and 00:2680
 00:2e4f 2e53 data ColumnCopyStep ; template code for one tile of wColumnCopy, read at 00:2efd
 00:2e53 2e5c data ColumnCopyStart ; template code for the head of wColumnCopy, read at 00:2ef0
@@ -96,7 +96,7 @@
 00:3f00 4000 data HuffmanFlags ; bit 3 / bit 7: the 0 / 1 branch leads to another node, read at 00:3a45
 ; Super Game Boy packets
 04:4000 4001 data BankNumber04 ; this bank's own number, read back to save and restore the mapped bank
-04:4001 4089 data SgbSoundPatches ; 8 DATA_SND packets, sent at 04:40e5
+04:4001 4089 rows17 SgbSoundPatches ; 8 DATA_SND packets, sent at 04:40e5
 04:4089 408c data SgbPacketIconEnable ; ICON_EN 1, sent at 04:4108
 04:408c 408f data SgbPacketOnePlayer ; MLT_REQ 0, sent at 04:40e2
 04:408f 4092 data SgbPacketTwoPlayers ; MLT_REQ 1, sent at 04:40a2 for detection
@@ -115,20 +115,20 @@
 04:4276 427a data SgbAttributes4 ; ATTR_BLK
 04:427a 4283 data SgbAttributes5 ; ATTR_BLK
 04:4283 42ad ptrs_be SgbPalettePointers ; 21 entries for SgbSetPalette, read at 04:4238
-04:42ad 43fd data SgbPalettes ; 21 packets of 16 bytes: length, PAL01 or PAL23, seven RGB555 colours
+04:42ad 43fd rows16 SgbPalettes ; 21 packets of 16 bytes: length, PAL01 or PAL23, seven RGB555 colours
 04:4484 4486 ptrs_be SgbAttributeMapPointers ; 1 entry, read at 04:4415
 04:4486 44e0 data SgbTitleAttributeMap ; 20 x 18 palette numbers, 2 bits each, copied at 04:4423
-04:7f54 7f98 data DemoInput ; attract mode recording: held buttons, frames; replayed at 00:38bf in level $16
+04:7f54 7f98 rows2 DemoInput ; attract mode recording: held buttons, frames; replayed at 00:38bf in level $16
 ; Bank 1F tables read by the engine
 1f:4300 430d data TilesetSpawnYOffset ; per tileset: Y offset inside a map cell for objects whose set entry gives none, read at 00:305d
 1f:47ad 47b5 data BananaFrames ; 8 steps: tile (bits 7-1) and X flip (bit 0), read at 00:1a48
 1f:4f15 4f22 data TilesetAnimations ; animated tile routine (0 = none) per tileset, read at 00:3040
 1f:4000 4001 data BankNumber1f ; this bank's own number
-1f:4001 4185 data ObjectTypes ; 97 entries of 4 bytes: sprite tile need (see AllocSpriteTiles), init handler, update handler, start flags; read at 00:2269, 00:2314 and 00:231a
+1f:4001 4185 rows4 ObjectTypes ; 97 entries of 4 bytes: sprite tile need (see AllocSpriteTiles), init handler, update handler, start flags; read at 00:2269, 00:2314 and 00:231a
 1f:4185 4200 leftover ; gap before the next table, never written: memory noise
-1f:4200 4280 data FloorProfiles ; 8 profiles of 16 pixel columns, added to a tile's base height; read at 00:2bef and 00:2c3d
-1f:4280 4300 data QuarterSine ; 64 pairs of cosine, sine (0-255) covering 90 degrees, read at 00:0633
-1f:4e05 4f15 data HitBoxes ; 136 entries of 2 bytes by metasprite set: right/left and bottom/top nibbles in units of 2 pixels, read at 00:0eb5
+1f:4200 4280 rows16 FloorProfiles ; 8 profiles of 16 pixel columns, added to a tile's base height; read at 00:2bef and 00:2c3d
+1f:4280 4300 rows2 QuarterSine ; 64 pairs of cosine, sine (0-255) covering 90 degrees, read at 00:0633
+1f:4e05 4f15 rows2 HitBoxes ; 136 entries of 2 bytes by metasprite set: right/left and bottom/top nibbles in units of 2 pixels, read at 00:0eb5
 ; Gaps and bank ends that were never written: random bytes with the bias of blank memory, read by nothing
 00:3cd0 3d00 leftover ; between the last function and the Huffman tables
 04:63b7 6400 leftover ; gap before the next block

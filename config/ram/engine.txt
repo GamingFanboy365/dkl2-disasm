@@ -1,8 +1,8 @@
 ; Engine variables. Two-byte values are big endian unless noted.
 a400 sMapMarkers ; 3 bytes per object marker of the current map: cell address low byte, object set entry, taken flags. $ff ends the list
-c000 wOamBuffer ; sprite list for OAM DMA
-c0b0 wTileRequests ; 8 deferred sprite tile requests of 6 bytes: state, tile count, first tile, bank, address
-c100 wObjects ; 8 object slots of 32 bytes, first byte $ff = free
+c000 wOamBuffer:160 ; sprite list for OAM DMA
+c0b0 wTileRequests:48 ; 8 deferred sprite tile requests of 6 bytes: state, tile count, first tile, bank, address
+c100 wObjects:256 ; 8 object slots of 32 bytes, first byte $ff = free
 c200 wBananas ; 20 banana slots of 8 bytes, first byte $ff = free
 c2e0 wSpriteTileSlots ; 12 slots of 10 sprite tiles: 0 = free, else slots in this allocation (0 for the rest of it)
 c300 wVramQueueCount ; tiles queued for this frame
@@ -15,25 +15,25 @@ c5f3 wScreenScrollY ; vertical scroll of menu screens above the split
 c5f5 wMapWidth ; level map size in cells of 32 pixels
 c5f6 wMapHeight
 c5f9 wBonusItemsLeft ; BCD
-c600 wMapRows ; one pointer per row, four spare rows, then the level map itself
+c600 wMapRows:256 ; one pointer per row, four spare rows, then the level map itself
 db80 wMarkerPageIndex ; per page from $c6 on: number of markers before that page, to search sMapMarkers faster
-dbd0 wBlockTable ; block definitions of the tileset: address low, high, bank
+dbd0 wBlockTable:3 ; block definitions of the tileset: address low, high, bank
 dbd8 wScrollBuffer ; tile numbers of the row or column to draw
 dc80 wRowCopy ; generated code that writes 23 tiles of a row
-dc86 wRowCopyDest ; operand inside wRowCopy: tilemap address (little endian)
+dc86 wRowCopyDest:2 ; operand inside wRowCopy: tilemap address (little endian)
 dd80 wColumnCopy ; generated code that writes 19 tiles of a column
-dd87 wColumnCopyDest ; operand inside wColumnCopy: tilemap address (little endian)
-de80 wCameraX
-de82 wCameraY
-de84 wCameraTileX
-de86 wCameraTileY
-de88 wLastCameraTileX
-de8a wLastCameraTileY
+dd87 wColumnCopyDest:2 ; operand inside wColumnCopy: tilemap address (little endian)
+de80 wCameraX:2
+de82 wCameraY:2
+de84 wCameraTileX:2
+de86 wCameraTileY:2
+de88 wLastCameraTileX:2
+de8a wLastCameraTileY:2
 de8c wBgColumn ; camera tile X modulo 32
 de8d wBgRow ; camera tile Y modulo 32
 de8e wScrollEdge ; nonzero when a row or column is ready: bit 0 right or down, bit 1 left or up
-de8f wSpriteOriginX ; world to OAM offset, camera adjusted
-de91 wSpriteOriginY
+de8f wSpriteOriginX:2 ; world to OAM offset, camera adjusted
+de91 wSpriteOriginY:2
 de95 wSpawnScanAxis ; alternates between scanning a new column and a new row for markers
 de96 wCameraCellX
 de97 wCameraCellY
@@ -46,15 +46,15 @@ de9f wTilemapBits ; tilemap decoder: remaining bits of the current byte
 dea0 wTilemapBitCount
 dea1 wJoyHeld ; 7-0: down, up, left, right, start, select, B, A
 dea2 wJoyPressed
-dea6 wRandomState ; 4 bytes
+dea6 wRandomState:4 ; 4 bytes
 deaa wRandomSeed ; probably never written, so the generator always starts the same way
 deab wTemp0 ; scratch used all over the engine
 deac wTemp1
 dead wSpriteCount ; sprites for DrawMetasprite, tiles for DecompressTiles
-deae wSavedSp ; stack pointer (little endian) while it is used as a data pointer
-deb0 wVramQueueTail ; address of the next free queue entry
+deae wSavedSp:2 ; stack pointer (little endian) while it is used as a data pointer
+deb0 wVramQueueTail:2 ; address of the next free queue entry
 deb4 wUpdatePhase ; 0-2, advanced once per completed VRAM copy; spreads work over three frames
-deb5 wTileRequestNext
+deb5 wTileRequestNext:2
 deb7 wTileRequestCount ; only ever cleared here
 deba wVramQueueTemp
 debb wOamIndex ; low byte of the next free OAM entry, $ff = full
@@ -85,7 +85,7 @@ df77 wCollisionTable ; bank and address of the tileset's collision table
 df7b wLiquidRow ; map row of the liquid surface from the level header, $ff = no liquid
 ff80 hOamDma ; copy of OamDmaRoutine
 ffa0 hVramQueuePos ; offset of the entry being copied in HBlank
-ffd7 hSpawnEntry ; 8-byte object set entry of the object being spawned
+ffd7 hSpawnEntry:8 ; 8-byte object set entry of the object being spawned
 ffe0 hSpawnYOffset ; default from TilesetSpawnYOffset
 ffe6 hSplitLine ; first line of the blank bar at the bottom ($80 minus the extra height)
 ffe7 hHBlankTiles ; tiles that the HBlank stage copies
