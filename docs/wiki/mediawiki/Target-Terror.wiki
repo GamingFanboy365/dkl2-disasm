@@ -1,0 +1,99 @@
+<!-- Page title: Target Terror -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| 3, Krazy Kremland
+|-
+! Setting
+| Roller coaster
+|-
+! Previous
+| Hornet Hole
+|-
+! Next
+| Bramble Blast
+|-
+! Animal friend
+| none
+|-
+! Bonus stages
+| 2
+|}
+
+'''Target Terror''' is the second level of Krazy Kremland, a ride through an amusement park in a [[Skull Cart]]. Gates block the track, and barrels along the way open and close them.
+
+== The level ==
+
+Step into the cart at the start and it never stops. Hold Right to go faster or Left to slow down, and jump over the gaps with A. Barrels with a check mark open the next gate. Barrels with a cross close it again, so avoid them. Running into a closed gate hurts.
+
+Behind the Star Barrel a second cart is waiting on the track. The last gates come soon after one another, and the final jump leads to a wooden platform with the Level Target.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Flitter]]
+| style="text-align:right" | 4
+|}
+
+== Collectables ==
+
+{| class="wikitable sortable"
+! Item !! Place
+|-
+| Letter K
+| over a gap in the first quarter
+|-
+| Letter O
+| right behind a barrel with a cross, in the dip of the track
+|-
+| Letter N
+| after the second gap of the second half, on the way down
+|-
+| Letter G
+| high above the last hill
+|-
+| [[DK Coin]]
+| high over the long straight track in the second half. A Flitter hovers just before it
+|}
+
+The level also has 71 single [[Banana|bananas]], one [[Banana Coin]] and two [[DK Barrel|DK Barrels]] in the open.
+
+== Bonus stages ==
+
+{| class="wikitable sortable"
+! Stage !! Goal !! Time !! Entrance
+|-
+| Find the Token
+| reach the Kremkoin
+| style="text-align:right" | 15 s
+| invisible, on the short lower track before the end of the first half. Drop to it instead of taking the upper way
+|-
+| Find the Token
+| reach the Kremkoin
+| style="text-align:right" | 15 s
+| invisible, on the lower track near the end, below a Banana Coin
+|}
+
+Each of the two stages earns a [[Kremkoin]].
+
+== Trivia ==
+
+* The carts are slower here than in the other two roller coaster levels.
+* The only enemies are four Flitters.
+
+== See also ==
+
+* [[Krazy Kremland]], the world of this level
+* Previous level: [[Hornet Hole]]
+* Next level: [[Bramble Blast]]
+* [[Target Terror/Technical|Technical details]]
+
+[[Category:Levels]]

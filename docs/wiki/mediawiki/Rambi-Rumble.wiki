@@ -1,0 +1,110 @@
+<!-- Page title: Rambi Rumble -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| 3, Krazy Kremland
+|-
+! Setting
+| Beehive
+|-
+! Previous
+| Mudhole Marsh
+|-
+! Next
+| King Zing Sting
+|-
+! Animal friend
+| Rambi
+|-
+! Bonus stages
+| 2
+|}
+
+'''Rambi Rumble''' is the last regular level of Krazy Kremland. It goes back into the beehive, and its second half belongs to [[Rambi]].
+
+== The level ==
+
+The first half is a climb. Spinies and Klampons walk along the bottom, then honey walls and hooks lead up on the left side to the top. Spinies hurt anyone who jumps on them. Roll into them from the front instead.
+
+Near the top two barrel cannons fire the Kongs to the right, where Rambi's Animal Barrel stands. From there he storms down through the right side of the hive. Klampons, Spinies and even Zingers fall to his horn. The No-Animal Sign at the end of his part pays with a Red Balloon.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Zinger]]
+| style="text-align:right" | 19
+|-
+| [[Spiny]]
+| style="text-align:right" | 15
+|-
+| [[Klampon]]
+| style="text-align:right" | 11
+|-
+| [[Kruncha]]
+| style="text-align:right" | 2
+|-
+| [[Flitter]]
+| style="text-align:right" | 1
+|}
+
+== Collectables ==
+
+{| class="wikitable sortable"
+! Item !! Place
+|-
+| Letter K
+| above the slope at the bottom, on the way to the right wall
+|-
+| Letter O
+| over a honey ledge on the left side, after the Star Barrel
+|-
+| Letter N
+| at the right wall between two Zingers, soon after Rambi joins
+|-
+| Letter G
+| beside a small floating ledge in the lower half
+|-
+| [[DK Coin]]
+| in a honey cave on the right side, guarded by a Klampon
+|}
+
+The level also has 164 single [[Banana|bananas]], two banana bunches, two [[Banana Coin|Banana Coins]] and three [[DK Barrel|DK Barrels]] in the open.
+
+== Bonus stages ==
+
+{| class="wikitable sortable"
+! Stage !! Goal !! Time !! Entrance
+|-
+| Destroy Them All
+| 6 enemies
+| style="text-align:right" | 25 s
+| in the air at the end of a line of bananas on the left side. The barrel cannon next to it fires the Kongs in
+|-
+| Collect the Stars
+| 10 stars
+| style="text-align:right" | 20 s
+| on a small floating ledge in the middle, next to the letter G
+|}
+
+Each of the two stages earns a [[Kremkoin]].
+
+== Trivia ==
+
+* The 15 Spinies are the most in any level.
+
+== See also ==
+
+* [[Krazy Kremland]], the world of this level
+* Previous level: [[Mudhole Marsh]]
+* Next level: [[King Zing Sting]]
+* [[Rambi Rumble/Technical|Technical details]]
+
+[[Category:Levels]]

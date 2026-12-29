@@ -1,0 +1,115 @@
+<!-- Page title: Chain Link Chamber -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| K. Rool's Keep, level 5 of 7
+|-
+! Setting
+| Dungeon
+|-
+! Previous
+| [[Clapper's Cavern]]
+|-
+! Next
+| [[Toxic Tower]]
+|-
+! Bonus stages
+| 2
+|}
+
+'''Chain Link Chamber''' is the fifth level of [[K. Rool's Keep]] in ''Donkey Kong Land 2''. It is a very tall dungeon that is climbed almost entirely on chains.
+
+== The level ==
+
+The Kongs go from the bottom left to the top left. Chains hang alone, side by side or as wide nets, and [[Klinger|Klingers]] and [[Zinger|Zingers]] wait on most of them. Klingers climb slowly and slide down fast, so pass them when they are on their way up.
+
+On the ledges stand [[Krook|Krooks]] who throw their hooks, and two [[Kannon|Kannons]] guard the way as well.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Zinger]]
+| style="text-align:right" | 20
+|-
+| [[Klinger]]
+| style="text-align:right" | 14
+|-
+| [[Krook]]
+| style="text-align:right" | 6
+|-
+| [[Klampon]]
+| style="text-align:right" | 4
+|-
+| [[Neek]]
+| style="text-align:right" | 4
+|-
+| [[Spiny]]
+| style="text-align:right" | 3
+|-
+| [[Kannon]]
+| style="text-align:right" | 2
+|}
+
+== Things to find ==
+
+{| class="wikitable sortable"
+! Item !! Where
+|-
+| Letter K
+| in the lower right corner, over a ledge
+|-
+| Letter O
+| under a stone hook in the middle of a chamber, on a short chain
+|-
+| Letter N
+| top of a narrow shaft at the left wall
+|-
+| Letter G
+| at the right side near the top, near a Kannon
+|-
+| [[Banana Coin|Banana Coins]]
+| two, all in the open
+|-
+| [[DK Coin]]
+| in a pocket at the left wall, just above the halfway point
+|}
+
+There are also four [[DK Barrel|DK Barrels]]. The [[Star Barrel]] stands about halfway through.
+
+== Bonus stages ==
+
+{| class="wikitable sortable"
+! Game !! Time !! Goal !! Entrance
+|-
+| Collect the Stars
+| style="text-align:right" | 20 s
+| all 16 stars
+| visible barrel in a niche at the left wall, about a third of the way up
+|-
+| Destroy Them All
+| style="text-align:right" | 15 s
+| defeat all 4 enemies
+| visible barrel in a niche on the right side, about two thirds of the way up
+|}
+
+Each stage is worth one [[Kremkoin]]. See [[Bonus Stage]] for the rules.
+
+== Trivia ==
+
+* No level has more Krooks.
+* Four Zingers fly in circles here. Only three more in the whole game do that.
+
+== See also ==
+
+* [[Chain Link Chamber/Technical|Technical details]]
+* [[K. Rool's Keep]]
+
+[[Category:Levels]]

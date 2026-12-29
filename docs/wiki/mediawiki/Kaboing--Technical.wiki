@@ -84,4 +84,4 @@ That makes 56 in total: 51 in 12 levels, two in room <code>16</code> (Gusty Glad
 Only five of the 14 records are placed. The unplaced ones are the seven that face right and the two left-facing ones that turn before each jump (<code>10:5ba0</code>, <code>10:5ba8</code>). The code for turning (just before <code>03:6fe8</code>) is complete.
 
 [[Category:Technical articles]]
-[[Category:Objects]]
+[[Category:Enemies]]

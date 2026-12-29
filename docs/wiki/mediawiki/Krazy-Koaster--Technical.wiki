@@ -1,0 +1,227 @@
+<!-- Page title: Krazy Koaster/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$17</code>
+|-
+! Header address
+| <code>10:4239</code>
+|-
+! Map address
+| <code>19:4ec7</code>
+|-
+! Size
+| 255 x 13 cells
+|-
+! Tileset
+| 7 (roller coaster)
+|-
+! Music
+| <code>$18</code>
+|-
+! Object set
+| 7
+|}
+
+How the level Krazy Koaster is stored in the USA/Europe version. For a general description see [[Krazy Koaster]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$17</code>, 255 x 13 cells at <code>19:4ec7</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 7 (roller coaster), 7
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$18</code>, shared with Target Terror and Rickety Race
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (4,4)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (132,5)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (46,6)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>26</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$07</code>
+| Flitter (vertical)
+| style="text-align:right" | 1
+| <code>01 00</code> still
+| -
+|-
+| <code>$07</code>
+| Flitter (vertical)
+| style="text-align:right" | 1
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (45,9)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (92,6)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (163,4)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (215,6)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 2
+| -
+| (1,1), (2,1)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (197,6)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 1
+| -
+| (247,4)
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (253,5)
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 12
+| <code>01 00</code> still
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 80</code> exit 0, invisible
+| (44,6)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| -
+| (132,5)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 2
+| -
+| (17,6), (136,4)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 ff 00 00</code> reward none, animal any
+| (250,5)
+|-
+| <code>$41</code>
+| Coaster car
+| style="text-align:right" | 2
+| -
+| (6,5), (132,7)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 54
+| -
+| -
+|}
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>26</code>
+| <code>10:464f</code>
+| Collect the Stars
+| style="text-align:right" | 20
+| style="text-align:right" | 12
+| <code>17:56b1</code>
+| 56 x 11
+| <code>00</code>
+| invisible, (44,6)
+| (46,6)
+| Kremkoin
+|}
+
+Objects in room <code>26</code>, start (2,3):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (49,6)
+|-
+| -
+| Stars
+| style="text-align:right" | 34
+| -
+| -
+|}
+
+== Notes ==
+
+* Car speed comes from <code>CartSpeedTable</code> (<code>02:4b5d</code>), by slope and button. <code>02:4b21</code> gives Target Terror (<code>$15</code>) the row set one step slower than all other levels. Here the speeds on flat track and in the air are 35 with Left, 43 with no button and 50 with Right. Down a steep slope Right gives up to 55.
+* The second car stands at (132,7), in the column where the player starts after the Star Barrel.
+* The No-Animal Sign at (250,5) ends the ride: it turns the car back into the lead Kong.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

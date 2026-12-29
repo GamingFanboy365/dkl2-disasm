@@ -1,0 +1,45 @@
+<!-- Page title: Krocodile Kore -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Boss level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| Lost World, level 6 of 6
+|-
+! Setting
+| Volcano
+|-
+! Boss
+| [[King K. Rool]]
+|-
+! Previous
+| [[Animal Antics]]
+|}
+
+'''Krocodile Kore''' is the last level of the [[Lost World]] in ''Donkey Kong Land 2''. [[King K. Rool]] is waiting there for a rematch.
+
+== The fight ==
+
+This fight is about staying alive. K. Rool runs across the arena and shoots, and he is faster than in [[K. Rool Duel]]. Three times he uses his gun to suck the Kongs in, but there is no cannonball to feed it. Run away from him and wait. A [[DK Barrel]] falls after the second time.
+
+In the last round he fires a barrel. Break it in the air with a jump and a [[Cannonball]] is left over. Throw it into the gun while he is sucking. This single hit wins the fight. After a miss he repeats the round.
+
+== Reward ==
+
+K. Rool drops a [[DK Coin]], and the game shows a second ending in which Crocodile Isle sinks.
+
+== Trivia ==
+
+* One hit is enough here, against five in the first fight.
+
+== See also ==
+
+* [[Krocodile Kore/Technical|Technical details]]
+* [[Lost World]]
+
+[[Category:Levels]]
+[[Category:Bosses]]

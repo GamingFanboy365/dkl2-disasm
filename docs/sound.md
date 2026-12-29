@@ -147,7 +147,7 @@ at 10:4011) and of the bonus headers (the list at 10:4405); 00:3096 starts it.
 | $0D | 01:6b88 | $85 | 16 + 1280 | Funky's Flights and flying over the map |
 | $0E | 01:6928 | $B0 | 128 + 2944 | Levels $21, $22, $23 |
 | $10 | 01:6461 | $85 | 128 + 3072 | Levels $09, $0a, $0b, $18, $19, $1a |
-| $11 | 01:6320 | $90 | 16 + 768 | Race against a rival bird that follows a recorded path (object update $5d, probably Screech's Sprint) |
+| $11 | 01:6320 | $90 | 16 + 768 | Race against a rival bird that follows a recorded path (`UpdateScreech`, Screech's Sprint) |
 | $12 | 01:62d2 | $75 | 64, once | Boss beaten |
 | $13 | 1f:754e | $70 | 76 + 576 | Bonus stages and their introduction |
 | $14 | 01:6278 | $60 | 52, once | Bonus lost |

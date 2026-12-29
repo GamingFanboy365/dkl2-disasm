@@ -1,0 +1,270 @@
+<!-- Page title: Black Ice Battle/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$08</code>
+|-
+! Header address
+| <code>10:410d</code>
+|-
+! Map address
+| <code>1a:590d</code>
+|-
+! Size
+| 17 x 159 cells
+|-
+! Tileset
+| 2 (ice)
+|-
+! Music
+| <code>$1e</code>
+|-
+! Object set
+| 2
+|}
+
+How the level Black Ice Battle is stored in the USA/Europe version. For a general description see [[Black Ice Battle]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$08</code>, 17 x 159 cells at <code>1a:590d</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 2 (ice), 2
+|-
+| style="text-align:right" | 3
+| flags
+| <code>01</code> bit 0 ice physics
+|-
+| style="text-align:right" | 4
+| song
+| <code>$1e</code>, shared with Arctic Abyss and Clapper's Cavern
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (2,4)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (6,91)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (5,35)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>0d</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 6
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 1
+| <code>00 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (9,20)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (1,60)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (5,99)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (4,136)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 3
+| -
+| (3,107), (7,77), (14,60)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 4
+| -
+| (1,70), (2,113), (2,114), (14,141)
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 2
+| <code>00 03 00 88 00 00</code> still, fires down by itself
+| -
+|-
+| <code>$0f</code>
+| Hook
+| style="text-align:right" | 2
+| <code>80</code> invisible
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (14,157)
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 6
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 3
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 1
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 25
+| <code>01 00</code> still
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 6
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$15</code>
+| Zinger (horizontal)
+| style="text-align:right" | 1
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (1,30)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| -
+| (6,91)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 2
+| -
+| (2,91), (5,12)
+|-
+| <code>$24</code>
+| Klobber
+| style="text-align:right" | 3
+| -
+| -
+|-
+| -
+| Single bananas
+| style="text-align:right" | 100
+| -
+| -
+|}
+
+Byte 1 of a barrel cannon is the row of <code>LaunchTable</code> (<code>03:6519</code>), see [[Barrel Cannon/Technical]].
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>0d</code>
+| <code>10:4523</code>
+| Find the Token
+| style="text-align:right" | 15
+| style="text-align:right" | -
+| <code>17:4531</code>
+| 13 x 24
+| <code>09</code>
+| visible, (1,30)
+| (5,35)
+| DK Coin
+|}
+
+Objects in room <code>0d</code>, start (10,3):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 6
+| <code>01 00</code> still
+| -
+|-
+| <code>$15</code>
+| Zinger (horizontal)
+| style="text-align:right" | 2
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$54</code>
+| Bonus DK Coin
+| style="text-align:right" | 1
+| <code>02</code> DK Coin
+| (2,21)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 9
+| -
+| -
+|}
+
+== Notes ==
+
+* Flag bit 0 selects the ice table (<code>SlopeSpeedTable.ice</code>, <code>00:0926</code>) and the second acceleration pair (<code>00:1271</code>). Room <code>0d</code> has the same bit set.
+* The bonus prize is object <code>$54</code> with parameter 2, a DK Coin. The level itself has no DK Coin.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

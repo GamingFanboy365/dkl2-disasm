@@ -59,4 +59,4 @@ with parameter 1 (Kremkoin) in 46 stages and type `$54` with parameter 2 (DK Coi
 - **Bonus exit 2** is supported everywhere, but no placed entrance uses it.
 
 <!-- category Technical articles -->
-<!-- category Objects -->
+<!-- category Barrels -->

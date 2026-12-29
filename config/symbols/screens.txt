@@ -128,7 +128,7 @@
 05:5096 PlayerKnockedBack
 05:50f4 PlayerHurt ; Loses the bonus, the second Kong or the life
 05:5204 UpdatePlayerAttackFlags ; Recomputes which kinds of contact defeat enemies ($DF12 bits 4-6).
-05:52db ShowIslandSinking ; Ending after K. Rool Duel: Crocodile Isle sinks with explosions.
+05:52db ShowKRoolFall ; Ending after K. Rool Duel: the keep on top of Crocodile Isle explodes, then the view follows a falling figure to the sea.
 05:5435 ShowVideoGameHeroes ; Ranking by DK Coins on a podium
 05:54f3 SetRanking ; Under 30 DK Coins = third, 30-39 = second, 40 = first (against fixed scores of 39 and 29, BCD)
 05:555a DrawRankingScore
@@ -159,19 +159,19 @@
 05:61cb UpdateTitleSparkle
 05:621f ShowCopyright
 05:62ca ShowBonusIntro ; Bonus stage goal: find the token, collect the stars, or destroy them all
-05:63e0 ShowShipSinking ; Ending after Krocodile Kore: K. Rool's ship sinks.
+05:63e0 ShowIsleSinking ; Ending after Krocodile Kore: the Kongs watch Crocodile Isle sink.
 05:64d3 ConfirmErase ; "Delete game" question. B = 0 when Start was pressed, $FF otherwise
 
 ; Bank $05: boss engine and bosses. States get HL = state byte, BC = script RAM, E bit 4 = first call.
 05:658a InitKRool ; Object $43; Krocodile Kore uses a second script.
 05:65ac UpdateKRool
-05:65d9 KRoolWait ; State 0: param = frames
+05:65d9 KRoolWait ; State 0: param = units of 2 frames
 05:65fd KRoolRun ; State 1: param = speed, until the other side of the arena
 05:664c KRoolStateNone
-05:664e KRoolInhale ; State 3: wind pulls the player for 120 frames; a hit by an object ends it.
+05:664e KRoolInhale ; State 3: wind pulls the player for 240 frames; a hit by an object ends it.
 05:6687 EndInhale
 05:66a9 KRoolShoot ; State 4: param = row of KRoolShots
-05:66f7 KRoolShootAimed ; State 11: param = height
+05:66f7 KRoolShootAtHeight ; State 11: a shot at a fixed height, param = 0, 10 or 20 pixels
 05:672f KRoolVulnerable ; State 7
 05:6747 KRoolDropDK ; State 8: spawns object $5C, param = variant
 05:6769 KRoolDropBarrel ; State 9: spawns object $1C
@@ -179,7 +179,7 @@
 05:67a8 KRoolHurt ; State 5
 05:67bb KRoolDefeated ; State 6
 05:67c7 KRoolEndLevel ; State 10
-05:67d8 ExplodeShots ; Turns every shot (metasprite sets $1A, $38) into an explosion.
+05:67d8 ExplodeShots ; Turns every object with update index $1A (DK barrel) or $38 (cannonball) into an explosion.
 05:681d InitEmptyObject ; Does nothing (object types $5D and $66)
 05:681e EmptyRoutine_05_681e
 05:681f KRoolBeatenAgain ; State 12: Krocodile Kore ending, drops the DK Coin
@@ -187,11 +187,11 @@
 05:6a6f UpdateKrow
 05:6a9b KrowWait ; State 0
 05:6ab7 KrowDropEgg ; State 1: flies to a point, then spawns object $4E
-05:6aeb KrowReturn ; State 6
+05:6aeb KrowReturn ; State 6, unused: not in his script
 05:6b21 KrowCross ; State 2
 05:6b4d KrowSwoopLast ; State 9
 05:6b54 KrowSwoop ; State 3: next state when hit
-05:6bbc KrowWaitForEggs ; State 4: loops until fewer than two other objects are left
+05:6bbc KrowCheckEggs ; State 4: goes on if an egg is left, else jumps back in the script
 05:6bd4 KrowThrowEgg ; State 5: spawns object $4F above the player
 05:6c1f KrowDropEggOnPlayer ; State 7
 05:6c4c KrowDefeated ; State 8
@@ -201,18 +201,18 @@
 05:6d20 KreepyKrowMove ; State 6
 05:6d5e KreepyKrowDropEgg ; State 5
 05:6d7a KreepyKrowSwoop ; State 1
-05:6dcd KreepyKrowSwoopFast ; State 2
-05:6dee KreepyKrowGhosts ; State 4: spawns four objects $5A from alternating sides
+05:6dcd KreepyKrowSwoopHigh ; State 2: the same swoop as state 1, over the upper deck
+05:6dee KreepyKrowNeckies ; State 4: spawns four Mini-Neckies (object $5A) from alternating sides
 05:6e43 KreepyKrowClimb ; State 3: throws eggs while the player climbs to the next arena.
 05:6ee2 KreepyKrowDefeated ; State 7
 05:6f69 InitKleaver ; Object $46
 05:6f82 UpdateKleaver
 05:6fa9 KleaverEnter ; State 0
 05:6fea KleaverStun ; State 1 (probably)
-05:6ffc KleaverShoot ; State 2: a fireball, or object $2F when no barrel (set $38) is on screen
+05:6ffc KleaverShoot ; State 2: a fireball, or on every third swing a barrel (object $2F) when no cannonball (update index $38) exists
 05:7070 KleaverCharge ; State 3: param = speed
 05:70c5 KleaverHurt ; State 4
-05:70d7 KleaverShake ; State 5: sets $DF6F for 32 frames
+05:70d7 KleaverShake ; State 5: sets $DF6F to 32 units of 16 frames
 05:70e1 KleaverRecover ; State 6
 05:70f3 KleaverChase ; State 7: follows the player until hit or out of time
 05:7162 KleaverShudder ; State 8, bobs down and up while shaking

@@ -1,13 +1,13 @@
 ; Object handlers of bank 3. "Class" is the contact class in the high nibble of slot byte $16,
 ; "timer" the slot timer at $c2a4 + 8 * slot, which drops every second frame. See docs/objects.md.
-03:4238 InitSinkingShip ; object $60: the ship in the Krocodile Kore ending
-03:4240 UpdateSinkingShip ; object $60
+03:4238 InitSinkingIsle ; object $60: Crocodile Isle in the Krocodile Kore ending
+03:4240 UpdateSinkingIsle ; object $60
 03:4253 InitScreech ; object $5f
 03:4260 UpdateScreech ; object $5f: waits until the player is Squawks, then flies the path at ScreechPath
 03:43c5 InitKrowEgg ; object $4e: param: 0 carried by the boss in slot 0, 1 and 2 falling
 03:43fa UpdateKrowEgg ; object $4e: falls, bounces towards the player and becomes object $50 on landing
 03:44fc InitKrowEggClimb ; object $4f: dropped on the rope climb
-03:4516 UpdateKrowEggClimb ; object $4f: breaks when the player is hit off the rope (state $17)
+03:4516 UpdateKrowEggClimb ; object $4f: breaks when the player enters the barrel cannon (state $17)
 03:4546 InitEggToThrow ; object $50: carriable
 03:454f UpdateEggToThrow ; object $50: breaks after three frames of its landing
 03:4590 InitKrowNecky ; object $5a: param = facing
@@ -51,7 +51,7 @@
 03:4d34 UpdateCastActor ; object $3d
 03:4d39 InitPuff ; object $3e: explosion cloud that removes itself
 03:4d41 UpdatePuff ; object $3e
-03:4d4d InitFallingFigure ; object $3f: sprite set $79, used once in the island ending
+03:4d4d InitFallingFigure ; object $3f: sprite set $79, falls from the keep in the K. Rool Duel ending
 03:4d55 UpdateFallingFigure ; object $3f
 03:4d62 InitKannon ; object $2e: params: facing, ammunition (0 cannonball, 1 barrel), delay
 03:4d8c UpdateKannon ; object $2e: fires object $49 or $2f each time its timer ends
@@ -105,7 +105,7 @@
 03:5b94 InitLaunchedCannonball ; object $58: flies up; class $d, so it hits bosses
 03:5bac UpdateLaunchedCannonball ; object $58
 03:5bad InitFireCannonball ; object $57
-03:5bba UpdateFireCannonball ; object $57: fire that shows a cannonball for a while; a jump attack sends the ball up as object $58
+03:5bba UpdateFireCannonball ; object $57: fire that shows a cannonball for a while; a roll into it sends the ball up as object $58
 03:5c29 InitKleaverFireball ; object $56: params: facing, X speed
 03:5c44 UpdateKleaverFireball ; object $56: ends when it hits the player
 03:5c61 InitBouncingCannonball ; object $5e: params: facing, bounce speed
@@ -147,12 +147,12 @@
 03:6484 LaunchFromBarrel ; launches the player in the barrel's direction with a row of LaunchTable
 03:64ec GetLaunchVector ; X and Y speed for the barrel's direction
 03:6537 InitBananaBunch ; object $0b
-03:653f UpdateBananaBunch ; object $0b: once touched, spawns a flying banana every fourth frame, eleven in total
+03:653f UpdateBananaBunch ; object $0b: once touched, spawns a flying banana every fourth frame, ten in total
 03:65e3 InitKongLetter ; object $08: param = letter; stays hidden when the letter bit in wKongLetters is set
 03:6611 UpdateKongLetter ; object $08: when touched: queues the letter for the HUD and starts moving to it
 03:666d InitCoin ; object $09, $0a: param: 0 Banana Coin, 1 Kremkoin, 2 DK Coin. Coins already collected (hLevelFlags) turn into update type $45, which does nothing
 03:66c9 UpdateCoin ; object $09, $0a: collects the coin. In hLevelFlags a DK Coin sets bit 1 and a Kremkoin sets bit 2, the latter only in boss levels
-03:6740 InitRedBalloon ; object $0c: not tied to a map marker, so it returns after dying
+03:6740 InitRedBalloon ; object $0c: does not free its map marker, so one that floated away returns only when the level is loaded again
 03:674e UpdateRedBalloon ; object $0c: pops when touched; its script adds the life
 03:678c InitClickClack ; object $2b: walker
 03:67ab UpdateClickClack ; object $2b: stomp: upside down and carriable, gets up after $64 timer steps
@@ -172,7 +172,7 @@
 03:6b06 UpdateFlitterHorizontal ; object $13
 03:6b3d InitZingerVertical ; object $14: class 5: only strong attacks and thrown objects
 03:6b4a InitZingerHorizontal ; object $15
-03:6b5f InitZingerCircling ; object $38: params: facing, start angle, end angle, step, radius
+03:6b5f InitZingerCircling ; object $38: params: facing, start angle, end angle, radius, step
 03:6b6c UpdateZingerVertical ; object $14
 03:6b77 UpdateZingerHorizontal ; object $15
 03:6b85 UpdateZingerCircling ; object $38
@@ -195,7 +195,7 @@
 03:7039 InitKlinger ; object $02: climbs a rope up and down
 03:704c UpdateKlinger ; object $02: vertical patrol with separate up and down scripts
 03:70ab InitKruncha ; object $03: walker; clears its anger timer
-03:70c8 UpdateKruncha ; object $03: a stomp or roll only makes it angry: other sprite set, class 5, until the timer ends
+03:70c8 UpdateKruncha ; object $03: any contact only makes it angry: other sprite set, class 5, until the timer ends
 03:7153 UpdateCarriable ; A = 1: heavy sound, BC = breaking script, D and E = frame at rest and in the hands | State 0 rests, 1 carried, 2 thrown, 3 broken
 03:7185 DeadRet_03_7185 ; DEAD CODE: a lone RET behind an unconditional jump
 03:7399 StepObjectFrame ; moves the frame number one step towards B every fourth frame
@@ -208,7 +208,7 @@
 03:7513 InitWalker ; DE = script, BC = params: facing, movement (0 turns at walls, 1 at the range, 2 at the range with terrain collision, 3 where the flat floor ends), left, right
 03:7556 UpdateVerticalPatrol ; reverses the Y speed at the limits. Mode 1 is meant to do it at the ends of a rope, but its terrain bit is never filled in, so it reverses only once
 03:75c5 CheckTurnAround ; BC = turning script; plays it at a patrol limit, a wall, or where the cell ahead has no flat floor
-03:7637 InitCircularMotion ; DE = script, BC = params: facing, start angle, end angle, step, radius
+03:7637 InitCircularMotion ; DE = script, BC = params: facing, start angle, end angle, radius, step
 03:76ec UpdateCircularMotion ; new position = centre + angle and radius through 00:0617, reverses at the end angles
 03:774c ClearObjectTimer ; DEAD CODE: never called. Clears the slot's timer at $c2a4
 03:775d SetPatrolRangeX ; stores left and right limit as absolute map columns

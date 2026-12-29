@@ -1,0 +1,95 @@
+<!-- Page title: Krazy Koaster -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| Gloomy Gulch, level 2 of 6
+|-
+! Setting
+| Roller coaster
+|-
+! Previous
+| [[Ghostly Grove]]
+|-
+! Next
+| [[Gusty Glade]]
+|-
+! Bonus stages
+| 1
+|}
+
+'''Krazy Koaster''' is the second level of [[Gloomy Gulch]] in ''Donkey Kong Land 2''. The whole level is one ride in the [[Skull Cart]] above an amusement park.
+
+== The level ==
+
+The cart waits on the station platform and starts when the Kongs jump in. From there on they only steer: Right speeds up, Left brakes, and A makes the cart jump. The track is full of gaps, and [[Zinger|Zingers]] hover above the rails.
+
+At some points the track splits into an upper and a lower route. The hidden bonus barrel and the DK Coin are both on the upper one. A second cart is ready at the halfway point. A sign on the last platform ends the ride.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Zinger]]
+| style="text-align:right" | 12
+|-
+| [[Flitter]]
+| style="text-align:right" | 2
+|}
+
+== Things to find ==
+
+{| class="wikitable sortable"
+! Item !! Where
+|-
+| Letter K
+| on the lower track, early, under the hidden bonus barrel
+|-
+| Letter O
+| before a rise, over a Zinger
+|-
+| Letter N
+| over a Zinger, soon after the halfway point
+|-
+| Letter G
+| over the gap at the end of a track piece
+|-
+| [[Banana Coin|Banana Coins]]
+| two above the station roof, to the left of the start
+|-
+| [[DK Coin]]
+| at the end of an upper track in the last quarter
+|}
+
+There are also two [[DK Barrel|DK Barrels]]. The [[Star Barrel]] stands about halfway through.
+
+== Bonus stage ==
+
+{| class="wikitable sortable"
+! Game !! Time !! Goal !! Entrance
+|-
+| Collect the Stars
+| style="text-align:right" | 20 s
+| 12 of 34 stars
+| invisible barrel, early in the level, over the upper track above the letter K
+|}
+
+The prize is a [[Kremkoin]]. See [[Bonus Stage]] for the rules.
+
+== Trivia ==
+
+* Unlike [[Target Terror]] it has no gates, and unlike [[Rickety Race]] no rivals. The danger is the track itself.
+* The two Banana Coins at the station are best taken before the ride starts.
+
+== See also ==
+
+* [[Krazy Koaster/Technical|Technical details]]
+* [[Gloomy Gulch]]
+
+[[Category:Levels]]

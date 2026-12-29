@@ -1,0 +1,83 @@
+<!-- Page title: Klinger/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$02</code>
+|-
+! Init
+| <code>03:7039</code>
+|-
+! Update
+| <code>03:704c</code>
+|-
+! Contact class
+| 2
+|-
+! Sprite sets
+| <code>$0a</code>, 8 frames, <code>$34</code>, 4 frames
+|-
+! Spawn records
+| <code>10:5c40</code>, 6
+|}
+
+How the Klinger works in the USA/Europe version. For a general description see [[Klinger]].
+
+== Setup ==
+
+<code>InitKlinger</code> moves the object one pixel to the right of the position in the record, then calls <code>InitVerticalPatrol</code> (<code>03:74e4</code>). Contact class 2: a stomp, a roll or a strong attack defeats it. The player gets neither stomp nor roll flag while bit 2 or 3 of <code>wPlayerFlags</code> (on a rope) is set, so contact on a rope always hurts.
+
+{| class="wikitable sortable"
+! Parameter !! Meaning !! Values in the ROM
+|-
+| style="text-align:right" | 0
+| facing, 1 = left
+| 0, 1
+|-
+| style="text-align:right" | 1
+| 0 = patrol range, 1 = rope ends
+| 0, 1
+|-
+| style="text-align:right" | 2, 3
+| top and bottom in cells
+| -1 and 1, -2 and 2
+|-
+| style="text-align:right" | 4
+| speed up
+| -8
+|-
+| style="text-align:right" | 5
+| speed down
+| 25
+|}
+
+== Movement ==
+
+<code>UpdateVerticalPatrol</code> (<code>03:7556</code>) reverses the target Y speed when the object enters the top cell or leaves the bottom one. <code>UpdateKlinger</code> then compares the direction with the slot state and changes the script:
+
+* '''Up''', state 0: <code>KlingerAnim</code> (<code>03:708c</code>), frames 0-7, 6 frames each.
+* '''Down''', state 1: <code>KlingerDownAnim</code> (<code>03:7099</code>) holds frame 5.
+
+<code>KlingerDefeatAnim</code> (<code>03:709d</code>) switches to set <code>$34</code>. Set <code>$0a</code> has a hit box that reaches 24 pixels up and 16 pixels to one side only.
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Range !! Facing left !! Facing right
+|-
+| one cell up and down
+| style="text-align:right" | 27
+| style="text-align:right" | 10
+|-
+| two cells up and down
+| style="text-align:right" | 28
+| style="text-align:right" | 17
+|}
+
+82 in total: 75 in eight levels, four in room <code>02</code> (Topsail Trouble) and three in room <code>32</code> (Dungeon Danger).
+
+== Unused rope mode ==
+
+Records <code>10:5c50</code> and <code>10:5c68</code> set parameter 1 and have no range. <code>UpdateVerticalPatrol</code> then tests bit 4 (vertical rope) of the terrain result at <code>03:7596</code>. That byte is never filled in for objects without terrain collision. In an emulator such a Klinger turned round once and then slid out of the map. Neither record is placed.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

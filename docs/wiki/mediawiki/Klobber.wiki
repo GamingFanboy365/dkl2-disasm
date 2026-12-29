@@ -1,0 +1,91 @@
+<!-- Page title: Klobber -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Enemy (Kremling)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Beaten by
+| Jump, then pick up and throw
+|-
+! First level
+| Pirate Panic
+|}
+
+'''Klobbers''' are Kremlings that hide inside barrels. Until a Kong comes near they look exactly like an ordinary [[Barrel|barrel]].
+
+== Behaviour ==
+
+When a Kong gets close, arms, legs and a head pop out and the Klobber attacks at a run. It speeds up until it is as fast as a running Kong, and it turns and comes back when it has run past.
+
+A Klobber does not cost a hit. It shoves the Kong backwards instead, which is harmless on open ground and deadly next to a pit.
+
+== How to beat one ==
+
+# Jump on it. Rolling into it does not work, it still pushes the Kong away.
+# It pulls its limbs in and is a plain barrel for almost three seconds.
+# Pick it up. It stays quiet for as long as it is carried.
+# Throw it. It breaks and is gone for good, along with any enemy it hits.
+
+If nobody picks it up, it wakes and attacks again. Animal friends cannot carry it, but their attacks work: the first makes it hide, the next breaks the barrel.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! Klobbers
+|-
+| [[Pirate Panic]]
+| style="text-align:right" | 2
+|-
+| [[Hothead Hop]]
+| style="text-align:right" | 3
+|-
+| [[Redhot Ride]]
+| style="text-align:right" | 5
+|-
+| [[Barrel Bayou]]
+| style="text-align:right" | 2
+|-
+| [[Mudhole Marsh]]
+| style="text-align:right" | 3
+|-
+| [[Ghostly Grove]]
+| style="text-align:right" | 6
+|-
+| [[Web Woods]]
+| style="text-align:right" | 4
+|-
+| [[Jungle Jinx]]
+| style="text-align:right" | 8
+|-
+| [[Black Ice Battle]]
+| style="text-align:right" | 3
+|-
+| [[Fiery Furnace]]
+| style="text-align:right" | 6
+|-
+| [[Klobber Karnage]]
+| style="text-align:right" | 23
+|-
+| [[Screech's Sprint]]
+| style="text-align:right" | 2
+|-
+| Total
+| style="text-align:right" | 67
+|}
+
+== Trivia ==
+
+* Klobber Karnage earns its name with 23 of them, a third of all Klobbers in the game.
+* Nine of these 12 levels have no ordinary barrels. If you see a plain barrel there, it is a Klobber. The other three are Pirate Panic, Hothead Hop and Fiery Furnace.
+
+== See also ==
+
+* [[Klobber/Technical|Technical details]]
+* [[Klobber Karnage]]
+* [[Barrel]]
+
+[[Category:Enemies]]
+[[Category:Kremlings]]

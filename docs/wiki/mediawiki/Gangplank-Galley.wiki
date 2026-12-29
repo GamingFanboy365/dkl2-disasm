@@ -1,0 +1,108 @@
+<!-- Page title: Gangplank Galley -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| 1, Gangplank Galleon
+|-
+! Setting
+| Ship deck
+|-
+! Previous
+| Mainbrace Mayhem
+|-
+! Next
+| Lockjaw's Locker
+|-
+! Animal friend
+| Rambi
+|-
+! Bonus stages
+| 1
+|}
+
+'''Gangplank Galley''' is the third level of Gangplank Galleon and returns to the deck of the ship. This time the deck is broken up by wide gaps, and the Kongs cross them on hooks.
+
+== The level ==
+
+There are 15 hooks in the level. Jump at one to hang from it, then jump off to the next. The longest rows span the two big gaps in the second half.
+
+Rambi's Animal Barrel stands just before the Star Barrel. The rhino clears the Neeks, Kaboings and Krunchas of the middle part with his horn. The No-Animal Sign further on turns him back into the Kongs and pays with a Banana Coin.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Neek]]
+| style="text-align:right" | 19
+|-
+| [[Kruncha]]
+| style="text-align:right" | 5
+|-
+| [[Kaboing]]
+| style="text-align:right" | 2
+|-
+| [[Klomp]]
+| style="text-align:right" | 1
+|}
+
+== Collectables ==
+
+{| class="wikitable sortable"
+! Item !! Place
+|-
+| Letter K
+| next to a mast in the first quarter
+|-
+| Letter O
+| at the top of a column of bananas, over a drop with a hook next to it
+|-
+| Letter N
+| above two stacked barrels after the halfway point
+|-
+| Letter G
+| beside a barrel cannon high above the first big row of hooks
+|-
+| [[DK Coin]]
+| low in the last wide gap, right above a barrel cannon that shoots the Kongs back up
+|}
+
+The level also has 60 single [[Banana|bananas]], two banana bunches, three [[Banana Coin|Banana Coins]], two [[Red Balloon|Red Balloons]] and three [[DK Barrel|DK Barrels]] in the open.
+
+== Bonus stages and warp ==
+
+{| class="wikitable sortable"
+! Stage !! Goal !! Time !! Entrance
+|-
+| Destroy Them All
+| 6 enemies
+| style="text-align:right" | 20 s
+| low in the last wide gap, below the hooks and left of the DK Coin
+|-
+| Warp
+| reach the way out
+| style="text-align:right" | -
+| invisible, high in the air above the first staircase. Two bananas to the left point at it
+|}
+
+Winning the stage earns a [[Kremkoin]].
+
+== Trivia ==
+
+* With 19 Neeks, Gangplank Galley has more of them than any other level.
+* The warp near the start leads to the very last platform, right next to the Level Target.
+
+== See also ==
+
+* [[Gangplank Galleon]], the world of this level
+* Previous level: [[Mainbrace Mayhem]]
+* Next level: [[Lockjaw's Locker]]
+* [[Gangplank Galley/Technical|Technical details]]
+
+[[Category:Levels]]

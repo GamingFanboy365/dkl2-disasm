@@ -1,0 +1,76 @@
+<!-- Page title: Squitter/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Character
+| 5
+|-
+! State table
+| <code>02:472b</code>
+|-
+! Animation table
+| <code>02:4783</code>
+|-
+! Acceleration
+| <code>$03</code>, on ice <code>$33</code>
+|-
+! Sprite sets
+| <code>$5d</code>, <code>$5e</code>
+|-
+! Web
+| object <code>$22</code>, set <code>$63</code>
+|}
+
+How Squitter works in the USA/Europe version. For a general description see [[Squitter]].
+
+== States ==
+
+Squitter has little code of his own. Running (<code>02:47db</code>) continues in Rambi's handler, jumping and falling use Diddy's (<code>02:4ccd</code>, <code>02:4d25</code>), landing is shared with Rambi (<code>02:46ba</code>). His speeds are therefore <code>$19</code> and <code>$23</code> on the ground, <code>$23</code> or <code>$28</code> in a jump and <code>$1e</code> while falling.
+
+<code>05:52a8</code> clears his stomp and roll bits on every frame, and he never gets the strong attack bit without invincibility.
+
+== Shooting ==
+
+<code>UpdateWebShot</code> (<code>05:603a</code>) runs outside the state machine. A new press of B spawns object <code>$22</code> if
+
+* <code>wAttackCooldown</code> is 0. It is set to <code>$22</code> (34 frames) at each attempt.
+* the state is below <code>09</code>, which excludes bounces, knockback and barrels.
+
+{| class="wikitable sortable"
+! Web property !! Value
+|-
+| X speed
+| 40, plus his own speed if he moves the same way
+|-
+| Y speed
+| -20 with Up, 20 with Down, else 0. Constant, no gravity
+|-
+| Life
+| 34 frames (slot timer <code>$11</code>)
+|-
+| Contact class
+| d, a strong attack
+|}
+
+A hit removes the web. In an emulator test it defeated a Zinger, a Kruncha, a Spiny and a Klampon. Against a ceiling, or near the top of the map, the web loses its vertical speed.
+
+== Platforms ==
+
+While the web flies, Select changes it (<code>03:5263</code>):
+
+# Every open platform gets state 3 and starts to close.
+# The web gets state 1, contact class 8 (solid) and the slot timer <code>$96</code>, 300 frames. It moves 5 pixels down.
+# <code>WebOpenAnim</code> (<code>03:52d1</code>) shows frames 1 to 3.
+# At the end <code>WebCloseAnim</code> (<code>03:52da</code>) flickers and removes the object.
+
+== Placement ==
+
+Nine animal barrels (type <code>$1d</code>, parameter 5, record <code>10:5f70</code>): seven in six levels, one in room <code>20</code> (Animal Antics) and one in room <code>2e</code> (Barrel Bayou). Signs that only accept Squitter (parameter 3 = 5, record <code>10:64d8</code>) stand in Animal Antics and Toxic Tower.
+
+== Unused content ==
+
+* '''State <code>04</code>''' is a stub: the handler (<code>02:4810</code>) is a single <code>ret</code> and the script (<code>02:4811</code>) goes back to state <code>00</code>. B enters it when he stands, without a visible effect.
+* '''Script <code>02:49af</code>''' in the middle of Rattly's scripts walks with Squitter's set <code>$5d</code> at speed 25. No table points to it.
+* '''States <code>23</code> and <code>24</code>''' (swimming) cannot be reached.
+
+[[Category:Technical articles]]
+[[Category:Characters]]

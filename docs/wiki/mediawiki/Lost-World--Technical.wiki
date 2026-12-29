@@ -1,0 +1,204 @@
+<!-- Page title: Lost World/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! World number
+| 6
+|-
+! Nodes
+| <code>02:7a9f</code>, 8
+|-
+! Paths
+| <code>02:7925</code>
+|-
+! Tiles
+| <code>1c:481a</code>
+|-
+! Tilemap
+| <code>1c:4fd5</code>
+|-
+! SGB palette
+| <code>$04</code>
+|}
+
+How the world map of Lost World is stored in the USA/Europe version. For a general description see [[Lost World]].
+
+== Map data ==
+
+{| class="wikitable sortable"
+! Data !! Found through !! Address
+|-
+| tiles
+| <code>WorldMapGraphics</code> + 36 (<code>02:77d1</code>)
+| <code>1c:481a</code>, 176 tiles
+|-
+| tilemap
+| the same entry
+| <code>1c:4fd5</code>, 20 x 16 tiles
+|-
+| nodes
+| <code>WorldMapLayouts</code> + 24 (<code>02:77f5</code>)
+| <code>02:7a9f</code>, 8 entries of 8 bytes
+|-
+| paths
+| the same entry
+| <code>02:7925</code>, shared straight list
+|-
+| SGB palette
+| <code>WorldPalettes</code> (<code>02:71de</code>)
+| <code>$04</code>
+|}
+
+== Nodes ==
+
+X and Y are the node position in pixels. The four direction columns show the node that the path leads to. "Walks on" is the button that <code>LevelExitDirections</code> (<code>02:7eeb</code>) presses for the player after the level is cleared.
+
+{| class="wikitable sortable"
+! Node !! Type !! Place !! X, Y !! Left !! Right !! Up !! Down !! Scroll !! Walks on
+|-
+| style="text-align:right" | 0
+| <code>$82</code>
+| Klubba's Kiosk
+| 15, 130
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 1
+| <code>$12</code>
+| Jungle Jinx
+| 15, 70
+| style="text-align:right" | -
+| style="text-align:right" | 2
+| style="text-align:right" | -
+| style="text-align:right" | 0
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 2
+| <code>$81</code>
+| Kong Kollege
+| 45, 35
+| style="text-align:right" | 1
+| style="text-align:right" | 3
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 3
+| <code>$08</code>
+| Black Ice Battle
+| 85, 35
+| style="text-align:right" | 2
+| style="text-align:right" | 4
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| right
+|-
+| style="text-align:right" | 4
+| <code>$1a</code>
+| Fiery Furnace
+| 135, 35
+| style="text-align:right" | 3
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 5
+| style="text-align:right" | <code>$00</code>
+| right
+|-
+| style="text-align:right" | 5
+| <code>$13</code>
+| Klobber Karnage
+| 110, 80
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 4
+| style="text-align:right" | 6
+| style="text-align:right" | <code>$00</code>
+| down
+|-
+| style="text-align:right" | 6
+| <code>$14</code>
+| Animal Antics
+| 110, 130
+| style="text-align:right" | 7
+| style="text-align:right" | -
+| style="text-align:right" | 5
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| left
+|-
+| style="text-align:right" | 7
+| <code>$6c</code>
+| Krocodile Kore
+| 65, 100
+| style="text-align:right" | -
+| style="text-align:right" | 6
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| -
+|}
+
+== Levels ==
+
+{| class="wikitable sortable"
+! Level !! Id !! Header !! Map !! Rooms !! Song
+|-
+| [[Jungle Jinx/Technical|Jungle Jinx]]
+| <code>$12</code>
+| <code>10:41d5</code>
+| <code>1a:449f</code>
+| <code>1e</code>
+| <code>$16</code>
+|-
+| [[Black Ice Battle/Technical|Black Ice Battle]]
+| <code>$08</code>
+| <code>10:410d</code>
+| <code>1a:590d</code>
+| <code>0d</code>
+| <code>$1e</code>
+|-
+| [[Fiery Furnace/Technical|Fiery Furnace]]
+| <code>$1a</code>
+| <code>10:4275</code>
+| <code>1a:4001</code>
+| <code>2b</code>
+| <code>$10</code>
+|-
+| [[Klobber Karnage/Technical|Klobber Karnage]]
+| <code>$13</code>
+| <code>10:41e9</code>
+| <code>1a:4915</code>
+| <code>1f</code>
+| <code>$16</code>
+|-
+| [[Animal Antics/Technical|Animal Antics]]
+| <code>$14</code>
+| <code>10:41fd</code>
+| <code>1a:4db9</code>
+| <code>20</code>
+| <code>$16</code>
+|-
+| [[Krocodile Kore/Technical|Krocodile Kore]]
+| <code>$2c</code>
+| <code>10:43dd</code>
+| <code>1a:5fa9</code>
+| -
+| <code>$23</code>
+|}
+
+== Notes ==
+
+* '''No entrance.''' The entrance types run from <code>$83</code> to <code>$89</code>, but no node of the main map has type <code>$88</code>. The name table entry for it (<code>02:7b2d</code>) repeats the name of the Flying Krock.
+* '''Way in.''' <code>ShowKlubbasKiosk</code> (<code>02:6565</code>) returns 1 when the player goes through. <code>02:71b9</code> then sets <code>hWorld</code> to 6 and <code>hMapNode</code> to 0. Klubba takes 47 Kremkoins once and remembers it in bit 4 of the flag byte of world 0 (<code>02:666c</code>). After that the passage is free.
+* '''Way out.''' Node 0 is the kiosk again. With <code>hWorld</code> not 0 it leads back to node 5 of the main map.
+* '''Kremkoins.''' 46 bonus stages give one each. The last one is dropped by K. Rool in level <code>$2d</code> (<code>05:6780</code>). The full price therefore needs K. Rool Duel.
+* '''Prizes.''' The bonus stages of all five levels here use the prize type <code>$54</code> (DK Coin), and no DK Coin of type <code>$0a</code> is placed. Krocodile Kore drops one after the fight (<code>05:681f</code>).
+
+[[Category:Technical articles]]
+[[Category:Worlds]]

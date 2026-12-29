@@ -1,0 +1,282 @@
+<!-- Page title: Target Terror/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$15</code>
+|-
+! Header address
+| <code>10:4211</code>
+|-
+! Map address
+| <code>16:4001</code>
+|-
+! Size
+| 255 x 9 cells
+|-
+! Tileset
+| 7 (roller coaster)
+|-
+! Music
+| <code>$18</code>
+|-
+! Object set
+| 7
+|}
+
+How the level Target Terror is stored in the USA/Europe version. For a general description see [[Target Terror]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$15</code>, 255 x 9 cells at <code>16:4001</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 7 (roller coaster), 7
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$18</code>, shared with Rickety Race and Krazy Koaster
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (2,4)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (130,2)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (125,1), 1: (234,5)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>23</code>, 1: <code>25</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$07</code>
+| Flitter (vertical)
+| style="text-align:right" | 4
+| <code>01 00</code> still
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (56,3)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (70,6)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (147,5)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (244,1)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 1
+| -
+| (222,3)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (206,2)
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (253,3)
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 80</code> exit 0, invisible
+| (112,6)
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>01 80</code> exit 1, invisible
+| (224,6)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| <code>00</code> next start facing right
+| (130,2)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 2
+| -
+| (3,2), (135,3)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 ff 00 00</code> reward none, animal any
+| (250,3)
+|-
+| <code>$41</code>
+| Coaster car
+| style="text-align:right" | 2
+| -
+| (6,5), (130,4)
+|-
+| <code>$4c</code>
+| Track switch barrel
+| style="text-align:right" | 7
+| <code>00</code> check mark
+| several
+|-
+| <code>$4c</code>
+| Track switch barrel
+| style="text-align:right" | 4
+| <code>01</code> cross
+| (27,3), (68,6), (150,5), (199,4)
+|-
+| <code>$4d</code>
+| Track gate
+| style="text-align:right" | 6
+| <code>01</code> open while the switch is 0
+| (40,4), (73,7), (123,3), (154,6), (195,5), (212,5)
+|-
+| <code>$4d</code>
+| Track gate
+| style="text-align:right" | 5
+| <code>00</code> open while the switch is 1
+| (16,4), (32,4), (92,5), (175,2), (232,6)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 71
+| -
+| -
+|}
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>23</code>
+| <code>10:462b</code>
+| Find the Token
+| style="text-align:right" | 15
+| style="text-align:right" | -
+| <code>17:53e6</code>
+| 54 x 12
+| <code>00</code>
+| invisible, (112,6)
+| (125,1)
+| Kremkoin
+|-
+| <code>25</code>
+| <code>10:4643</code>
+| Find the Token
+| style="text-align:right" | 15
+| style="text-align:right" | -
+| <code>17:55e7</code>
+| 43 x 12
+| <code>00</code>
+| invisible, (224,6)
+| (234,5)
+| Kremkoin
+|}
+
+Objects in room <code>23</code>, start (2,3):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 2
+| -
+| (41,6), (42,6)
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (49,8)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 7
+| -
+| -
+|}
+
+Objects in room <code>25</code>, start (2,3):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 3
+| <code>01 00</code> still
+| -
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (38,9)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 7
+| -
+| -
+|}
+
+== Notes ==
+
+* Level number <code>$15</code> is tested in the cart code: ground speeds come from row 0-2 of <code>CartSpeedTable</code> (<code>02:4b5d</code>) and air speeds from <code>CartAirSpeedTable</code> (<code>02:4bdf</code>), one row slower than in other levels.
+* Each switch barrel, whatever its picture, toggles <code>wTrackSwitch</code> once. Gates with parameter 0 are open while it is 1, gates with parameter 1 while it is 0. It starts at
+# Hitting a closed gate toggles it as well (<code>03:46f0</code>).
+* Many track cells have attribute bit 6, which hurts. <code>HandlePlayerContact</code> ignores it for character 7, the cart.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

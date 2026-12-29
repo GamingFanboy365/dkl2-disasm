@@ -1,0 +1,116 @@
+<!-- Page title: Arctic Abyss -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| K. Rool's Keep, level 1 of 7
+|-
+! Setting
+| Flooded ice cave
+|-
+! Previous
+| [[Kreepy Krow]]
+|-
+! Next
+| [[Windy Well]]
+|-
+! Bonus stages
+| 2
+|}
+
+'''Arctic Abyss''' is the first level of [[K. Rool's Keep]], the fifth world of ''Donkey Kong Land 2''. It is a flooded ice cave, and most of it lies under water.
+
+== The level ==
+
+The level begins below the surface. The Kongs swim through a maze of narrow tunnels full of fish and can surface in a few places near the top. The floors above the water are iced over, so it takes a while to stop there.
+
+[[Puftup|Puftups]] are the main threat. Some swim back and forth, some blow themselves up on the spot, and some shoot upwards when they are inflated.
+
+== Animal buddies ==
+
+Three barrels turn the Kongs into [[Enguarde]]. His stab clears fish out of the narrow tunnels. A sign near the top left corner takes him away and leaves a Red Balloon. Another one near the right edge leaves nothing.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Puftup]]
+| style="text-align:right" | 22
+|-
+| [[Flotsam]]
+| style="text-align:right" | 16
+|-
+| [[Shuri]]
+| style="text-align:right" | 8
+|-
+| [[Lockjaw]]
+| style="text-align:right" | 3
+|-
+| [[Spiny]]
+| style="text-align:right" | 3
+|-
+| [[Klampon]]
+| style="text-align:right" | 1
+|}
+
+== Things to find ==
+
+{| class="wikitable sortable"
+! Item !! Where
+|-
+| Letter K
+| top of a narrow blind shaft, early
+|-
+| Letter O
+| at the bottom of a narrow water shaft, close to the surface
+|-
+| Letter N
+| top of a blind shaft in the lower half, between two banana bunches
+|-
+| Letter G
+| top left corner of a cave in the right half
+|-
+| [[Banana Coin|Banana Coins]]
+| two under water
+|-
+| [[DK Coin]]
+| top of a shaft in the middle, just above the water. A line of bananas leads up to it
+|}
+
+There are also three [[DK Barrel|DK Barrels]]. The [[Star Barrel]] stands near the surface in the left half.
+
+== Bonus stages ==
+
+{| class="wikitable sortable"
+! Game !! Time !! Goal !! Entrance
+|-
+| Find the Token
+| style="text-align:right" | 15 s
+| reach the coin
+| invisible barrel at the left end of a tunnel in the middle of the level. A banana marks the spot
+|-
+| Collect the Stars
+| style="text-align:right" | 20 s
+| all 24 stars
+| visible barrel in a blind pocket in the right half
+|}
+
+Each stage is worth one [[Kremkoin]]. See [[Bonus Stage]] for the rules.
+
+== Trivia ==
+
+* No level has more Puftups or [[Shuri|Shuris]].
+* One of the two bonus stages is played under water as well.
+
+== See also ==
+
+* [[Arctic Abyss/Technical|Technical details]]
+* [[K. Rool's Keep]]
+
+[[Category:Levels]]

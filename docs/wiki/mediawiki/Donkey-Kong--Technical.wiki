@@ -1,0 +1,88 @@
+<!-- Page title: Donkey Kong/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object types
+| <code>$5b</code>, <code>$5c</code>
+|-
+! Init
+| <code>05:748e</code>, <code>05:7535</code>
+|-
+! Update
+| <code>05:74ad</code>, <code>05:7569</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$7f</code>, 13 frames
+|}
+
+How Donkey Kong works in the USA/Europe version. For a general description see [[Donkey Kong]].
+
+== Tied up, type <code>$5b</code> ==
+
+Placed once, in Stronghold Showdown (level <code>2b</code>). It uses the boss engine with <code>CapturedDKScript</code> (<code>05:7500</code>) and three states:
+
+{| class="wikitable sortable"
+! State !! Routine !! Effect
+|-
+| style="text-align:right" | 0
+| <code>05:74c4</code>
+| hangs for ten swings, 180 steps
+|-
+| style="text-align:right" | 1
+| <code>05:74d1</code>
+| moves in his facing direction at speed 10 for another 180 steps
+|-
+| style="text-align:right" | 2
+| <code>05:74de</code>
+| rises at speed 20, plays music <code>$14</code>, sets <code>wLevelComplete</code> and <code>wExitTimer</code> = <code>$2d</code>
+|}
+
+<code>InitCapturedDK</code> starts music 2 and always sets him to face left, so the speed of -10 moves him to the right. Contact class 0 means that the player cannot touch him.
+
+The script has a fourth pair with state 3, which has no entry in the state table (<code>05:74be</code>). The object is gone before the script gets there.
+
+== On a rope, type <code>$5c</code> ==
+
+Spawned by <code>KRoolDropDK</code> (<code>05:6747</code>), state 8 of the K. Rool script, at X = <code>$68</code> when K. Rool faces right and <code>$b4</code> when he faces left, Y = <code>$14</code>. <code>UpdateRopeDK</code> only returns, the animation script does everything.
+
+{| class="wikitable sortable"
+! Parameter !! Script !! Movement
+|-
+| style="text-align:right" | 0
+| <code>RopeDKVisitAnim</code> (<code>05:756a</code>)
+| down 90 steps at speed 20, hang 90 steps, up 90 steps, remove
+|-
+| style="text-align:right" | not 0
+| <code>RopeDKFallAnim</code> (<code>05:758e</code>)
+| down and hang the same way, break free, fall at speed 70, frames 8 to 12, stay
+|}
+
+With a parameter other than 0 terrain collision is switched on. K. Rool's script uses parameter 0 twice, at its start and at the end of the third round, and parameter 1 after the fifth round. <code>KRoolScriptKore</code> (<code>05:691d</code>) has no state 8.
+
+== Sprite set ==
+
+{| class="wikitable sortable"
+! Frames !! Picture
+|-
+| 0-2
+| tied to the rope, swinging
+|-
+| 3-5
+| breaking free
+|-
+| 6, 7
+| falling
+|-
+| 8-11
+| landing
+|-
+| 12
+| punch
+|}
+
+All 13 frames are used.
+
+[[Category:Technical articles]]
+[[Category:Characters]]

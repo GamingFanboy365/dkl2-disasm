@@ -1,0 +1,83 @@
+<!-- Page title: Ghost Rope/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$31</code>
+|-
+! Init
+| <code>03:4c13</code>
+|-
+! Update
+| <code>03:4c25</code>
+|-
+! Contact class
+| 8
+|-
+! Sprite set
+| <code>$66</code>, 7 frames
+|-
+! Spawn records
+| <code>10:6568</code>-<code>10:6580</code>, <code>10:5f80</code>
+|}
+
+How the Ghost Rope works in the USA/Europe version. For a general description see [[Ghost Rope]].
+
+== Cycle ==
+
+The only parameter is a phase that is added to <code>wFrameCounter</code>. The low byte of the sum controls the rope, so the cycle has 256 frames and all ropes run on the same clock.
+
+{| class="wikitable sortable"
+! Sum !! Behaviour
+|-
+| <code>$00</code>-<code>$7f</code>
+| the frame rises by one every 4 frames, up to 7
+|-
+| <code>$80</code>-<code>$bf</code>
+| invisible in 3 of every 8 frames
+|-
+| <code>$c0</code>-<code>$ff</code>
+| the frame drops by one every 4 frames, then the rope is hidden
+|}
+
+The frame number is the length of the rope. The set has only the frames 0 to 6, and a number that is too high shows the last one.
+
+== Climbing ==
+
+Contact class 8 has a special case for update index <code>$2f</code> (<code>00:0f78</code>). The player can hold the rope if
+
+* the frame is 3 or higher
+* <code>hRopeRegrabTimer</code> is 0
+* the player is close enough: within 3 pixels sideways, measured in halved distances
+
+The test ignores the invisible bit, so a flickering rope can be held. Frames 3 and up are shown for about 200 of the 256 frames. <code>wGhostRopeColumn</code> stores the 16-pixel column in which the player counts as being on the rope.
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Phase !! Levels !! Bonus room <code>14</code>
+|-
+| <code>$00</code>
+| style="text-align:right" | 15
+| style="text-align:right" | 2
+|-
+| <code>$40</code>
+| style="text-align:right" | 2
+| style="text-align:right" | 1
+|-
+| <code>$80</code>
+| style="text-align:right" | 6
+| style="text-align:right" | 2
+|-
+| <code>$c0</code>
+| style="text-align:right" | 9
+| style="text-align:right" | 2
+|}
+
+The rope of Web Woods has phase <code>$00</code>, the others belong to Ghostly Grove. Room <code>18</code>, which no level refers to, has one more.
+
+== Unused ==
+
+Record <code>10:5f80</code> is a rope with phase <code>$00</code> in the common object list. It is never placed: all ropes use the list at <code>10:6568</code>.
+
+[[Category:Technical articles]]
+[[Category:Items and objects]]

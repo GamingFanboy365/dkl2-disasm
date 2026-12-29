@@ -1,0 +1,200 @@
+<!-- Page title: King K. Rool/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$43</code>
+|-
+! Init
+| <code>05:658a</code>
+|-
+! Update
+| <code>05:65ac</code>
+|-
+! Scripts
+| <code>05:685d</code>, <code>05:691d</code>
+|-
+! Contact class
+| 5, 0 when hit
+|-
+! Sprite sets
+| <code>$0f</code>, 7 frames, and <code>$10</code>, 4 frames
+|-
+! Spawn record
+| <code>10:64e8</code>
+|-
+! Hits
+| 5 and 1
+|}
+
+How K. Rool works in the USA/Europe version. For a general description see [[King K. Rool]].
+
+<code>InitKRool</code> picks the script: <code>KRoolScriptKore</code> in level <code>$2c</code>, <code>KRoolScript</code> everywhere else.
+
+== States ==
+
+{| class="wikitable sortable"
+! State !! Routine !! Action
+|-
+| style="text-align:right" | 0
+| <code>05:65d9</code>
+| wait, parameter in units of two frames
+|-
+| style="text-align:right" | 1
+| <code>05:65fd</code>
+| run to the other side (X 72 or 216), parameter = speed
+|-
+| style="text-align:right" | 2
+| <code>05:664c</code>
+| does nothing, used while he turns or fires
+|-
+| style="text-align:right" | 3
+| <code>05:664e</code>
+| inhale for 120 units (240 frames)
+|-
+| style="text-align:right" | 4
+| <code>05:66a9</code>
+| shoot, parameter = row of <code>KRoolShots</code>
+|-
+| style="text-align:right" | 5
+| <code>05:67a8</code>
+| knocked down, then up again
+|-
+| style="text-align:right" | 6
+| <code>05:67bb</code>
+| defeated in K. Rool Duel
+|-
+| style="text-align:right" | 7
+| <code>05:672f</code>
+| hit, class 0
+|-
+| style="text-align:right" | 8
+| <code>05:6747</code>
+| spawn Donkey Kong (type <code>$5c</code>), parameter 1 = he drops free
+|-
+| style="text-align:right" | 9
+| <code>05:6769</code>
+| spawn a DK Barrel at (144, 112)
+|-
+| style="text-align:right" | 10
+| <code>05:67c7</code>
+| end the level
+|-
+| style="text-align:right" | 11
+| <code>05:66f7</code>
+| shoot at speed 35, parameter = height
+|-
+| style="text-align:right" | 12
+| <code>05:681f</code>
+| defeated in Krocodile Kore, DK Coin
+|-
+| style="text-align:right" | 13
+| <code>05:6780</code>
+| Kremkoin
+|}
+
+The coins of states 12 and 13 appear at the player's position, and only if bit 1 or 2 of <code>hLevelFlags</code> is still clear. State 11 does not aim: its parameter raises the shot by 0, 10 or 20 pixels in a fixed order.
+
+== Shots ==
+
+{| class="wikitable sortable"
+! Row !! Type !! Speed !! 
+|-
+| style="text-align:right" | 0
+| <code>$2f</code> barrel
+| style="text-align:right" | 30
+| 
+|-
+| style="text-align:right" | 1
+| <code>$49</code> cannonball
+| style="text-align:right" | 30
+| 
+|-
+| style="text-align:right" | 2
+| <code>$49</code>
+| style="text-align:right" | 35
+| 
+|-
+| style="text-align:right" | 3
+| <code>$49</code>
+| style="text-align:right" | 40
+| 
+|-
+| style="text-align:right" | 4
+| <code>$49</code>
+| style="text-align:right" | 45
+| unused
+|-
+| style="text-align:right" | 5, 6, 7
+| <code>$5e</code> bouncing
+| style="text-align:right" | 25
+| rebound speed 40, 60, 80
+|}
+
+The barrel has class 3. Touched by the player it breaks and leaves a cannonball (<code>$3a</code>).
+
+== Inhaling ==
+
+State 3 writes 25 or -25 to <code>wWindSpeedAir</code> and <code>wWindSpeedGround</code>, always towards K. Rool. It ends early if bits 0 and 3 of slot byte <code>$17</code> are set. <code>HitObjectWith</code> sets them for thrown objects and also for the one in the player's hands, so walking into him with the ball counts.
+
+<code>EndInhale</code> then calls <code>ExplodeShots</code> (<code>05:67d8</code>), whether he was hit or not. It blows up all objects with update index <code>$1a</code> (DK Barrel) and <code>$38</code> (cannonball).
+
+Without a hit the script moves by the parameter of state 3. In K. Rool Duel that is the start of the round.
+
+== K. Rool Duel ==
+
+{| class="wikitable sortable"
+! Round !! Runs !! Shots before the barrel
+|-
+| style="text-align:right" | 1
+| 25
+| row 1
+|-
+| style="text-align:right" | 2
+| 30, 35
+| row 2, twice
+|-
+| style="text-align:right" | 3
+| 35, 40
+| row 3, four times
+|-
+| style="text-align:right" | 4
+| 40, 45
+| state 11: 0, 20, 10, 0, 20, 0, 20
+|-
+| style="text-align:right" | 5
+| 45, 60
+| rows 5, 6, 7, 5, 7
+|}
+
+After hits 1 to 4 he fires one more cannonball (row 2 once, then row 3).
+
+== Krocodile Kore ==
+
+{| class="wikitable sortable"
+! Round !! Runs !! Shots !! Parameter of state 3
+|-
+| style="text-align:right" | 1
+| 30, 30
+| row 2, three times
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 2
+| 35, 40
+| state 11: 0, 20, 0, 20, 0, 20, 20
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 3
+| 45, 45, 50
+| rows 7, 6, 5, 7, 5, 7, 7
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 4
+| 50, 55, 55
+| rows 7 and 3, three times before and after the runs, then row 0
+| style="text-align:right" | -31
+|}
+
+Parameter 0 goes on with or without a hit, and rounds 1 to 3 have no barrel. Only round 4 leads to state 7. An emulator run with forced hits confirmed five hits for the Duel and one, in round 4, for the Kore.
+
+[[Category:Technical articles]]
+[[Category:Bosses]]

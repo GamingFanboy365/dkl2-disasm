@@ -1,0 +1,104 @@
+<!-- Page title: Lockjaw's Locker -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| 1, Gangplank Galleon
+|-
+! Setting
+| Flooded ship hold
+|-
+! Previous
+| Gangplank Galley
+|-
+! Next
+| Topsail Trouble
+|-
+! Animal friend
+| Enguarde
+|-
+! Bonus stages
+| 0
+|}
+
+'''Lockjaw's Locker''' is the first underwater level. It lies in the flooded hold of the ship, a wide maze of crates and barrels. The Kongs start at the top left and swim down, along the bottom and back up on the right side.
+
+== The level ==
+
+Kongs can swim but cannot fight under water. Flotsams swim back and forth in straight lines and are easy to avoid. Lockjaws are faster and charge at anyone who comes near. Two Animal Barrels help: one in the bottom left corner and one in the middle turn the Kongs into Enguarde, who can stab enemies with his bill.
+
+The bananas in the water often form arrows and trails that show the way. Two No-Animal Signs, one before the Star Barrel and one at the end, change Enguarde back and give a banana bunch each.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Flotsam]]
+| style="text-align:right" | 28
+|-
+| [[Lockjaw]]
+| style="text-align:right" | 9
+|-
+| [[Shuri]]
+| style="text-align:right" | 7
+|-
+| [[Klomp]]
+| style="text-align:right" | 2
+|-
+| [[Neek]]
+| style="text-align:right" | 1
+|}
+
+== Collectables ==
+
+{| class="wikitable sortable"
+! Item !! Place
+|-
+| Letter K
+| at the left wall, halfway down
+|-
+| Letter O
+| under the crates near the top, right of the first shaft
+|-
+| Letter N
+| near the floor in the middle of the level
+|-
+| Letter G
+| at the right wall, below a ledge
+|-
+| [[DK Coin]]
+| in a narrow pocket between crates on the left side. Its only opening is at the bottom
+|}
+
+The level also has 190 single [[Banana|bananas]], four banana bunches, five [[Banana Coin|Banana Coins]], one [[Red Balloon]] and seven [[DK Barrel|DK Barrels]] in the open.
+
+== Warp ==
+
+{| class="wikitable sortable"
+! Stage !! Goal !! Time !! Entrance
+|-
+| Warp
+| reach the way out
+| style="text-align:right" | -
+| invisible, inside a hidden passage through the crates on the left side of the level. Swim down into the narrow opening in the top of the crate block
+|}
+
+== Trivia ==
+
+* The level has no bonus stage, only a warp. Apart from the boss levels, only [[Rickety Race]] has no bonus stage either.
+* Its 28 Flotsams and seven DK Barrels are both the highest number in any level.
+
+== See also ==
+
+* [[Gangplank Galleon]], the world of this level
+* Previous level: [[Gangplank Galley]]
+* Next level: [[Topsail Trouble]]
+* [[Lockjaw's Locker/Technical|Technical details]]
+
+[[Category:Levels]]

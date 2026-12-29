@@ -1,0 +1,131 @@
+<!-- Page title: Barrel Cannon/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$0d</code>
+|-
+! Init
+| <code>03:615b</code>
+|-
+! Update
+| <code>03:61f6</code>
+|-
+! Contact class
+| a (enter)
+|-
+! Sprite set
+| <code>$3d</code>, 16 frames
+|-
+! Spawn records
+| <code>10:6060</code>-<code>10:6358</code>, 96
+|}
+
+How barrel cannons work in the USA/Europe version. For a general description see [[Barrel Cannon]].
+
+== Parameters ==
+
+{| class="wikitable sortable"
+! Parameter !! Meaning
+|-
+| style="text-align:right" | 0
+| bits 0-1 movement: 0 none, 1 horizontal, 2 vertical. Bits 2-4 aiming mode. Bit 7 invisible until entered
+|-
+| style="text-align:right" | 1
+| row of <code>LaunchTable</code>
+|-
+| style="text-align:right" | 2
+| for moving barrels the range in cells, high nibble left or up, low nibble right or down. For swinging barrels the low nibble is the turning step
+|-
+| style="text-align:right" | 3
+| directions, high nibble at rest, low nibble when firing
+|-
+| style="text-align:right" | 4
+| movement speed
+|-
+| style="text-align:right" | 5
+| 0 = can fire at any time, else only in a pause: 1 at diagonals, 2 at straight directions
+|}
+
+Directions run from 0 (up) clockwise to 15 and are also the frame number.
+
+== Aiming modes ==
+
+{| class="wikitable sortable"
+! Mode !! Behaviour !! Placed
+|-
+| style="text-align:right" | 0
+| turns to the firing direction, waits 7 steps of the slot timer, fires
+| style="text-align:right" | 150
+|-
+| style="text-align:right" | 1
+| Left and Right change the wanted direction by 45 degrees every 8 frames, A fires
+| style="text-align:right" | 26
+|-
+| style="text-align:right" | 2
+| one step every 4 frames, A fires and rounds the direction down to 45 degrees
+| style="text-align:right" | 108
+|-
+| style="text-align:right" | 3
+| steps between the two directions, A fires
+| style="text-align:right" | 13
+|-
+| style="text-align:right" | 3, step 0
+| stays in its direction, A fires
+| style="text-align:right" | 15
+|-
+| style="text-align:right" | 4
+| turns to the firing direction, A fires
+| style="text-align:right" | 17
+|}
+
+A pause lasts 10 steps of the slot timer, about 20 frames. The swinging barrels have the directions 12 and 4 and turn by -1 (11 barrels, through straight down) or +1 (two, through straight up).
+
+A turning step happens every fourth frame. In mode 3 the step is kept in byte 6 of the extra data and changes its sign at each end (<code>03:634f</code>, <code>03:635a</code>).
+
+Six spinning barrels move horizontally at 16 (Fiery Furnace and the bonus room of Windy Well). The 17 of mode 4 move too, four horizontally at 16 and 13 vertically at 20.
+
+== Launch ==
+
+<code>LaunchFromBarrel</code> (<code>03:6484</code>) reads a direction from <code>LaunchVectors</code> (<code>03:6525</code>, 112 for a full speed) and a row of <code>LaunchTable</code> (<code>03:6519</code>).
+
+{| class="wikitable sortable"
+! Row !! Frames without gravity !! Frames without steering !! Speed !! Placed
+|-
+| style="text-align:right" | 0
+| style="text-align:right" | 30
+| style="text-align:right" | 30
+| three quarters
+| style="text-align:right" | 44
+|-
+| style="text-align:right" | 1
+| style="text-align:right" | 100
+| style="text-align:right" | 100
+| three quarters
+| style="text-align:right" | 109
+|-
+| style="text-align:right" | 2
+| style="text-align:right" | 15
+| style="text-align:right" | 0
+| three quarters
+| style="text-align:right" | 38
+|-
+| style="text-align:right" | 3
+| style="text-align:right" | 20
+| style="text-align:right" | 0
+| half
+| style="text-align:right" | 138
+|}
+
+The code supports full speed (value 0), but no row has it. After firing, <code>RearmBarrel</code> (<code>03:6432</code>) makes the barrel ready again 23 frames later.
+
+== Unused records ==
+
+55 of the 96 records are not placed. Two groups are missing completely:
+
+* '''Hidden barrels''' (<code>10:6160</code>-<code>10:6198</code>): eight with bit 7 set, invisible until the player is inside. The code for this is complete.
+* '''Turning barrels''' (<code>10:61a0</code>-<code>10:61b8</code>): four of mode 0 that point left at rest and turn to the right or down before they fire. In all placed barrels of mode 0 the two directions are equal, so the turning is never seen.
+
+The other 43 are missing directions, strengths and ranges of the used kinds.
+
+[[Category:Technical articles]]
+[[Category:Barrels]]

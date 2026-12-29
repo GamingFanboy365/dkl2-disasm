@@ -1,0 +1,90 @@
+<!-- Page title: Flitter/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object types
+| <code>$07</code> vertical, <code>$13</code> horizontal
+|-
+! Init
+| <code>03:6ad9</code>, <code>03:6ae6</code>
+|-
+! Update
+| <code>03:6afb</code>, <code>03:6b06</code>
+|-
+! Contact class
+| 2
+|-
+! Sprite set
+| <code>$02</code>, 10 frames
+|-
+! Spawn records
+| <code>10:5c70</code>, 8
+|}
+
+How the Flitter works in the USA/Europe version. For a general description see [[Flitter]].
+
+== Two types ==
+
+{| class="wikitable sortable"
+!  !! Vertical, <code>$07</code> !! Horizontal, <code>$13</code>
+|-
+| Setup
+| <code>InitVerticalPatrol</code> (<code>03:74e4</code>)
+| <code>InitWalker</code> (<code>03:7513</code>)
+|-
+| Movement
+| <code>UpdateVerticalPatrol</code> (<code>03:7556</code>)
+| <code>CheckTurnAround</code> (<code>03:75c5</code>)
+|-
+| Script
+| <code>FlitterVerticalAnim</code> (<code>03:6b19</code>)
+| <code>FlitterHorizontalAnim</code> (<code>03:6b14</code>)
+|-
+| Speed
+| from the record, 8 up and down
+| X 10
+|}
+
+<code>InitFlitterHorizontal</code> clears bit 1 of slot byte <code>$16</code> after <code>InitWalker</code>, so the type has no gravity. The wing loop shows frames 0-7 for 3 frames each. The turning script reuses frame 0. Both types have contact class 2 and share <code>FlitterDefeatAnim</code> (<code>03:6b26</code>): up with a target speed of -80, then down with 20, frames 8 and 9.
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Type !! Setting !! Placed
+|-
+| style="text-align:right" | <code>$07</code>
+| no range, speed 0: hovers
+| style="text-align:right" | 58
+|-
+| style="text-align:right" | <code>$07</code>
+| one cell up and down
+| style="text-align:right" | 3
+|-
+| style="text-align:right" | <code>$13</code>
+| movement 1, one cell to each side
+| style="text-align:right" | 9
+|-
+| style="text-align:right" | <code>$13</code>
+| movement 1, two cells to each side
+| style="text-align:right" | 19
+|-
+| style="text-align:right" | <code>$13</code>
+| movement 0, facing left
+| style="text-align:right" | 56
+|-
+| style="text-align:right" | <code>$13</code>
+| movement 0, facing right
+| style="text-align:right" | 8
+|}
+
+153 in total: 132 in 23 levels, 21 in rooms <code>03</code>, <code>1e</code>, <code>2b</code>, <code>31</code> and <code>36</code>. The unused rooms <code>21</code>, <code>22</code> and <code>24</code> have six more.
+
+== Leftover parameters ==
+
+The two records for movement 0 (<code>10:5ca0</code>, <code>10:5ca8</code>) end in <code>fd 02 f8 08</code>. As parameters of type <code>$07</code> that would be a range of three cells up and two down with speeds of 8. Type <code>$13</code> reads none of these bytes in movement 0, so the Flitters fly sideways until a wall stops them. The Zinger list has the same pair of records, not placed.
+
+== Unused settings ==
+
+<code>10:5c80</code> (vertical, two cells) and <code>10:5c98</code> (horizontal, no cell to the left and one to the right) are not placed.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

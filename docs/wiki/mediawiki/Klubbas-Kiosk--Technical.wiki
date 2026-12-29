@@ -1,0 +1,51 @@
+<!-- Page title: Klubba's Kiosk/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Routine
+| <code>02:6565</code> ShowKlubbasKiosk
+|-
+! Map node type
+| <code>$82</code>
+|-
+! Song
+| <code>$1c</code>
+|-
+! Object type
+| <code>$47</code>
+|-
+! Price
+| <code>$47</code> (BCD) Kremkoins
+|}
+
+How Klubba's Kiosk works in the USA/Europe version. For a general description see [[Klubba's Kiosk]].
+
+== Routine ==
+
+<code>ShowKlubbasKiosk</code> uses the shop engine described in [[Funky's Flights/Technical]]. The engine only knows Banana Coins, so <code>SwapCoinCounters</code> (<code>02:6683</code>) exchanges the two counters before the shop runs and again afterwards.
+
+Payment sets bit 4 of the flag byte of world 0. While the bit is set the free variant of the first option is shown. Entering sets <code>hWorld</code> to 6.
+
+If the kiosk is opened from world 6, the routine only returns the Kongs to node 5 of the main map.
+
+== Access ==
+
+The kiosk is node 5 of the main map, connected to node 3 (Gloomy Gulch) only. <code>IsPathOpen</code> (<code>02:75a6</code>) opens the path when node 3 is cleared. No map node has type <code>$88</code>, the type an entrance of world 6 would have.
+
+== Sources of Kremkoins ==
+
+{| class="wikitable sortable"
+! Source !! Kremkoins
+|-
+| object type <code>$53</code> with parameter 1 in bonus rooms
+| style="text-align:right" | 46
+|-
+| <code>KRoolDropKremkoin</code> (<code>05:6780</code>), state 13 of K. Rool in level <code>$2d</code>
+| style="text-align:right" | 1
+|}
+
+K. Rool's Kremkoin is dropped only while bit 2 of the level flags is clear. Collecting it sets that bit, because <code>UpdateCoin</code> treats a Kremkoin in a boss level differently (<code>03:66ef</code>-<code>03:66fa</code>).
+
+The cheat (bit 2 of <code>hCheats</code>) writes <code>$47</code> to the Kremkoin counter, exactly the price.
+
+[[Category:Technical articles]]
+[[Category:Systems]]

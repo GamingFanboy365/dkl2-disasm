@@ -1,0 +1,277 @@
+<!-- Page title: Lockjaw's Locker/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$24</code>
+|-
+! Header address
+| <code>10:433d</code>
+|-
+! Map address
+| <code>16:5aeb</code>
+|-
+! Size
+| 76 x 41 cells
+|-
+! Tileset
+| 12 (ship hold)
+|-
+! Music
+| <code>$07</code>
+|-
+! Object set
+| 12
+|}
+
+How the level Lockjaw's Locker is stored in the USA/Europe version. For a general description see [[Lockjaw's Locker]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$24</code>, 76 x 41 cells at <code>16:5aeb</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 12 (ship hold), 12
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$07</code>, shared with Mainbrace Mayhem, Topsail Trouble, Slime Climb, Gangplank Galley, Rattle Battle, Lava Lagoon and Glimmer's Galleon
+|-
+| style="text-align:right" | 5
+| liquid row
+| 6
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (9,3)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (38,4)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (70,8)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>bc</code> (bit 7 = warp to room <code>3c</code>)
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 1
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$05</code>
+| Klomp
+| style="text-align:right" | 2
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (1,22)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (22,7)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (33,38)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (73,22)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 5
+| -
+| (2,7), (12,21), (28,37), (38,38), (61,7)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (16,27)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 4
+| -
+| (23,33), (43,1), (57,21), (61,27)
+|-
+| <code>$0c</code>
+| Red Balloon
+| style="text-align:right" | 1
+| -
+| (59,4)
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 2
+| <code>00 00 00 44 00 00</code> still, fires right by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 01 00 88 00 00</code> still, fires down by itself
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (66,6)
+|-
+| <code>$16</code>
+| Flotsam
+| style="text-align:right" | 14
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$16</code>
+| Flotsam
+| style="text-align:right" | 14
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 80</code> exit 0, invisible
+| (17,17)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| <code>00</code> next start facing right
+| (38,4)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 7
+| -
+| several
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 2
+| <code>04</code> Enguarde
+| (5,38), (41,18)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 2
+| <code>00 0b 00 00</code> reward banana bunch, animal any
+| (36,8), (72,9)
+|-
+| <code>$32</code>
+| Lockjaw
+| style="text-align:right" | 4
+| <code>00 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$32</code>
+| Lockjaw
+| style="text-align:right" | 3
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$32</code>
+| Lockjaw
+| style="text-align:right" | 2
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$33</code>
+| Shuri
+| style="text-align:right" | 7
+| -
+| -
+|-
+| -
+| Single bananas
+| style="text-align:right" | 190
+| -
+| -
+|}
+
+Byte 1 of a barrel cannon is the row of <code>LaunchTable</code> (<code>03:6519</code>), see [[Barrel Cannon/Technical]].
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>3c</code>
+| <code>10:4757</code>
+| Warp
+| style="text-align:right" | -
+| style="text-align:right" | -
+| <code>17:57c7</code>
+| 8 x 6
+| <code>00</code>
+| invisible, (17,17)
+| (70,8)
+| -
+|}
+
+Objects in room <code>3c</code>, start (2,3):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$1a</code>
+| Doorway
+| style="text-align:right" | 1
+| <code>00 03</code> leaves the room
+| (7,3)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 9
+| -
+| -
+|}
+
+== Notes ==
+
+* The surface is at row 6. Flag bit 6 is clear, so the water itself is harmless.
+* The warp barrel at cell (17, 17) sits in a corridor of cells that look like crates but have an empty collision entry: row 17, columns 17-21, open at the top in column 21.
+* The return position (70, 8) is four columns from the Level Target (66, 6).
+
+[[Category:Technical articles]]
+[[Category:Levels]]

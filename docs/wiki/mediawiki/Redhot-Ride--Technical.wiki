@@ -1,0 +1,273 @@
+<!-- Page title: Redhot Ride/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$19</code>
+|-
+! Header address
+| <code>10:4261</code>
+|-
+! Map address
+| <code>16:7852</code>
+|-
+! Size
+| 226 x 10 cells
+|-
+! Tileset
+| 8 (volcano)
+|-
+! Music
+| <code>$10</code>
+|-
+! Object set
+| 8
+|}
+
+How the level Redhot Ride is stored in the USA/Europe version. For a general description see [[Redhot Ride]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$19</code>, 226 x 10 cells at <code>16:7852</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 8 (volcano), 8
+|-
+| style="text-align:right" | 3
+| flags
+| <code>20</code> bit 5 camera holds its height in some states
+|-
+| style="text-align:right" | 4
+| song
+| <code>$10</code>, shared with Kannon's Klaim, Squawks's Shaft, Windy Well, Hothead Hop and Fiery Furnace
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (7,7)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (120,4)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (139,1)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>2a</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 1
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| <code>$03</code>
+| Kruncha
+| style="text-align:right" | 2
+| <code>01 02 fe 02</code> on the floor, -2 to +2 cells
+| -
+|-
+| <code>$07</code>
+| Flitter (vertical)
+| style="text-align:right" | 7
+| <code>01 00</code> still
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (38,7)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (108,2)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (139,2)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (183,3)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 1
+| -
+| (101,7)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (164,8)
+|-
+| <code>$0c</code>
+| Red Balloon
+| style="text-align:right" | 1
+| -
+| (214,7)
+|-
+| <code>$10</code>
+| Hot-air balloon
+| style="text-align:right" | 20
+| -
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (223,7)
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 1
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 4
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 11
+| <code>01 00</code> still
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (129,2)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| <code>00</code> next start facing right
+| (120,4)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 3
+| -
+| (16,4), (138,4), (196,4)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>02</code> Rambi
+| (67,2)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 09 00 00</code> reward Banana Coin, animal any
+| (117,4)
+|-
+| <code>$24</code>
+| Klobber
+| style="text-align:right" | 5
+| -
+| -
+|-
+| <code>$39</code>
+| Chest
+| style="text-align:right" | 1
+| <code>00 09 00</code> holds a Banana Coin
+| (2,8)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 35
+| -
+| -
+|}
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>2a</code>
+| <code>10:467f</code>
+| Collect the Stars
+| style="text-align:right" | 25
+| style="text-align:right" | 18
+| <code>17:4915</code>
+| 19 x 9
+| <code>00</code>
+| visible, (129,2)
+| (139,1)
+| Kremkoin
+|}
+
+Objects in room <code>2a</code>, start (2,2):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$10</code>
+| Hot-air balloon
+| style="text-align:right" | 2
+| -
+| -
+|-
+| <code>$1f</code>
+| Krockhead
+| style="text-align:right" | 1
+| <code>00</code> always up
+| -
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (18,2)
+|-
+| -
+| Stars
+| style="text-align:right" | 18
+| -
+| -
+|}
+
+== Notes ==
+
+* Three still Zingers in rows 6-8 of column 3 close off the chest at (2, 8). Its record <code>00 09 00</code> holds a Banana Coin.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

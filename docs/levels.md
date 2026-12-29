@@ -48,7 +48,7 @@ Flags (`wLevelHeaderFlags`, `$DF62`):
 | 2 | animation, palette and liquid change while the `$DF6F` countdown runs (Clapper's Cavern) | `05:44A8`, `05:4DA2` |
 | 3 | the Kongs start facing left; cleared after the start position is used | `05:4020`, `00:0240` |
 | 5 | the camera holds its height in some player states | `05:5F41` |
-| 6 | header byte 6 is a liquid motion list, not wind | `00:3087` |
+| 6 | header byte 6 is a liquid motion list, not wind. Touching the liquid hurts while the countdown `$DF6F` is 0 (`05:4e7c`) | `00:3087` |
 | 7 | flickering light (Glimmer's Galleon) | `05:46A2`, `05:49F1` |
 
 Bits 1 and 4 are never set. No reader of them was found.

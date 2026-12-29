@@ -1,0 +1,109 @@
+<!-- Page title: Jungle Jinx -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| Lost World, level 1 of 6
+|-
+! Setting
+| Jungle
+|-
+! Next
+| [[Black Ice Battle]]
+|-
+! Bonus stages
+| 1
+|}
+
+'''Jungle Jinx''' is the first level of the [[Lost World]] in ''Donkey Kong Land 2''. It is a jungle of cliffs, log bridges and pits with spikes.
+
+== The level ==
+
+The ground breaks off again and again. Some gaps have spikes at the bottom, others are bottomless. Around the middle there are two levels of ground, and the lower path leads to prizes that are easily missed from above.
+
+[[Klobber|Klobbers]] push the Kongs back, which is worst near a pit. No animal helps out.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Zinger]]
+| style="text-align:right" | 12
+|-
+| [[Klobber]]
+| style="text-align:right" | 8
+|-
+| [[Klampon]]
+| style="text-align:right" | 7
+|-
+| [[Kruncha]]
+| style="text-align:right" | 6
+|-
+| [[Spiny]]
+| style="text-align:right" | 5
+|-
+| [[Flitter]]
+| style="text-align:right" | 2
+|-
+| [[Neek]]
+| style="text-align:right" | 2
+|-
+| [[Kaboing]]
+| style="text-align:right" | 1
+|}
+
+== Things to find ==
+
+{| class="wikitable sortable"
+! Item !! Where
+|-
+| Letter K
+| on the lower path, before the bonus barrel
+|-
+| Letter O
+| on a middle ledge under the halfway point
+|-
+| Letter N
+| over a pit with spikes
+|-
+| Letter G
+| in the air before a cliff, late. Hidden hooks lead on from there
+|-
+| [[Banana Coin|Banana Coins]]
+| four: one below the letter O, two above the letter G, one above the target
+|-
+| [[DK Coin]]
+| prize of the bonus stage
+|}
+
+There are also three [[DK Barrel|DK Barrels]]. The [[Star Barrel]] stands about halfway through.
+
+== Bonus stage ==
+
+{| class="wikitable sortable"
+! Game !! Time !! Goal !! Entrance
+|-
+| Find the Token
+| style="text-align:right" | 10 s
+| reach the coin
+| visible barrel over the gap at the right end of the lower path, about a third of the way in
+|}
+
+The prize is a DK Coin instead of the usual [[Kremkoin]]. See [[Bonus Stage]] for the rules.
+
+== Trivia ==
+
+* Six [[Kruncha|Krunchas]] live here, as many as in [[Clapper's Cavern]]. No level has more.
+
+== See also ==
+
+* [[Jungle Jinx/Technical|Technical details]]
+* [[Lost World]]
+
+[[Category:Levels]]

@@ -1,0 +1,143 @@
+<!-- Page title: Kremkoin -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Item
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Used for
+| Paying Klubba
+|-
+! Total
+| 47
+|}
+
+'''Kremkoins''' are the prizes of most [[Bonus Stage|bonus stages]]. [[Klubba]] wants all 47 of them before he lets the Kongs into the [[Lost World]].
+
+== How to get them ==
+
+* '''46''' are won in bonus stages. The coin appears once the goal is met, or lies at the end of a "Find the Token" stage from the start. It has to be touched before the time runs out.
+* '''The last one''' comes from [[King K. Rool]]. He drops it when he is beaten in [[K. Rool Duel]].
+
+So the Lost World cannot be opened without winning every other bonus stage and then the first fight with K. Rool. Klubba takes the whole amount at once and only has to be paid one time.
+
+A Kremkoin that was already won is shown with a tick. Touching it still ends the stage, but the count does not go up.
+
+== Bonus stages with a Kremkoin ==
+
+{| class="wikitable sortable"
+! Level !! Kremkoins
+|-
+| [[Pirate Panic]]
+| style="text-align:right" | 1
+|-
+| [[Mainbrace Mayhem]]
+| style="text-align:right" | 1
+|-
+| [[Gangplank Galley]]
+| style="text-align:right" | 1
+|-
+| [[Topsail Trouble]]
+| style="text-align:right" | 1
+|-
+| [[Hothead Hop]]
+| style="text-align:right" | 2
+|-
+| [[Kannon's Klaim]]
+| style="text-align:right" | 1
+|-
+| [[Lava Lagoon]]
+| style="text-align:right" | 2
+|-
+| [[Redhot Ride]]
+| style="text-align:right" | 1
+|-
+| [[Squawks's Shaft]]
+| style="text-align:right" | 2
+|-
+| [[Barrel Bayou]]
+| style="text-align:right" | 2
+|-
+| [[Glimmer's Galleon]]
+| style="text-align:right" | 2
+|-
+| [[Krockhead Klamber]]
+| style="text-align:right" | 1
+|-
+| [[Rattle Battle]]
+| style="text-align:right" | 1
+|-
+| [[Slime Climb]]
+| style="text-align:right" | 1
+|-
+| [[Hornet Hole]]
+| style="text-align:right" | 1
+|-
+| [[Target Terror]]
+| style="text-align:right" | 2
+|-
+| [[Bramble Blast]]
+| style="text-align:right" | 2
+|-
+| [[Bramble Scramble]]
+| style="text-align:right" | 1
+|-
+| [[Mudhole Marsh]]
+| style="text-align:right" | 2
+|-
+| [[Rambi Rumble]]
+| style="text-align:right" | 2
+|-
+| [[Ghostly Grove]]
+| style="text-align:right" | 1
+|-
+| [[Krazy Koaster]]
+| style="text-align:right" | 1
+|-
+| [[Gusty Glade]]
+| style="text-align:right" | 2
+|-
+| [[Parrot Chute Panic]]
+| style="text-align:right" | 2
+|-
+| [[Web Woods]]
+| style="text-align:right" | 1
+|-
+| [[Arctic Abyss]]
+| style="text-align:right" | 2
+|-
+| [[Windy Well]]
+| style="text-align:right" | 1
+|-
+| [[Dungeon Danger]]
+| style="text-align:right" | 2
+|-
+| [[Clapper's Cavern]]
+| style="text-align:right" | 1
+|-
+| [[Chain Link Chamber]]
+| style="text-align:right" | 2
+|-
+| [[Toxic Tower]]
+| style="text-align:right" | 1
+|-
+| [[Screech's Sprint]]
+| style="text-align:right" | 1
+|}
+
+Lockjaw's Locker and Rickety Race have none. The bonus stages of the Lost World award [[DK Coin|DK Coins]] instead.
+
+== Trivia ==
+
+* Kremkoins are kept even if the Kongs lose a life later in the level.
+* A code on the file select screen gives exactly 47 Kremkoins. See [[Cheat Codes]].
+
+== See also ==
+
+* [[Kremkoin/Technical|Technical details]]
+* [[Bonus Barrel]]
+* [[Klubba's Kiosk]]
+
+[[Category:Items and objects]]

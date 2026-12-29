@@ -1,0 +1,114 @@
+<!-- Page title: Music -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Soundtrack
+|-
+! Songs
+| 28, one of them unused
+|-
+! Music by
+| G. Kirkhope (credits)
+|}
+
+The '''music''' of ''Donkey Kong Land 2'' consists of 28 pieces, from short jingles to stage themes of almost two minutes. The staff credits name G. Kirkhope for the music. D. Wise is listed among the makers of the original game.
+
+The game never shows song titles, so the names below only describe where a piece is heard.
+
+== Level themes ==
+
+{| class="wikitable sortable"
+! Theme !! Heard in
+|-
+| Pirate Panic
+| [[Pirate Panic]]
+|-
+| Ships
+| [[Mainbrace Mayhem]], [[Gangplank Galley]], [[Lockjaw's Locker]], [[Topsail Trouble]], [[Lava Lagoon]], [[Glimmer's Galleon]], [[Rattle Battle]], [[Slime Climb]]
+|-
+| Mines and volcanoes
+| [[Hothead Hop]], [[Kannon's Klaim]], [[Redhot Ride]], [[Squawks's Shaft]], [[Windy Well]], [[Fiery Furnace]]
+|-
+| Forests and marshes
+| [[Barrel Bayou]], [[Krockhead Klamber]], [[Mudhole Marsh]], [[Ghostly Grove]], [[Gusty Glade]], [[Web Woods]]
+|-
+| Brambles and jungles
+| [[Bramble Blast]], [[Bramble Scramble]], [[Screech's Sprint]], [[Jungle Jinx]], [[Klobber Karnage]], [[Animal Antics]]
+|-
+| Hives
+| [[Hornet Hole]], [[Rambi Rumble]], [[Parrot Chute Panic]]
+|-
+| Roller coasters
+| [[Target Terror]], [[Rickety Race]], [[Krazy Koaster]]
+|-
+| Ice caves
+| [[Arctic Abyss]], [[Clapper's Cavern]], [[Black Ice Battle]]
+|-
+| Dungeons
+| [[Dungeon Danger]], [[Chain Link Chamber]], [[Toxic Tower]]
+|-
+| Bosses
+| all seven boss levels
+|-
+| Race
+| the race against [[Screech]]
+|-
+| Bonus stage
+| every [[Bonus Stage|bonus stage]] and warp room
+|}
+
+== Screens and jingles ==
+
+{| class="wikitable sortable"
+! Piece !! Heard
+|-
+| Title
+| title screen
+|-
+| File select
+| choosing a saved game
+|-
+| World map
+| every map except the Lost World
+|-
+| Lost World map
+| map of the [[Lost World]]
+|-
+| Funky
+| [[Funky's Flights]] and while flying
+|-
+| Kollege
+| [[Kong Kollege]]
+|-
+| Klubba
+| [[Klubba's Kiosk]]
+|-
+| Heroes
+| ranking after an ending, a win against Screech, start of [[Stronghold Showdown]]
+|-
+| Cast, credits
+| the two parts of the ending
+|-
+| Boss beaten
+| after a boss, and when Crocodile Isle sinks
+|-
+| Bonus won, bonus lost
+| end of a bonus stage
+|-
+| Kong lost
+| a Kong is lost without a partner left, or Screech wins
+|-
+| Game over
+| no lives left
+|}
+
+== Trivia ==
+
+* The bramble theme is the longest piece, with almost two minutes before it repeats.
+* One complete song is never played. See [[Unused Content]].
+
+== See also ==
+
+* [[Music/Technical|Technical details]]
+
+[[Category:Systems]]

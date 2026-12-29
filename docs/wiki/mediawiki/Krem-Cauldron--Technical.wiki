@@ -1,0 +1,295 @@
+<!-- Page title: Krem Cauldron/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! World number
+| 2
+|-
+! Nodes
+| <code>02:78bd</code>, 13
+|-
+! Paths
+| <code>02:7925</code>
+|-
+! Tiles
+| <code>15:6266</code>
+|-
+! Tilemap
+| <code>04:6623</code>
+|-
+! SGB palette
+| <code>$11</code>
+|}
+
+How the world map of Krem Cauldron is stored in the USA/Europe version. For a general description see [[Krem Cauldron]].
+
+== Map data ==
+
+{| class="wikitable sortable"
+! Data !! Found through !! Address
+|-
+| tiles
+| <code>WorldMapGraphics</code> + 12 (<code>02:77b9</code>)
+| <code>15:6266</code>, 248 tiles
+|-
+| tilemap
+| the same entry
+| <code>04:6623</code>, 28 x 16 tiles
+|-
+| nodes
+| <code>WorldMapLayouts</code> + 8 (<code>02:77e5</code>)
+| <code>02:78bd</code>, 13 of 8 bytes
+|-
+| paths
+| the same entry
+| <code>02:7925</code>, shared straight list
+|-
+| SGB palette
+| <code>WorldPalettes</code> (<code>02:71de</code>)
+| <code>$11</code>
+|}
+
+== Nodes ==
+
+X and Y are the node position in pixels. The four direction columns show the node that the path leads to. "Walks on" is the button that <code>LevelExitDirections</code> (<code>02:7eeb</code>) presses for the player after the level is cleared.
+
+{| class="wikitable sortable"
+! Node !! Type !! Place !! X, Y !! Left !! Right !! Up !! Down !! Scroll !! Walks on
+|-
+| style="text-align:right" | 0
+| <code>$18</code>
+| Hothead Hop
+| 200, 130
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | <code>$01</code>
+| up
+|-
+| style="text-align:right" | 1
+| <code>$09</code>
+| Kannon's Klaim
+| 200, 50
+| style="text-align:right" | 2
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 0
+| style="text-align:right" | <code>$01</code>
+| left
+|-
+| style="text-align:right" | 2
+| <code>$25</code>
+| Lava Lagoon
+| 165, 100
+| style="text-align:right" | 4
+| style="text-align:right" | 1
+| style="text-align:right" | 3
+| style="text-align:right" | -
+| style="text-align:right" | <code>$01</code>
+| -
+|-
+| style="text-align:right" | 3
+| <code>$81</code>
+| Kong Kollege
+| 165, 60
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 2
+| style="text-align:right" | <code>$01</code>
+| -
+|-
+| style="text-align:right" | 4
+| <code>$19</code>
+| Redhot Ride
+| 135, 115
+| style="text-align:right" | -
+| style="text-align:right" | 2
+| style="text-align:right" | 5
+| style="text-align:right" | -
+| style="text-align:right" | <code>$01</code>
+| up
+|-
+| style="text-align:right" | 5
+| <code>$0a</code>
+| Squawks's Shaft
+| 140, 70
+| style="text-align:right" | 6
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 4
+| style="text-align:right" | <code>$01</code>
+| -
+|-
+| style="text-align:right" | 6
+| <code>$80</code>
+| Funky's Flights
+| 95, 70
+| style="text-align:right" | -
+| style="text-align:right" | 5
+| style="text-align:right" | -
+| style="text-align:right" | 7
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 7
+| <code>$1b</code>
+| Barrel Bayou
+| 98, 130
+| style="text-align:right" | 8
+| style="text-align:right" | -
+| style="text-align:right" | 6
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| left
+|-
+| style="text-align:right" | 8
+| <code>$26</code>
+| Glimmer's Galleon
+| 60, 105
+| style="text-align:right" | 9
+| style="text-align:right" | 7
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| left
+|-
+| style="text-align:right" | 9
+| <code>$1c</code>
+| Krockhead Klamber
+| 25, 135
+| style="text-align:right" | -
+| style="text-align:right" | 8
+| style="text-align:right" | 10
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| up
+|-
+| style="text-align:right" | 10
+| <code>$05</code>
+| Rattle Battle
+| 30, 90
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 11
+| style="text-align:right" | 9
+| style="text-align:right" | <code>$00</code>
+| up
+|-
+| style="text-align:right" | 11
+| <code>$02</code>
+| Slime Climb
+| 32, 55
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 12
+| style="text-align:right" | 10
+| style="text-align:right" | <code>$00</code>
+| up
+|-
+| style="text-align:right" | 12
+| <code>$68</code>
+| Kleaver's Kiln
+| 32, 30
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 11
+| style="text-align:right" | <code>$00</code>
+| left
+|}
+
+The path list is shared with other worlds. It holds straight paths only: path ''n'' leads to node ''n''.
+
+== Levels ==
+
+{| class="wikitable sortable"
+! Level !! Id !! Header !! Map !! Rooms !! Song
+|-
+| [[Hothead Hop/Technical|Hothead Hop]]
+| <code>$18</code>
+| <code>10:424d</code>
+| <code>16:7411</code>
+| <code>28</code>, <code>29</code>
+| <code>$10</code>
+|-
+| [[Kannon's Klaim/Technical|Kannon's Klaim]]
+| <code>$09</code>
+| <code>10:4121</code>
+| <code>16:6c36</code>
+| <code>0f</code>
+| <code>$10</code>
+|-
+| [[Lava Lagoon/Technical|Lava Lagoon]]
+| <code>$25</code>
+| <code>10:4351</code>
+| <code>16:63f6</code>
+| <code>3d</code>, <code>3e</code>
+| <code>$07</code>
+|-
+| [[Redhot Ride/Technical|Redhot Ride]]
+| <code>$19</code>
+| <code>10:4261</code>
+| <code>16:7852</code>
+| <code>2a</code>
+| <code>$10</code>
+|-
+| [[Squawks's Shaft/Technical|Squawks's Shaft]]
+| <code>$0a</code>
+| <code>10:4135</code>
+| <code>16:6fa3</code>
+| <code>10</code>, <code>11</code>
+| <code>$10</code>
+|-
+| [[Barrel Bayou/Technical|Barrel Bayou]]
+| <code>$1b</code>
+| <code>10:4289</code>
+| <code>17:5fc6</code>
+| <code>2d</code>, <code>2e</code>
+| <code>$0b</code>
+|-
+| [[Glimmer's Galleon/Technical|Glimmer's Galleon]]
+| <code>$26</code>
+| <code>10:4365</code>
+| <code>18:6156</code>
+| <code>3f</code>, <code>40</code>
+| <code>$07</code>
+|-
+| [[Krockhead Klamber/Technical|Krockhead Klamber]]
+| <code>$1c</code>
+| <code>10:429d</code>
+| <code>18:57d9</code>
+| <code>2f</code>
+| <code>$0b</code>
+|-
+| [[Rattle Battle/Technical|Rattle Battle]]
+| <code>$05</code>
+| <code>10:40d1</code>
+| <code>18:466c</code>
+| <code>08</code>
+| <code>$07</code>
+|-
+| [[Slime Climb/Technical|Slime Climb]]
+| <code>$02</code>
+| <code>10:4095</code>
+| <code>18:4000</code>
+| <code>03</code>
+| <code>$07</code>
+|-
+| [[Kleaver's Kiln/Technical|Kleaver's Kiln]]
+| <code>$28</code>
+| <code>10:438d</code>
+| <code>16:52b8</code>
+| -
+| <code>$23</code>
+|}
+
+== Notes ==
+
+* This is the only world map that is wider than the screen. The scroll value of a node is 1 for the first six and 0 for the rest, which shows the right or the left part.
+* With 13 nodes and 11 levels this is the largest layout. Kong Kollege is a side node above Lava Lagoon, off the main route.
+* The last node is Kleaver's Kiln, type <code>$68</code> = level <code>$28</code> with bit 6 set. Beating it sets bit 0 of the flag byte of world 2, which opens the way to node 2 (Krazy Kremland) on the main map.
+* The entrance on the main map is node 1 at (100, 245), type <code>$84</code>.
+
+[[Category:Technical articles]]
+[[Category:Worlds]]

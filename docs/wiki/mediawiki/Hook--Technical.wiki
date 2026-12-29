@@ -1,0 +1,68 @@
+<!-- Page title: Hook/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$0f</code>
+|-
+! Init
+| <code>03:5b01</code>
+|-
+! Update
+| <code>03:5b1a</code>
+|-
+! Contact class
+| b
+|-
+! Sprite set
+| <code>$44</code>, 1 frame
+|-
+! Spawn records
+| <code>10:5ee0</code>, <code>10:5ee8</code>
+|}
+
+How hooks work in the USA/Europe version. For a general description see [[Hook]].
+
+The parameter is 0 for a visible hook and <code>$80</code> for an invisible one. <code>InitHook</code> sets bit 5 of slot byte <code>$17</code> for any value other than 0.
+
+== Grabbing ==
+
+<code>PlayerGrabHook</code> (<code>05:5050</code>) runs for contact class b. It does nothing if <code>wPlayerCharacter</code> is 2 or more, or if the player state is <code>$19</code> or higher, which includes everything done while carrying. Otherwise it stops the player, turns gravity off with the target speed -70, copies the position of the hook, sets the player state to <code>$20</code> and the hook state to 1, and changes the hook to class 0.
+
+== Letting go ==
+
+The hook does the work, because the player's handler for state <code>$20</code> is empty. <code>UpdateHook</code> waits until frame 4 of set <code>$45</code> (Dixie) or <code>$4c</code> (Diddy) is shown and then tests the buttons:
+
+{| class="wikitable sortable"
+! Buttons !! Player state !! Y speed
+|-
+| A
+| style="text-align:right" | <code>$05</code> jump
+| style="text-align:right" | -81
+|-
+| A and Down
+| style="text-align:right" | <code>$06</code> fall
+| style="text-align:right" | 81
+|}
+
+The slot timer is kept at 10 while the player hangs there. After the release it runs out in about 20 frames, and the hook gets class b back. The same happens if the player leaves state <code>$20</code> for another reason.
+
+The invisible bit is cleared by a grab and not set again, so the hook stays visible until it is removed and spawned anew.
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Record !! Kind !! Placed
+|-
+| <code>10:5ee0</code>
+| visible
+| style="text-align:right" | 99
+|-
+| <code>10:5ee8</code>
+| invisible
+| style="text-align:right" | 19
+|}
+
+No bonus room has one. Two more are created by code: <code>KreepyKrowClimb</code> (<code>05:6e43</code>) spawns visible hooks at (112, 576) and (144, 531).
+
+[[Category:Technical articles]]
+[[Category:Items and objects]]

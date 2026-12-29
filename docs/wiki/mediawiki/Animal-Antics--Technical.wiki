@@ -1,0 +1,292 @@
+<!-- Page title: Animal Antics/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$14</code>
+|-
+! Header address
+| <code>10:41fd</code>
+|-
+! Map address
+| <code>1a:4db9</code>
+|-
+! Size
+| 233 x 13 cells
+|-
+! Tileset
+| 6 (jungle)
+|-
+! Music
+| <code>$16</code>
+|-
+! Object set
+| 6
+|}
+
+How the level Animal Antics is stored in the USA/Europe version. For a general description see [[Animal Antics]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$14</code>, 233 x 13 cells at <code>1a:4db9</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 6 (jungle), 6
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$16</code>, shared with Bramble Blast, Bramble Scramble, Screech's Sprint, Jungle Jinx and Klobber Karnage
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (2,8)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (148,3)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (155,1)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>20</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 7
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 1
+| <code>01 02 fe 02</code> on the floor, -2 to +2 cells
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 2
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 1
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (41,6)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (96,3)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (168,6)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (194,6)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 1
+| -
+| (181,10)
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (231,7)
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 7
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 10
+| <code>01 00</code> still
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 6
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$15</code>
+| Zinger (horizontal)
+| style="text-align:right" | 2
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$17</code>
+| Kaboing
+| style="text-align:right" | 5
+| <code>01 00 ba 19</code> jump speed -70, X speed 25
+| -
+|-
+| <code>$17</code>
+| Kaboing
+| style="text-align:right" | 3
+| <code>01 00 d8 00</code> jump speed -40, X speed 0
+| -
+|-
+| <code>$17</code>
+| Kaboing
+| style="text-align:right" | 1
+| <code>01 00 a6 19</code> jump speed -90, X speed 25
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (152,10)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| -
+| (148,3)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 2
+| -
+| (33,3), (119,6)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>02</code> Rambi
+| (5,7)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>05</code> Squitter
+| (72,8)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>06</code> Rattly
+| (161,8)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 ff 00 02</code> reward none, animal Rambi
+| (69,6)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 ff 00 05</code> reward none, animal Squitter
+| (156,3)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 ff 00 06</code> reward none, animal Rattly
+| (220,5)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 91
+| -
+| -
+|}
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>20</code>
+| <code>10:4607</code>
+| Collect the Stars
+| style="text-align:right" | 40
+| style="text-align:right" | 23
+| <code>17:5c72</code>
+| 22 x 8
+| <code>00</code>
+| visible, (152,10)
+| (155,1)
+| DK Coin
+|}
+
+Objects in room <code>20</code>, start (2,6):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>05</code> Squitter
+| (2,4)
+|-
+| <code>$54</code>
+| Bonus DK Coin
+| style="text-align:right" | 1
+| <code>02</code> DK Coin
+| (20,5)
+|-
+| -
+| Stars
+| style="text-align:right" | 23
+| -
+| -
+|}
+
+== Notes ==
+
+* Each No-Animal Sign accepts one animal only (parameter 3): Rambi <code>2</code> at (69,6), Squitter <code>5</code> at (156,3) and Rattly <code>6</code> at (220,5). None has a reward.
+* The bonus prize is object <code>$54</code> with parameter 2, a DK Coin. The level itself has no DK Coin.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

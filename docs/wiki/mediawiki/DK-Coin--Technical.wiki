@@ -1,0 +1,69 @@
+<!-- Page title: DK Coin/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object types
+| <code>$0a</code> level, <code>$4b</code> race, <code>$54</code> bonus prize
+|-
+! Init
+| <code>03:666d</code>, <code>03:4836</code>, <code>03:4792</code>
+|-
+! Update
+| <code>03:66c9</code>, <code>03:483b</code>, <code>03:47f2</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$38</code>, 8 frames
+|-
+! Counter
+| <code>hDKCoins</code> (<code>$ffb5</code>), BCD
+|}
+
+How DK Coins work in the USA/Europe version. For a general description see [[DK Coin]]. The routine that all coins share is on the [[Banana Coin/Technical|Banana Coin]] page.
+
+== Types ==
+
+All of them have parameter 2.
+
+{| class="wikitable sortable"
+! Type !! Record !! Coins !! Behaviour
+|-
+| <code>$0a</code>
+| <code>10:5e90</code>
+| style="text-align:right" | 33
+| visible from the start
+|-
+| <code>$4b</code>
+| <code>10:5eb0</code>
+| style="text-align:right" | 1
+| hidden until <code>wRivalCount</code> is 0 (Rickety Race)
+|-
+| <code>$54</code>
+| <code>10:5eb8</code>
+| style="text-align:right" | 5
+| prize of the rooms <code>0D</code>, <code>1E</code>, <code>1F</code>, <code>20</code> and <code>2B</code>, hidden until <code>wBonusItemsLeft</code> is 0
+|-
+| <code>$0a</code>
+| from code
+| style="text-align:right" | 1
+| <code>KRoolBeatenAgain</code> (<code>05:681f</code>), state 12 of the script of Krocodile Kore
+|}
+
+<code>UpdateCoin</code> sets bit 1 of <code>hLevelFlags</code>. <code>LevelFailed</code> (<code>00:0363</code>) stores these flags as well, which is why the coin stays collected after a lost life. If the bit is set, <code>InitCoin</code> shows frame 0 of set <code>$7e</code> and selects an update handler that does nothing. K. Rool does not drop his coin again when the bit is set.
+
+A bonus prize needs two flags: bit 1 for the coin and bit 3, 4 or 5 for the won room, which <code>ReturnFromBonus</code> adds.
+
+== Ranking ==
+
+<code>SetRanking</code> (<code>05:54f3</code>) compares <code>hDKCoins</code> with <code>$40</code> and <code>$30</code>. The scores of the rivals are constants: <code>$39</code> for figure 0 (Mario) and <code>$29</code> for figure 1 (Yoshi). 30 coins are therefore needed for second place and 40 for first.
+
+<code>UpdateWorldFlags</code> (<code>02:7750</code>) sets bit 1 of a world's flags when all levels of that world have their coin.
+
+== Unused ==
+
+* A chest (<code>10:6468</code>) and a no-animal sign (<code>10:64a0</code>) with a DK Coin inside are complete but not placed.
+* The placeholder rooms <code>21</code>, <code>22</code> and <code>2C</code> contain type <code>$54</code> prizes, but no level leads there.
+
+[[Category:Technical articles]]
+[[Category:Items and objects]]

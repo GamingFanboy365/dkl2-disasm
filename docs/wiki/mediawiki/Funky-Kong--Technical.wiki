@@ -1,0 +1,71 @@
+<!-- Page title: Funky Kong/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$2c</code>
+|-
+! Init
+| <code>03:4d10</code>
+|-
+! Update
+| <code>03:4d18</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$69</code>, 7 frames
+|-
+! Screen
+| <code>02:643b</code>
+|-
+! Music
+| <code>$0d</code>
+|}
+
+How Funky and his screen work in the USA/Europe version. For a general description see [[Funky Kong]].
+
+== Object ==
+
+<code>ShowFunkysFlights</code> (<code>02:643b</code>) spawns him at X = <code>$50</code>, Y = <code>$32</code>. The update routine is a single <code>ret</code>. <code>FunkyShopAnim</code> (<code>03:4d19</code>) shows frames 0 to 6 in a loop, 9 steps each. All frames are used. The first figure of the cast screen (object <code>$3d</code>) also starts with set <code>$69</code>.
+
+== Shop data ==
+
+The header is <code>FunkyShop</code> (<code>02:6936</code>). The shop routine shared with Wrinkly and Klubba is <code>UpdateShop</code> (<code>02:6796</code>).
+
+{| class="wikitable sortable"
+! Data !! Address
+|-
+| greetings
+| <code>02:697f</code>
+|-
+| farewells
+| <code>02:6a14</code>
+|-
+| refusals
+| <code>02:6a8f</code>
+|-
+| options
+| <code>02:6943</code>, <code>02:6959</code> if free, <code>02:696f</code> leave
+|}
+
+Each list has four pointers, chosen by the low two bits of the frame counter. The fourth greeting points to the same text as the first.
+
+== Payment and flight ==
+
+* Bit 2 of the world flags (<code>sWorldFlags</code>) makes the flight free and selects the free option text. The bit is set when a flight is taken.
+* Otherwise 2 is subtracted from <code>hBananaCoins</code> in BCD. Too few coins lead to <code>ShopTooExpensive</code> (<code>02:684f</code>), which plays a sound and shows a refusal.
+* To fly, the routine sets <code>hMapNode</code> to <code>hWorld</code> - 1 and <code>hWorld</code> to 0 and returns 1. The Kongs therefore appear on the main map at the entrance of the world they left. There is no choice of destination in the shop.
+
+Leaving, also possible with Left or Right, returns 0 and changes nothing.
+
+== Placement ==
+
+Map nodes of type <code>$80</code> in worlds 1 to 5 and 7. World 6 (Lost World) has none.
+
+== Unused content ==
+
+* '''Third kind of option:''' the shop code can sell a message for its own price (<code>02:67fe</code>). No shop has such an option.
+
+[[Category:Technical articles]]
+[[Category:Characters]]

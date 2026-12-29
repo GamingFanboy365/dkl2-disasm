@@ -1,0 +1,176 @@
+<!-- Page title: Flitter -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Enemy (dragonfly)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Beaten by
+| Jump, roll, thrown objects, animal friends
+|-
+! First level
+| Topsail Trouble
+|}
+
+'''Flitters''' are large dragonflies. They have no sting and fall to a single jump, so they are as much a stepping stone as an enemy.
+
+== Behaviour ==
+
+Flitters come in two groups:
+
+* '''Hovering.''' They beat their wings on one spot. Three of them drift slowly up and down instead.
+* '''Flying across.''' Some patrol a short stretch of air. Most fly straight ahead until they meet a wall, then turn and come back.
+
+None of them goes after the Kongs.
+
+== How to beat one ==
+
+Jump on it. The bounce carries the Kong upwards again, higher with A held, and a row of Flitters can be crossed that way without touching the ground. Each one is gone after one jump, so there is no second try over a pit. Rolls, thrown objects and animal friends beat them too.
+
+Take care not to confuse them with [[Zinger|Zingers]], which often fly nearby and must not be jumped on.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! Hovering !! Flying across !! Bonus stages
+|-
+| [[Topsail Trouble]]
+| style="text-align:right" | -
+| style="text-align:right" | 3
+| style="text-align:right" | -
+|-
+| [[Kannon's Klaim]]
+| style="text-align:right" | -
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Redhot Ride]]
+| style="text-align:right" | 7
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Squawks's Shaft]]
+| style="text-align:right" | -
+| style="text-align:right" | 8
+| style="text-align:right" | -
+|-
+| [[Barrel Bayou]]
+| style="text-align:right" | -
+| style="text-align:right" | 6
+| style="text-align:right" | -
+|-
+| [[Krockhead Klamber]]
+| style="text-align:right" | 10
+| style="text-align:right" | 6
+| style="text-align:right" | -
+|-
+| [[Rattle Battle]]
+| style="text-align:right" | -
+| style="text-align:right" | 2
+| style="text-align:right" | -
+|-
+| [[Slime Climb]]
+| style="text-align:right" | 8
+| style="text-align:right" | 4
+| style="text-align:right" | 2
+|-
+| [[Hornet Hole]]
+| style="text-align:right" | 2
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Target Terror]]
+| style="text-align:right" | 4
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Bramble Blast]]
+| style="text-align:right" | 1
+| style="text-align:right" | 3
+| style="text-align:right" | -
+|-
+| [[Bramble Scramble]]
+| style="text-align:right" | 1
+| style="text-align:right" | 11
+| style="text-align:right" | -
+|-
+| [[Mudhole Marsh]]
+| style="text-align:right" | 13
+| style="text-align:right" | 11
+| style="text-align:right" | 7
+|-
+| [[Rambi Rumble]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Krazy Koaster]]
+| style="text-align:right" | 2
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Parrot Chute Panic]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Web Woods]]
+| style="text-align:right" | -
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Clapper's Cavern]]
+| style="text-align:right" | -
+| style="text-align:right" | 3
+| style="text-align:right" | -
+|-
+| [[Toxic Tower]]
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 3
+|-
+| [[Jungle Jinx]]
+| style="text-align:right" | -
+| style="text-align:right" | 2
+| style="text-align:right" | 5
+|-
+| [[Black Ice Battle]]
+| style="text-align:right" | -
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Fiery Furnace]]
+| style="text-align:right" | 2
+| style="text-align:right" | 2
+| style="text-align:right" | 4
+|-
+| [[Klobber Karnage]]
+| style="text-align:right" | -
+| style="text-align:right" | 2
+| style="text-align:right" | -
+|-
+| [[Animal Antics]]
+| style="text-align:right" | -
+| style="text-align:right" | 7
+| style="text-align:right" | -
+|-
+| Total
+| style="text-align:right" | 52
+| style="text-align:right" | 80
+| style="text-align:right" | 21
+|}
+
+== Trivia ==
+
+* Mudhole Marsh has the most, 24 in the level itself and seven more in a bonus stage.
+* An unused bonus stage on a roller coaster has four hovering Flitters.
+
+== See also ==
+
+* [[Flitter/Technical|Technical details]]
+* [[Zinger]]
+* [[Mudhole Marsh]]
+
+[[Category:Enemies]]

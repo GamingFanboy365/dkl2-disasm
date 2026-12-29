@@ -1,0 +1,367 @@
+<!-- Page title: Fiery Furnace/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$1a</code>
+|-
+! Header address
+| <code>10:4275</code>
+|-
+! Map address
+| <code>1a:4001</code>
+|-
+! Size
+| 255 x 10 cells
+|-
+! Tileset
+| 8 (volcano)
+|-
+! Music
+| <code>$10</code>
+|-
+! Object set
+| 8
+|}
+
+How the level Fiery Furnace is stored in the USA/Europe version. For a general description see [[Fiery Furnace]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$1a</code>, 255 x 10 cells at <code>1a:4001</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 8 (volcano), 8
+|-
+| style="text-align:right" | 3
+| flags
+| <code>20</code> bit 5 camera holds its height in some states
+|-
+| style="text-align:right" | 4
+| song
+| <code>$10</code>, shared with Kannon's Klaim, Squawks's Shaft, Windy Well, Hothead Hop and Redhot Ride
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (2,8)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (107,3)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (244,3)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>2b</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$03</code>
+| Kruncha
+| style="text-align:right" | 1
+| <code>01 02 fe 02</code> on the floor, -2 to +2 cells
+| -
+|-
+| <code>$03</code>
+| Kruncha
+| style="text-align:right" | 1
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 4
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$07</code>
+| Flitter (vertical)
+| style="text-align:right" | 2
+| <code>01 00</code> still
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (62,7)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (100,5)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (156,3)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (219,5)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 3
+| -
+| (126,3), (193,7), (194,7)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 2
+| -
+| (144,4), (146,4)
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 8
+| <code>08 03 22 88 10 00</code> still, spins, fires with A
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 3
+| <code>09 03 11 00 f0 00</code> moves -1 to +1 columns, spins, fires with A
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 3
+| <code>12 02 01 44 14 00</code> moves -0 to +1 rows, turns right, fires with A
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 2
+| <code>00 03 00 00 00 00</code> still, fires up by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 00 00 88 00 00</code> still, fires down by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 03 00 88 00 00</code> still, fires down by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>12 02 12 44 14 00</code> moves -1 to +2 rows, turns right, fires with A
+| -
+|-
+| <code>$10</code>
+| Hot-air balloon
+| style="text-align:right" | 8
+| -
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (252,6)
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 3
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 2
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 2
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 1
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 2
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 7
+| <code>01 00</code> still
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 7
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 1
+| <code>01 00 fe 02 f8 08</code> -2 to +2 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$15</code>
+| Zinger (horizontal)
+| style="text-align:right" | 1
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$17</code>
+| Kaboing
+| style="text-align:right" | 1
+| <code>01 00 ba 19</code> jump speed -70, X speed 25
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (234,8)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| -
+| (107,3)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 2
+| -
+| (34,4), (112,3)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>05</code> Squitter
+| (116,3)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 ff 00 00</code> reward none, animal any
+| (169,4)
+|-
+| <code>$24</code>
+| Klobber
+| style="text-align:right" | 6
+| -
+| -
+|-
+| <code>$26</code>
+| Barrel
+| style="text-align:right" | 1
+| -
+| (245,6)
+|-
+| <code>$39</code>
+| Chest
+| style="text-align:right" | 1
+| <code>00 0c 00</code> holds a Red Balloon
+| (239,8)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 58
+| -
+| -
+|}
+
+Byte 1 of a barrel cannon is the row of <code>LaunchTable</code> (<code>03:6519</code>), see [[Barrel Cannon/Technical]].
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>2b</code>
+| <code>10:468b</code>
+| Find the Token
+| style="text-align:right" | 20
+| style="text-align:right" | -
+| <code>17:4987</code>
+| 29 x 9
+| <code>00</code>
+| visible, (234,8)
+| (244,3)
+| DK Coin
+|}
+
+Objects in room <code>2b</code>, start (2,7):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 4
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$1f</code>
+| Krockhead
+| style="text-align:right" | 6
+| <code>02</code> up while the countdown runs
+| -
+|-
+| <code>$3c</code>
+| Krockhead barrel
+| style="text-align:right" | 2
+| <code>05</code> 320 frames
+| (3,6), (15,6)
+|-
+| <code>$54</code>
+| Bonus DK Coin
+| style="text-align:right" | 1
+| <code>02</code> DK Coin
+| (28,4)
+|}
+
+== Notes ==
+
+* Flag bit 5 keeps the camera at one height in some player states (<code>05:5f41</code>).
+* The chest holds object <code>$0c</code>, a Red Balloon.
+* The bonus prize is object <code>$54</code> with parameter 2, a DK Coin. The level itself has no DK Coin.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

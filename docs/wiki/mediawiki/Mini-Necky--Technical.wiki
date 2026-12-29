@@ -1,0 +1,109 @@
+<!-- Page title: Mini-Necky/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object types
+| <code>$34</code>, <code>$5a</code> in the Kreepy Krow fight
+|-
+! Init
+| <code>03:6bba</code>, <code>03:4590</code>
+|-
+! Update
+| <code>03:6be5</code>, <code>03:45a4</code>
+|-
+! Contact class
+| 2
+|-
+! Sprite set
+| <code>$2e</code>, 11 frames
+|-
+! Spawn records
+| <code>10:5d68</code>, 6
+|}
+
+How the Mini-Necky works in the USA/Europe version. For a general description see [[Mini-Necky]].
+
+== Setup ==
+
+{| class="wikitable sortable"
+! Parameter !! Meaning !! Values in the ROM
+|-
+| style="text-align:right" | 0
+| facing
+| 0, 1
+|-
+| style="text-align:right" | 1
+| what starts the dive: 0 = distance, 1 = timer, 2 = either
+| 0, 1, 2
+|}
+
+<code>InitMiniNecky</code> also sets the slot timer to 60, which is 120 frames. The object has no gravity and no terrain collision.
+
+== When it dives ==
+
+<code>UpdateMiniNecky</code> does nothing more once the state is not 0. Before that:
+
+* '''Distance''', <code>CheckNeckyDive</code> (<code>03:6c16</code>): the bird must be above the player, and both distances must be less than 80 pixels.
+* '''Timer''': dives when the slot timer is 0, without looking at the player.
+
+== The dive ==
+
+<code>NeckyDiveAnim</code> (<code>03:6c55</code>) is a list of target speeds:
+
+{| class="wikitable sortable"
+! Frames !! X !! Y !! Sprite frame
+|-
+| style="text-align:right" | 6
+| style="text-align:right" | 10
+| style="text-align:right" | 30
+| style="text-align:right" | 7
+|-
+| style="text-align:right" | 12
+| style="text-align:right" | 15
+| style="text-align:right" | 20
+| style="text-align:right" | 8
+|-
+| style="text-align:right" | 12
+| style="text-align:right" | 20
+| style="text-align:right" | 15
+| style="text-align:right" | 9
+|-
+| style="text-align:right" | 6
+| style="text-align:right" | 25
+| style="text-align:right" | 5
+| style="text-align:right" | 10
+|-
+| style="text-align:right" | rest
+| style="text-align:right" | 35
+| style="text-align:right" | 0
+| style="text-align:right" | 10
+|}
+
+X is mirrored with the facing, and nothing turns the bird towards the player. With the smoothing of the speeds it sinks about 33 pixels. It then flies on level until it is removed. Frames 0-5 are the hovering loop, frame 6 belongs to <code>NeckyDefeatAnim</code> (<code>03:6c70</code>).
+
+== Kreepy Krow ==
+
+Type <code>$5a</code> has only the facing as parameter. <code>KreepyKrowNeckies</code> (<code>05:6dee</code>) spawns it at the left and right side of the arena in turn. <code>KrowNeckyAnim</code> (<code>03:45ad</code>) flies in with speed 15 for 54 frames, hovers for 18 and jumps to <code>NeckyDiveAnim</code>.
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Setting !! Placed
+|-
+| distance, facing left
+| style="text-align:right" | 11
+|-
+| timer, facing left
+| style="text-align:right" | 5
+|-
+| timer, facing right
+| style="text-align:right" | 1
+|}
+
+The one that faces right is in Kannon's Klaim, the other 16 are in Mudhole Marsh.
+
+== Unused settings ==
+
+Both records with parameter 1 = 2 (<code>10:5d78</code>, <code>10:5d90</code>) and distance facing right (<code>10:5d80</code>) are not placed.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

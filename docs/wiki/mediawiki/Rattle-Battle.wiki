@@ -1,0 +1,106 @@
+<!-- Page title: Rattle Battle -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| 2, Krem Cauldron
+|-
+! Setting
+| Ship deck
+|-
+! Previous
+| Krockhead Klamber
+|-
+! Next
+| Slime Climb
+|-
+! Animal friend
+| Rattly
+|-
+! Bonus stages
+| 1
+|}
+
+'''Rattle Battle''' is the ninth level of Krem Cauldron. It takes place on the deck of a ship and belongs to [[Rattly]]: his Animal Barrel stands right at the start.
+
+== The level ==
+
+The deck is split into many islands with wide gaps. Rattly's high jump makes them much easier. Hold the charge for an even higher jump to reach the bananas and prizes in the sky. He can bounce off Kaboings, but Zingers hurt him too, and they hover in most of the gaps.
+
+There is no No-Animal Sign, so Rattly can stay until the end. A second Animal Barrel behind the Star Barrel brings him back for those who lost him. In the second half two Kannons fire along the deck, one with cannonballs and one with barrels.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Kaboing]]
+| style="text-align:right" | 15
+|-
+| [[Zinger]]
+| style="text-align:right" | 13
+|-
+| [[Flitter]]
+| style="text-align:right" | 2
+|-
+| [[Kannon]]
+| style="text-align:right" | 2
+|-
+| [[Neek]]
+| style="text-align:right" | 1
+|}
+
+== Collectables ==
+
+{| class="wikitable sortable"
+! Item !! Place
+|-
+| Letter K
+| high above a stack of barrels near the start
+|-
+| Letter O
+| over a gap with a Zinger in the first half
+|-
+| Letter N
+| above the first Kannon, after the Star Barrel
+|-
+| Letter G
+| above the deck before a staircase near the end
+|-
+| [[DK Coin]]
+| high in the sky between two masts, above an arrow of bananas. It takes a charged jump
+|}
+
+The level also has 73 single [[Banana|bananas]], four banana bunches, two [[Banana Coin|Banana Coins]] and four [[DK Barrel|DK Barrels]] in the open.
+
+== Bonus stage ==
+
+{| class="wikitable sortable"
+! Stage !! Goal !! Time !! Entrance
+|-
+| Find the Token
+| reach the Kremkoin
+| style="text-align:right" | 20 s
+| high in the air above a wide gap, over a Zinger
+|}
+
+Winning the stage earns a [[Kremkoin]].
+
+== Trivia ==
+
+* The 15 Kaboings are the most in any level.
+* Behind the Level Target a banana bunch and a Banana Coin hang in the air.
+
+== See also ==
+
+* [[Krem Cauldron]], the world of this level
+* Previous level: [[Krockhead Klamber]]
+* Next level: [[Slime Climb]]
+* [[Rattle Battle/Technical|Technical details]]
+
+[[Category:Levels]]

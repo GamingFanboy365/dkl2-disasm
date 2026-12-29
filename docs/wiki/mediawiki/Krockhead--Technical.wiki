@@ -1,0 +1,89 @@
+<!-- Page title: Krockhead/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object types
+| <code>$1f</code>, <code>$20</code> springy
+|-
+! Init
+| <code>03:54ae</code>, <code>03:54d8</code>
+|-
+! Update
+| <code>03:54ea</code>, <code>03:553a</code>
+|-
+! Contact class
+| 8 (platform)
+|-
+! Sprite set
+| <code>$1d</code>, 8 frames
+|-
+! Spawn records
+| <code>10:63b0</code>, 4
+|}
+
+How the Krockhead works in the USA/Europe version. For a general description see [[Krockhead]].
+
+Contact class 8 is a platform. <code>HitObjectWith</code> (<code>05:41eb</code>) ignores the class, and neither handler calls <code>CheckDefeated</code>, so nothing can defeat a Krockhead.
+
+== Type <code>$1f</code> ==
+
+<code>InitKrockhead</code> starts it with frame 0 and the invisible flag (bit 5 of slot byte <code>$17</code>). While that flag is set the object cannot be stood on. Every eighth frame <code>UpdateKrockhead</code> takes one step:
+
+* '''Rise:''' clears the flag and raises the frame number up to 3.
+* '''Sink:''' lowers it to 0, then sets the flag.
+
+{| class="wikitable sortable"
+! Parameter !! Rises !! Placed
+|-
+| style="text-align:right" | 0
+| always
+| style="text-align:right" | 23
+|-
+| style="text-align:right" | 1
+| for eight steps out of 16, sinks for the other eight
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 2
+| while the countdown <code>$df6f</code> runs
+| style="text-align:right" | 42
+|}
+
+== Countdown ==
+
+A Krockhead Barrel (type <code>$3c</code>) writes its parameter times 4 to <code>$df6f</code>. The value drops every 16 frames.
+
+{| class="wikitable sortable"
+! Barrel parameter !! Frames !! Placed
+|-
+| style="text-align:right" | 5
+| style="text-align:right" | 320
+| style="text-align:right" | 4
+|-
+| style="text-align:right" | 10
+| style="text-align:right" | 640
+| style="text-align:right" | 3
+|-
+| style="text-align:right" | 15
+| style="text-align:right" | 960
+| style="text-align:right" | 2
+|-
+| style="text-align:right" | 20
+| style="text-align:right" | 1280
+| style="text-align:right" | 1
+|}
+
+In Kleaver's Kiln <code>KleaverShake</code> (<code>05:70d7</code>) writes 32, which is 512 frames.
+
+== Type <code>$20</code> ==
+
+<code>UpdateKrockheadSpringy</code> waits until the player stands on it, starts <code>KrockheadThrowAnim</code> (<code>03:55d5</code>), frames 4-7, and gives the player the launched state <code>18</code> with a Y speed of -111, or -121 if A is held. A bounce off an enemy gives -101 or -111.
+
+== Sinking under the weight ==
+
+<code>KrockheadSink</code> (<code>03:5581</code>) moves the object 2 pixels down while the player stands on it and back up afterwards. State bit 0 keeps track. Both types call it.
+
+== Placement ==
+
+69 in total: 62 in five levels, one in room <code>2a</code> (Redhot Ride) and six in room <code>2b</code> (Fiery Furnace). The record for the bobbing kind, <code>10:63c0</code>, is not placed.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

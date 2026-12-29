@@ -1,0 +1,339 @@
+<!-- Page title: Slime Climb/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$02</code>
+|-
+! Header address
+| <code>10:4095</code>
+|-
+! Map address
+| <code>18:4000</code>
+|-
+! Size
+| 30 x 121 cells
+|-
+! Tileset
+| 0 (rigging)
+|-
+! Music
+| <code>$07</code>
+|-
+! Object set
+| 0
+|}
+
+How the level Slime Climb is stored in the USA/Europe version. For a general description see [[Slime Climb]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$02</code>, 30 x 121 cells at <code>18:4000</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 0 (rigging), 0
+|-
+| style="text-align:right" | 3
+| flags
+| <code>40</code> bit 6 liquid hurts, byte 6 is a liquid list
+|-
+| style="text-align:right" | 4
+| song
+| <code>$07</code>, shared with Mainbrace Mayhem, Topsail Trouble, Gangplank Galley, Rattle Battle, Lockjaw's Locker, Lava Lagoon and Glimmer's Galleon
+|-
+| style="text-align:right" | 5
+| liquid row
+| 119
+|-
+| style="text-align:right" | 6
+| liquid motion
+| <code>$00</code>, list 0, rising surface (see Notes)
+|-
+| style="text-align:right" | 7-8
+| start
+| (2,118)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (4,62)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (6,25)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>03</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 1
+| <code>01 02 fe 02</code> on the floor, -2 to +2 cells
+| -
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 1
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 3
+| <code>01 00 fe 02 f8 19</code> -2 to +2 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 2
+| <code>00 00 ff 01 f8 19</code> -1 to +1 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 2
+| <code>01 00 ff 01 f8 19</code> -1 to +1 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$03</code>
+| Kruncha
+| style="text-align:right" | 2
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$03</code>
+| Kruncha
+| style="text-align:right" | 1
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$05</code>
+| Klomp
+| style="text-align:right" | 2
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$05</code>
+| Klomp
+| style="text-align:right" | 2
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$07</code>
+| Flitter (vertical)
+| style="text-align:right" | 8
+| <code>01 00</code> still
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (20,94)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (10,64)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (28,31)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (20,14)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 1
+| -
+| (10,56)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (3,51)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 1
+| -
+| (16,94)
+|-
+| <code>$0c</code>
+| Red Balloon
+| style="text-align:right" | 1
+| -
+| (20,4)
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 2
+| <code>00 00 00 00 00 00</code> still, fires up by itself
+| -
+|-
+| <code>$0f</code>
+| Hook
+| style="text-align:right" | 12
+| <code>00</code> visible
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (28,5)
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 2
+| <code>00 00</code> turns at walls
+| -
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 2
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 9
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$15</code>
+| Zinger (horizontal)
+| style="text-align:right" | 4
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$17</code>
+| Kaboing
+| style="text-align:right" | 2
+| <code>01 00 a6 00</code> jump speed -90, X speed 0
+| -
+|-
+| <code>$17</code>
+| Kaboing
+| style="text-align:right" | 1
+| <code>01 00 ba 00</code> jump speed -70, X speed 0
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (8,31)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| <code>00</code> next start facing right
+| (4,62)
+|-
+| <code>$1b</code>
+| Invincibility barrel
+| style="text-align:right" | 1
+| -
+| (10,26)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 3
+| -
+| (4,76), (11,115), (16,51)
+|-
+| <code>$2b</code>
+| Click-Clack
+| style="text-align:right" | 5
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| <code>$2b</code>
+| Click-Clack
+| style="text-align:right" | 1
+| <code>01 02 fe 02</code> on the floor, -2 to +2 cells
+| -
+|-
+| -
+| Single bananas
+| style="text-align:right" | 151
+| -
+| -
+|}
+
+Byte 1 of a barrel cannon is the row of <code>LaunchTable</code> (<code>03:6519</code>), see [[Barrel Cannon/Technical]].
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>03</code>
+| <code>10:44ab</code>
+| Find the Token
+| style="text-align:right" | 25
+| style="text-align:right" | -
+| <code>17:4141</code>
+| 21 x 14
+| <code>00</code>
+| visible, (8,31)
+| (6,25)
+| Kremkoin
+|}
+
+Objects in room <code>03</code>, start (4,7):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$07</code>
+| Flitter (vertical)
+| style="text-align:right" | 2
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (20,11)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 9
+| -
+| -
+|}
+
+== Notes ==
+
+* Header byte 6 selects list 0 of <code>RisingLiquidLists</code> (<code>05:4631</code>). <code>RisingLiquid0</code> (<code>05:4635</code>) has 23 zones of three bytes: the row the player must reach, the new row of the surface and a speed mask.
+* The surface moves one pixel when <code>wFrameCounter</code> AND mask is 0, so mask 0 means every frame, 1 every second and 3 every fourth.
+* A new zone only starts when the player stands on the ground or is on a rope or a hook (states <code>$0a</code>-<code>$0e</code> and <code>$20</code>).
+* After a bonus stage or a restart at the Star Barrel the surface is placed three rows below the player instead of at the header row (<code>05:4ca9</code>).
+* While the invincibility timer runs the liquid does not move (<code>05:4597</code>).
+
+[[Category:Technical articles]]
+[[Category:Levels]]

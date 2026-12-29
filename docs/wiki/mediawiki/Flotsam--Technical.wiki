@@ -1,0 +1,80 @@
+<!-- Page title: Flotsam/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$16</code>
+|-
+! Init
+| <code>03:6f3c</code>
+|-
+! Update
+| <code>03:6f51</code>
+|-
+! Contact class
+| 2
+|-
+! Sprite set
+| <code>$1c</code>, 11 frames
+|-
+! Spawn records
+| <code>10:5d98</code>, 6
+|}
+
+How the Flotsam works in the USA/Europe version. For a general description see [[Flotsam]].
+
+== Setup and update ==
+
+<code>InitFlotsam</code> calls <code>InitWalker</code> (<code>03:7513</code>) with <code>FlotsamAnim</code> (<code>03:6f5f</code>) and clears bit 1 of slot byte <code>$16</code> afterwards, which removes the gravity. <code>UpdateFlotsam</code> calls <code>CheckDefeated</code> and <code>CheckTurnAround</code>.
+
+The contact class is 2, as for a Neek. It is the player's side that makes the difference: from state <code>23</code> (swim) on, <code>UpdatePlayerAttackFlags</code> (<code>05:5204</code>) clears the stomp and roll flags. Enguarde gets the strong attack flag in states <code>02</code> (stab) and <code>04</code> (dash) only.
+
+{| class="wikitable sortable"
+! Script !! Address !! Speed !! Frames
+|-
+| swim
+| <code>03:6f5f</code>
+| X 10
+| 0-5, 6 frames each
+|-
+| turn
+| <code>03:6f7a</code>
+| 0
+| 8, 9, 10, turn
+|-
+| defeat
+| <code>03:6f6f</code>
+| X -10, Y -80, later 20
+| 6, 7
+|}
+
+The hit box is flat: 4 pixels to each side and 4 up.
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Movement !! Range !! Left !! Right
+|-
+| 0, turns at walls
+| -
+| style="text-align:right" | 14
+| style="text-align:right" | 6
+|-
+| 1, fixed line
+| one cell to each side
+| style="text-align:right" | 27
+| style="text-align:right" | 0
+|-
+| 1, fixed line
+| two cells to each side
+| style="text-align:right" | 44
+| style="text-align:right" | 1
+|}
+
+92 in total: 84 in four levels, three in room <code>0a</code> (Arctic Abyss) and five in room <code>3e</code> (Lava Lagoon). The unused room <code>0e</code> has three more.
+
+== Unused settings ==
+
+<code>10:5db0</code> (one cell, facing right) is not placed.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

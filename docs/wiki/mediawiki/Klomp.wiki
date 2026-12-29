@@ -1,0 +1,102 @@
+<!-- Page title: Klomp -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Enemy (Kremling)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Beaten by
+| Jump, roll, thrown objects, animal friends
+|-
+! First level
+| Pirate Panic
+|}
+
+'''Klomps''' are the basic foot soldiers of the Kremling Krew, big Kremlings with a wooden leg. They are slow, harmless at a distance and easy to beat.
+
+== Behaviour ==
+
+A Klomp limps along at a crawl. No other walking enemy is slower. Most of them pace up and down a short stretch of floor. A few keep going until they reach a wall or the edge of a platform. They neither chase the Kongs nor attack.
+
+== How to beat one ==
+
+Jump on it or roll into it. One hit is enough. Thrown objects and all animal friends that can attack work too. Klomps are a little taller than [[Neek|Neeks]], so start your jump early enough.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! Klomps !! Bonus stages
+|-
+| [[Pirate Panic]]
+| style="text-align:right" | 6
+| style="text-align:right" | -
+|-
+| [[Mainbrace Mayhem]]
+| style="text-align:right" | 5
+| style="text-align:right" | -
+|-
+| [[Gangplank Galley]]
+| style="text-align:right" | 1
+| style="text-align:right" | 2
+|-
+| [[Lockjaw's Locker]]
+| style="text-align:right" | 2
+| style="text-align:right" | -
+|-
+| [[Topsail Trouble]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Lava Lagoon]]
+| style="text-align:right" | 2
+| style="text-align:right" | -
+|-
+| [[Squawks's Shaft]]
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Barrel Bayou]]
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Krockhead Klamber]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Slime Climb]]
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Mudhole Marsh]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Ghostly Grove]]
+| style="text-align:right" | 7
+| style="text-align:right" | -
+|-
+| [[Web Woods]]
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| Total
+| style="text-align:right" | 42
+| style="text-align:right" | 2
+|}
+
+== Trivia ==
+
+* Klomps are an enemy of the first half of the game. None appear after Web Woods on the way to K. Rool.
+* Lockjaw's Locker and Lava Lagoon are mostly under water, but each has a pair of Klomps on the dry parts.
+* In the cast list at the end of the game Klomp is the first ordinary enemy, right after the bosses and [[Klubba]].
+
+== See also ==
+
+* [[Klomp/Technical|Technical details]]
+* [[Kaboing]]
+* [[Kruncha]]
+
+[[Category:Enemies]]
+[[Category:Kremlings]]

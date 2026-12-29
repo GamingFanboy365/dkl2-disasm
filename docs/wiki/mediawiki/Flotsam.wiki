@@ -1,0 +1,66 @@
+<!-- Page title: Flotsam -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Enemy (stingray)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Beaten by
+| Enguarde
+|-
+! First level
+| Lockjaw's Locker
+|}
+
+'''Flotsams''' are stingrays and the most common enemy in the water levels.
+
+== Behaviour ==
+
+A Flotsam glides along at a steady pace and never leaves its depth. Most swim back and forth over a short distance. The others swim on until they reach a wall and turn there. They ignore the Kongs completely, so the danger lies in narrow passages and in meeting several at once.
+
+== How to deal with one ==
+
+Swimming Kongs have no attack, and any touch costs a hit. So watch the way it swims and slip through above or below it.
+
+[[Enguarde]] is the answer to Flotsams. A stab with his bill beats them, and so does his charge. Without the stab he gets hurt like the Kongs. All four levels with Flotsams have Animal Barrels for him.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! Flotsams !! Bonus stages
+|-
+| [[Lockjaw's Locker]]
+| style="text-align:right" | 28
+| style="text-align:right" | -
+|-
+| [[Lava Lagoon]]
+| style="text-align:right" | 14
+| style="text-align:right" | 5
+|-
+| [[Glimmer's Galleon]]
+| style="text-align:right" | 26
+| style="text-align:right" | -
+|-
+| [[Arctic Abyss]]
+| style="text-align:right" | 16
+| style="text-align:right" | 3
+|-
+| Total
+| style="text-align:right" | 84
+| style="text-align:right" | 8
+|}
+
+== Trivia ==
+
+* Lockjaw's Locker is named after another fish, but it has three times as many Flotsams as [[Lockjaw|Lockjaws]].
+* The longer patrols are the more common ones. The seven Flotsams that start out to the right are all in Glimmer's Galleon.
+
+== See also ==
+
+* [[Flotsam/Technical|Technical details]]
+* [[Enguarde]]
+* [[Lockjaw]]
+
+[[Category:Enemies]]

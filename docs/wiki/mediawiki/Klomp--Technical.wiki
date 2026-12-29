@@ -1,0 +1,83 @@
+<!-- Page title: Klomp/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$05</code>
+|-
+! Init
+| <code>03:6a94</code>
+|-
+! Update
+| <code>03:6aa1</code>
+|-
+! Contact class
+| 2
+|-
+! Sprite set
+| <code>$03</code>, 10 frames
+|-
+! Spawn records
+| <code>10:5ac8</code>, 8
+|}
+
+How the Klomp works in the USA/Europe version. For a general description see [[Klomp]].
+
+== Setup and update ==
+
+<code>InitKlomp</code> calls <code>InitWalker</code> (<code>03:7513</code>) with <code>KlompAnim</code> (<code>03:6aaf</code>) and picks contact class 2: a stomp, a roll or a strong attack defeats it. <code>UpdateKlomp</code> calls <code>CheckDefeated</code> and <code>CheckTurnAround</code>, exactly like <code>UpdateNeek</code>.
+
+{| class="wikitable sortable"
+! Script !! Address !! Speed !! Frames
+|-
+| walk
+| <code>03:6aaf</code>
+| X 7
+| 0-7, 6 frames each
+|-
+| turn
+| <code>03:6ac1</code>
+| 0
+| 1, turn, 1, 0
+|-
+| defeat
+| <code>03:6acd</code>
+| X -20 to -10, Y -57
+| 8, 9
+|}
+
+No other enemy walks more slowly than 7. Next come Krook with 8 and a calm Kruncha with 10. Unlike most walkers Klomp has no frames of its own for the turn. The hit box reaches 8 pixels to each side and 24 up.
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Movement !! Range !! Placed
+|-
+| 0, turns at walls
+| -
+| style="text-align:right" | 9
+|-
+| 1, fixed line
+| one cell to each side
+| style="text-align:right" | 19
+|-
+| 1, fixed line
+| two cells to each side
+| style="text-align:right" | 10
+|-
+| 2, on the floor
+| two cells to each side
+| style="text-align:right" | 2
+|-
+| 3, turns where the flat floor ends
+| -
+| style="text-align:right" | 4
+|}
+
+44 in total: 42 in 13 levels and two in room <code>07</code> (Gangplank Galley). All of them face left.
+
+== Unused settings ==
+
+<code>10:5ae0</code> (movement 2, one cell) and the two records that face right (<code>10:5af8</code>, <code>10:5b00</code>) are not placed.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

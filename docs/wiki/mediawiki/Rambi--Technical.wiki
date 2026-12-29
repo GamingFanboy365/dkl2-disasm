@@ -1,0 +1,82 @@
+<!-- Page title: Rambi/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Character
+| 2
+|-
+! State table
+| <code>02:4467</code>
+|-
+! Animation table
+| <code>02:44bf</code>
+|-
+! Acceleration
+| ground <code>$13</code>, air <code>$03</code>, ice <code>$35</code>
+|-
+! Sprite sets
+| <code>$53</code>, <code>$54</code>, <code>$55</code>, <code>$87</code>
+|}
+
+How Rambi works in the USA/Europe version. For a general description see [[Rambi]].
+
+== States ==
+
+{| class="wikitable sortable"
+! State !! Handler !! Notes
+|-
+| style="text-align:right" | <code>00</code>
+| <code>02:454e</code>
+| stand. Any contact reported by the engine starts <code>04</code>
+|-
+| style="text-align:right" | <code>02</code>, <code>03</code>
+| <code>02:45be</code>
+| run, speed <code>$19</code>, with B <code>$23</code>. Contact starts <code>04</code> here too
+|-
+| style="text-align:right" | <code>04</code>
+| <code>02:466f</code>
+| horn attack, also entered with B
+|-
+| style="text-align:right" | <code>05</code>, <code>06</code>, <code>07</code>
+| <code>02:4691</code>, <code>02:46ab</code>, <code>02:46ba</code>
+| jump, fall, land. They wrap the handlers of Diddy
+|-
+| style="text-align:right" | <code>0a</code>
+| <code>02:4517</code>
+| charge up
+|-
+| style="text-align:right" | <code>15</code>
+| <code>02:45a3</code>
+| bounce
+|}
+
+Turning, sliding, dying, knockback and barrels use the handlers of the Kongs. States <code>23</code> and <code>24</code> (swimming) are filled in as well, but <code>CheckPlayerInLiquid</code> (<code>05:608a</code>) starts swimming only for the Kongs.
+
+== Charge ==
+
+<code>Anim_Rambi_ChargeUp</code> (<code>02:4532</code>) runs for 51 steps with sprite set <code>$87</code> and then sets the loop counter to 1. If Select is released before that he returns to state <code>00</code>. Afterwards <code>RambiChargeUp</code> sets bit 4 of <code>wPlayerFlags3</code> (<code>$df29</code>) and starts state <code>03</code>.
+
+While the bit is set, <code>RambiChargeSpeed</code> (<code>02:45a8</code>) writes <code>$3f</code> (63) to the X speed and its target on every frame, also in the air and during an attack. The bit is cleared by
+
+* a wall, seen in state <code>00</code>
+* turning, or holding back in the air
+* entering a barrel
+
+At this speed the run animation leaves out frames 2 and 5.
+
+== Attack ==
+
+The attack script (<code>02:4687</code>) shows frames 8 to 12 of set <code>$53</code>, 24 steps in all. On frame 9 he hops with Y speed <code>$dd</code> (-35), unless he stands on an object.
+
+<code>UpdatePlayerAttackFlags</code> (<code>05:5204</code>) sets bit 6 of <code>wPlayerFlags</code> for Rambi on every frame, whatever he is doing. With this bit contact classes 1 to 7 and e do no harm, and the enemy gets the "strong attack" bit, which defeats every class in <code>CheckDefeated</code> (<code>03:7480</code>). An emulator test with a Zinger, a Kruncha and a Spiny confirmed it: all three were defeated by plain contact and the partner was not lost.
+
+== Placement ==
+
+Five animal barrels (type <code>$1d</code>, parameter 2, record <code>10:5f58</code>): Gangplank Galley, Redhot Ride, Barrel Bayou, Rambi Rumble and Animal Antics. The sign in Animal Antics only accepts Rambi (parameter 3 = 2).
+
+== Unused content ==
+
+* '''Frame 13 of set <code>$53</code>''' (<code>0e:5740</code>) shows him turned halfway towards the viewer. The turning script uses only frame 14.
+* '''Swimming''' in states <code>23</code> and <code>24</code> would show Dixie's sprites.
+
+[[Category:Technical articles]]
+[[Category:Characters]]

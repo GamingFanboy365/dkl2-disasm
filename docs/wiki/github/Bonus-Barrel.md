@@ -29,10 +29,10 @@ There are 51 bonus stages of three kinds, with time limits from 10 to 40 seconds
 
 46 stages award a Kremkoin. The other five award a DK Coin: they belong to Black Ice Battle,
 Jungle Jinx, Klobber Karnage, Animal Antics and Fiery Furnace. A prize that was already won
-appears hollow and cannot be taken again.
+appears hollow. Touching it still ends the stage, but gives nothing.
 
 A hit or a fall only throws the Kongs out of the stage. It does not cost a life, and they
-return to the level next to the entrance.
+return to the level, in most cases next to the entrance.
 
 ## Warps
 

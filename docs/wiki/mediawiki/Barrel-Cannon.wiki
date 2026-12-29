@@ -1,0 +1,143 @@
+<!-- Page title: Barrel Cannon -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Barrel
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Used by
+| Kongs and animals
+|-
+! First level
+| Pirate Panic
+|-
+! Placed
+| 329
+|}
+
+A '''Barrel Cannon''' is a floating barrel that shoots the Kongs through the air. Jump into it, and it fires them in the direction it points.
+
+== Kinds ==
+
+{| class="wikitable sortable"
+! Kind !! Placed !! How to use it
+|-
+| Automatic
+| style="text-align:right" | 150
+| fires by itself a moment after the Kongs get in
+|-
+| Spinning
+| style="text-align:right" | 108
+| turns all the time, press A when it points the right way
+|-
+| Steerable
+| style="text-align:right" | 26
+| turn it with Left and Right, fire with A
+|-
+| Waiting
+| style="text-align:right" | 32
+| does not turn, fires when A is pressed
+|-
+| Swinging
+| style="text-align:right" | 13
+| turns back and forth between two directions, fire with A
+|}
+
+Some of the spinning and waiting barrels also move, either sideways or up and down. Some spinning barrels stop briefly at every second direction and fire only during these stops, so a press of A in between is ignored. That makes them easier to aim.
+
+Barrels look the same whether they are automatic or not. If nothing happens, press A.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! Barrel Cannons
+|-
+| [[Pirate Panic]]
+| style="text-align:right" | 3
+|-
+| [[Mainbrace Mayhem]]
+| style="text-align:right" | 2
+|-
+| [[Gangplank Galley]]
+| style="text-align:right" | 3
+|-
+| [[Lockjaw's Locker]]
+| style="text-align:right" | 3
+|-
+| [[Topsail Trouble]]
+| style="text-align:right" | 3
+|-
+| [[Hothead Hop]]
+| style="text-align:right" | 3
+|-
+| [[Kannon's Klaim]]
+| style="text-align:right" | 37
+|-
+| [[Squawks's Shaft]]
+| style="text-align:right" | 32
+|-
+| [[Barrel Bayou]]
+| style="text-align:right" | 31
+|-
+| [[Slime Climb]]
+| style="text-align:right" | 2
+|-
+| [[Hornet Hole]]
+| style="text-align:right" | 1
+|-
+| [[Bramble Blast]]
+| style="text-align:right" | 105
+|-
+| [[Rambi Rumble]]
+| style="text-align:right" | 5
+|-
+| [[Gusty Glade]]
+| style="text-align:right" | 6
+|-
+| [[Parrot Chute Panic]]
+| style="text-align:right" | 1
+|-
+| [[Kreepy Krow]]
+| style="text-align:right" | 1
+|-
+| [[Dungeon Danger]]
+| style="text-align:right" | 1
+|-
+| [[Clapper's Cavern]]
+| style="text-align:right" | 6
+|-
+| [[Toxic Tower]]
+| style="text-align:right" | 1
+|-
+| [[Black Ice Battle]]
+| style="text-align:right" | 2
+|-
+| [[Fiery Furnace]]
+| style="text-align:right" | 19
+|-
+| [[Klobber Karnage]]
+| style="text-align:right" | 28
+|}
+
+Another 34 are in the bonus stages of Kannon's Klaim, Squawks's Shaft, Windy Well, Bramble Blast, Klobber Karnage and Krockhead Klamber.
+
+== Tips ==
+
+* A spinning barrel needs 64 frames, a little more than a second, for one turn. Wait for a second round if the first comes too fast.
+* The flight goes straight at first. In most cases the Kongs can be steered before they land.
+
+== Trivia ==
+
+* [[Bramble Blast]] alone has almost a third of all barrel cannons.
+* The barrels that turn with Left and Right appear only in Barrel Bayou and in a bonus stage of Krockhead Klamber.
+* [[Kreepy Krow]] is the only boss level with one.
+
+== See also ==
+
+* [[Barrel Cannon/Technical|Technical details]]
+* [[Bonus Barrel]]
+
+[[Category:Barrels]]
+[[Category:Items and objects]]

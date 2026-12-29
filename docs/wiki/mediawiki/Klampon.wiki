@@ -1,0 +1,113 @@
+<!-- Page title: Klampon -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Enemy (Kremling)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Beaten by
+| Jump, thrown objects, animal friends
+|-
+! First level
+| Hothead Hop
+|}
+
+'''Klampons''' are Kremlings that creep about on all fours with a huge pair of jaws in front. They are the enemy that punishes players who roll into everything.
+
+== Behaviour ==
+
+A Klampon walks back and forth like other ground enemies, some within a short range, some up to the next wall or edge. When it touches a Kong without being beaten, it stops, turns to face them and snaps its jaws several times before it walks on.
+
+== How to beat one ==
+
+'''Jump on it.''' The jaws only bite what is in front of them, so its head and back are safe to land on, from either side. '''Do not roll.''' A rolling Kong gets hurt, no matter where the Klampon looks.
+
+Thrown objects work as well, and so do [[Rambi]], [[Rattly]], and the shots of [[Squawks]] and [[Squitter]].
+
+In this respect the Klampon is the opposite of the [[Spiny]], which must be rolled into and not jumped on. The two often share a level, so look twice before you attack.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! Klampons !! Bonus stages
+|-
+| [[Hothead Hop]]
+| style="text-align:right" | 10
+| style="text-align:right" | 4
+|-
+| [[Redhot Ride]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Hornet Hole]]
+| style="text-align:right" | 9
+| style="text-align:right" | 1
+|-
+| [[Rambi Rumble]]
+| style="text-align:right" | 11
+| style="text-align:right" | 2
+|-
+| [[Ghostly Grove]]
+| style="text-align:right" | 12
+| style="text-align:right" | -
+|-
+| [[Gusty Glade]]
+| style="text-align:right" | 6
+| style="text-align:right" | 1
+|-
+| [[Parrot Chute Panic]]
+| style="text-align:right" | 1
+| style="text-align:right" | 3
+|-
+| [[Arctic Abyss]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Windy Well]]
+| style="text-align:right" | 2
+| style="text-align:right" | -
+|-
+| [[Dungeon Danger]]
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Clapper's Cavern]]
+| style="text-align:right" | 3
+| style="text-align:right" | 3
+|-
+| [[Chain Link Chamber]]
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Jungle Jinx]]
+| style="text-align:right" | 7
+| style="text-align:right" | -
+|-
+| [[Black Ice Battle]]
+| style="text-align:right" | 9
+| style="text-align:right" | -
+|-
+| [[Fiery Furnace]]
+| style="text-align:right" | 8
+| style="text-align:right" | -
+|-
+| Total
+| style="text-align:right" | 88
+| style="text-align:right" | 14
+|}
+
+== Trivia ==
+
+* Ghostly Grove has the most. Eight of its 12 Klampons walk on until something stops them, even if that means falling off a ledge.
+* Every Klampon in the game starts out facing left.
+
+== See also ==
+
+* [[Klampon/Technical|Technical details]]
+* [[Spiny]]
+* [[Ghostly Grove]]
+
+[[Category:Enemies]]
+[[Category:Kremlings]]

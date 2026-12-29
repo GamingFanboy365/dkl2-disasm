@@ -1,0 +1,107 @@
+<!-- Page title: Ghostly Grove -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| Gloomy Gulch, level 1 of 6
+|-
+! Setting
+| Haunted forest
+|-
+! Previous
+| [[King Zing Sting]]
+|-
+! Next
+| [[Krazy Koaster]]
+|-
+! Bonus stages
+| 1
+|}
+
+'''Ghostly Grove''' is the first level of [[Gloomy Gulch]], the fourth world of ''Donkey Kong Land 2''. It leads through a haunted wood where the ropes are ghosts.
+
+== The level ==
+
+The path runs from left to right over hills and deep gaps. Many gaps can only be crossed on [[Ghost Rope|Ghost Ropes]]. They fade in and out all the time, and a rope that has faded away gives no hold. Not all ropes keep the same rhythm, so it pays to watch the next one before jumping.
+
+One [[Hook]] hangs near the letter O. It is invisible, but a banana next to it gives a hint. No animal helps out here.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Klampon]]
+| style="text-align:right" | 12
+|-
+| [[Klomp]]
+| style="text-align:right" | 7
+|-
+| [[Zinger]]
+| style="text-align:right" | 7
+|-
+| [[Klobber]]
+| style="text-align:right" | 6
+|-
+| [[Spiny]]
+| style="text-align:right" | 4
+|-
+| [[Kruncha]]
+| style="text-align:right" | 2
+|}
+
+== Things to find ==
+
+{| class="wikitable sortable"
+! Item !! Where
+|-
+| Letter K
+| high above a ghost rope, next to a tall tree
+|-
+| Letter O
+| high up, just left of a ghost rope and before the halfway point
+|-
+| Letter N
+| between ghost ropes, after the halfway point
+|-
+| Letter G
+| over the drop at the end of a hill, late in the level
+|-
+| [[Banana Coin|Banana Coins]]
+| one high up before the letter O, one in the [[Chest]] under a small hill
+|-
+| [[DK Coin]]
+| above the end of the level, to be reached from the last ghost rope behind the target
+|}
+
+There are also four [[DK Barrel|DK Barrels]]. The [[Star Barrel]] stands about halfway through.
+
+== Bonus stage ==
+
+{| class="wikitable sortable"
+! Game !! Time !! Goal !! Entrance
+|-
+| Find the Token
+| style="text-align:right" | 10 s
+| reach the coin
+| visible barrel, late in the level, at the foot of a cliff just before a row of ghost ropes
+|}
+
+The prize is a [[Kremkoin]]. See [[Bonus Stage]] for the rules.
+
+== Trivia ==
+
+* 31 of the 32 ghost ropes placed in normal levels are here. The last one is in [[Web Woods]].
+* No other level has as many [[Klampon|Klampons]] or [[Klomp|Klomps]].
+
+== See also ==
+
+* [[Ghostly Grove/Technical|Technical details]]
+* [[Gloomy Gulch]]
+
+[[Category:Levels]]

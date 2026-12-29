@@ -1,0 +1,106 @@
+<!-- Page title: Klobber Karnage -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| Lost World, level 4 of 6
+|-
+! Setting
+| Jungle
+|-
+! Previous
+| [[Fiery Furnace]]
+|-
+! Next
+| [[Animal Antics]]
+|-
+! Bonus stages
+| 1
+|}
+
+'''Klobber Karnage''' is the fourth level of the [[Lost World]] in ''Donkey Kong Land 2''. It has more [[Klobber|Klobbers]] than any other level: 23.
+
+== The level ==
+
+The Klobbers sit in their barrels at the edges of the cliffs and wait for the Kongs to come near. Their push does no harm by itself, but it sends the Kongs over the edge. Jump on them first, then pick them up and use them as barrels.
+
+Between the cliffs hang series of [[Barrel Cannon|Barrel Cannons]], most of them in the second half. There are 28 in all. Some fire by themselves, some move, and nearly half of them spin until the player fires.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Klobber]]
+| style="text-align:right" | 23
+|-
+| [[Spiny]]
+| style="text-align:right" | 7
+|-
+| [[Zinger]]
+| style="text-align:right" | 6
+|-
+| [[Kaboing]]
+| style="text-align:right" | 3
+|-
+| [[Flitter]]
+| style="text-align:right" | 2
+|-
+| [[Kruncha]]
+| style="text-align:right" | 1
+|}
+
+== Things to find ==
+
+{| class="wikitable sortable"
+! Item !! Where
+|-
+| Letter K
+| next to a narrow pillar with a Spiny, early
+|-
+| Letter O
+| over a step in the cliff
+|-
+| Letter N
+| between spinning cannons
+|-
+| Letter G
+| high up, right after a cliff near the end
+|-
+| [[Banana Coin|Banana Coins]]
+| three, all in the open after the halfway point
+|-
+| [[DK Coin]]
+| prize of the bonus stage
+|}
+
+There are also two [[DK Barrel|DK Barrels]]. The [[Star Barrel]] stands about halfway through.
+
+== Bonus stage ==
+
+{| class="wikitable sortable"
+! Game !! Time !! Goal !! Entrance
+|-
+| Collect the Stars
+| style="text-align:right" | 20 s
+| all 10 stars
+| visible barrel right below a spinning cannon, about four fifths of the way in. Fire straight down
+|}
+
+The prize is a DK Coin instead of the usual [[Kremkoin]]. See [[Bonus Stage]] for the rules.
+
+== Trivia ==
+
+* Two [[TNT Barrel|TNT Barrels]] stand here, one of them close to the start.
+
+== See also ==
+
+* [[Klobber Karnage/Technical|Technical details]]
+* [[Lost World]]
+
+[[Category:Levels]]

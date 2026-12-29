@@ -1,0 +1,250 @@
+<!-- Page title: Screech's Sprint/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$11</code>
+|-
+! Header address
+| <code>10:41c1</code>
+|-
+! Map address
+| <code>1a:5203</code>
+|-
+! Size
+| 91 x 56 cells
+|-
+! Tileset
+| 5 (bramble)
+|-
+! Music
+| <code>$16</code>
+|-
+! Object set
+| 5
+|}
+
+How the level Screech's Sprint is stored in the USA/Europe version. For a general description see [[Screech's Sprint]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$11</code>, 91 x 56 cells at <code>1a:5203</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 5 (bramble), 5
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$16</code>, shared with Bramble Blast, Bramble Scramble, Jungle Jinx, Klobber Karnage and Animal Antics
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (6,51)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (77,48)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (31,49)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>1c</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (84,35)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (72,5)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (57,15)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (36,36)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 5
+| -
+| (19,31), (33,20), (36,4), (79,37), (87,48)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (31,11)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 2
+| -
+| (19,22), (28,22)
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (12,40)
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 20
+| <code>01 00</code> still
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 14
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$15</code>
+| Zinger (horizontal)
+| style="text-align:right" | 14
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (28,53)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| -
+| (77,48)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 3
+| -
+| (31,50), (52,4), (85,45)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>03</code> Squawks
+| (80,48)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>01 ff 00 00</code> reward none, animal any
+| (16,40)
+|-
+| <code>$24</code>
+| Klobber
+| style="text-align:right" | 2
+| -
+| -
+|-
+| <code>$2b</code>
+| Click-Clack
+| style="text-align:right" | 3
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| <code>$5f</code>
+| Screech
+| style="text-align:right" | 1
+| -
+| (82,47)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 186
+| -
+| -
+|}
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>1c</code>
+| <code>10:45d7</code>
+| Find the Token
+| style="text-align:right" | 20
+| style="text-align:right" | -
+| <code>17:4c47</code>
+| 26 x 15
+| <code>00</code>
+| visible, (28,53)
+| (31,49)
+| Kremkoin
+|}
+
+Objects in room <code>1c</code>, start (4,5):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$15</code>
+| Zinger (horizontal)
+| style="text-align:right" | 3
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$2b</code>
+| Click-Clack
+| style="text-align:right" | 3
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (3,11)
+|}
+
+== Notes ==
+
+* Screech (type <code>$5f</code>, <code>03:4253</code>) waits until the player is Squawks and in reach, then follows <code>ScreechPath</code> (<code>03:4365</code>): 47 steps of direction bits and frames, 7829 frames in all.
+* If the path ends first, the player loses a life. The race is over when the sign at (16,40) turns Squawks back into a Kong. Songs: <code>$11</code> race, <code>$02</code> won, <code>$06</code> lost.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

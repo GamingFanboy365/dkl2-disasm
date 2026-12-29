@@ -1,0 +1,201 @@
+<!-- Page title: Animal Barrel -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Barrel
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Effect
+| Turns the Kongs into an animal
+|-
+! Placed in levels
+| 38
+|-
+! First level
+| Gangplank Galley
+|}
+
+An '''Animal Barrel''' has the picture of an animal on it and turns the Kongs into that animal. There is one kind for each of the five that can be played.
+
+== How it works ==
+
+Jump or swim into the barrel. It shakes, bursts, and the animal comes out. The change lasts until a [[No-Animal Sign]], the end of the level or a lost life. A hit does not undo it: the partner is lost first, as with the Kongs.
+
+If you are already the animal shown on the barrel, entering it brings back a lost partner. In that case it does the work of a [[DK Barrel]].
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! [[Rambi]] !! [[Squawks]] !! [[Enguarde]] !! [[Squitter]] !! [[Rattly]]
+|-
+| [[Gangplank Galley]]
+| style="text-align:right" | 1
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+|-
+| [[Lockjaw's Locker]]
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 2
+| style="text-align:right" | 
+| style="text-align:right" | 
+|-
+| [[Topsail Trouble]]
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 1
+|-
+| [[Hothead Hop]]
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 1
+| style="text-align:right" | 
+|-
+| [[Lava Lagoon]]
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 3
+| style="text-align:right" | 
+| style="text-align:right" | 
+|-
+| [[Redhot Ride]]
+| style="text-align:right" | 1
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+|-
+| [[Squawks's Shaft]]
+| style="text-align:right" | 
+| style="text-align:right" | 1
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+|-
+| [[Barrel Bayou]]
+| style="text-align:right" | 1
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+|-
+| [[Glimmer's Galleon]]
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 2
+| style="text-align:right" | 
+| style="text-align:right" | 
+|-
+| [[Rattle Battle]]
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 2
+|-
+| [[Hornet Hole]]
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 1
+| style="text-align:right" | 
+|-
+| [[Bramble Scramble]]
+| style="text-align:right" | 
+| style="text-align:right" | 2
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+|-
+| [[Rambi Rumble]]
+| style="text-align:right" | 1
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+|-
+| [[King Zing Sting]]
+| style="text-align:right" | 
+| style="text-align:right" | 1
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+|-
+| [[Gusty Glade]]
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 1
+|-
+| [[Parrot Chute Panic]]
+| style="text-align:right" | 
+| style="text-align:right" | 4
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+|-
+| [[Web Woods]]
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 2
+| style="text-align:right" | 
+|-
+| [[Arctic Abyss]]
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 3
+| style="text-align:right" | 
+| style="text-align:right" | 
+|-
+| [[Toxic Tower]]
+| style="text-align:right" | 
+| style="text-align:right" | 1
+| style="text-align:right" | 
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| [[Fiery Furnace]]
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 1
+| style="text-align:right" | 
+|-
+| [[Animal Antics]]
+| style="text-align:right" | 1
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| [[Screech's Sprint]]
+| style="text-align:right" | 
+| style="text-align:right" | 1
+| style="text-align:right" | 
+| style="text-align:right" | 
+| style="text-align:right" | 
+|}
+
+Three more are in bonus stages: Squawks in Bramble Blast and Squitter in Barrel Bayou and Animal Antics.
+
+== Trivia ==
+
+* Squawks has the most barrels, 11 in all. Rambi has the fewest, five.
+* King Zing Sting is the only boss fight that is played as an animal.
+
+== See also ==
+
+* [[Animal Barrel/Technical|Technical details]]
+* [[No-Animal Sign]]
+
+[[Category:Barrels]]
+[[Category:Items and objects]]

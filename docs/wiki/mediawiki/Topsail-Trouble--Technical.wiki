@@ -1,0 +1,402 @@
+<!-- Page title: Topsail Trouble/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$01</code>
+|-
+! Header address
+| <code>10:4081</code>
+|-
+! Map address
+| <code>16:4d71</code>
+|-
+! Size
+| 30 x 84 cells
+|-
+! Tileset
+| 0 (rigging)
+|-
+! Music
+| <code>$07</code>
+|-
+! Object set
+| 0
+|}
+
+How the level Topsail Trouble is stored in the USA/Europe version. For a general description see [[Topsail Trouble]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$01</code>, 30 x 84 cells at <code>16:4d71</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 0 (rigging), 0
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$07</code>, shared with Mainbrace Mayhem, Slime Climb, Gangplank Galley, Rattle Battle, Lockjaw's Locker, Lava Lagoon and Glimmer's Galleon
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (13,82)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (2,43)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (12,3), 1: (2,71)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>80</code> (bit 7 = warp to room <code>00</code>), 1: <code>02</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 4
+| <code>01 02 fe 02</code> on the floor, -2 to +2 cells
+| -
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 3
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 7
+| <code>00 00 ff 01 f8 19</code> -1 to +1 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 5
+| <code>01 00 fe 02 f8 19</code> -2 to +2 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 3
+| <code>01 00 ff 01 f8 19</code> -1 to +1 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$05</code>
+| Klomp
+| style="text-align:right" | 1
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (15,68)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (11,52)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (13,23)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (14,7)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 2
+| -
+| (26,40), (28,4)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (7,16)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 5
+| -
+| (4,75), (7,79), (8,16), (9,48), (19,1)
+|-
+| <code>$0c</code>
+| Red Balloon
+| style="text-align:right" | 1
+| -
+| (4,10)
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 00 00 00 00 00</code> still, fires up by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 00 00 44 00 00</code> still, fires right by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 00 00 88 00 00</code> still, fires down by itself
+| -
+|-
+| <code>$0f</code>
+| Hook
+| style="text-align:right" | 3
+| <code>00</code> visible
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (16,3)
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 2
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 1
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 7
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 4
+| <code>01 00 fe 02 f8 08</code> -2 to +2 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$17</code>
+| Kaboing
+| style="text-align:right" | 3
+| <code>01 00 ba 00</code> jump speed -70, X speed 0
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 80</code> exit 0, invisible
+| (10,75)
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>01 00</code> exit 1, visible
+| (2,62)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| <code>00</code> next start facing right
+| (2,43)
+|-
+| <code>$1b</code>
+| Invincibility barrel
+| style="text-align:right" | 1
+| -
+| (12,36)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 4
+| -
+| (7,43), (12,64), (23,69), (28,21)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>06</code> Rattly
+| (16,81)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 09 00 00</code> reward Banana Coin, animal any
+| (19,63)
+|-
+| <code>$28</code>
+| Rolling barrel
+| style="text-align:right" | 1
+| -
+| -
+|-
+| <code>$2b</code>
+| Click-Clack
+| style="text-align:right" | 4
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| <code>$39</code>
+| Chest
+| style="text-align:right" | 1
+| <code>02 0c 00</code> holds a Red Balloon, 2 extra hits
+| (23,20)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 80
+| -
+| -
+|}
+
+Byte 1 of a barrel cannon is the row of <code>LaunchTable</code> (<code>03:6519</code>), see [[Barrel Cannon/Technical]].
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>00</code>
+| <code>10:4487</code>
+| Warp
+| style="text-align:right" | -
+| style="text-align:right" | -
+| <code>17:4000</code>
+| 8 x 6
+| <code>00</code>
+| invisible, (10,75)
+| (12,3)
+| -
+|-
+| <code>02</code>
+| <code>10:449f</code>
+| Destroy Them All
+| style="text-align:right" | 30
+| style="text-align:right" | 4
+| <code>17:40b3</code>
+| 15 x 14
+| <code>00</code>
+| visible, (2,62)
+| (2,71)
+| Kremkoin
+|}
+
+Objects in room <code>00</code>, start (2,4):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$1a</code>
+| Doorway
+| style="text-align:right" | 1
+| <code>00 03</code> leaves the room
+| (7,3)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 ff 00 00</code> reward none, animal any
+| (3,4)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 9
+| -
+| -
+|}
+
+Objects in room <code>02</code>, start (5,12):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 1
+| <code>00 00 fe 02 f8 19</code> -2 to +2 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 1
+| <code>00 00 ff 01 f8 19</code> -1 to +1 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 1
+| <code>01 00 fe 02 f8 19</code> -2 to +2 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 1
+| <code>01 00 ff 01 f8 19</code> -1 to +1 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 ff 00 00</code> reward none, animal any
+| (5,12)
+|-
+| <code>$3a</code>
+| Cannonball
+| style="text-align:right" | 4
+| -
+| (3,4), (6,12), (10,12), (12,4)
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (8,10)
+|}
+
+== Notes ==
+
+* Warp room <code>00</code> is shared with [[Mainbrace Mayhem/Technical|Mainbrace Mayhem]]. The warp goes from row 75 to row 3.
+* The chest record <code>02 0c 00</code> means two extra hits, then object <code>$0c</code>, the Red Balloon.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

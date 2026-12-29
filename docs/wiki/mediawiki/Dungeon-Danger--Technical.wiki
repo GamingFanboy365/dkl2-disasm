@@ -1,0 +1,312 @@
+<!-- Page title: Dungeon Danger/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$1e</code>
+|-
+! Header address
+| <code>10:42c5</code>
+|-
+! Map address
+| <code>19:65f2</code>
+|-
+! Size
+| 32 x 87 cells
+|-
+! Tileset
+| 10 (dungeon)
+|-
+! Music
+| <code>$1b</code>
+|-
+! Object set
+| 10
+|}
+
+How the level Dungeon Danger is stored in the USA/Europe version. For a general description see [[Dungeon Danger]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$1e</code>, 32 x 87 cells at <code>19:65f2</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 10 (dungeon), 10
+|-
+| style="text-align:right" | 3
+| flags
+| <code>08</code> bit 3 start facing left
+|-
+| style="text-align:right" | 4
+| song
+| <code>$1b</code>, shared with Chain Link Chamber and Toxic Tower
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (29,85)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (27,38)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (6,32), 1: (22,9)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>32</code>, 1: <code>33</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 7
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 2
+| <code>00 00</code> turns at walls
+| -
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 5
+| <code>00 00 fe 02 f8 19</code> -2 to +2 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 3
+| <code>01 00 fe 02 f8 19</code> -2 to +2 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 2
+| <code>01 00 ff 01 f8 19</code> -1 to +1 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 6
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 2
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (29,73)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (6,38)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (3,17)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (29,10)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 3
+| -
+| (8,20), (12,35), (22,58)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (19,53)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 1
+| -
+| (11,17)
+|-
+| <code>$0c</code>
+| Red Balloon
+| style="text-align:right" | 1
+| -
+| (29,76)
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 02 00 00 00 00</code> still, fires up by itself
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (29,4)
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 4
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 3
+| <code>01 00</code> still
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>01 80</code> exit 1, invisible
+| (25,16)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| -
+| (27,38)
+|-
+| <code>$1b</code>
+| Invincibility barrel
+| style="text-align:right" | 1
+| -
+| (14,51)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 1
+| -
+| (16,84)
+|-
+| <code>$3a</code>
+| Cannonball
+| style="text-align:right" | 1
+| -
+| (22,33)
+|-
+| <code>$3b</code>
+| Bonus cannon
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (6,43)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 36
+| -
+| -
+|}
+
+Byte 1 of a barrel cannon is the row of <code>LaunchTable</code> (<code>03:6519</code>), see [[Barrel Cannon/Technical]].
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>32</code>
+| <code>10:46df</code>
+| Find the Token
+| style="text-align:right" | 20
+| style="text-align:right" | -
+| <code>17:5cdb</code>
+| 18 x 8
+| <code>00</code>
+| cannon, (6,43)
+| (6,32)
+| Kremkoin
+|-
+| <code>33</code>
+| <code>10:46eb</code>
+| Collect the Stars
+| style="text-align:right" | 20
+| style="text-align:right" | 18
+| <code>17:5d49</code>
+| 18 x 8
+| <code>00</code>
+| invisible, (25,16)
+| (22,9)
+| Kremkoin
+|}
+
+Objects in room <code>32</code>, start (2,6):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 3
+| <code>01 00 ff 01 f8 19</code> -1 to +1 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (15,5)
+|}
+
+Objects in room <code>33</code>, start (2,6):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (15,5)
+|-
+| -
+| Stars
+| style="text-align:right" | 18
+| -
+| -
+|}
+
+== Notes ==
+
+* Bonus exit 0 is a cannon. Its cannonball lies at (22,33), 16 columns to the right and ten rows higher.
+* This is the only level of worlds 4 to 7 with an Invincibility Barrel.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

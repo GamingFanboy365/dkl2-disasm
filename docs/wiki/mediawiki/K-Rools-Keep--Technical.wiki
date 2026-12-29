@@ -1,0 +1,219 @@
+<!-- Page title: K. Rool's Keep/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! World number
+| 5
+|-
+! Nodes
+| <code>02:7a57</code>, 9
+|-
+! Paths
+| <code>02:7925</code>
+|-
+! Tiles
+| <code>1c:6458</code>
+|-
+! Tilemap
+| <code>1f:6121</code>
+|-
+! SGB palette
+| <code>$14</code>
+|}
+
+How the world map of K. Rool's Keep is stored in the USA/Europe version. For a general description see [[K. Rool's Keep]].
+
+== Map data ==
+
+{| class="wikitable sortable"
+! Data !! Found through !! Address
+|-
+| tiles
+| <code>WorldMapGraphics</code> + 30 (<code>02:77cb</code>)
+| <code>1c:6458</code>, 236 tiles
+|-
+| tilemap
+| the same entry
+| <code>1f:6121</code>, 20 x 32 tiles
+|-
+| nodes
+| <code>WorldMapLayouts</code> + 20 (<code>02:77f1</code>)
+| <code>02:7a57</code>, 9 entries of 8 bytes
+|-
+| paths
+| the same entry
+| <code>02:7925</code>, shared straight list
+|-
+| SGB palette
+| <code>WorldPalettes</code> (<code>02:71de</code>)
+| <code>$14</code>
+|}
+
+== Nodes ==
+
+X and Y are the node position in pixels. The four direction columns show the node that the path leads to. "Walks on" is the button that <code>LevelExitDirections</code> (<code>02:7eeb</code>) presses for the player after the level is cleared.
+
+{| class="wikitable sortable"
+! Node !! Type !! Place !! X, Y !! Left !! Right !! Up !! Down !! Scroll !! Walks on
+|-
+| style="text-align:right" | 0
+| <code>$06</code>
+| Arctic Abyss
+| 100, 240
+| style="text-align:right" | 2
+| style="text-align:right" | -
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | <code>$20</code>
+| -
+|-
+| style="text-align:right" | 1
+| <code>$0b</code>
+| Windy Well
+| 100, 205
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 3
+| style="text-align:right" | 0
+| style="text-align:right" | <code>$20</code>
+| up
+|-
+| style="text-align:right" | 2
+| <code>$81</code>
+| Kong Kollege
+| 60, 220
+| style="text-align:right" | -
+| style="text-align:right" | 0
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$20</code>
+| -
+|-
+| style="text-align:right" | 3
+| <code>$1e</code>
+| Dungeon Danger
+| 100, 165
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 4
+| style="text-align:right" | 1
+| style="text-align:right" | <code>$10</code>
+| up
+|-
+| style="text-align:right" | 4
+| <code>$07</code>
+| Clapper's Cavern
+| 95, 125
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 5
+| style="text-align:right" | 3
+| style="text-align:right" | <code>$10</code>
+| up
+|-
+| style="text-align:right" | 5
+| <code>$1f</code>
+| Chain Link Chamber
+| 95, 85
+| style="text-align:right" | -
+| style="text-align:right" | 6
+| style="text-align:right" | 7
+| style="text-align:right" | 4
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 6
+| <code>$80</code>
+| Funky's Flights
+| 140, 95
+| style="text-align:right" | 5
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 7
+| <code>$20</code>
+| Toxic Tower
+| 95, 55
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 8
+| style="text-align:right" | 5
+| style="text-align:right" | <code>$00</code>
+| up
+|-
+| style="text-align:right" | 8
+| <code>$6b</code>
+| Stronghold Showdown
+| 95, 25
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 7
+| style="text-align:right" | <code>$00</code>
+| up
+|}
+
+== Levels ==
+
+{| class="wikitable sortable"
+! Level !! Id !! Header !! Map !! Rooms !! Song
+|-
+| [[Arctic Abyss/Technical|Arctic Abyss]]
+| <code>$06</code>
+| <code>10:40e5</code>
+| <code>19:59d4</code>
+| <code>0a</code>, <code>0b</code>
+| <code>$1e</code>
+|-
+| [[Windy Well/Technical|Windy Well]]
+| <code>$0b</code>
+| <code>10:4149</code>
+| <code>1a:5fd4</code>
+| <code>12</code>
+| <code>$10</code>
+|-
+| [[Dungeon Danger/Technical|Dungeon Danger]]
+| <code>$1e</code>
+| <code>10:42c5</code>
+| <code>19:65f2</code>
+| <code>32</code>, <code>33</code>
+| <code>$1b</code>
+|-
+| [[Clapper's Cavern/Technical|Clapper's Cavern]]
+| <code>$07</code>
+| <code>10:40f9</code>
+| <code>19:60a7</code>
+| <code>0c</code>
+| <code>$1e</code>
+|-
+| [[Chain Link Chamber/Technical|Chain Link Chamber]]
+| <code>$1f</code>
+| <code>10:42d9</code>
+| <code>19:6c68</code>
+| <code>34</code>, <code>35</code>
+| <code>$1b</code>
+|-
+| [[Toxic Tower/Technical|Toxic Tower]]
+| <code>$20</code>
+| <code>10:42ed</code>
+| <code>19:734d</code>
+| <code>36</code>
+| <code>$1b</code>
+|-
+| [[Stronghold Showdown/Technical|Stronghold Showdown]]
+| <code>$2b</code>
+| <code>10:43c9</code>
+| <code>19:7ba8</code>
+| -
+| <code>$23</code>
+|}
+
+== Notes ==
+
+* This is the only one of the four last worlds with a map of 32 rows. The screen scrolls with the node: the scroll byte is <code>$20</code> for the first three nodes, <code>$10</code> for the next two, 0 above.
+* The last node is Stronghold Showdown, type <code>$6b</code> = level <code>$2b</code>. When it is over, bit 0 of the flag byte of world 5 is set. On the main map this opens the path up from K. Rool's Keep to The Flying Krock (type <code>$89</code>).
+
+[[Category:Technical articles]]
+[[Category:Worlds]]

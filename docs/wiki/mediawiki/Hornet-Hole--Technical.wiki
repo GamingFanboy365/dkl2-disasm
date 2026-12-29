@@ -1,0 +1,300 @@
+<!-- Page title: Hornet Hole/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$21</code>
+|-
+! Header address
+| <code>10:4301</code>
+|-
+! Map address
+| <code>18:4adb</code>
+|-
+! Size
+| 76 x 47 cells
+|-
+! Tileset
+| 11 (beehive)
+|-
+! Music
+| <code>$0e</code>
+|-
+! Object set
+| 11
+|}
+
+How the level Hornet Hole is stored in the USA/Europe version. For a general description see [[Hornet Hole]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$21</code>, 76 x 47 cells at <code>18:4adb</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 11 (beehive), 11
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$0e</code>, shared with Rambi Rumble and Parrot Chute Panic
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (7,44)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (52,20)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (39,37)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>37</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 7
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 5
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 2
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$07</code>
+| Flitter (vertical)
+| style="text-align:right" | 2
+| <code>01 00</code> still
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (39,36)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (71,20)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (16,11)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (57,9)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 4
+| -
+| (4,23), (20,23), (70,11), (71,11)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (9,29)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 2
+| -
+| (2,42), (75,3)
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 03 00 ee 00 00</code> still, fires up-left by itself
+| -
+|-
+| <code>$0e</code>
+| TNT Barrel
+| style="text-align:right" | 2
+| -
+| (18,45), (19,6)
+|-
+| <code>$0f</code>
+| Hook
+| style="text-align:right" | 16
+| <code>00</code> visible
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (74,4)
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 7
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 2
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 6
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 2
+| <code>01 00</code> still
+| -
+|-
+| <code>$15</code>
+| Zinger (horizontal)
+| style="text-align:right" | 2
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (14,24)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| <code>01</code> next start facing left
+| (52,20)
+|-
+| <code>$1b</code>
+| Invincibility barrel
+| style="text-align:right" | 1
+| -
+| (39,35)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 3
+| -
+| (17,40), (25,4), (35,15)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>05</code> Squitter
+| (71,19)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 3
+| <code>01 ff 00 00</code> reward none, animal any
+| (17,25), (18,12), (18,17)
+|-
+| <code>$26</code>
+| Barrel
+| style="text-align:right" | 1
+| -
+| (39,40)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 102
+| -
+| -
+|}
+
+Byte 1 of a barrel cannon is the row of <code>LaunchTable</code> (<code>03:6519</code>), see [[Barrel Cannon/Technical]].
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>37</code>
+| <code>10:471b</code>
+| Find the Token
+| style="text-align:right" | 20
+| style="text-align:right" | -
+| <code>17:5191</code>
+| 17 x 16
+| <code>00</code>
+| visible, (14,24)
+| (39,37)
+| Kremkoin
+|}
+
+Objects in room <code>37</code>, start (3,12):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 1
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 1
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (14,13)
+|}
+
+== Notes ==
+
+* Honey is attribute bit 5 of a map tile. A wall with it starts player state <code>$2c</code>.
+* The Star Barrel has parameter 1, so after losing a life the player starts facing left.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

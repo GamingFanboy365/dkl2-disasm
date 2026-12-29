@@ -1,0 +1,113 @@
+<!-- Page title: Squawks's Shaft -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| 2, Krem Cauldron
+|-
+! Setting
+| Mine shaft
+|-
+! Previous
+| Redhot Ride
+|-
+! Next
+| Barrel Bayou
+|-
+! Animal friend
+| Squawks
+|-
+! Bonus stages
+| 2
+|}
+
+'''Squawks's Shaft''' is the fifth level of Krem Cauldron and the tallest of its climbs. The Kongs ride barrel cannons up through the first half of a mine shaft, then Squawks flies the rest.
+
+== The level ==
+
+Most cannons in this shaft spin and only fire when A is pressed. Wait until the barrel points at the next one. The others fire by themselves or point in one direction, and Zingers often hang close to the line of fire.
+
+Squawks's Animal Barrel is on the right side shortly after the Star Barrel. The parrot can fly around the Zingers or shoot them with eggs, and he can stay for the rest of the level. The second bonus stage and a Kannon at the exit are still to come. The No-Animal Sign on the last scaffold pays a Banana Coin.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Zinger]]
+| style="text-align:right" | 18
+|-
+| [[Flitter]]
+| style="text-align:right" | 8
+|-
+| [[Krook]]
+| style="text-align:right" | 5
+|-
+| [[Klomp]]
+| style="text-align:right" | 4
+|-
+| [[Kannon]]
+| style="text-align:right" | 1
+|-
+| [[Neek]]
+| style="text-align:right" | 1
+|}
+
+== Collectables ==
+
+{| class="wikitable sortable"
+! Item !! Place
+|-
+| Letter K
+| at the left edge near the start, above the first Bonus Barrel
+|-
+| Letter O
+| at the right edge before the Star Barrel, above a banana bunch
+|-
+| Letter N
+| at the left edge, beside two Zingers
+|-
+| Letter G
+| at the right edge, just below the last scaffold
+|-
+| [[DK Coin]]
+| at the left edge in the first quarter, above a scaffold with a Klomp
+|}
+
+The level also has 66 single [[Banana|bananas]], four banana bunches, three [[Banana Coin|Banana Coins]], one [[Red Balloon]] and four [[DK Barrel|DK Barrels]] in the open.
+
+== Bonus stages ==
+
+{| class="wikitable sortable"
+! Stage !! Goal !! Time !! Entrance
+|-
+| Destroy Them All
+| 6 enemies
+| style="text-align:right" | 20 s
+| at the left edge near the start, below the letter K
+|-
+| Destroy Them All
+| 5 enemies
+| style="text-align:right" | 20 s
+| near the top on the right side, above a circling Zinger. Fly in with Squawks, because his eggs are needed inside
+|}
+
+Each of the two stages earns a [[Kremkoin]].
+
+== Trivia ==
+
+* The level has five Krooks. Only [[Chain Link Chamber]] has more.
+
+== See also ==
+
+* [[Krem Cauldron]], the world of this level
+* Previous level: [[Redhot Ride]]
+* Next level: [[Barrel Bayou]]
+* [[Squawks's Shaft/Technical|Technical details]]
+
+[[Category:Levels]]

@@ -1,0 +1,113 @@
+<!-- Page title: Parrot Chute Panic -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| Gloomy Gulch, level 4 of 6
+|-
+! Setting
+| Beehive shaft
+|-
+! Previous
+| [[Gusty Glade]]
+|-
+! Next
+| [[Web Woods]]
+|-
+! Bonus stages
+| 2
+|}
+
+'''Parrot Chute Panic''' is the fourth level of [[Gloomy Gulch]] in ''Donkey Kong Land 2''. It is a deep dive through a hollow beehive, with [[Zinger|Zingers]] on every side.
+
+== The level ==
+
+The Kongs start at the top and have to reach the bottom. For the long shafts a parrot carries them down.
+
+Between the shafts there are floors to walk on, with a few ground enemies, slopes and hidden hooks.
+
+== Animal buddies ==
+
+Four barrels turn the Kongs into [[Squawks]]. In this level he can neither climb nor spit eggs. He sinks slowly, and the Kongs steer him left and right. Holding Up slows the descent and holding Down makes it faster. Signs without a reward take him away before the parts on foot.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Zinger]]
+| style="text-align:right" | 64
+|-
+| [[Spiny]]
+| style="text-align:right" | 4
+|-
+| [[Flitter]]
+| style="text-align:right" | 1
+|-
+| [[Klampon]]
+| style="text-align:right" | 1
+|-
+| [[Kruncha]]
+| style="text-align:right" | 1
+|}
+
+== Things to find ==
+
+{| class="wikitable sortable"
+! Item !! Where
+|-
+| Letter K
+| left end of the first side passage, beyond two banana bunches
+|-
+| Letter O
+| in a long shaft between Zingers
+|-
+| Letter N
+| in a narrow shaft in the lower half
+|-
+| Letter G
+| at the right wall, just above the last parrot barrel
+|-
+| [[Banana Coin|Banana Coins]]
+| three, all in the open
+|-
+| [[DK Coin]]
+| in a narrow shaft at the right wall in the upper half. A barrel cannon at its foot fires upwards
+|}
+
+There are also two [[DK Barrel|DK Barrels]]. The [[Star Barrel]] stands a little over a third of the way down.
+
+== Bonus stages ==
+
+{| class="wikitable sortable"
+! Game !! Time !! Goal !! Entrance
+|-
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| visible barrel in a pocket at the left wall, about a third of the way down, by a hidden hook
+|-
+| Destroy Them All
+| style="text-align:right" | 20 s
+| defeat all 5 enemies
+| visible barrel in a chamber to the right of the shaft, near the bottom, by two hooks
+|}
+
+Each stage is worth one [[Kremkoin]]. See [[Bonus Stage]] for the rules.
+
+== Trivia ==
+
+* It is the tallest level of the game, more than 200 blocks high.
+* No level has more Zingers. The bonus stage "Destroy Them All" adds five.
+
+== See also ==
+
+* [[Parrot Chute Panic/Technical|Technical details]]
+* [[Gloomy Gulch]]
+
+[[Category:Levels]]

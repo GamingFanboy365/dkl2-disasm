@@ -1,0 +1,52 @@
+<!-- Page title: Kremkoin/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object types
+| <code>$53</code> prize, <code>$09</code> dropped, parameter 1
+|-
+! Init
+| <code>03:4792</code>, <code>03:666d</code>
+|-
+! Update
+| <code>03:47f2</code>, <code>03:66c9</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$37</code>, 8 frames
+|-
+! Counter
+| <code>hKremkoins</code> (<code>$ffb4</code>), BCD
+|}
+
+How Kremkoins work in the USA/Europe version. For a general description see [[Kremkoin]]. The routine that all coins share is on the [[Banana Coin/Technical|Banana Coin]] page.
+
+== Bonus prize ==
+
+<code>InitBonusCoin</code> calls <code>InitCoin</code> and hides the coin (bit 5 of slot byte <code>$17</code>). <code>UpdateBonusCoin</code> clears its contact bit until <code>wBonusItemsLeft</code> is 0. In "find the token" rooms that is the case from the start. Touching it starts the victory music and sets <code>wExitTimer</code> to 35, <code>wExitType</code> to 3 and <code>wLevelComplete</code> to 1. <code>ReturnFromBonus</code> (<code>00:0383</code>) then sets bit 3, 4 or 5 of <code>hLevelFlags</code>.
+
+If that bit was already set, <code>InitCoin</code> shows frame 1 of set <code>$7e</code>, a coin with a tick, and <code>InitBonusCoin</code> switches to <code>UpdateBonusCoinDone</code> (<code>03:47ae</code>). It ends the room in the same way but adds nothing.
+
+== The 47th coin ==
+
+The last script of the K. Rool Duel fight runs state 13, <code>KRoolDropKremkoin</code> (<code>05:6780</code>). It spawns type <code>$09</code> with parameter 1 at the position of the player, unless bit 2 of <code>hLevelFlags</code> is set. <code>UpdateCoin</code> sets that bit, and only in boss levels (<code>hBossLevel</code>). The script of Krocodile Kore does not contain state 13.
+
+{| class="wikitable sortable"
+! Source !! Kremkoins
+|-
+| Rooms with a type <code>$53</code> prize
+| style="text-align:right" | 46
+|-
+| <code>KRoolDropKremkoin</code>
+| style="text-align:right" | 1
+|}
+
+== Unused ==
+
+* '''Kremkoin in the open.''' Record <code>10:5ea0</code> (type <code>$09</code>, parameter 1) is not placed, and neither are two chests with a Kremkoin (<code>10:6400</code>, <code>10:6408</code>). Outside a boss level such a coin would not be remembered, so it could be collected again and again.
+* '''A fourth coin.''' Set <code>$39</code> (<code>0b:6200</code>) has eight frames of a smaller coin in the design of the Kremkoin, probably an earlier version. Parameter 3 selects it. The records for it are complete: in the open (<code>10:5ea8</code>), as a bonus prize (<code>10:5ed0</code>) and in chests with one or three hits (<code>10:6418</code>, <code>10:6410</code>). None is placed.
+* '''Its counter.''' By the arithmetic in <code>00:1f17</code> the fourth coin would add 1 to <code>$ffb6</code>. That byte is saved and loaded with the other coins (offset <code>$0c</code> of a slot) and has no other known use, so it is probably what remains of the counter.
+
+[[Category:Technical articles]]
+[[Category:Items and objects]]

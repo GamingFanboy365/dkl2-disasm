@@ -1,0 +1,178 @@
+<!-- Page title: Banana Coin -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Item
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Used for
+| Funky's Flights, Kong Kollege
+|-
+! Placed in levels
+| 99
+|-
+! Most you can hold
+| 99
+|}
+
+A '''Banana Coin''' is the money of ''Donkey Kong Land 2''. It is a small spinning coin with a banana on it.
+
+== What it buys ==
+
+{| class="wikitable sortable"
+! Place !! Price
+|-
+| [[Funky's Flights]]
+| 2 coins for the first flight in a world, free after that
+|-
+| [[Kong Kollege]]
+| 2 coins per save, the first save in each world is free
+|}
+
+[[Klubba]] does not want Banana Coins. He only takes [[Kremkoin|Kremkoins]].
+
+== Where to find them ==
+
+Every level except the boss fights has at least one lying in the open:
+
+{| class="wikitable sortable"
+! Level !! Coins
+|-
+| [[Pirate Panic]]
+| style="text-align:right" | 4
+|-
+| [[Mainbrace Mayhem]]
+| style="text-align:right" | 3
+|-
+| [[Gangplank Galley]]
+| style="text-align:right" | 3
+|-
+| [[Lockjaw's Locker]]
+| style="text-align:right" | 5
+|-
+| [[Topsail Trouble]]
+| style="text-align:right" | 2
+|-
+| [[Hothead Hop]]
+| style="text-align:right" | 1
+|-
+| [[Kannon's Klaim]]
+| style="text-align:right" | 2
+|-
+| [[Lava Lagoon]]
+| style="text-align:right" | 4
+|-
+| [[Redhot Ride]]
+| style="text-align:right" | 1
+|-
+| [[Squawks's Shaft]]
+| style="text-align:right" | 3
+|-
+| [[Barrel Bayou]]
+| style="text-align:right" | 2
+|-
+| [[Glimmer's Galleon]]
+| style="text-align:right" | 3
+|-
+| [[Krockhead Klamber]]
+| style="text-align:right" | 2
+|-
+| [[Rattle Battle]]
+| style="text-align:right" | 2
+|-
+| [[Slime Climb]]
+| style="text-align:right" | 1
+|-
+| [[Hornet Hole]]
+| style="text-align:right" | 4
+|-
+| [[Target Terror]]
+| style="text-align:right" | 1
+|-
+| [[Bramble Blast]]
+| style="text-align:right" | 2
+|-
+| [[Rickety Race]]
+| style="text-align:right" | 2
+|-
+| [[Bramble Scramble]]
+| style="text-align:right" | 4
+|-
+| [[Mudhole Marsh]]
+| style="text-align:right" | 1
+|-
+| [[Rambi Rumble]]
+| style="text-align:right" | 2
+|-
+| [[Ghostly Grove]]
+| style="text-align:right" | 1
+|-
+| [[Krazy Koaster]]
+| style="text-align:right" | 2
+|-
+| [[Gusty Glade]]
+| style="text-align:right" | 3
+|-
+| [[Parrot Chute Panic]]
+| style="text-align:right" | 3
+|-
+| [[Web Woods]]
+| style="text-align:right" | 2
+|-
+| [[Arctic Abyss]]
+| style="text-align:right" | 2
+|-
+| [[Windy Well]]
+| style="text-align:right" | 3
+|-
+| [[Dungeon Danger]]
+| style="text-align:right" | 3
+|-
+| [[Clapper's Cavern]]
+| style="text-align:right" | 2
+|-
+| [[Chain Link Chamber]]
+| style="text-align:right" | 2
+|-
+| [[Toxic Tower]]
+| style="text-align:right" | 3
+|-
+| [[Jungle Jinx]]
+| style="text-align:right" | 4
+|-
+| [[Black Ice Battle]]
+| style="text-align:right" | 3
+|-
+| [[Fiery Furnace]]
+| style="text-align:right" | 3
+|-
+| [[Klobber Karnage]]
+| style="text-align:right" | 3
+|-
+| [[Animal Antics]]
+| style="text-align:right" | 1
+|-
+| [[Screech's Sprint]]
+| style="text-align:right" | 5
+|}
+
+There are more to earn:
+
+* '''Chests''' in Hothead Hop, Redhot Ride, Mudhole Marsh and Ghostly Grove contain one coin each. See [[Chest]].
+* '''No-Animal Signs''' give one in nine levels to Kongs who arrive on an animal. See [[No-Animal Sign]].
+* '''Bosses.''' Krow, Kleaver, King Zing and Kreepy Krow each drop one when they are beaten.
+
+== Trivia ==
+
+* Banana Coins do not survive a restart. The game writes them to the save file, but then starts every session with none.
+* Coins that were already picked up are back in place after a visit to a bonus stage.
+* A code on the file select screen gives 40 of them. See [[Cheat Codes]].
+
+== See also ==
+
+* [[Banana Coin/Technical|Technical details]]
+* [[DK Coin]]
+
+[[Category:Items and objects]]

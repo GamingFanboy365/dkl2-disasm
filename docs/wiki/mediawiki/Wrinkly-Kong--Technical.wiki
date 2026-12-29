@@ -1,0 +1,71 @@
+<!-- Page title: Wrinkly Kong/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$2d</code>
+|-
+! Init
+| <code>03:4ce8</code>
+|-
+! Update
+| <code>03:4cf0</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$68</code>, 9 frames
+|-
+! Screen
+| <code>02:6308</code>
+|-
+! Music
+| <code>$0c</code>
+|}
+
+How Wrinkly and her screen work in the USA/Europe version. For a general description see [[Wrinkly Kong]].
+
+== Object ==
+
+<code>RunKongKollege</code> (<code>02:630d</code>) spawns her at X = <code>$28</code>, Y = <code>$68</code>. The update routine is a single <code>ret</code>. <code>WrinklyAnim</code> (<code>03:4cf1</code>) shows frames 0 to 3 twice and then frames 4 to 8, each for 12 steps, and starts again. All nine frames are used.
+
+== Shop data ==
+
+The header is <code>KollegeShop</code>, handled by the routines shared with Funky and Klubba.
+
+{| class="wikitable sortable"
+! Data !! First text
+|-
+| greetings
+| <code>02:6bae</code>
+|-
+| farewells
+| <code>02:6c59</code>
+|-
+| refusals
+| <code>02:6ccc</code>
+|-
+| options
+| <code>02:6b6a</code> save, <code>02:6b80</code> leave, <code>02:6b90</code> save for free
+|}
+
+All three lists have four different messages. Two of the farewells have no <code>$ff</code> at the end. They still stop in the right place, because <code>PrintString</code> treats any byte below <code>$20</code> as an end mark.
+
+== Saving ==
+
+Bit 3 of the world flags decides about the price. While it is clear the first save is free. After a save the routine sets the bit first and then calls <code>SaveAndShowFile</code>, so the slot already contains the used free save.
+
+The price is 2 in BCD, taken from <code>hBananaCoins</code>. Without a purchase the screen returns before the save code.
+
+Another automatic save happens when an ending starts (<code>02:5ec1</code>). It does not involve Wrinkly.
+
+== Placement ==
+
+Map nodes of type <code>$81</code>, one in each of worlds 1 to 7.
+
+== Unused content ==
+
+* '''Second entry point''' <code>ShowKongKollegeRepeat</code> (<code>02:630b</code>): it starts the shop with A = 1, which skips the greeting and restores a cursor position from the stack. Nothing calls it. It was probably meant for returning to the shop from another screen.
+
+[[Category:Technical articles]]
+[[Category:Characters]]

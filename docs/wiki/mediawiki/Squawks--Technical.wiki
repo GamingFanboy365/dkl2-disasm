@@ -1,0 +1,90 @@
+<!-- Page title: Squawks/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Character
+| 3
+|-
+! State table
+| <code>02:4061</code>
+|-
+! Animation table
+| <code>02:40b9</code>
+|-
+! Acceleration
+| <code>$13</code> everywhere
+|-
+! Sprite set
+| <code>$5f</code>, 14 frames
+|-
+! Egg
+| object <code>$21</code>, set <code>$64</code>
+|}
+
+How Squawks works in the USA/Europe version. For a general description see [[Squawks]].
+
+== Flight ==
+
+State <code>00</code>, <code>SquawksFly</code> (<code>02:4111</code>), covers all normal movement. The X target is <code>$19</code> forward and <code>$23</code> with B held. Back turns him at once.
+
+Pressing A loads a flap timer (<code>$df25</code>): 30 frames, 15 with Down held, 45 with Up held. A ceiling clears it. The target Y speed follows from the timer:
+
+{| class="wikitable sortable"
+! Situation !! Target before gravity !! Result
+|-
+| no flap
+| -50 (<code>$ce</code>)
+| sinks at 20
+|-
+| no flap, Down held
+| -40 (<code>$d8</code>)
+| sinks at 30
+|-
+| start of a flap
+| -59 minus the timer
+| speed eases towards a rise of 19, 34 with Up, 4 with Down
+|}
+
+The rise gets weaker as the timer runs down. During a flap the wing animation runs at double speed.
+
+== Eggs ==
+
+A new press of B starts state <code>01</code>, <code>SquawksShoot</code> (<code>02:41dd</code>), unless <code>wAttackCooldown</code> is running. On frame 11 it spawns object <code>$21</code>, 12 pixels above his position, and sets the cooldown to 20 frames.
+
+{| class="wikitable sortable"
+! Property !! Value
+|-
+| X speed
+| 40 plus the speed of Squawks
+|-
+| Y speed
+| -30, with gravity
+|-
+| Life
+| 40 frames (slot timer <code>$14</code>)
+|-
+| Contact class
+| d, a strong attack
+|-
+| After a hit
+| bounces back at a quarter of its speed, class 0
+|}
+
+Init is <code>03:5106</code>, update <code>03:5146</code>. The strong attack defeats classes 2 to 7 in <code>CheckDefeated</code>. Tested in an emulator with a Zinger, a Kruncha, a Spiny and a Klampon. Squawks himself never gets the stomp or roll bit (<code>05:52a8</code>).
+
+== Parrot Chute Panic ==
+
+In level <code>23</code> the state jumps to <code>SquawksDescend</code> (<code>02:41b0</code>) before the tests of A and B. The falling speed is 13, with Down 19 and with Up 7. The state table, sprites and character number are the same as elsewhere, so there is no second parrot in the data.
+
+== Placement ==
+
+11 animal barrels (type <code>$1d</code>, parameter 3, record <code>10:5f60</code>): ten in six levels and one in room <code>1a</code> (Bramble Blast). Room <code>3b</code> (Parrot Chute Panic) has no barrel but a sign next to its start position, because the character is kept when a room is loaded.
+
+Screech (object <code>$5f</code>) waits until <code>wPlayerCharacter</code> is 3 before the race starts.
+
+== Unused content ==
+
+* '''Sign for Squawks only''' (record <code>10:64c8</code>, type <code>$1e</code> with animal 3) is never placed.
+* '''States <code>23</code> and <code>24</code>''' (swimming) have entries that cannot be reached.
+
+[[Category:Technical articles]]
+[[Category:Characters]]

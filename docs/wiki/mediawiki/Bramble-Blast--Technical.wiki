@@ -1,0 +1,396 @@
+<!-- Page title: Bramble Blast/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$0f</code>
+|-
+! Header address
+| <code>10:4199</code>
+|-
+! Map address
+| <code>18:6d33</code>
+|-
+! Size
+| 79 x 63 cells
+|-
+! Tileset
+| 5 (bramble)
+|-
+! Music
+| <code>$16</code>
+|-
+! Object set
+| 5
+|}
+
+How the level Bramble Blast is stored in the USA/Europe version. For a general description see [[Bramble Blast]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$0f</code>, 79 x 63 cells at <code>18:6d33</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 5 (bramble), 5
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$16</code>, shared with Bramble Scramble, Screech's Sprint, Jungle Jinx, Klobber Karnage and Animal Antics
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (5,29)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (73,58)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (44,35), 1: (35,7)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>19</code>, 1: <code>1a</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$07</code>
+| Flitter (vertical)
+| style="text-align:right" | 1
+| <code>01 00</code> still
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (3,52)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (49,52)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (69,22)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (36,7)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 2
+| -
+| (16,59), (19,38)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (58,31)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 2
+| -
+| (6,8), (9,32)
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 27
+| <code>08 01 22 88 10 02</code> still, spins, fires with A in a pause at straight directions
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 15
+| <code>08 01 22 88 10 01</code> still, spins, fires with A in a pause at diagonal directions
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 10
+| <code>08 01 22 88 10 00</code> still, spins, fires with A
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 10
+| <code>0c 01 ff c4 00 02</code> still, swings from left through down to right, fires with A in a pause at straight directions
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 8
+| <code>00 03 00 22 00 00</code> still, fires up-right by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 6
+| <code>00 01 00 00 00 00</code> still, fires up by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 6
+| <code>00 01 00 cc 00 00</code> still, fires left by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 5
+| <code>00 01 00 88 00 00</code> still, fires down by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 5
+| <code>00 03 00 ee 00 00</code> still, fires up-left by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 3
+| <code>00 01 00 aa 00 00</code> still, fires down-left by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 3
+| <code>0c 01 00 44 00 00</code> still, points right, fires with A
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 2
+| <code>0c 01 00 66 00 00</code> still, points down-right, fires with A
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 2
+| <code>0c 01 01 c4 00 02</code> still, swings from left through up to right, fires with A in a pause at straight directions
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 00 00 22 00 00</code> still, fires up-right by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 01 00 44 00 00</code> still, fires right by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>08 03 22 88 10 00</code> still, spins, fires with A
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (5,10)
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 3
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 7
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$15</code>
+| Zinger (horizontal)
+| style="text-align:right" | 6
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (37,25)
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>01 00</code> exit 1, visible
+| (44,6)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| <code>00</code> next start facing right
+| (73,58)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 3
+| -
+| (4,27), (38,32), (67,26)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>01 ff 00 00</code> reward none, animal any
+| (35,8)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 96
+| -
+| -
+|}
+
+Byte 1 of a barrel cannon is the row of <code>LaunchTable</code> (<code>03:6519</code>), see [[Barrel Cannon/Technical]].
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>19</code>
+| <code>10:45b3</code>
+| Find the Token
+| style="text-align:right" | 20
+| style="text-align:right" | -
+| <code>17:4a1e</code>
+| 17 x 20
+| <code>00</code>
+| visible, (37,25)
+| (44,35)
+| Kremkoin
+|-
+| <code>1a</code>
+| <code>10:45bf</code>
+| Destroy Them All
+| style="text-align:right" | 30
+| style="text-align:right" | 6
+| <code>17:4af3</code>
+| 21 x 15
+| <code>00</code>
+| visible, (44,6)
+| (35,7)
+| Kremkoin
+|}
+
+Objects in room <code>19</code>, start (2,18):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 4
+| <code>08 01 22 88 10 02</code> still, spins, fires with A in a pause at straight directions
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 2
+| <code>08 01 22 88 10 01</code> still, spins, fires with A in a pause at diagonal directions
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 1
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (12,2)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 4
+| -
+| -
+|}
+
+Objects in room <code>1a</code>, start (3,5):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 2
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$15</code>
+| Zinger (horizontal)
+| style="text-align:right" | 4
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>03</code> Squawks
+| (3,3)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>01 ff 00 00</code> reward none, animal any
+| (5,12)
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (3,11)
+|}
+
+== Notes ==
+
+* 27 barrels spin with a pause at the four straight directions and 15 with a pause at the diagonals (last parameter 2 and 1).
+* The brambles have attribute bit 6.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

@@ -1,0 +1,92 @@
+<!-- Page title: Gloomy Gulch -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| World
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Levels
+| 6
+|-
+! Setting
+| Haunted forest
+|-
+! Boss
+| [[Krow]] as a ghost
+|-
+! Shops
+| [[Kong Kollege]], [[Funky's Flights]]
+|-
+! Previous
+| [[Krazy Kremland]]
+|-
+! Next
+| [[K. Rool's Keep]]
+|}
+
+'''Gloomy Gulch''' is the fourth world of ''Donkey Kong Land 2''. It is a dark forest of bare trees, where even the ropes and the boss are ghosts.
+
+== The world ==
+
+Three of its levels are played in the haunted forest itself: [[Ghostly Grove]], [[Gusty Glade]] and [[Web Woods]]. The other two go to other places on the island, a roller coaster and the inside of a beehive. At the end waits the ghost of the very first boss.
+
+== Levels ==
+
+{| class="wikitable sortable"
+!  !! Level !! Special feature !! Bonus stages !! DK Coin
+|-
+| style="text-align:right" | 1
+| [[Ghostly Grove]]
+| ghost ropes
+| style="text-align:right" | 1
+| in the level
+|-
+| style="text-align:right" | 2
+| [[Krazy Koaster]]
+| roller coaster ride
+| style="text-align:right" | 1
+| in the level
+|-
+| style="text-align:right" | 3
+| [[Gusty Glade]]
+| strong wind
+| style="text-align:right" | 2
+| in the level
+|-
+| style="text-align:right" | 4
+| [[Parrot Chute Panic]]
+| long dive with Squawks
+| style="text-align:right" | 2
+| in the level
+|-
+| style="text-align:right" | 5
+| [[Web Woods]]
+| webs over wide gaps
+| style="text-align:right" | 1
+| in the level
+|-
+| style="text-align:right" | 6
+| [[Kreepy Krow]]
+| boss: ghost of Krow
+| style="text-align:right" | -
+| -
+|}
+
+== On the map ==
+
+[[Kong Kollege]] stands between Gusty Glade and Parrot Chute Panic, and [[Funky's Flights]] lies just above Parrot Chute Panic.
+
+Beating the boss opens the way to [[K. Rool's Keep]]. On the main map [[Klubba's Kiosk]] stands to the left of Gloomy Gulch and can be visited from then on.
+
+== Trivia ==
+
+* [[Krazy Koaster]] is the last of the three roller coaster levels, and the only one that is just a ride: no gates and no rivals.
+
+== See also ==
+
+* [[Gloomy Gulch/Technical|Technical details]]
+* [[World Map]]
+
+[[Category:Worlds]]

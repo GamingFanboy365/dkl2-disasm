@@ -1,0 +1,58 @@
+<!-- Page title: Red Balloon/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$0c</code>
+|-
+! Init
+| <code>03:6740</code>
+|-
+! Update
+| <code>03:674e</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$3b</code>, 2 frames
+|-
+! Spawn record
+| <code>10:5ef0</code>
+|}
+
+How the Red Balloon works in the USA/Europe version. For a general description see [[Red Balloon]].
+
+== Behaviour ==
+
+<code>RedBalloonAnim</code> (<code>03:6773</code>) sets the target Y speed to -10 (10/16 pixel per frame upwards) and alternates two frames. There is no trigger: the balloon rises from the moment it is spawned.
+
+On contact <code>UpdateRedBalloon</code> sets the slot state to 1, plays a sound and starts <code>RedBalloonPopAnim</code> (<code>03:677d</code>). Its command <code>$9a</code> adds 1 to <code>hLives</code>, which stops at 255. Then the eight frames of the puff (set <code>$3c</code>) are shown and the object is removed.
+
+== It does not come back ==
+
+<code>InitRedBalloon</code> replaces the marker address in slot bytes 0 and 1 with <code>$deab</code>, the dummy that objects made by code use. Normally <code>RemoveObject</code> clears the "taken" flag of a marker when an object leaves the area unharmed. For the balloon it clears the dummy, so the real marker stays taken and the balloon does not appear again until the level is loaded anew. That also happens after a bonus stage.
+
+== Sources ==
+
+{| class="wikitable sortable"
+! Source !! Balloons
+|-
+| Record <code>10:5ef0</code> in 11 levels
+| style="text-align:right" | 16
+|-
+| Chests with one hit (<code>10:63d8</code>)
+| style="text-align:right" | 2
+|-
+| Chests with three hits (<code>10:63d0</code>)
+| style="text-align:right" | 2
+|-
+| No-animal signs (<code>10:6498</code>)
+| style="text-align:right" | 2
+|}
+
+Code never spawns the type directly. The other places that add a life are the banana counter (<code>00:20b4</code>) and <code>GiveLetterLife</code> (<code>05:48e3</code>).
+
+<code>UpdateLifeHearts</code> (<code>05:4408</code>) draws at most 18 hearts, while the counter behind them goes on.
+
+[[Category:Technical articles]]
+[[Category:Items and objects]]

@@ -1,0 +1,69 @@
+<!-- Page title: DK Coin -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Item
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Used for
+| Ranking at the end of the game
+|-
+! Total
+| 40
+|}
+
+A '''DK Coin''' is a big coin with the letters DK. There are 40 in ''Donkey Kong Land 2''. They buy nothing, but they decide the place of the Kongs in the "Video Game Heroes" ranking that is shown after the ending.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Place !! Coins
+|-
+| Hidden in the levels of the first five worlds and in Screech's Sprint
+| style="text-align:right" | 33
+|-
+| Prize for winning Rickety Race
+| style="text-align:right" | 1
+|-
+| Bonus stages of the Lost World
+| style="text-align:right" | 5
+|-
+| Dropped by King K. Rool in Krocodile Kore
+| style="text-align:right" | 1
+|}
+
+* Every ordinary level outside the [[Lost World]] has exactly one.
+* In [[Rickety Race]] the coin appears only when all [[Rival Cart|rival carts]] are out of the way.
+* The five [[Lost World]] levels with a bonus stage are Jungle Jinx, Black Ice Battle, Fiery Furnace, Klobber Karnage and Animal Antics.
+* [[King K. Rool]] drops the last one when he is beaten for good in [[Krocodile Kore]].
+
+A coin counts from the moment it is touched, even if the Kongs lose a life before the end of the level. Afterwards a coin with a tick marks the place.
+
+== The ranking ==
+
+Two rivals with fixed scores stand on the podium.
+
+{| class="wikitable sortable"
+! DK Coins !! Place
+|-
+| style="text-align:right" | 40
+| first
+|-
+| style="text-align:right" | 30 to 39
+| second, behind Mario with 39
+|-
+| style="text-align:right" | 0 to 29
+| third, behind Mario and Yoshi with 29
+|}
+
+A tie does not help: with exactly 39 or 29 coins the rival still stands above the Kongs. Only the full set beats Mario.
+
+== See also ==
+
+* [[DK Coin/Technical|Technical details]]
+* [[Kremkoin]]
+* [[Completion]]
+
+[[Category:Items and objects]]

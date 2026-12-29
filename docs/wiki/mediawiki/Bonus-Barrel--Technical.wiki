@@ -92,4 +92,4 @@ The room header stores the type (byte 7) and the time in BCD seconds (byte 8).
 * '''Bonus exit 2''' is supported everywhere, but no placed entrance uses it.
 
 [[Category:Technical articles]]
-[[Category:Objects]]
+[[Category:Barrels]]

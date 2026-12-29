@@ -1,0 +1,102 @@
+<!-- Page title: Kleaver's Kiln/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$28</code>
+|-
+! Header address
+| <code>10:438d</code>
+|-
+! Map address
+| <code>16:52b8</code>
+|-
+! Size
+| 27 x 9 cells
+|-
+! Tileset
+| 8 (volcano)
+|-
+! Music
+| <code>$23</code>
+|-
+! Object set
+| 8
+|}
+
+How the level Kleaver's Kiln is stored in the USA/Europe version. For a general description see [[Kleaver's Kiln]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$28</code>, 27 x 9 cells at <code>16:52b8</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 8 (volcano), 8
+|-
+| style="text-align:right" | 3
+| flags
+| <code>20</code> bit 5 camera holds its height in some states
+|-
+| style="text-align:right" | 4
+| song
+| <code>$23</code>, used by all seven boss levels
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (2,5)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (2,5), unused: no Star Barrel is placed
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| none
+|-
+| style="text-align:right" | 17-19
+| rooms
+| none
+|}
+
+== Objects ==
+
+Only these objects are placed. Everything else is spawned by the script of the boss.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$1f</code>
+| Krockhead
+| style="text-align:right" | 6
+| <code>02</code> up while the countdown runs
+| -
+|-
+| <code>$46</code>
+| Kleaver
+| style="text-align:right" | 1
+| -
+| (5,5)
+|}
+
+== Notes ==
+
+* <code>KleaverScript</code> (<code>05:7193</code>) waits for a hit in state 2 (twice) and state 7 (twice), so Kleaver takes four hits.
+* State 5 writes <code>$20</code> to the countdown <code>$df6f</code>. All six Krockheads use parameter 2 and stay up for 512 frames.
+* Level number <code>$28</code> is tested in the knockback code: X speed at <code>05:50c3</code> and Y speed at <code>05:50df</code> are halved here.
+* A barrel of type <code>$2f</code> that breaks in the air leaves a cannonball (<code>$3a</code>) only in boss levels (<code>hBossLevel</code>, tested at <code>03:5fa7</code>).
+
+[[Category:Technical articles]]
+[[Category:Levels]]

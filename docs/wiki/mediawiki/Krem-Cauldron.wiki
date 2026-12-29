@@ -1,0 +1,115 @@
+<!-- Page title: Krem Cauldron -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| World
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Number
+| 2
+|-
+! Theme
+| Volcano, swamp and shipwreck
+|-
+! Levels
+| 10 and a boss
+|-
+! Boss
+| Kleaver
+|-
+! Previous
+| Gangplank Galleon
+|-
+! Next
+| Krazy Kremland
+|}
+
+'''Krem Cauldron''' is the second world of ''Donkey Kong Land 2'' and the largest one, with ten levels and a boss. Its map shows smoking volcanoes and a mountain on the right and a wrecked ship in a swamp on the left.
+
+The Kongs begin at the volcanoes, where the levels are full of lava and narrow mine shafts. From [[Barrel Bayou]] on the way leads through the swamp and into the wreck.
+
+All five animal friends can be found here. Klampons, Mini-Neckies, Puftups, Krooks and Kannons appear for the first time, and nearly every level has an idea of its own: [[Clapper|Clappers]] that cool boiling water, [[Hot-Air Balloon|hot-air balloons]], [[Light Barrel|Light Barrels]] in the dark and slime that rises behind the Kongs.
+
+== Levels ==
+
+{| class="wikitable sortable"
+! Level !! Setting !! Animal friend !! Bonus stages
+|-
+| [[Hothead Hop]]
+| Volcano
+| [[Squitter]]
+| style="text-align:right" | 2
+|-
+| [[Kannon's Klaim]]
+| Mine shaft
+| -
+| style="text-align:right" | 1
+|-
+| [[Lava Lagoon]]
+| Flooded ship hold with hot water
+| [[Enguarde]]
+| style="text-align:right" | 2
+|-
+| [[Redhot Ride]]
+| Volcano
+| [[Rambi]]
+| style="text-align:right" | 1
+|-
+| [[Squawks's Shaft]]
+| Mine shaft
+| [[Squawks]]
+| style="text-align:right" | 2
+|-
+| [[Barrel Bayou]]
+| Swamp
+| [[Rambi]]
+| style="text-align:right" | 2
+|-
+| [[Glimmer's Galleon]]
+| Dark flooded ship hold
+| [[Enguarde]]
+| style="text-align:right" | 2
+|-
+| [[Krockhead Klamber]]
+| Swamp
+| -
+| style="text-align:right" | 1
+|-
+| [[Rattle Battle]]
+| Ship deck
+| [[Rattly]]
+| style="text-align:right" | 1
+|-
+| [[Slime Climb]]
+| Ship rigging over rising slime
+| -
+| style="text-align:right" | 1
+|-
+| [[Kleaver's Kiln]] (boss)
+| Volcano
+| -
+| style="text-align:right" | -
+|}
+
+The bonus stages of this world give 15 [[Kremkoin|Kremkoins]], and each of the ten regular levels has one [[DK Coin]].
+
+== Shops ==
+
+[[Kong Kollege]] is on a side path next to Lava Lagoon, and [[Funky's Flights]] stands between Squawks's Shaft and Barrel Bayou.
+
+== Boss ==
+
+[[Kleaver]] guards the end of the world in [[Kleaver's Kiln]]. After him the path to [[Krazy Kremland]] is open.
+
+== Trivia ==
+
+* ''Donkey Kong Country 2'' has two worlds in place of this one, Crocodile Cauldron and Krem Quay. Almost all of their levels have a namesake here.
+
+== See also ==
+
+* [[World Map]]
+* [[Krem Cauldron/Technical|Technical details]]
+
+[[Category:Worlds]]

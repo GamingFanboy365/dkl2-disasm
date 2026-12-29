@@ -1,0 +1,111 @@
+<!-- Page title: Dungeon Danger -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| K. Rool's Keep, level 3 of 7
+|-
+! Setting
+| Dungeon
+|-
+! Previous
+| [[Windy Well]]
+|-
+! Next
+| [[Clapper's Cavern]]
+|-
+! Bonus stages
+| 2
+|}
+
+'''Dungeon Danger''' is the third level of [[K. Rool's Keep]] in ''Donkey Kong Land 2''. It is a climb through a stone dungeon full of hanging chains.
+
+== The level ==
+
+The level starts at the bottom right and ends at the top right. In between the path swings from one side to the other. Chains hang alone, side by side or as nets, and [[Klinger|Klingers]] move along them. They slide down much faster than they climb.
+
+A lone [[Invincibility Barrel]] stands near the middle, close to the DK Coin.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Klinger]]
+| style="text-align:right" | 10
+|-
+| [[Neek]]
+| style="text-align:right" | 9
+|-
+| [[Spiny]]
+| style="text-align:right" | 8
+|-
+| [[Klampon]]
+| style="text-align:right" | 4
+|-
+| [[Zinger]]
+| style="text-align:right" | 3
+|}
+
+== Things to find ==
+
+{| class="wikitable sortable"
+! Item !! Where
+|-
+| Letter K
+| by the right wall, soon after the start
+|-
+| Letter O
+| between stone blocks on the left side, over the Bonus Cannon
+|-
+| Letter N
+| on the left side in the upper part
+|-
+| Letter G
+| at the right wall, a little below the target
+|-
+| [[Banana Coin|Banana Coins]]
+| three, all in the open
+|-
+| [[Red Balloon]]
+| below the letter K
+|-
+| [[DK Coin]]
+| in a corridor in the middle of the level, over a Spiny
+|}
+
+There is also one [[DK Barrel]]. The [[Star Barrel]] stands about halfway through.
+
+== Bonus stages ==
+
+{| class="wikitable sortable"
+! Game !! Time !! Goal !! Entrance
+|-
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Bonus Cannon on the floor at the far left, about halfway up. Its [[Cannonball]] lies higher up and farther right
+|-
+| Collect the Stars
+| style="text-align:right" | 20 s
+| all 18 stars
+| invisible barrel on a stone block at the right side, near the top
+|}
+
+Each stage is worth one [[Kremkoin]]. See [[Bonus Stage]] for the rules.
+
+== Trivia ==
+
+* No other level from the last four worlds has an Invincibility Barrel.
+
+== See also ==
+
+* [[Dungeon Danger/Technical|Technical details]]
+* [[K. Rool's Keep]]
+
+[[Category:Levels]]

@@ -1,0 +1,91 @@
+<!-- Page title: Bonus Stage/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Room headers
+| <code>10:4405</code>, 65 entries of 12 bytes
+|-
+! Title card
+| <code>05:62ca</code> ShowBonusIntro
+|-
+! Timer
+| <code>05:4747</code> UpdateBonusTimer
+|-
+! Prize
+| <code>03:47f2</code> UpdateBonusCoin
+|-
+! Song
+| <code>$13</code>
+|}
+
+How bonus stages work in the USA/Europe version. For a general description see [[Bonus Stage]]. The entrances and the way back are covered in [[Bonus Barrel/Technical]].
+
+== Room header ==
+
+{| class="wikitable sortable"
+! Byte !! Meaning
+|-
+| style="text-align:right" | 0, 1, 2
+| room number, tileset, object set
+|-
+| style="text-align:right" | 3-6
+| flags, song, liquid row, wind or liquid list, as in a level header
+|-
+| style="text-align:right" | 7
+| type: 0 find the token, 1 collect the stars, 2 destroy them all, 3 warp
+|-
+| style="text-align:right" | 8
+| seconds, BCD
+|-
+| style="text-align:right" | 9
+| stars or enemies needed, BCD
+|-
+| style="text-align:right" | 10, 11
+| start position, map column and row
+|}
+
+Room numbers come in groups of five. Rooms <code><nowiki>5 * n</nowiki></code> to <code><nowiki>5 * n + 4</nowiki></code> belong to object set ''n''. All 65 headers name song <code>$13</code>. If an exit has no room, the lookup falls back to room <code>00</code> (<code>00:03ef</code>).
+
+== Title card ==
+
+<code>ShowBonusIntro</code> returns at once for a warp. For the other types it unpacks one of three pictures from bank <code>1c</code>, prints the goal and starts song <code>$13</code>. The text shakes because <code>rSCY</code> switches between -2 and 2 every 8 frames below line <code>$78</code>. The card ends after 180 frames or when A, B or Start is pressed.
+
+== Timer ==
+
+<code>UpdateBonusTimer</code> subtracts 1 (BCD) from <code>wBonusSeconds</code> (<code>$c5f8</code>) whenever the low six bits of <code>wFrameCounter</code> are 0. A second is therefore 64 frames, about 1.07 real seconds. If the counter is already 0 at such a step, the time is up:
+
+# song <code>$14</code> starts,
+# <code>wExitLevel</code> is set to 1 and <code>wExitType</code> to 3,
+# <code>hExitDelay</code> is set to <code>$23</code>.
+
+The timer is skipped while the stage is already ending and in warp rooms.
+
+== Goal and prize ==
+
+<code>wBonusItemsLeft</code> (<code>$c5f9</code>, BCD) starts with header byte 9. Stars and defeated enemies count it down. Token stages start at 0, so their coin is visible from the beginning.
+
+{| class="wikitable sortable"
+! Object type !! Parameter !! Prize !! Stages
+|-
+| <code>$53</code>
+| style="text-align:right" | 1
+| Kremkoin
+| style="text-align:right" | 46
+|-
+| <code>$54</code>
+| style="text-align:right" | 2
+| DK Coin
+| style="text-align:right" | 5
+|}
+
+<code>InitBonusCoin</code> (<code>03:4792</code>) hides the coin until the counter is 0. If the bonus was won before, it uses sprite set <code>$7e</code> (the hollow coin) and <code>UpdateBonusCoinDone</code> (<code>03:47ae</code>). This routine still sets <code>wLevelComplete</code> and plays the winning song <code>$15</code>, but adds no coin.
+
+In a star stage the banana counter on screen counts stars. The real number of bananas waits in <code>hSavedBananas</code> (<code>$ffed</code>).
+
+== Unused content ==
+
+* Room <code>24</code>, a finished star stage, and ten placeholder rooms. See [[Unused Content/Technical]].
+* The prize coin records with parameter 0 (<code>10:5ec0</code>, Banana Coin) and 3 (<code>10:5ed0</code>, the unused coin). The first is found only in placeholder rooms, the second nowhere.
+* Bit 5 of the level flags and exit 2 are reserved for a third bonus stage. No level has one.
+
+[[Category:Technical articles]]
+[[Category:Systems]]

@@ -1,0 +1,84 @@
+<!-- Page title: Level Target/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$11</code>
+|-
+! Init
+| <code>03:59b8</code>
+|-
+! Update
+| <code>03:59c0</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$6c</code>, 6 frames
+|-
+! Spawn record
+| <code>10:5f08</code>
+|-
+! Placed
+| 39
+|}
+
+How the Level Target works in the USA/Europe version. For a general description see [[Level Target]].
+
+It has no parameters, and each level from <code>$00</code> to <code>$26</code> has one.
+
+== Trigger ==
+
+<code>UpdateLevelTarget</code> reacts to a contact if all of these hold:
+
+* the slot state is 0, so it works only once
+* <code>wOnSolidObject</code> is 0: the player is not standing on another object
+* the player state is <code>$07</code> (land), <code>$15</code> (bounce off an enemy) or <code>$1c</code> (jump while carrying)
+* the Y speed is not negative
+
+There is no test of height or speed.
+
+== Effect ==
+
+{| class="wikitable sortable"
+! What !! Value
+|-
+| <code>LevelTargetHitAnim</code>
+| the plate springs down and up, frames 0-5
+|-
+| Player speed
+| X 0, Y -90
+|-
+| Player state
+| <code>$18</code> (launched)
+|-
+| Launch timers <code>$df25</code>, <code>$df26</code>
+| 10 and 100
+|-
+| Bits 0 and 1 of <code>wPlayerFlags</code>
+| cleared: no floor collision, no gravity
+|-
+| <code>wPlayerControlLost</code>
+| 2
+|-
+| <code>hContinueLevel</code>
+| <code>$ff</code>, which forgets the Star Barrel
+|-
+| <code>wLevelComplete</code>
+| 1
+|-
+| Music
+| <code>$12</code>
+|-
+| <code>wExitTimer</code>
+| 45, in steps of 4 frames
+|}
+
+The bosses set <code>wLevelComplete</code> and <code>wExitTimer</code> themselves, most of them through <code>BossDefeatedReward</code> (<code>05:6c64</code>).
+
+== Unused ==
+
+<code>DebugWinLevel</code> (<code>05:4a3a</code>) ends a level as if it had been won, without a target. Nothing calls it.
+
+[[Category:Technical articles]]
+[[Category:Items and objects]]

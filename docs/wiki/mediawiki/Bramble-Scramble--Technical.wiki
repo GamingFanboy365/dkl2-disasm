@@ -1,0 +1,280 @@
+<!-- Page title: Bramble Scramble/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$10</code>
+|-
+! Header address
+| <code>10:41ad</code>
+|-
+! Map address
+| <code>18:745e</code>
+|-
+! Size
+| 70 x 64 cells
+|-
+! Tileset
+| 5 (bramble)
+|-
+! Music
+| <code>$16</code>
+|-
+! Object set
+| 5
+|}
+
+How the level Bramble Scramble is stored in the USA/Europe version. For a general description see [[Bramble Scramble]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$10</code>, 70 x 64 cells at <code>18:745e</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 5 (bramble), 5
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$16</code>, shared with Bramble Blast, Screech's Sprint, Jungle Jinx, Klobber Karnage and Animal Antics
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (4,54)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (42,28)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (47,27)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>1b</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$07</code>
+| Flitter (vertical)
+| style="text-align:right" | 1
+| <code>01 00</code> still
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (13,59)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (63,56)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (32,27)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (39,17)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 4
+| -
+| (15,37), (35,10), (47,21), (65,56)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (24,18)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 8
+| -
+| several
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (57,16)
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 4
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 4
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 3
+| <code>00 00</code> turns at walls
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 18
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 9
+| <code>01 00</code> still
+| -
+|-
+| <code>$15</code>
+| Zinger (horizontal)
+| style="text-align:right" | 19
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (51,24)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| <code>01</code> next start facing left
+| (42,28)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 5
+| -
+| (10,51), (16,10), (20,2), (40,28), (67,45)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 2
+| <code>03</code> Squawks
+| (5,31), (48,58)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 ff 00 00</code> reward none, animal any
+| (28,10)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>01 ff 00 00</code> reward none, animal any
+| (61,30)
+|-
+| <code>$25</code>
+| Krook (walking)
+| style="text-align:right" | 1
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$29</code>
+| Krook (standing)
+| style="text-align:right" | 1
+| <code>00</code> facing 0
+| -
+|-
+| <code>$29</code>
+| Krook (standing)
+| style="text-align:right" | 1
+| <code>01</code> facing 1
+| -
+|-
+| <code>$2b</code>
+| Click-Clack
+| style="text-align:right" | 11
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| -
+| Single bananas
+| style="text-align:right" | 123
+| -
+| -
+|}
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>1b</code>
+| <code>10:45cb</code>
+| Collect the Stars
+| style="text-align:right" | 25
+| style="text-align:right" | 31
+| <code>17:4b8e</code>
+| 21 x 15
+| <code>00</code>
+| visible, (51,24)
+| (47,27)
+| Kremkoin
+|}
+
+Objects in room <code>1b</code>, start (5,12):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (17,11)
+|-
+| -
+| Stars
+| style="text-align:right" | 31
+| -
+| -
+|}
+
+== Notes ==
+
+* The Star Barrel has parameter 1, so after losing a life the player starts facing left.
+* The brambles have attribute bit 6, the ropes bits 3 (horizontal) and 4 (vertical).
+
+[[Category:Technical articles]]
+[[Category:Levels]]

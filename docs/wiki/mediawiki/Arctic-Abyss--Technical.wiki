@@ -1,0 +1,317 @@
+<!-- Page title: Arctic Abyss/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$06</code>
+|-
+! Header address
+| <code>10:40e5</code>
+|-
+! Map address
+| <code>19:59d4</code>
+|-
+! Size
+| 71 x 40 cells
+|-
+! Tileset
+| 2 (ice)
+|-
+! Music
+| <code>$1e</code>
+|-
+! Object set
+| 2
+|}
+
+How the level Arctic Abyss is stored in the USA/Europe version. For a general description see [[Arctic Abyss]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$06</code>, 71 x 40 cells at <code>19:59d4</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 2 (ice), 2
+|-
+| style="text-align:right" | 3
+| flags
+| <code>01</code> bit 0 ice physics
+|-
+| style="text-align:right" | 4
+| song
+| <code>$1e</code>, shared with Clapper's Cavern and Black Ice Battle
+|-
+| style="text-align:right" | 5
+| liquid row
+| 5
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (3,26)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (27,3)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (42,18), 1: (66,10)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>0a</code>, 1: <code>0b</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 3
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (14,25)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (25,8)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (53,23)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (55,17)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 2
+| -
+| (28,7), (55,37)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (47,1)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 3
+| -
+| (27,18), (52,23), (54,23)
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (53,4)
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 1
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$16</code>
+| Flotsam
+| style="text-align:right" | 12
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$16</code>
+| Flotsam
+| style="text-align:right" | 4
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 80</code> exit 0, invisible
+| (23,12)
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>01 00</code> exit 1, visible
+| (55,11)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| -
+| (27,3)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 3
+| -
+| (16,36), (40,9), (69,21)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 3
+| <code>04</code> Enguarde
+| (6,32), (40,7), (46,9)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 0c 00 00</code> reward Red Balloon, animal any
+| (5,6)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>01 ff 00 00</code> reward none, animal any
+| (65,6)
+|-
+| <code>$32</code>
+| Lockjaw
+| style="text-align:right" | 3
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$33</code>
+| Shuri
+| style="text-align:right" | 8
+| -
+| -
+|-
+| <code>$35</code>
+| Puftup (horizontal)
+| style="text-align:right" | 6
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$36</code>
+| Puftup (vertical)
+| style="text-align:right" | 5
+| <code>01 00 fc 01 f8 00</code> rises 4 cells and stays, speed 8
+| -
+|-
+| <code>$36</code>
+| Puftup (vertical)
+| style="text-align:right" | 5
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$37</code>
+| Puftup (still)
+| style="text-align:right" | 6
+| <code>00 00</code> inflates and deflates on the spot
+| -
+|-
+| -
+| Single bananas
+| style="text-align:right" | 77
+| -
+| -
+|}
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>0a</code>
+| <code>10:44ff</code>
+| Find the Token
+| style="text-align:right" | 15
+| style="text-align:right" | -
+| <code>17:434a</code>
+| 11 x 16
+| <code>00</code>
+| invisible, (23,12)
+| (42,18)
+| Kremkoin
+|-
+| <code>0b</code>
+| <code>10:450b</code>
+| Collect the Stars
+| style="text-align:right" | 20
+| style="text-align:right" | 24
+| <code>17:43d6</code>
+| 17 x 13
+| <code>00</code>
+| visible, (55,11)
+| (66,10)
+| Kremkoin
+|}
+
+Objects in room <code>0a</code>, start (2,3):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$16</code>
+| Flotsam
+| style="text-align:right" | 3
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$33</code>
+| Shuri
+| style="text-align:right" | 3
+| -
+| -
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (8,13)
+|}
+
+Objects in room <code>0b</code>, start (8,3):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (8,10)
+|-
+| -
+| Stars
+| style="text-align:right" | 24
+| -
+| -
+|}
+
+== Notes ==
+
+* Water surface at row 5. The start position (3,26) is below it, so the level begins under water.
+* Flag bit 0 selects the ice table <code>SlopeSpeedTable.ice</code> (<code>00:0926</code>) and the second acceleration pair (<code>00:1271</code>) for the parts above water.
+* Five vertical Puftups have speed down 0: they rise four cells and stay there.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

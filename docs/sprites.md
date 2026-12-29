@@ -65,7 +65,7 @@ below `$80` show frame `n >> 2` for `(n & 3) + 3` steps, the others are commands
 
 The names are ours, based on the picture and on the object or player state that uses it.
 Sets 08 (rival's driver), 1B, 1D, 79 and 88 are identified by their object code. 79 is a figure
-that falls once in the island ending, and 88 is K. Rool's ship, which sinks
+that falls from the keep in the ending after K. Rool Duel, and 88 is Crocodile Isle, which sinks
 after Krocodile Kore.
 
 | Set | Name | Frames | Set at | Tiles from |
@@ -203,10 +203,10 @@ after Krocodile Kore.
 | 82 | Krow Egg Shards | 6 | `1d:7060` | `1d:70e0` |
 | 83 | Screech | 6 | `1d:76e0` | `1d:7740` |
 | 84 | Track Gate | 1 | `1d:7b40` | `1d:7b60` |
-| 85 | Clapper Idle | 8 | `1b:4001` | `1b:4080` |
-| 86 | Clapper Blow | 9 | `1b:4600` | `1b:4900` |
+| 85 | Clapper Spit | 8 | `1b:4001` | `1b:4080` |
+| 86 | Clapper Wait | 9 | `1b:4600` | `1b:4900` |
 | 87 | Rambi Charge | 6 | `1b:4be0` | `1b:4c60` |
-| 88 | Sinking Ship | 1 | `1b:5580` | `1b:55c0` |
+| 88 | Sinking Isle | 1 | `1b:5580` | `1b:55c0` |
 
 ## Unused
 
@@ -224,6 +224,9 @@ from all four.
 - **Set 7C** (`06:7ec0`, tiles `06:7ee0`-`06:7fe0`): four frames of 16 x 16. Two are almost
   identical clouds of tiny specks, two are flat dark smudges, probably dust or debris. The only code
   that could reach it adds the current kong number (0 or 1) to `$77` (`03:4bab`, `03:4bc0`).
+- **Set 6F** (`06:6980`, tiles `06:69a0`-`06:6a60`): the doorway, a dark hole of one frame. Its tiles are
+  loaded in the warp rooms, but the placed doorways are all invisible (`00:1df7` skips them). In the
+  emulator runs its position data was never read. Modes 1 and 2 of the object would show it.
 - **Set numbers 04, 05 and 09** point to the same data as 06 and 10 and are never used.
   Probably these enemies once had separate sets.
 

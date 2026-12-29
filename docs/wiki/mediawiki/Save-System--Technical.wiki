@@ -1,0 +1,152 @@
+<!-- Page title: Save System/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Slots
+| <code>$a000</code>, <code>$a050</code>, <code>$a0a0</code>
+|-
+! Slot size
+| 80 bytes
+|-
+! Save
+| <code>02:61b3</code> SaveCurrentGame
+|-
+! Load
+| <code>02:6245</code> LoadSelectedSlot
+|-
+! Boot check
+| <code>02:6282</code> VerifySaves
+|}
+
+How saved games work in the USA/Europe version. For a general description see [[Save System]].
+
+== Memory layout ==
+
+{| class="wikitable sortable"
+! Address !! Contents
+|-
+| <code>$a000</code>, <code>$a050</code>, <code>$a0a0</code>
+| slots 1-3
+|-
+| <code>$a100</code>, <code>$a150</code>, <code>$a1a0</code>
+| first backup of each slot
+|-
+| <code>$a200</code>, <code>$a250</code>, <code>$a2a0</code>
+| second backup of each slot
+|-
+| <code>$a300</code>
+| working save of the running game, same layout
+|}
+
+The rest of the 8 KiB holds level data while a level runs. <code>hSaveSlot</code> is the offset of the slot in use: <code>$00</code>, <code>$50</code> or <code>$a0</code>.
+
+== Slot ==
+
+{| class="wikitable sortable"
+! Offset !! Size !! Contents
+|-
+| <code>$00</code>
+| style="text-align:right" | 2
+| checksum, big endian: 16-bit sum of the other 78 bytes
+|-
+| <code>$02</code>
+| style="text-align:right" | 1
+| leading Kong, 0 Diddy, 1 Dixie
+|-
+| <code>$03</code>
+| style="text-align:right" | 1
+| 1 = partner present
+|-
+| <code>$04</code>, <code>$05</code>
+| style="text-align:right" | 2
+| world, map node
+|-
+| <code>$06</code>
+| style="text-align:right" | 3
+| play time: hours (at most 99), minutes, seconds, BCD
+|-
+| <code>$09</code>, <code>$0a</code>, <code>$0b</code>
+| style="text-align:right" | 3
+| Banana Coins, Kremkoins, DK Coins, BCD
+|-
+| <code>$0c</code>
+| style="text-align:right" | 1
+| no use found
+|-
+| <code>$0d</code>
+| style="text-align:right" | 8
+| world flags, indexed by <code>hWorld</code>
+|-
+| <code>$15</code>
+| style="text-align:right" | 50
+| level flags, 46 used
+|-
+| <code>$47</code>
+| style="text-align:right" | 9
+| not used
+|}
+
+Offsets <code>$02</code>-<code>$0c</code> are a copy of <code>$ffac</code>-<code>$ffb6</code>.
+
+== Flags ==
+
+{| class="wikitable sortable"
+! Bit !! Level flags !! World flags
+|-
+| style="text-align:right" | 0
+| cleared
+| last level cleared
+|-
+| style="text-align:right" | 1
+| DK Coin found
+| all DK Coins found
+|-
+| style="text-align:right" | 2
+| Kremkoin of a boss taken (K. Rool Duel only)
+| Funky's Flights paid
+|-
+| style="text-align:right" | 3
+| bonus stage 1 won
+| free save at Kong Kollege used
+|-
+| style="text-align:right" | 4
+| bonus stage 2 won
+| Klubba paid (world 0 only)
+|-
+| style="text-align:right" | 5
+| bonus stage 3 won, no level has one
+| -
+|-
+| style="text-align:right" | 6
+| all bonus stages won, also set when a level without any is cleared
+| all bonus stages won
+|-
+| style="text-align:right" | 7
+| first cleared with Dixie in the lead
+| tested by the map but never set
+|}
+
+<code>UpdateWorldFlags</code> (<code>02:7750</code>) recomputes bits 1 and 6 of the world flags when a map is loaded.
+
+== Saving and loading ==
+
+# <code>SaveCurrentGame</code> copies the working save and the progress variables to the slot, computes the checksum and writes the slot three times. It is called from Kong Kollege and from <code>AutoSaveAfterEnding</code> (<code>02:5ec1</code>).
+# At boot <code>VerifySaves</code> checks the slots. If all three copies of a slot are bad, the main copy is cleared.
+# <code>LoadSelectedSlot</code> copies the slot back. If the saved world is not 0 it sets <code>hWorld</code> to 0 and the node to the entrance of that world.
+# <code>StartSession</code> (<code>05:4090</code>) sets 5 lives, 0 bananas and 0 Banana Coins, then <code>ApplyCheats</code> (<code>05:412c</code>) runs.
+
+<code>LevelFailed</code> (<code>00:0363</code>) stores the level flags before it takes the life, so bonus wins and DK Coins survive a lost life.
+
+== File select ==
+
+<code>FileSelectScreen</code> (<code>02:5ee2</code>) reads the main copies only and does not check them again. <code>DrawFilePercent</code> (<code>02:60e8</code>) returns A = 1 for a slot with a count of 0, which is then shown as empty. <code>ConfirmErase</code> (<code>05:64d3</code>) erases only if Start is pressed alone.
+
+== Errors and unused data ==
+
+* '''Backups are not restored.''' <code>CopySaveSlot</code> (<code>02:62cc</code>) begins with <code>pop bc</code> and <code>push bc</code>. This replaces the destination by its own return address, so the copy goes to ROM. In a test a damaged slot with two good backups stayed damaged.
+* '''Banana Coins''' are loaded and then cleared at <code>05:4097</code>.
+* '''The map node''' is loaded and then replaced. It is kept only for world 0, the state written by the automatic save.
+* '''Unused space:''' 9 bytes at the end of each slot and four level flag bytes beyond level <code>$2d</code>.
+* '''Test routine:''' see <code>DebugUnlockSlot1</code> in [[Unused Content/Technical]].
+
+[[Category:Technical articles]]
+[[Category:Systems]]

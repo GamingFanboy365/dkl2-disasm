@@ -1,0 +1,67 @@
+<!-- Page title: Banana/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object types
+| <code>$00</code> formation, <code>$0b</code> bunch
+|-
+! Bunch init
+| <code>03:6537</code>
+|-
+! Bunch update
+| <code>03:653f</code>
+|-
+! Sprite set
+| <code>$3a</code> (bunch), 4 frames
+|-
+! Counter
+| <code>hBananas</code>, BCD
+|}
+
+How bananas work in the USA/Europe version. For a general description see [[Banana]].
+
+== Single bananas ==
+
+A map marker whose record has type <code>$00</code> never becomes an object. <code>SpawnBananaGroup</code> (<code>00:2340</code>) reads the number of bananas from byte 1 of the record and one offset for each from the following bytes, and puts them in <code>wBananas</code> (<code>$c200</code>), a list of 20 slots of 8 bytes. The marker in SRAM keeps one "taken" bit per banana.
+
+A touched banana gets a speed in byte 5 and 6 and a 1 in byte 7. <code>MoveCollectedBanana</code> (<code>00:2077</code>) then moves it in screen coordinates and counts it only when it has left the screen. <code>FinishPickups</code> (<code>05:4def</code>) credits those still in flight when a level ends.
+
+When <code>hBananas</code> is <code>$99</code> the next banana writes 0 and adds 1 to <code>hLives</code>, which stops at 255. <code>StartSession</code> (<code>05:4090</code>) clears the count, the save file has no field for it.
+
+== Bunches ==
+
+<code>UpdateBananaBunch</code> waits for contact bit 0 and then sets bit 6 of the slot state. From then on it raises the state every fourth frame, takes a free slot of <code>wBananas</code> for a banana that is already flying, and removes itself when the count reaches 11. That makes ten bananas. The state is raised before the search, so a banana is lost if all 20 slots are in use.
+
+== Formations ==
+
+{| class="wikitable sortable"
+! Records !! Shape !! Markers in used maps
+|-
+| <code>10:5ff0</code>, <code>10:6058</code>
+| one banana, in the centre or at the left edge of the cell
+| style="text-align:right" | 3232
+|-
+| <code>10:5ff8</code>
+| three in a row
+| style="text-align:right" | 32
+|-
+| <code>10:6000</code>
+| three in a column
+| style="text-align:right" | 38
+|-
+| <code>10:6010</code>
+| three on a diagonal going down
+| style="text-align:right" | 2
+|-
+| <code>10:6018</code>-<code>10:6030</code>
+| triangle of six, pointing in four directions
+| style="text-align:right" | 68
+|}
+
+The markers include those of the star rooms, which use the same records.
+
+== Unused records ==
+
+Five formations of three are not placed: the rising diagonal (<code>10:6008</code>), two gentle slopes and two steep ones (<code>10:6038</code>-<code>10:6050</code>). There is also a chest record with a bunch that needs three hits (<code>10:63e0</code>).
+
+[[Category:Technical articles]]
+[[Category:Items and objects]]

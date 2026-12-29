@@ -1,0 +1,72 @@
+<!-- Page title: Star Barrel/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$19</code>
+|-
+! Init
+| <code>03:5864</code>
+|-
+! Update
+| <code>03:5895</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$6e</code>, 8 frames
+|-
+! Spawn records
+| <code>10:5f40</code>, <code>10:5fe8</code>
+|}
+
+How the Star Barrel works in the USA/Europe version. For a general description see [[Star Barrel]].
+
+== Touch ==
+
+<code>UpdateStarBarrel</code> sets the slot state to 1, plays a sound, starts <code>BarrelBreakAnim</code> and stores:
+
+{| class="wikitable sortable"
+! Variable !! Value
+|-
+| <code>hContinueLevel</code>
+| <code>hLevel</code>
+|-
+| <code>hContinueLetters</code>
+| <code>wKongLetters</code>
+|-
+| <code>hContinueCharacter</code> (<code>$ffa9</code>)
+| <code>wPlayerCharacter</code>
+|}
+
+The third is written here and cleared in bank <code>05</code>, but no code that reads it was found. The restart uses the leading Kong.
+
+== Restart ==
+
+When a level is entered and <code>hContinueLevel</code> equals it, <code>RunLevel</code> loads the letters and uses start position 1 of the level header. The position therefore does not come from the barrel object. The barrel recognises the case by <code>wSpawningInitial</code>, which is set while the objects around the start are created:
+
+* <code>wFreezeTimer</code> is set to 35, so the player waits.
+* <code>StarBarrelLaunchAnim</code> (<code>03:58d6</code>) shakes the barrel, plays a sound and breaks it. The slot state is 2 meanwhile, so the barrel cannot be touched again.
+
+<code>hContinueLevel</code> is <code>$ff</code> when there is no restart point. It gets this value at the start of a session (<code>05:4090</code>) and when a level target is hit.
+
+== Parameter ==
+
+{| class="wikitable sortable"
+! Value !! Record !! Placed !! Meaning
+|-
+| style="text-align:right" | 0
+| <code>10:5f40</code>
+| style="text-align:right" | 36
+| the facing of the player is left alone
+|-
+| style="text-align:right" | 1
+| <code>10:5fe8</code>
+| style="text-align:right" | 2
+| the facing is reversed at a restart
+|}
+
+Value 1 is used in Bramble Scramble and Hornet Hole.
+
+[[Category:Technical articles]]
+[[Category:Barrels]]

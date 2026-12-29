@@ -173,10 +173,12 @@ they set a target (`wPlayerTargetXSpeed`, `wPlayerTargetYSpeed`) and
 
 | Value | Use |
 |---|---|
-| `$19` | walk |
+| `$19` | walk, Squawks (`$23` with B held) |
 | `$23` | run, helicopter spin, air control |
 | `$28` | jump with B held |
-| `$1e` | Enguarde and Squawks forward, carry walk |
+| `$1e` | Enguarde forward, carry walk, air control while falling (Dixie keeps `$23`) |
+| `$3f` | Rambi's charge, Enguarde's dash |
+| `$0f` | Rattly on the ground, `$19` with B held |
 | `$af` | start of a jump (-81, about 5 pixels per frame) |
 | `$9b` / `$91` | bounce off an enemy, the second with A held |
 | `$8c` / `$82` | the same for Rattly. `$8c` is also his charged jump |
@@ -253,7 +255,7 @@ life, 9e turns floor collision off and 9f queues a sound.
 
 `UpdateObjectDistances` and `CheckObjectContacts` handle four of the eight objects per
 frame. Hit boxes are two bytes per sprite set at `1f:4e05`, four nibbles for the
-extents in units of 2 pixels, mirrored with the facing. The high nibble of the object
+extents in units of 4 pixels, mirrored with the facing. The high nibble of the object
 flags (`slot + $16`) is its contact type. It is copied to bits 4-7 of `wPlayerFlags2`
 and handled at `05:4ef7`:
 

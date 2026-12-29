@@ -1,0 +1,130 @@
+<!-- Page title: The Flying Krock/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! World number
+| 7
+|-
+! Nodes
+| <code>02:7adf</code>, 4
+|-
+! Paths
+| <code>02:7aff</code>
+|-
+! Tiles
+| <code>1f:6a6f</code>
+|-
+! Tilemap
+| <code>1f:74b9</code>
+|-
+! SGB palette
+| <code>$0c</code>
+|}
+
+How the world map of The Flying Krock is stored in the USA/Europe version. For a general description see [[The Flying Krock]].
+
+== Map data ==
+
+{| class="wikitable sortable"
+! Data !! Found through !! Address
+|-
+| tiles
+| <code>WorldMapGraphics</code> + 42 (<code>02:77d7</code>)
+| <code>1f:6a6f</code>, 240 tiles
+|-
+| tilemap
+| the same entry
+| <code>1f:74b9</code>, 20 x 16 tiles
+|-
+| nodes
+| <code>WorldMapLayouts</code> + 28 (<code>02:77f9</code>)
+| <code>02:7adf</code>, 4 entries of 8 bytes
+|-
+| paths
+| the same entry
+| <code>02:7aff</code>, own list, 5 entries of 6 bytes
+|-
+| SGB palette
+| <code>WorldPalettes</code> (<code>02:71de</code>)
+| <code>$0c</code>
+|}
+
+== Nodes ==
+
+X and Y are the node position in pixels. The four direction columns show the node that the path leads to. "Walks on" is the button that <code>LevelExitDirections</code> (<code>02:7eeb</code>) presses for the player after the level is cleared.
+
+{| class="wikitable sortable"
+! Node !! Type !! Place !! X, Y !! Left !! Right !! Up !! Down !! Scroll !! Walks on
+|-
+| style="text-align:right" | 0
+| <code>$11</code>
+| Screech's Sprint
+| 110, 130
+| style="text-align:right" | 2
+| style="text-align:right" | 1
+| style="text-align:right" | 3
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| up
+|-
+| style="text-align:right" | 1
+| <code>$81</code>
+| Kong Kollege
+| 140, 130
+| style="text-align:right" | 0
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 2
+| <code>$80</code>
+| Funky's Flights
+| 55, 105
+| style="text-align:right" | -
+| style="text-align:right" | 0
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 3
+| <code>$6d</code>
+| K. Rool Duel
+| 124, 80
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 0
+| style="text-align:right" | <code>$00</code>
+| -
+|}
+
+== Levels ==
+
+{| class="wikitable sortable"
+! Level !! Id !! Header !! Map !! Rooms !! Song
+|-
+| [[Screech's Sprint/Technical|Screech's Sprint]]
+| <code>$11</code>
+| <code>10:41c1</code>
+| <code>1a:5203</code>
+| <code>1c</code>
+| <code>$16</code>
+|-
+| [[K. Rool Duel/Technical|K. Rool Duel]]
+| <code>$2d</code>
+| <code>10:43f1</code>
+| <code>17:5f56</code>
+| -
+| <code>$23</code>
+|}
+
+== Notes ==
+
+* Only two levels. The last node is K. Rool Duel, type <code>$6d</code> = level <code>$2d</code>.
+* The entrance (type <code>$89</code>) is node 6 of the main map, above K. Rool's Keep. <code>IsPathOpen</code> (<code>02:75a6</code>) opens the path once bit 0 of the flag byte of world 5 is set.
+* <code>SaveLevelCleared</code> requests the ending for level <code>$2d</code> (<code>05:4186</code>).
+
+[[Category:Technical articles]]
+[[Category:Worlds]]

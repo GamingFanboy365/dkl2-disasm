@@ -1,0 +1,82 @@
+<!-- Page title: Enguarde -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Animal buddy (swordfish)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Barrels
+| 10
+|-
+! Signature move
+| Bill attack
+|-
+! First level
+| Lockjaw's Locker
+|}
+
+'''Enguarde''' the Swordfish is one of the five animals the Kongs can turn into. He is at home under water, where the Kongs themselves swim slowly and cannot defend themselves.
+
+== How to become Enguarde ==
+
+Swim into an [[Animal Barrel]] with his picture. The leading Kong turns into him until a [[No-Animal Sign]] changes them back.
+
+== Moves ==
+
+{| class="wikitable sortable"
+! Move !! Controls
+|-
+| Swim
+| Control Pad
+|-
+| Stab
+| A
+|-
+| Dash
+| hold Select without steering until he is ready, then let go
+|}
+
+Enguarde does not sink, so he can stop and wait anywhere in the water. He even fights on his own: when an enemy comes close in front of him, he stabs without being told to.
+
+The dash takes a little over half a second to prepare. It carries him forward at about twice his normal speed and defeats everything in his way for about a second.
+
+== Fighting ==
+
+His bill beats every enemy he meets in the water: [[Flotsam]], [[Lockjaw]], [[Shuri]] and [[Puftup]]. It only works while he is stabbing or dashing. An enemy that touches him from behind or from above still hurts him, so face the danger.
+
+== Where to find him ==
+
+{| class="wikitable sortable"
+! Level !! Barrels !! Reward at the signs
+|-
+| [[Lockjaw's Locker]]
+| style="text-align:right" | 2
+| two banana bunches
+|-
+| [[Lava Lagoon]]
+| style="text-align:right" | 3
+| one banana bunch
+|-
+| [[Glimmer's Galleon]]
+| style="text-align:right" | 2
+| none
+|-
+| [[Arctic Abyss]]
+| style="text-align:right" | 3
+| Red Balloon
+|}
+
+== Trivia ==
+
+* Animal Antics gives a turn to Rambi, Squitter and Rattly, but not to Enguarde.
+* Even Enguarde cannot stand the hot water of Lava Lagoon. He needs [[Clapper]] to cool it just like the Kongs do.
+
+== See also ==
+
+* [[Enguarde/Technical|Technical details]]
+* [[Rambi]], [[Squawks]], [[Squitter]], [[Rattly]]
+
+[[Category:Characters]]
+[[Category:Animal buddies]]

@@ -15,8 +15,8 @@ Covers bank `$02` from `$5D00` and all of bank `$05`. The save format is in [sav
 | Klubba's Kiosk | 02:6565 |
 | Bonus stage goal | 05:62ca |
 | Game over | 02:5d00 |
-| Ending: Crocodile Isle sinks, after K. Rool Duel | 05:52db |
-| Ending: the ship sinks, after Krocodile Kore | 05:63e0 |
+| Ending: the keep explodes and a figure falls into the sea, after K. Rool Duel | 05:52db |
+| Ending: Crocodile Isle sinks, after Krocodile Kore | 05:63e0 |
 | Video Game Heroes, cast, staff credits | 05:5435, 05:55a3, 05:58a5 |
 
 `ShowEnding` (05:406e) picks the ending by level and then runs the last three screens in a row.

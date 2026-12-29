@@ -1,0 +1,112 @@
+<!-- Page title: Rattly/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Character
+| 6
+|-
+! State table
+| <code>02:486e</code>
+|-
+! Animation table
+| <code>02:48c6</code>
+|-
+! Acceleration
+| <code>$03</code>, on ice <code>$33</code>
+|-
+! Sprite set
+| <code>$76</code>, 8 frames
+|}
+
+How Rattly works in the USA/Europe version. For a general description see [[Rattly]].
+
+== States ==
+
+{| class="wikitable sortable"
+! State !! Handler !! Notes
+|-
+| style="text-align:right" | <code>00</code>
+| <code>02:495f</code>
+| stand and move, there is no walking state
+|-
+| style="text-align:right" | <code>02</code>
+| <code>02:4923</code>
+| crouch for the super jump
+|-
+| style="text-align:right" | <code>03</code>, <code>05</code>
+| <code>02:491e</code>
+| super jump, jump. Same handler and script
+|-
+| style="text-align:right" | <code>04</code>
+| <code>02:4d25</code>
+| fall after hitting a ceiling
+|-
+| style="text-align:right" | <code>06</code>
+| <code>02:49cf</code>
+| fall, A still jumps
+|-
+| style="text-align:right" | <code>07</code>
+| <code>02:49e0</code>
+| land, A jumps again
+|}
+
+State <code>06</code> follows when state <code>00</code> finds no ground below him, for example after sliding off a ledge. The jump script (<code>02:49b6</code>) stays in its own state until he lands, and a ceiling leads to <code>04</code> instead of <code>06</code>. So A works in mid-air after a ledge, but there is no double jump.
+
+== Speeds ==
+
+{| class="wikitable sortable"
+! Value !! Use
+|-
+| <code>$0f</code>
+| on the ground
+|-
+| <code>$19</code>
+| on the ground with B held
+|-
+| <code>$23</code>, <code>$28</code>
+| in a jump, the second with B held
+|-
+| <code>$1e</code>
+| falling (<code>04</code>, <code>06</code>)
+|-
+| <code>$af</code>
+| start of a jump (-81), as for the Kongs
+|-
+| <code>$8c</code>
+| super jump, bounce off an enemy (-116)
+|-
+| <code>$82</code>
+| bounce with A held (-126)
+|}
+
+A normal jump is higher only because the script holds the upward speed for 14 steps instead of 7. Heights measured in an emulator on flat ground with A held:
+
+{| class="wikitable sortable"
+! Jump !! Pixels
+|-
+| Kongs, Rambi, Squitter
+| style="text-align:right" | 75
+|-
+| Rattly
+| style="text-align:right" | 105
+|-
+| Rattly, super jump
+| style="text-align:right" | 175
+|}
+
+In the last case only Select was used, without A. The crouch script (<code>02:4947</code>) needs 35 steps before a release of Select counts.
+
+== Stomp ==
+
+In <code>05:5287</code> Rattly's strong attack bit follows his stomp bit, which is set while he falls fast enough, lands or slides. A stomp therefore counts as a strong attack and defeats contact classes 5 and 6 as well. Tested with a Zinger, a Kruncha and a Spiny. On the ground he has no attack and enemies hurt him.
+
+== Placement ==
+
+Six animal barrels (type <code>$1d</code>, parameter 6, record <code>10:5f78</code>) in five levels. The Rattly-only sign (record <code>10:64e0</code>) stands in Animal Antics. Room <code>02</code> (Topsail Trouble) has a sign at its start position for a Rattly who enters the bonus stage.
+
+== Unused content ==
+
+* '''States <code>23</code> and <code>24</code>''' (swimming) have entries that cannot be reached.
+* '''Script <code>02:49af</code>''' lies between his turning and jumping scripts, but it shows Squitter walking. No table points to it.
+
+[[Category:Technical articles]]
+[[Category:Characters]]

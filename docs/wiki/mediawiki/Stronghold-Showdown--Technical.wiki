@@ -1,0 +1,93 @@
+<!-- Page title: Stronghold Showdown/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$2b</code>
+|-
+! Header address
+| <code>10:43c9</code>
+|-
+! Map address
+| <code>19:7ba8</code>
+|-
+! Size
+| 9 x 5 cells
+|-
+! Tileset
+| 10 (dungeon)
+|-
+! Music
+| <code>$23</code>
+|-
+! Object set
+| 10
+|}
+
+How the level Stronghold Showdown is stored in the USA/Europe version. For a general description see [[Stronghold Showdown]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$2b</code>, 9 x 5 cells at <code>19:7ba8</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 10 (dungeon), 10
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$23</code>, used by all seven boss levels
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (2,4)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (2,4), unused: no Star Barrel is placed
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| none
+|-
+| style="text-align:right" | 17-19
+| rooms
+| none
+|}
+
+== Objects ==
+
+Boss levels have a single placed object. Everything else is spawned by its script.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$5b</code>
+| Donkey Kong (tied up)
+| style="text-align:right" | 1
+| -
+| (4,2)
+|}
+
+== Notes ==
+
+* The only object is the captured Donkey Kong (type <code>$5b</code>, <code>05:748e</code>, script <code>05:7500</code>). He hangs, drifts slowly to the left and is pulled up, with song <code>$02</code> and then <code>$14</code>. The script completes the level by itself.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

@@ -1,0 +1,244 @@
+<!-- Page title: Banana -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Item
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Worth
+| One extra life for every 100
+|-
+! Placed in levels
+| 3,383 single, 88 bunches
+|}
+
+'''Bananas''' are the most common item in ''Donkey Kong Land 2''. Every 100 of them earn an extra life. They also work as signposts: trails of bananas mark safe jumps, the path of a barrel cannon or the way to something hidden.
+
+== Kinds ==
+
+* '''Single bananas''' count as one. They come alone, in rows of three, and in triangles of six.
+* '''Banana bunches''' count as ten. The bananas of a bunch fly to the counter one after the other.
+
+The counter goes from 0 to 99. The hundredth banana sets it back to 0 and adds the life. The count carries over from one level to the next, but it is not part of a saved game.
+
+In "Collect the Stars" [[Bonus Stage|bonus stages]] the bananas are replaced by [[Bonus Star|Bonus Stars]], and the banana count is put aside until the Kongs return.
+
+== Where to find them ==
+
+Only the boss levels have no bananas. The total counts a bunch as ten.
+
+{| class="wikitable sortable"
+! Level !! Single !! Bunches !! Total
+|-
+| [[Pirate Panic]]
+| style="text-align:right" | 47
+| style="text-align:right" | 3
+| style="text-align:right" | 77
+|-
+| [[Mainbrace Mayhem]]
+| style="text-align:right" | 107
+| style="text-align:right" | 6
+| style="text-align:right" | 167
+|-
+| [[Gangplank Galley]]
+| style="text-align:right" | 60
+| style="text-align:right" | 2
+| style="text-align:right" | 80
+|-
+| [[Lockjaw's Locker]]
+| style="text-align:right" | 190
+| style="text-align:right" | 4
+| style="text-align:right" | 230
+|-
+| [[Topsail Trouble]]
+| style="text-align:right" | 80
+| style="text-align:right" | 5
+| style="text-align:right" | 130
+|-
+| [[Hothead Hop]]
+| style="text-align:right" | 50
+| style="text-align:right" | 1
+| style="text-align:right" | 60
+|-
+| [[Kannon's Klaim]]
+| style="text-align:right" | 32
+| style="text-align:right" | 0
+| style="text-align:right" | 32
+|-
+| [[Lava Lagoon]]
+| style="text-align:right" | 104
+| style="text-align:right" | 6
+| style="text-align:right" | 164
+|-
+| [[Redhot Ride]]
+| style="text-align:right" | 35
+| style="text-align:right" | 0
+| style="text-align:right" | 35
+|-
+| [[Squawks's Shaft]]
+| style="text-align:right" | 66
+| style="text-align:right" | 4
+| style="text-align:right" | 106
+|-
+| [[Barrel Bayou]]
+| style="text-align:right" | 38
+| style="text-align:right" | 0
+| style="text-align:right" | 38
+|-
+| [[Glimmer's Galleon]]
+| style="text-align:right" | 210
+| style="text-align:right" | 8
+| style="text-align:right" | 290
+|-
+| [[Krockhead Klamber]]
+| style="text-align:right" | 46
+| style="text-align:right" | 1
+| style="text-align:right" | 56
+|-
+| [[Rattle Battle]]
+| style="text-align:right" | 73
+| style="text-align:right" | 4
+| style="text-align:right" | 113
+|-
+| [[Slime Climb]]
+| style="text-align:right" | 151
+| style="text-align:right" | 1
+| style="text-align:right" | 161
+|-
+| [[Hornet Hole]]
+| style="text-align:right" | 102
+| style="text-align:right" | 2
+| style="text-align:right" | 122
+|-
+| [[Target Terror]]
+| style="text-align:right" | 71
+| style="text-align:right" | 0
+| style="text-align:right" | 71
+|-
+| [[Bramble Blast]]
+| style="text-align:right" | 96
+| style="text-align:right" | 2
+| style="text-align:right" | 116
+|-
+| [[Rickety Race]]
+| style="text-align:right" | 72
+| style="text-align:right" | 0
+| style="text-align:right" | 72
+|-
+| [[Bramble Scramble]]
+| style="text-align:right" | 123
+| style="text-align:right" | 8
+| style="text-align:right" | 203
+|-
+| [[Mudhole Marsh]]
+| style="text-align:right" | 40
+| style="text-align:right" | 1
+| style="text-align:right" | 50
+|-
+| [[Rambi Rumble]]
+| style="text-align:right" | 164
+| style="text-align:right" | 2
+| style="text-align:right" | 184
+|-
+| [[Ghostly Grove]]
+| style="text-align:right" | 93
+| style="text-align:right" | 1
+| style="text-align:right" | 103
+|-
+| [[Krazy Koaster]]
+| style="text-align:right" | 54
+| style="text-align:right" | 1
+| style="text-align:right" | 64
+|-
+| [[Gusty Glade]]
+| style="text-align:right" | 38
+| style="text-align:right" | 0
+| style="text-align:right" | 38
+|-
+| [[Parrot Chute Panic]]
+| style="text-align:right" | 92
+| style="text-align:right" | 4
+| style="text-align:right" | 132
+|-
+| [[Web Woods]]
+| style="text-align:right" | 52
+| style="text-align:right" | 2
+| style="text-align:right" | 72
+|-
+| [[Arctic Abyss]]
+| style="text-align:right" | 77
+| style="text-align:right" | 3
+| style="text-align:right" | 107
+|-
+| [[Windy Well]]
+| style="text-align:right" | 48
+| style="text-align:right" | 0
+| style="text-align:right" | 48
+|-
+| [[Dungeon Danger]]
+| style="text-align:right" | 36
+| style="text-align:right" | 1
+| style="text-align:right" | 46
+|-
+| [[Clapper's Cavern]]
+| style="text-align:right" | 56
+| style="text-align:right" | 1
+| style="text-align:right" | 66
+|-
+| [[Chain Link Chamber]]
+| style="text-align:right" | 100
+| style="text-align:right" | 3
+| style="text-align:right" | 130
+|-
+| [[Toxic Tower]]
+| style="text-align:right" | 185
+| style="text-align:right" | 4
+| style="text-align:right" | 225
+|-
+| [[Jungle Jinx]]
+| style="text-align:right" | 66
+| style="text-align:right" | 0
+| style="text-align:right" | 66
+|-
+| [[Black Ice Battle]]
+| style="text-align:right" | 100
+| style="text-align:right" | 4
+| style="text-align:right" | 140
+|-
+| [[Fiery Furnace]]
+| style="text-align:right" | 58
+| style="text-align:right" | 2
+| style="text-align:right" | 78
+|-
+| [[Klobber Karnage]]
+| style="text-align:right" | 94
+| style="text-align:right" | 0
+| style="text-align:right" | 94
+|-
+| [[Animal Antics]]
+| style="text-align:right" | 91
+| style="text-align:right" | 0
+| style="text-align:right" | 91
+|-
+| [[Screech's Sprint]]
+| style="text-align:right" | 186
+| style="text-align:right" | 2
+| style="text-align:right" | 206
+|}
+
+Another 187 single bananas and three bunches wait in bonus stages and warp rooms. One bunch is packed in a [[Chest|chest]] in Gangplank Galley, and three more are rewards for reaching a [[No-Animal Sign]] in Lockjaw's Locker and Lava Lagoon.
+
+== Trivia ==
+
+* Five levels hold enough for two lives in one go. Glimmer's Galleon has the most, followed by Lockjaw's Locker, Toxic Tower, Screech's Sprint and Bramble Scramble.
+* Bananas come back when the Kongs return from a bonus stage, because the level is set up anew.
+
+== See also ==
+
+* [[Banana/Technical|Technical details]]
+* [[Red Balloon]]
+* [[Banana Coin]]
+
+[[Category:Items and objects]]

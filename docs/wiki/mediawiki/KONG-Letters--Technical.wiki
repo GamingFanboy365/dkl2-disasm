@@ -1,0 +1,52 @@
+<!-- Page title: KONG Letters/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$08</code>
+|-
+! Init
+| <code>03:65e3</code>
+|-
+! Update
+| <code>03:6611</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$35</code>, 1 frame
+|-
+! Spawn records
+| <code>10:5e70</code>, 4
+|}
+
+How the KONG Letters work in the USA/Europe version. For a general description see [[KONG Letters]].
+
+== Collecting ==
+
+The only parameter is the letter, 0 to 3 for K, O, N and G. <code>InitKongLetter</code> removes the object at once if its bit in <code>wKongLetters</code> (<code>$df23</code>) is set.
+
+On contact <code>UpdateKongLetter</code> sets bit 7 of the slot state and changes the position to screen coordinates. <code>DrawCollectedLetter</code> (<code>00:1e6e</code>) moves the letter to the status bar, sets its bit in <code>wKongLetters</code> on arrival and frees the slot. Letters still in flight when the level ends are credited by <code>FinishPickups</code> (<code>05:4def</code>).
+
+<code>UpdateKongLetters</code> (<code>05:47fc</code>) draws the letters that were found for as long as <code>wLetterTimer</code> runs. If the low four bits are all set when the timer ends, it sets bit 4, lets the letters fly off in turn and calls <code>GiveLetterLife</code> (<code>05:48e3</code>), which adds 1 to <code>hLives</code> up to 255.
+
+== Keeping letters ==
+
+<code>RunLevel</code> clears <code>wKongLetters</code> whenever a level starts from the map. If <code>hContinueLevel</code> equals the level, it loads the copy <code>hContinueLetters</code> that the star barrel made. Bonus rooms do not touch the variable.
+
+== Sprite ==
+
+Set <code>$35</code> stores all letters as a single frame of eight sprites. The object draws two of them, starting at letter x 4 tiles, with the layout at <code>00:1f91</code>. The layout of the set itself is all zero.
+
+== Placement ==
+
+153 letters are placed in 39 levels. Gusty Glade has only O and G and Hothead Hop only O, N and G. The missing three come from chest records with type <code>$08</code> as reward: <code>10:6420</code> (K, two placed) and <code>10:6440</code> (N, one placed).
+
+The chest list also has O and G, and all four letters in a version that needs three hits. None of these six records is used (<code>10:6428</code>-<code>10:6438</code>, <code>10:6448</code>-<code>10:6458</code>).
+
+== Quirk ==
+
+When the N is off the screen, <code>05:4888</code> jumps back to the test for the O. The N never moves that far, so this has no effect.
+
+[[Category:Technical articles]]
+[[Category:Items and objects]]

@@ -1,0 +1,123 @@
+<!-- Page title: Super Game Boy/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Detection
+| <code>04:40a2</code> DetectSgb
+|-
+! Result
+| <code>hNoSGB</code> (<code>$ffa1</code>), 0 = Super Game Boy
+|-
+! Border
+| <code>04:41c7</code> SgbLoadBorder
+|-
+! Palettes
+| <code>04:4283</code>, 21 packets
+|-
+! Areas
+| <code>04:4245</code>, 6 packets
+|}
+
+How Super Game Boy support works in the USA/Europe version. For a general description see [[Super Game Boy]].
+
+== Start ==
+
+<code>DetectSgb</code> asks for two-player mode (<code>MLT_REQ</code>) and checks whether the joypad ID changes. If it does, <code>hNoSGB</code> becomes 0, otherwise 3. It switches back to one player and sends eight <code>DATA_SND</code> packets (<code>04:4001</code>), <code>ICON_EN</code> and <code>ATRC_EN</code>. All later senders return at once when <code>hNoSGB</code> is not 0.
+
+<code>SgbLoadBorder</code> freezes the picture and transfers three compressed blocks through VRAM:
+
+{| class="wikitable sortable"
+! Data !! Contents
+|-
+| <code>04:44e0</code>, <code>04:5235</code>
+| border tiles, 4 bits per pixel
+|-
+| <code>04:5d7f</code>
+| 32 x 32 tilemap and three palettes
+|}
+
+== Packets ==
+
+A stored packet is a length byte and that many bytes. <code>SgbSendBytes</code> (<code>04:4118</code>) pads it to 16 with zero bits.
+
+{| class="wikitable sortable"
+! Routine !! Sends
+|-
+| <code>SgbSetPalette</code> (<code>04:4232</code>)
+| palette packet B, a <code>PAL01</code> or <code>PAL23</code> with seven colours
+|-
+| <code>SgbSetAttributes</code> (<code>04:421d</code>)
+| area packet B
+|-
+| <code>SgbSetAttributeMap</code> (<code>04:43fd</code>)
+| six <code>ATTR_CHR</code> packets with the 20 x 18 map of the title screen (<code>04:4486</code>)
+|}
+
+<code>SetBgPalette</code> (<code>00:38d7</code>) inverts the Game Boy palette on a Super Game Boy, so the colour packets are stored from dark to light.
+
+== Palette packets ==
+
+{| class="wikitable sortable"
+! Packet !! Use
+|-
+| style="text-align:right" | 0
+| '''unused'''
+|-
+| style="text-align:right" | 1, 2
+| title screen. Packet 1 is also used for the staff credits
+|-
+| style="text-align:right" | 3
+| logo screen
+|-
+| style="text-align:right" | 4
+| file select, Kong Kollege, Klubba's Kiosk and other screens, maps of Gloomy Gulch and the Lost World
+|-
+| style="text-align:right" | 5
+| palettes 2 and 3 in all levels
+|-
+| style="text-align:right" | 6-18
+| tileset ''n'' uses packet ''n'' + 6
+|-
+| style="text-align:right" | 12
+| also the map of the Flying Krock
+|-
+| style="text-align:right" | 13
+| also Funky's Flights
+|-
+| style="text-align:right" | 17
+| also the map of Krem Cauldron
+|-
+| style="text-align:right" | 19
+| map of Krazy Kremland
+|-
+| style="text-align:right" | 20
+| main map, maps of Gangplank Galleon and K. Rool's Keep. Same colours as packet 16
+|}
+
+== Colour areas ==
+
+{| class="wikitable sortable"
+! Packet !! Areas
+|-
+| style="text-align:right" | 0
+| whole screen palette 0: menus, shops, credits
+|-
+| style="text-align:right" | 1
+| logo screen, 12 rows palette 1 and 6 rows palette 0
+|-
+| style="text-align:right" | 2, 3
+| levels: palette 1 from row 16 down, palette 2 for the 2 x 2 cells in the bottom right corner
+|-
+| style="text-align:right" | 4, 5
+| the same from row 15 for boss levels
+|}
+
+World maps use packet 2.
+
+== Unused content ==
+
+* '''Palette packet 0''' (<code>04:42ad</code>): white, two blues, black, two reds and yellow-orange. No call of <code>SgbSetPalette</code> asks for it, and it is the only <code>PAL01</code> packet that begins with white.
+* '''<code>04:409b</code>''': a <code>DATA_SND</code> packet that would write a zero to <code>00:1700</code> in the Super Nintendo's memory. Nothing refers to it.
+* '''<code>00:3689</code>''': sends palette packet 4 and area packet 0. <code>SetupMenuRoom</code> does this itself.
+
+[[Category:Technical articles]]
+[[Category:Systems]]

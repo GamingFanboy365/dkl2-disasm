@@ -1,0 +1,111 @@
+<!-- Page title: Skull Cart/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object types
+| <code>$41</code> car, <code>$40</code> rider
+|-
+! Character
+| 7
+|-
+! State table
+| <code>02:4a35</code>
+|-
+! Animation table
+| <code>02:4a8d</code>
+|-
+! Acceleration
+| ground <code>$35</code>, air <code>$03</code>
+|-
+! Sprite sets
+| <code>$62</code>, <code>$77</code>, <code>$78</code>
+|}
+
+How the coaster car works in the USA/Europe version. For a general description see [[Skull Cart]].
+
+== Getting in ==
+
+The parked car is object <code>$41</code> (init <code>03:4b31</code>, update <code>03:4b48</code>) with contact class a, like a barrel. When the player is inside, it sets the player to its position and changes the character to 7. The player now is the car, drawn with set <code>$62</code>. The object slot turns into type <code>$40</code>, which draws the lead Kong on top with set <code>$77</code> or <code>$78</code>. It copies position and frame number from the player.
+
+If a level or room is loaded with character 7, <code>InitLevelState</code> (<code>05:42d8</code>) creates the rider directly, and a parked car removes itself.
+
+A no-animal sign without a fixed animal accepts character 7 as well. It moves the Kong 20 pixels left and 30 up (<code>03:5698</code>).
+
+== Speed ==
+
+<code>CartRide</code> (<code>02:4ae5</code>) limits the slope to -5 to 5 and uses it as frame number and as column of <code>CartSpeedTable</code> (<code>02:4b5d</code>). The values are target speeds.
+
+{| class="wikitable sortable"
+!  !! Steepest downhill !! Flat !! Steepest uphill !! In the air
+|-
+| Left held
+| style="text-align:right" | 38
+| style="text-align:right" | 35
+| style="text-align:right" | 21
+| style="text-align:right" | 35
+|-
+| no button
+| style="text-align:right" | 47
+| style="text-align:right" | 43
+| style="text-align:right" | 26
+| style="text-align:right" | 43
+|-
+| Right held
+| style="text-align:right" | 55
+| style="text-align:right" | 50
+| style="text-align:right" | 30
+| style="text-align:right" | 50
+|-
+| Target Terror, Left
+| style="text-align:right" | 30
+| style="text-align:right" | 28
+| style="text-align:right" | 16
+| style="text-align:right" | 28
+|-
+| Target Terror, no button
+| style="text-align:right" | 38
+| style="text-align:right" | 35
+| style="text-align:right" | 21
+| style="text-align:right" | 35
+|-
+| Target Terror, Right
+| style="text-align:right" | 47
+| style="text-align:right" | 43
+| style="text-align:right" | 26
+| style="text-align:right" | 43
+|}
+
+Target Terror (level <code>15</code>) simply starts one row earlier in the same table. The facing bit is cleared on every frame, so the cart never turns.
+
+== Jump and contact ==
+
+* The jump script (<code>02:4b8e</code>) sets Y speed -65 instead of -81 and a hold time of 7. With A held the cart rose 50 pixels in an emulator, a Kong 75.
+* <code>05:4ed0</code> skips the test for hazard tiles when the character is 7.
+* Classes 6 and e add 10 to the X speed, away from the object, instead of a knockback.
+* After a hit with a partner present the character stays 7, <code>hLeadKong</code> changes to the other Kong and object <code>$51</code> shows the lost one.
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Level !! Cars !! Column
+|-
+| <code>15</code> Target Terror
+| style="text-align:right" | 2
+| 6, 130
+|-
+| <code>16</code> Rickety Race
+| style="text-align:right" | 1
+| 6
+|-
+| <code>17</code> Krazy Koaster
+| style="text-align:right" | 2
+| 6, 132
+|}
+
+== Unused content ==
+
+* '''Script <code>02:4beb</code>''' only waits for the ground in state <code>00</code>. No table points to it.
+* '''States <code>23</code> and <code>24</code>''' (swimming) cannot be reached.
+* '''Room <code>24</code>''' is a finished star stage for the cart that no level refers to, see [[Bonus Barrel/Technical|Bonus Barrel]].
+
+[[Category:Technical articles]]
+[[Category:Objects]]

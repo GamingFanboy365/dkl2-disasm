@@ -1,0 +1,68 @@
+<!-- Page title: Animal Barrel/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$1d</code>
+|-
+! Init
+| <code>03:5904</code>
+|-
+! Update
+| <code>03:5930</code>
+|-
+! Contact class
+| a (enter)
+|-
+! Sprite set
+| <code>$73</code>, 5 frames
+|-
+! Spawn records
+| <code>10:5f58</code>, 5
+|}
+
+How the Animal Barrel works in the USA/Europe version. For a general description see [[Animal Barrel]].
+
+== Parameter ==
+
+The only parameter is the number of the character. The sprite frame is that number minus 2.
+
+{| class="wikitable sortable"
+! Parameter !! Character !! Placed
+|-
+| style="text-align:right" | 2
+| Rambi
+| style="text-align:right" | 5
+|-
+| style="text-align:right" | 3
+| Squawks
+| style="text-align:right" | 11
+|-
+| style="text-align:right" | 4
+| Enguarde
+| style="text-align:right" | 10
+|-
+| style="text-align:right" | 5
+| Squitter
+| style="text-align:right" | 9
+|-
+| style="text-align:right" | 6
+| Rattly
+| style="text-align:right" | 6
+|}
+
+These 41 include three in the rooms <code>1A</code>, <code>20</code> and <code>2E</code>.
+
+== Change ==
+
+<code>PlayerEnterBarrel</code> (<code>05:501b</code>) puts the player into state <code>$17</code> and sets the slot state to 1. Then:
+
+# <code>AnimalBarrelChangeAnim</code> (<code>03:597c</code>) shakes the barrel sideways with growing speeds from 4 to 18 and sets the slot state to 3 at the end.
+# <code>UpdateAnimalBarrel</code> puts the player back into state 0 and compares the character with the parameter. If they are equal, it sets <code>hPartnerPresent</code> to 1.
+# For Enguarde it sets the target Y speed to -70, which cancels gravity.
+# <code>SetPlayerCharacterFar</code> (<code>00:04c4</code>) loads the new character.
+# The barrel breaks with the same script as all others.
+
+The way back is the [[No-Animal Sign/Technical|No-Animal Sign]], which uses the same routine with <code>hLeadKong</code>.
+
+[[Category:Technical articles]]
+[[Category:Barrels]]

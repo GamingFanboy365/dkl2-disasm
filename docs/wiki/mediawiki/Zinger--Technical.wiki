@@ -1,0 +1,111 @@
+<!-- Page title: Zinger/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object types
+| <code>$14</code> vertical, <code>$15</code> horizontal, <code>$38</code> circling, <code>$59</code> King Zing's
+|-
+! Init
+| <code>03:6b3d</code>, <code>03:6b4a</code>, <code>03:6b5f</code>, <code>03:45cb</code>
+|-
+! Update
+| <code>03:6b6c</code>, <code>03:6b77</code>, <code>03:6b85</code>, <code>03:45d8</code>
+|-
+! Contact class
+| 5
+|-
+! Sprite set
+| <code>$1e</code>, 11 frames
+|-
+! Spawn records
+| <code>10:5cb0</code>, 22
+|}
+
+How the Zinger works in the USA/Europe version. For a general description see [[Zinger]].
+
+All four types have contact class 5: every touch hurts, and <code>CheckDefeated</code> accepts only a strong attack (bit 3 of slot byte <code>$17</code>). The hit box is small, 4 pixels in each direction. The wings use frames 0-7, the turn frame 8, <code>ZingerDefeatAnim</code> (<code>03:6ba2</code>) frames 9 and 10.
+
+== Vertical and horizontal ==
+
+Type <code>$14</code> uses <code>InitVerticalPatrol</code> with speeds of 8 up and down. With no range and speed 0 it hovers. Type <code>$15</code> uses <code>InitWalker</code> without gravity and flies at speed 10.
+
+== Circling ==
+
+<code>InitCircularMotion</code> (<code>03:7637</code>) reads five parameters:
+
+{| class="wikitable sortable"
+! Parameter !! Meaning !! Values in the ROM
+|-
+| style="text-align:right" | 0
+| facing
+| 1
+|-
+| style="text-align:right" | 1
+| start angle, <code>$00</code> = right, <code>$40</code> = below, <code>$80</code> = left
+| <code>$00</code>, <code>$40</code>
+|-
+| style="text-align:right" | 2
+| end angle, same as the start for a full circle
+| <code>$00</code>, <code>$80</code>, <code>$c0</code>
+|-
+| style="text-align:right" | 3
+| how often the table value is halved: 2 gives a radius of 64 pixels, 3 gives 32
+| 2, 3
+|-
+| style="text-align:right" | 4
+| angle step per frame
+| 1, -1
+|}
+
+The start position is a point on the circle, not its centre. <code>UpdateCircularMotion</code> (<code>03:76ec</code>) adds the step, calls <code>GetSinCos</code> (<code>00:0617</code>) and reverses the step at the end angles. A full circle takes 256 frames, a half circle 128 each way.
+
+== King Zing's Zingers ==
+
+<code>UpdateKingZing</code> (<code>05:72a9</code>) creates one at his position on every 128th frame of <code>wFrameCounter</code> once his script has switched this on. <code>KingZingZingerAnim</code> (<code>03:45e1</code>) shows a puff for 12 frames, the Zinger for 192, a puff for 24, and removes the object. It does not move. The class is 5 from the first frame of the puff on.
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Type !! Setting !! Placed
+|-
+| style="text-align:right" | <code>$14</code>
+| hovers
+| style="text-align:right" | 291
+|-
+| style="text-align:right" | <code>$14</code>
+| one cell up and down
+| style="text-align:right" | 153
+|-
+| style="text-align:right" | <code>$14</code>
+| two cells up and down
+| style="text-align:right" | 19
+|-
+| style="text-align:right" | <code>$15</code>
+| one cell to each side
+| style="text-align:right" | 112
+|-
+| style="text-align:right" | <code>$15</code>
+| two cells to each side
+| style="text-align:right" | 6
+|-
+| style="text-align:right" | <code>$38</code>
+| full circle, radius 32
+| style="text-align:right" | 4
+|-
+| style="text-align:right" | <code>$38</code>
+| half circle on the left (step 1), radius 32
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | <code>$38</code>
+| half circle on the right (step -1), radius 32
+| style="text-align:right" | 2
+|}
+
+588 in total: 530 in 32 levels and 58 in 15 rooms. The hovering ones have three records that differ in the height inside the cell: <code>10:5cb0</code>, <code>10:5d50</code> and <code>10:5d58</code>.
+
+== Unused settings ==
+
+* Nine of the 12 circling records, among them all with the larger radius and all half circles from <code>$00</code> to <code>$80</code>.
+* <code>10:5cd8</code>, <code>10:5ce0</code> and <code>10:5ce8</code> of the horizontal type.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

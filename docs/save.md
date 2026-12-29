@@ -41,6 +41,7 @@ Level flags:
 |---|---|
 | 0 | Cleared |
 | 1 | DK Coin found |
+| 2 | Kremkoin of the boss taken, only used in K. Rool Duel (`03:66ef`, `05:6780`) |
 | 3, 4, 5 | Bonus stage 1, 2, 3 won |
 | 6 | All bonus stages won. Also set when a level without any is cleared |
 | 7 | First cleared with Dixie in the lead |

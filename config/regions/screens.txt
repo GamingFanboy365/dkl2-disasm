@@ -63,13 +63,13 @@
 05:47f8 47fc rows2 BonusTimerLayout ; sprite offsets (y, x)
 05:495f 4963 rows2 KongLetterLayout ; sprite offsets (y, x)
 05:4ae1 4ae7 ptrs_be WindListsX ; indexed by $C5C5
-05:4ae7 4b11 rows2 WindZones0 ; (end of zone in 16-pixel units, wind mode)
+05:4ae7 4b11 rows2 WindZones0 ; (end of zone in cells of 32 pixels, wind mode)
 05:4b11 4b15 rows2 WindZonesNone
 05:4b15 4b1b ptrs_be WindListsY
 05:4b1b 4b55 rows2 WindZonesY
 05:4ca7 4ca9 rows2 LeafLayout
 05:4dcd 4dcf rows2 BubbleLayout
-05:5405 5435 rows3 SinkingExplosions ; (delay, x, y), then $FF and the last (x, y)
+05:5405 5435 rows3 KeepExplosions ; (delay, x, y), then $FF and the last (x, y)
 05:5741 58a5 text CastList ; metasprite set, flags, name; $FF starts a heading, $FE ends the list
 05:59ab 5c7f text StaffCredits ; line count, then (blank rows, column, text)
 05:6203 6213 rows2 TitleSparkles ; eight (y, x) positions

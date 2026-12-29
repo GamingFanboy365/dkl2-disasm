@@ -1,0 +1,95 @@
+<!-- Page title: Light Barrel/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$55</code>
+|-
+! Init
+| <code>03:53b8</code>
+|-
+! Update
+| <code>03:53e3</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$70</code>, frame 3
+|-
+! Spawn records
+| <code>10:6538</code>, 6
+|}
+
+How the Light Barrel works in the USA/Europe version. For a general description see [[Light Barrel]].
+
+== Countdown ==
+
+The barrel writes four times its parameter to <code>$df6f</code>, the same countdown as that of the [[Krockhead Barrel/Technical|Krockhead Barrel]]. One unit of the parameter lasts 64 frames.
+
+{| class="wikitable sortable"
+! Parameter !! Record !! Frames !! Level !! Room <code>40</code>
+|-
+| style="text-align:right" | 5
+| <code>10:6538</code>
+| style="text-align:right" | 320
+| style="text-align:right" | 6
+| style="text-align:right" | 5
+|-
+| style="text-align:right" | 10
+| <code>10:6540</code>
+| style="text-align:right" | 640
+| style="text-align:right" | 0
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 15
+| <code>10:6548</code>
+| style="text-align:right" | 960
+| style="text-align:right" | 6
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 20
+| <code>10:6550</code>
+| style="text-align:right" | 1280
+| style="text-align:right" | 6
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 25
+| <code>10:6558</code>
+| style="text-align:right" | 1600
+| style="text-align:right" | 1
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 30
+| <code>10:6560</code>
+| style="text-align:right" | 1920
+| style="text-align:right" | 0
+| style="text-align:right" | 0
+|}
+
+The records with 10 and 30 are not placed.
+
+== Slot state ==
+
+At a touch the state becomes 5 and falls by one per frame down to 1 when the contact ends. The sound is played only if it was below 2. That keeps the sound from repeating while the player stays on the barrel, although the countdown is set again in every frame of contact. The Krockhead Barrel has no such delay and stays silent for as long as the countdown runs.
+
+== Darkness ==
+
+Bit 7 of the level flags (<code>wLevelHeaderFlags</code>) marks a dark level. <code>UpdateLiquidSplit</code> (<code>05:469a</code>) then chooses the background palette in every frame:
+
+{| class="wikitable sortable"
+! <code>$df6f</code> !! Palette
+|-
+| 0
+| <code>$ff</code>, all colours black
+|-
+| 1 to 11
+| normal, but black in 5 of every 16 frames
+|-
+| 12 and more
+| <code>$1b</code>, normal
+|}
+
+Only the background register is changed. The sprite palettes stay as they are.
+
+[[Category:Technical articles]]
+[[Category:Barrels]]

@@ -1,0 +1,89 @@
+<!-- Page title: Klinger -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Enemy (Kremling)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Beaten by
+| Jump, roll, thrown objects, animal friends
+|-
+! First level
+| Mainbrace Mayhem
+|}
+
+'''Klingers''' are Kremlings that live on ropes and chains. They turn a simple climb into a matter of timing.
+
+== Behaviour ==
+
+A Klinger climbs up its rope hand over hand, then lets itself slide down again. The climb is slow, the slide is about three times as fast. It repeats this all the time and pays no attention to the Kongs. Each one covers only a short part of the rope.
+
+== How to beat one ==
+
+One hit is enough, but a Kong who hangs on the same rope cannot attack. Touching the Klinger from there costs a hit. So let go first:
+
+* Jump off the rope above it and land on its head.
+* Jump on it from a platform or from the next rope.
+* Wait until it climbs up, then pass on a rope beside it.
+
+Rolling into it from a ledge and hitting it with a thrown object work too.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! Klingers !! Bonus stages
+|-
+| [[Mainbrace Mayhem]]
+| style="text-align:right" | 8
+| style="text-align:right" | -
+|-
+| [[Topsail Trouble]]
+| style="text-align:right" | 15
+| style="text-align:right" | 4
+|-
+| [[Krockhead Klamber]]
+| style="text-align:right" | 6
+| style="text-align:right" | -
+|-
+| [[Slime Climb]]
+| style="text-align:right" | 7
+| style="text-align:right" | -
+|-
+| [[Mudhole Marsh]]
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Dungeon Danger]]
+| style="text-align:right" | 10
+| style="text-align:right" | 3
+|-
+| [[Chain Link Chamber]]
+| style="text-align:right" | 14
+| style="text-align:right" | -
+|-
+| [[Toxic Tower]]
+| style="text-align:right" | 11
+| style="text-align:right" | -
+|-
+| Total
+| style="text-align:right" | 75
+| style="text-align:right" | 7
+|}
+
+Topsail Trouble has more than any other level, and four of them must be beaten in one of its "Destroy Them All" stages.
+
+== Trivia ==
+
+* Klingers are only found in the ship, marsh and tower levels, where there is something to climb.
+* The game has a second kind of Klinger that should turn round at the ends of its rope. It does not work properly and appears in no level.
+
+== See also ==
+
+* [[Klinger/Technical|Technical details]]
+* [[Topsail Trouble]]
+* [[Chain Link Chamber]]
+
+[[Category:Enemies]]
+[[Category:Kremlings]]

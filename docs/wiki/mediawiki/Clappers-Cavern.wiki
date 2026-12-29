@@ -1,0 +1,107 @@
+<!-- Page title: Clapper's Cavern -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| K. Rool's Keep, level 4 of 7
+|-
+! Setting
+| Ice cave with hurtful water
+|-
+! Previous
+| [[Dungeon Danger]]
+|-
+! Next
+| [[Chain Link Chamber]]
+|-
+! Bonus stages
+| 1
+|}
+
+'''Clapper's Cavern''' is the fourth level of [[K. Rool's Keep]] in ''Donkey Kong Land 2''. The water in this cave hurts, until a seal turns it into ice.
+
+== The level ==
+
+Five times a [[Clapper]] sits at the edge of the water. A jump on him turns the water into solid ice. The ice is slippery and does not last: about 11 seconds for most of the seals, 16 for the third one and 21 for the fourth. Zingers hover over the ice, so there is little time to stop.
+
+At the start a hidden hook leads up to a row of [[Barrel Cannon|Barrel Cannons]] under the ceiling. It carries the Kongs over the whole first stretch and past five prizes.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Zinger]]
+| style="text-align:right" | 28
+|-
+| [[Kruncha]]
+| style="text-align:right" | 6
+|-
+| [[Spiny]]
+| style="text-align:right" | 4
+|-
+| [[Flitter]]
+| style="text-align:right" | 3
+|-
+| [[Klampon]]
+| style="text-align:right" | 3
+|}
+
+== Things to find ==
+
+{| class="wikitable sortable"
+! Item !! Where
+|-
+| Letter K
+| between the second and third cannon under the ceiling
+|-
+| Letter O
+| in a pit between two ramps
+|-
+| Letter N
+| between two ice pillars. Hidden hooks hang below it
+|-
+| Letter G
+| above the target
+|-
+| [[Banana Coin|Banana Coins]]
+| one between the first two cannons, one some way after the halfway point
+|-
+| [[Red Balloon]]
+| at the end of the row of cannons
+|-
+| [[DK Coin]]
+| in the middle of the row of cannons
+|}
+
+There are also two [[DK Barrel|DK Barrels]]. The [[Star Barrel]] stands about halfway through.
+
+== Bonus stage ==
+
+{| class="wikitable sortable"
+! Game !! Time !! Goal !! Entrance
+|-
+| Find the Token
+| style="text-align:right" | 15 s
+| reach the coin
+| visible barrel high above the water, after the halfway point
+|}
+
+The prize is a [[Kremkoin]]. See [[Bonus Stage]] for the rules.
+
+== Trivia ==
+
+* The only other level with Clappers is [[Lava Lagoon]].
+* No other level has water that freezes.
+
+== See also ==
+
+* [[Clapper's Cavern/Technical|Technical details]]
+* [[K. Rool's Keep]]
+
+[[Category:Levels]]

@@ -11,6 +11,7 @@ The others follow from the code but were not triggered in play.
 | `05:4a1f` pause | Select while paused should do nothing in a level that is not cleared yet. The code jumps back to the Start test with the level's save flags in A, and bit 3 of those flags is "bonus 1 won". If it is set, Select resumes the game | tested |
 | `05:4194` | Clearing a world never sets bit 7 of its flags, which the map reads as "cleared by Dixie" (`02:7732`). The mark is always Diddy's | code |
 | `05:4097` | Banana Coins are saved and loaded, then set to 0 at the start of the session | code |
+| `00:2094`, `00:24ef` | `wBonusItemsLeft` is not cleared when a bonus stage is lost. Back in the level (`wRoomType` = `$fe`) every banana and every defeated enemy still lowers it, and the "goal reached" sound plays when it gets to 0 | code |
 | `05:43cf` | When the copy queue is full, the coin counter changes its timer instead of its "shown" value, so the digits are probably not redrawn | code |
 
 ## Without a known effect

@@ -1,0 +1,133 @@
+<!-- Page title: No-Animal Sign/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$1e</code>
+|-
+! Init
+| <code>03:55e1</code>
+|-
+! Update
+| <code>03:5605</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$72</code>, 1 frame
+|-
+! Spawn records
+| <code>10:6490</code>-<code>10:64e0</code>, 11
+|}
+
+How the No-Animal Sign works in the USA/Europe version. For a general description see [[No-Animal Sign]].
+
+== Trigger ==
+
+The sign does not use the contact test. In every frame <code>UpdateNoAnimalSign</code> checks:
+
+# The player is up to 20 pixels past the sign, to the right for facing 0 and to the left for facing 1.
+# The sign is no more than 20 pixels above the player. There is no limit in the other direction.
+# The character is 2 to 7, the animals or the skull cart, and matches parameter 3 if that is not 0.
+# The player is not dying (state <code>$14</code>).
+
+Then the slot state becomes 1, which ends all further tests, the reward is spawned 32 pixels ahead and 16 pixels higher, and <code>SetPlayerCharacterFar</code> loads <code>hLeadKong</code>. A rider of the skull cart is first moved 30 pixels up and 20 pixels to the left (<code>03:5698</code>).
+
+== Parameters ==
+
+{| class="wikitable sortable"
+! Parameter !! Meaning
+|-
+| style="text-align:right" | 0
+| facing
+|-
+| style="text-align:right" | 1
+| type of the reward, <code>$ff</code> for none
+|-
+| style="text-align:right" | 2
+| parameter of the reward
+|-
+| style="text-align:right" | 3
+| character that is affected, 0 for all
+|}
+
+{| class="wikitable sortable"
+! Record !! Facing !! Reward !! Character !! Placed
+|-
+| <code>10:6490</code>
+| style="text-align:right" | 0
+| none
+| all
+| style="text-align:right" | 15
+|-
+| <code>10:6498</code>
+| style="text-align:right" | 0
+| Red Balloon
+| all
+| style="text-align:right" | 2
+|-
+| <code>10:64a0</code>
+| style="text-align:right" | 0
+| DK Coin
+| all
+| style="text-align:right" | 0
+|-
+| <code>10:64a8</code>
+| style="text-align:right" | 0
+| Banana Coin
+| all
+| style="text-align:right" | 9
+|-
+| <code>10:64b0</code>
+| style="text-align:right" | 0
+| banana bunch
+| all
+| style="text-align:right" | 3
+|-
+| <code>10:64b8</code>
+| style="text-align:right" | 1
+| none
+| all
+| style="text-align:right" | 12
+|-
+| <code>10:64c0</code>
+| style="text-align:right" | 0
+| none
+| Rambi
+| style="text-align:right" | 1
+|-
+| <code>10:64c8</code>
+| style="text-align:right" | 0
+| none
+| Squawks
+| style="text-align:right" | 0
+|-
+| <code>10:64d0</code>
+| style="text-align:right" | 0
+| none
+| Enguarde
+| style="text-align:right" | 0
+|-
+| <code>10:64d8</code>
+| style="text-align:right" | 0
+| none
+| Squitter
+| style="text-align:right" | 2
+|-
+| <code>10:64e0</code>
+| style="text-align:right" | 0
+| none
+| Rattly
+| style="text-align:right" | 1
+|}
+
+== Placement ==
+
+39 signs are in 24 levels. Six more are in the warp room shared by Mainbrace Mayhem and Topsail Trouble and in bonus rooms of Topsail Trouble, Bramble Blast, Barrel Bayou, Parrot Chute Panic and Lava Lagoon.
+
+== Unused ==
+
+The sign with a DK Coin and those for Squawks and Enguarde are complete but not placed. A DK Coin from a sign would have been stored like one in the open, as it has the same type.
+
+[[Category:Technical articles]]
+[[Category:Items and objects]]

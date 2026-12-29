@@ -1,0 +1,52 @@
+<!-- Page title: Cheat Codes -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Button codes
+|-
+! Entered on
+| File select screen
+|-
+! Codes
+| 3
+|}
+
+''Donkey Kong Land 2'' has three '''cheat codes'''. They are entered with the buttons on the screen where a saved game is chosen.
+
+== How to enter a code ==
+
+# On the file select screen hold Left or Right on the control pad.
+# While holding it, press the four buttons of a code. A sound tells that it worked.
+# Let go of the control pad. To use another code, hold Left or Right again and enter it.
+# Choose a file as usual.
+
+{| class="wikitable sortable"
+! Code !! Effect
+|-
+| A, A, B, B
+| 50 lives
+|-
+| B, B, A, A
+| 40 [[Banana Coin|Banana Coins]]
+|-
+| A, B, A, B
+| 47 [[Kremkoin|Kremkoins]]
+|}
+
+All three can be active together, and they work with new and saved games.
+
+== Tips ==
+
+* If no sound is heard, let go of the control pad and start the code again. The game remembers every button since Left or Right was pressed, so one wrong press spoils the code.
+* 47 Kremkoins is exactly what [[Klubba's Kiosk|Klubba]] asks for. With this code the [[Lost World]] can be opened as soon as Gloomy Gulch is cleared.
+* The Kremkoins are kept when the game is saved. Lives and Banana Coins are not, so enter those codes again for every session.
+* The codes set the numbers, they do not add to them.
+* The Kremkoin code does not raise the [[Completion|completion]] percentage. The bonus stages still have to be won.
+* Erasing a file cancels codes that were entered before.
+
+== See also ==
+
+* [[Cheat Codes/Technical|Technical details]]
+* [[Save System]]
+
+[[Category:Systems]]

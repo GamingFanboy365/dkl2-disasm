@@ -1,0 +1,123 @@
+<!-- Page title: Hook -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Object
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Use
+| Hanging and jumping
+|-
+! Levels
+| 17
+|}
+
+'''Hooks''' float in mid-air. A Kong who touches one grabs it and hangs there safely until the player decides to go on.
+
+== Using a hook ==
+
+{| class="wikitable sortable"
+! Action !! Controls
+|-
+| Grab
+| touch the hook
+|-
+| Jump off
+| A
+|-
+| Drop down
+| Down + A
+|}
+
+Only Diddy and Dixie can hold on. Animals pass through, and so does a Kong who carries something. For a moment after the jump the same hook cannot be grabbed again.
+
+In places several hooks hang close together, so the Kongs can jump from one to the next.
+
+== Invisible hooks ==
+
+19 of the 118 hooks cannot be seen until they are touched. They then stay visible while the Kong holds on and afterwards.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! Hooks !! Invisible
+|-
+| Gangplank Galley
+| style="text-align:right" | 15
+| style="text-align:right" | 0
+|-
+| Topsail Trouble
+| style="text-align:right" | 3
+| style="text-align:right" | 0
+|-
+| Kannon's Klaim
+| style="text-align:right" | 7
+| style="text-align:right" | 0
+|-
+| Squawks's Shaft
+| style="text-align:right" | 1
+| style="text-align:right" | 0
+|-
+| Slime Climb
+| style="text-align:right" | 12
+| style="text-align:right" | 0
+|-
+| Hornet Hole
+| style="text-align:right" | 16
+| style="text-align:right" | 0
+|-
+| Mudhole Marsh
+| style="text-align:right" | 10
+| style="text-align:right" | 0
+|-
+| Rambi Rumble
+| style="text-align:right" | 8
+| style="text-align:right" | 0
+|-
+| Ghostly Grove
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| Gusty Glade
+| style="text-align:right" | 10
+| style="text-align:right" | 1
+|-
+| Parrot Chute Panic
+| style="text-align:right" | 6
+| style="text-align:right" | 4
+|-
+| Windy Well
+| style="text-align:right" | 11
+| style="text-align:right" | 0
+|-
+| Clapper's Cavern
+| style="text-align:right" | 8
+| style="text-align:right" | 8
+|-
+| Jungle Jinx
+| style="text-align:right" | 7
+| style="text-align:right" | 2
+|-
+| Black Ice Battle
+| style="text-align:right" | 2
+| style="text-align:right" | 2
+|-
+| Klobber Karnage
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|}
+
+The 17th level is [[Kreepy Krow]], where two hooks appear in the middle of the fight.
+
+== Trivia ==
+
+* Hornet Hole has the most hooks.
+* In Clapper's Cavern every hook is invisible.
+
+== See also ==
+
+* [[Hook/Technical|Technical details]]
+
+[[Category:Items and objects]]

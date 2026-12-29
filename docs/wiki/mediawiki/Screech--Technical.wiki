@@ -1,0 +1,64 @@
+<!-- Page title: Screech/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$5f</code>
+|-
+! Init
+| <code>03:4253</code>
+|-
+! Update
+| <code>03:4260</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$83</code>, 6 frames
+|-
+! Spawn record
+| <code>10:6510</code>
+|-
+! Route
+| <code>03:4365</code>, 47 steps
+|}
+
+How Screech works in the USA/Europe version. For a general description see [[Screech]].
+
+== Start ==
+
+Screech has no parameters. He stands at (2638, 1518) in level <code>$11</code>, 64 pixels to the right of the Squawks barrel. <code>UpdateScreech</code> waits until both conditions hold:
+
+* <code>wPlayerCharacter</code> is 2 or higher, so any animal would do
+* Screech is on the left of the player
+
+He then sets bit 0 of his state byte, sets <code>wRivalCount</code> to 0 and starts music <code>$11</code>.
+
+== Route ==
+
+Each step at <code>ScreechPath</code> is a pair of bytes. Bits 0-3 of the first are right, left, up and down, and the second is a number of frames. A step with the number n lasts n + 1 frames. Each axis has the target speed 16, 0 or -16, which is one pixel per frame. Diagonal steps set both.
+
+All 47 steps take 7829 frames, about 131 seconds. At full speed they lead to (551, 1224), next to the No-Animal Sign at (526, 1292). For comparison, the forward speed of Squawks is 30.
+
+<code>DespawnFarObject</code> skips update index <code>$5d</code>, so Screech is never removed for being too far away.
+
+== End ==
+
+{| class="wikitable sortable"
+! Event !! Result
+|-
+| The player is a Kong again
+| bit 1 of the state is set, Screech stops, music <code>$02</code>
+|-
+| The byte <code>$0f</code> in the route is reached
+| music <code>$06</code>, <code>wExitTimer</code> = <code>$28</code>, <code>wPlayerControlLost</code> = 1: the player falls and loses a life
+|}
+
+In the second case <code>wRivalCount</code> becomes 1.
+
+== Place display ==
+
+<code>CheckRivalCounter</code> (<code>05:4dd8</code>) spawns the chequered flag (type <code>$4a</code>) whenever <code>wRivalCount</code> changes. The number is <code>wRivalCount</code> + 1: 1 at the start of the race, 2 after losing. The counter is shared with the carts of Rickety Race and starts at 5 in every level.
+
+[[Category:Technical articles]]
+[[Category:Characters]]

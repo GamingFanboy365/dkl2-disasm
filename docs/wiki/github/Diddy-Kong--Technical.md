@@ -30,7 +30,7 @@ Diddy and Dixie share these values, in 1/16 pixel per frame.
 | | Diddy | Dixie |
 |---|---|---|
 | Jump, state `05` | `02:4ccd` | `02:5235`, B starts the helicopter spin |
-| Fall, state `06` | `02:4d25` | `02:52b1`, no spin from here |
+| Fall, state `06` | `02:4d25`, steers at speed `$1e` | `02:52b1`, steers at `$23`, no spin from here |
 | Roll, state `04` | stays level for 20 frames after an edge | 5 frames |
 
 Both rolls use `KongRoll` (`02:5150`), which loads `$14` for Diddy and `$05` for Dixie. If

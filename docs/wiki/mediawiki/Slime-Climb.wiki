@@ -1,0 +1,114 @@
+<!-- Page title: Slime Climb -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| 2, Krem Cauldron
+|-
+! Setting
+| Ship rigging over rising slime
+|-
+! Previous
+| Rattle Battle
+|-
+! Next
+| Kleaver's Kiln
+|-
+! Animal friend
+| none
+|-
+! Bonus stages
+| 1
+|}
+
+'''Slime Climb''' is the last regular level of Krem Cauldron. The Kongs climb the tallest rigging in the game while slime rises from below. Touching it hurts.
+
+== The level ==
+
+The slime does not rise all the time. It follows the Kongs in steps: whenever they reach a new height, it comes up to a certain level below them and stops there. So there is time to deal with enemies, but falling back down is dangerous. Some stretches push the slime faster than others.
+
+Hooks, ropes and sails lead up between Zingers, Flitters and Click-Clacks. There is no animal friend. An Invincibility Barrel in the upper half also protects against the slime.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Zinger]]
+| style="text-align:right" | 13
+|-
+| [[Flitter]]
+| style="text-align:right" | 12
+|-
+| [[Klinger]]
+| style="text-align:right" | 7
+|-
+| [[Click-Clack]]
+| style="text-align:right" | 6
+|-
+| [[Klomp]]
+| style="text-align:right" | 4
+|-
+| [[Kaboing]]
+| style="text-align:right" | 3
+|-
+| [[Kruncha]]
+| style="text-align:right" | 3
+|-
+| [[Neek]]
+| style="text-align:right" | 2
+|}
+
+== Collectables ==
+
+{| class="wikitable sortable"
+! Item !! Place
+|-
+| Letter K
+| between two small sails in the lower part
+|-
+| Letter O
+| over the gap after the Star Barrel, above two Flitters
+|-
+| Letter N
+| at the right edge, next to a row of hooks
+|-
+| Letter G
+| near the top, among the bananas between two masts
+|-
+| [[DK Coin]]
+| at the left edge in the second half, above a column of bananas
+|}
+
+The level also has 151 single [[Banana|bananas]], one banana bunch, one [[Banana Coin]], one [[Red Balloon]] and three [[DK Barrel|DK Barrels]] in the open.
+
+== Bonus stage ==
+
+{| class="wikitable sortable"
+! Stage !! Goal !! Time !! Entrance
+|-
+| Find the Token
+| reach the Kremkoin
+| style="text-align:right" | 25 s
+| below a sail on the left in the upper half. A short line of bananas leads down to it
+|}
+
+Winning the stage earns a [[Kremkoin]].
+
+== Trivia ==
+
+* At the finish a Red Balloon floats over the rope before the last platform, between two Zingers.
+
+== See also ==
+
+* [[Krem Cauldron]], the world of this level
+* Previous level: [[Rattle Battle]]
+* Next level: [[Kleaver's Kiln]]
+* [[Slime Climb/Technical|Technical details]]
+
+[[Category:Levels]]

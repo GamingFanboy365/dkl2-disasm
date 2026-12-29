@@ -1,0 +1,79 @@
+<!-- Page title: Chest -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Throwable object
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Contains
+| An item
+|-
+! Placed in levels
+| 12
+|-
+! First level
+| Gangplank Galley
+|}
+
+A '''Chest''' hides an item. The Kongs can carry and throw it like a [[Barrel]], but it is much tougher.
+
+== How to open one ==
+
+A chest only takes damage from '''hitting an enemy'''. Walls and floors do nothing to it: after a throw it slides to a stop and can be picked up again. So find an enemy, carry the chest there and throw it. Running into the enemy with the chest in your hands counts as well.
+
+Most chests open with the first hit. Two of them, in Topsail Trouble and Barrel Bayou, need three.
+
+If all enemies nearby are already gone, the chest is of no use. It pays to leave one alive.
+
+== What is inside ==
+
+{| class="wikitable sortable"
+! Level !! Contents
+|-
+| [[Gangplank Galley]]
+| [[Banana|banana bunch]]
+|-
+| [[Topsail Trouble]]
+| [[Red Balloon]], three hits
+|-
+| [[Hothead Hop]]
+| [[Banana Coin]]
+|-
+| [[Hothead Hop]]
+| [[KONG Letters|letter K]]
+|-
+| [[Redhot Ride]]
+| Banana Coin
+|-
+| [[Barrel Bayou]]
+| Red Balloon, three hits
+|-
+| [[Mudhole Marsh]]
+| Banana Coin
+|-
+| [[Ghostly Grove]]
+| Banana Coin
+|-
+| [[Gusty Glade]]
+| letter K
+|-
+| [[Gusty Glade]]
+| letter N
+|-
+| [[Web Woods]]
+| Red Balloon
+|-
+| [[Fiery Furnace]]
+| Red Balloon
+|}
+
+A balloon starts to rise as soon as the chest bursts, so be ready to jump.
+
+== See also ==
+
+* [[Chest/Technical|Technical details]]
+* [[Crate]]
+
+[[Category:Items and objects]]

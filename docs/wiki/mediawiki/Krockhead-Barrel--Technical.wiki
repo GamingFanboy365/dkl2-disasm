@@ -1,0 +1,68 @@
+<!-- Page title: Krockhead Barrel/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$3c</code>
+|-
+! Init
+| <code>03:5436</code>
+|-
+! Update
+| <code>03:5461</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$70</code>, frame 5
+|-
+! Spawn records
+| <code>10:5fa0</code>, 4
+|}
+
+How the Krockhead Barrel works in the USA/Europe version. For a general description see [[Krockhead Barrel]].
+
+== Countdown ==
+
+A touch writes four times the parameter to <code>$df6f</code>. <code>TickCountdown</code> lowers it by one every 16 frames, so one unit of the parameter lasts 64 frames. The address is <code>wRealHeld</code> in the demo, where it holds the buttons of the player.
+
+{| class="wikitable sortable"
+! Parameter !! Record !! Frames !! Placed
+|-
+| style="text-align:right" | 5
+| <code>10:5fa0</code>
+| style="text-align:right" | 320
+| style="text-align:right" | 4
+|-
+| style="text-align:right" | 10
+| <code>10:5fa8</code>
+| style="text-align:right" | 640
+| style="text-align:right" | 3
+|-
+| style="text-align:right" | 15
+| <code>10:5fb0</code>
+| style="text-align:right" | 960
+| style="text-align:right" | 2
+|-
+| style="text-align:right" | 20
+| <code>10:5fb8</code>
+| style="text-align:right" | 1280
+| style="text-align:right" | 1
+|}
+
+All barrels share the one countdown. A new touch overwrites it, also with a smaller value.
+
+The slot state is 1 while the countdown runs, and <code>KrockheadBarrelFlickerAnim</code> (<code>03:54a5</code>) then swaps frame 5 with a plain barrel (set <code>$6a</code>) every 6 animation ticks. <code>InitKrockheadBarrel</code> tests the countdown too, so a barrel that scrolls into view during it flickers at once.
+
+== Who listens ==
+
+<code>UpdateKrockhead</code> (<code>03:54ea</code>) reads the countdown only for Krockheads with parameter 2. See [[Krockhead/Technical|Krockhead]]. The same byte is the light of the [[Light Barrel/Technical|Light Barrel]], and in levels with a rising liquid it makes the player test skip the liquid (<code>05:4e7c</code>).
+
+== Placement ==
+
+* Krockhead Klamber: 5, 10, 10, 15 and 20
+* Mudhole Marsh: 5, 10 and 15
+* Room <code>2B</code>, a bonus stage of Fiery Furnace: two with 5
+
+[[Category:Technical articles]]
+[[Category:Barrels]]

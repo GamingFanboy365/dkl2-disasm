@@ -1,0 +1,96 @@
+<!-- Page title: Krocodile Kore/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$2c</code>
+|-
+! Header address
+| <code>10:43dd</code>
+|-
+! Map address
+| <code>1a:5fa9</code>
+|-
+! Size
+| 8 x 7 cells
+|-
+! Tileset
+| 8 (volcano)
+|-
+! Music
+| <code>$23</code>
+|-
+! Object set
+| 8
+|}
+
+How the level Krocodile Kore is stored in the USA/Europe version. For a general description see [[Krocodile Kore]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$2c</code>, 8 x 7 cells at <code>1a:5fa9</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 8 (volcano), 8
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$23</code>, used by all seven boss levels
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$02</code>, horizontal wind, list 2 (no zones)
+|-
+| style="text-align:right" | 7-8
+| start
+| (4,5)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (4,5), unused: no Star Barrel is placed
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| none
+|-
+| style="text-align:right" | 17-19
+| rooms
+| none
+|}
+
+== Objects ==
+
+Boss levels have a single placed object. Everything else is spawned by its script.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$43</code>
+| King K. Rool
+| style="text-align:right" | 1
+| -
+| (6,5)
+|}
+
+== Notes ==
+
+* Level number <code>$2c</code> selects <code>KRoolScriptKore</code> (<code>05:691d</code>, chosen in <code>InitKRool</code>, <code>05:658a</code>). Three times he inhales while no cannonball exists. A DK Barrel drops after the second time.
+* The last round supplies one barrel. A single hit wins, and a miss repeats the round. The runs reach speed 55.
+* Defeat drops a DK Coin (<code>05:681f</code>). <code>SaveLevelCleared</code> requests an ending for <code>$2c</code> and <code>$2d</code> (<code>05:4186</code>), and <code>ShowEnding</code> (<code>05:406e</code>) picks the sinking isle for <code>$2c</code>.
+* Header byte 6 selects wind list 2, which holds no zones (<code>05:4b11</code>). It is there so that the inhaling can write the wind speeds (<code>05:664e</code>, 25 towards him).
+
+[[Category:Technical articles]]
+[[Category:Levels]]

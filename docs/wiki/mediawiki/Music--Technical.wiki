@@ -1,0 +1,252 @@
+<!-- Page title: Music/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Driver
+| bank <code>01</code>
+|-
+! Start a song
+| <code>00:39b5</code> PlayMusic
+|-
+! Update
+| <code>00:39a4</code> UpdateSound
+|-
+! Tempos
+| <code>01:4d71</code>
+|-
+! Song table
+| <code>01:4d97</code>, 38 entries
+|-
+! Second block
+| <code>1f:754e</code>, copied to <code>$d000</code>
+|}
+
+How music and sound effects work in the USA/Europe version. For a general description see [[Music]].
+
+== Songs ==
+
+Times are in seconds. Songs without a loop value play once.
+
+{| class="wikitable sortable"
+! Id !! Used for !! Tempo !! Intro !! Loop
+|-
+| <code>$02</code>
+| ranking, race won, captured Donkey Kong
+| <code>$85</code>
+| style="text-align:right" | 8.9
+| style="text-align:right" | -
+|-
+| <code>$04</code>
+| world maps
+| <code>$86</code>
+| style="text-align:right" | 2.3
+| style="text-align:right" | 28.7
+|-
+| <code>$05</code>
+| title
+| <code>$e0</code>
+| style="text-align:right" | 36.7
+| style="text-align:right" | -
+|-
+| <code>$06</code>
+| Kong lost, race lost
+| <code>$ff</code>
+| style="text-align:right" | 3.0
+| style="text-align:right" | -
+|-
+| <code>$07</code>
+| levels <code>$00-$02</code>, <code>$04</code>, <code>$05</code>, <code>$24-$26</code>
+| <code>$e0</code>
+| style="text-align:right" | 2.6
+| style="text-align:right" | 44.1
+|-
+| <code>$08</code>
+| staff credits
+| <code>$b0</code>
+| style="text-align:right" | 0.7
+| style="text-align:right" | 23.4
+|-
+| <code>$09</code>
+| level <code>$03</code>
+| <code>$80</code>
+| style="text-align:right" | 17.7
+| style="text-align:right" | 36.4
+|-
+| <code>$0b</code>
+| levels <code>$0c-$0e</code>, <code>$1b-$1d</code>
+| <code>$85</code>
+| style="text-align:right" | 8.2
+| style="text-align:right" | 49.5
+|-
+| <code>$0c</code>
+| Kong Kollege
+| <code>$69</code>
+| style="text-align:right" | 5.2
+| style="text-align:right" | 47.0
+|-
+| <code>$0d</code>
+| Funky's Flights, flying
+| <code>$85</code>
+| style="text-align:right" | 0.5
+| style="text-align:right" | 41.2
+|-
+| <code>$0e</code>
+| levels <code>$21-$23</code>
+| <code>$b0</code>
+| style="text-align:right" | 3.1
+| style="text-align:right" | 71.7
+|-
+| <code>$10</code>
+| levels <code>$09-$0b</code>, <code>$18-$1a</code>
+| <code>$85</code>
+| style="text-align:right" | 4.1
+| style="text-align:right" | 99.0
+|-
+| <code>$11</code>
+| race against Screech (<code>03:4295</code>)
+| <code>$90</code>
+| style="text-align:right" | 0.5
+| style="text-align:right" | 22.9
+|-
+| <code>$12</code>
+| boss beaten, isle sinking
+| <code>$75</code>
+| style="text-align:right" | 2.3
+| style="text-align:right" | -
+|-
+| <code>$13</code>
+| all rooms and their title card
+| <code>$70</code>
+| style="text-align:right" | 2.9
+| style="text-align:right" | 22.0
+|-
+| <code>$14</code>
+| bonus lost, Donkey Kong pulled away (<code>05:74de</code>)
+| <code>$60</code>
+| style="text-align:right" | 2.3
+| style="text-align:right" | -
+|-
+| <code>$15</code>
+| bonus won
+| <code>$70</code>
+| style="text-align:right" | 2.3
+| style="text-align:right" | -
+|-
+| <code>$16</code>
+| levels <code>$0f-$14</code>
+| <code>$77</code>
+| style="text-align:right" | 4.6
+| style="text-align:right" | 110.6
+|-
+| <code>$18</code>
+| levels <code>$15-$17</code>
+| <code>$98</code>
+| style="text-align:right" | 3.6
+| style="text-align:right" | 101.1
+|-
+| <code>$19</code>
+| '''unused'''
+| <code>$e0</code>
+| style="text-align:right" | 1.1
+| style="text-align:right" | 31.2
+|-
+| <code>$1a</code>
+| file select
+| <code>$87</code>
+| style="text-align:right" | 6.1
+| style="text-align:right" | 36.6
+|-
+| <code>$1b</code>
+| levels <code>$1e-$20</code>
+| <code>$85</code>
+| style="text-align:right" | 4.3
+| style="text-align:right" | 103.1
+|-
+| <code>$1c</code>
+| Klubba's Kiosk
+| <code>$e0</code>
+| style="text-align:right" | 0.9
+| style="text-align:right" | 27.6
+|-
+| <code>$1e</code>
+| levels <code>$06-$08</code>
+| <code>$90</code>
+| style="text-align:right" | 3.8
+| style="text-align:right" | 72.4
+|-
+| <code>$1f</code>
+| Lost World map
+| <code>$85</code>
+| style="text-align:right" | 2.1
+| style="text-align:right" | 41.2
+|-
+| <code>$23</code>
+| boss levels <code>$27-$2d</code>
+| <code>$90</code>
+| style="text-align:right" | 1.0
+| style="text-align:right" | 51.4
+|-
+| <code>$24</code>
+| cast
+| <code>$a5</code>
+| style="text-align:right" | 3.3
+| style="text-align:right" | 53.2
+|-
+| <code>$25</code>
+| game over
+| <code>$40</code>
+| style="text-align:right" | 13.9
+| style="text-align:right" | -
+|}
+
+The ten empty ids are <code>$00</code>, <code>$01</code>, <code>$03</code>, <code>$0a</code>, <code>$0f</code>, <code>$17</code>, <code>$1d</code> and <code>$20</code>-<code>$22</code>. All tracks of these point at a single end command (<code>01:47e2</code>). Song <code>$00</code> is used for silence.
+
+A level or room takes its song from byte 4 of its header, read at <code>00:3096</code>. All other calls of <code>PlayMusic</code> load a constant.
+
+== Driver ==
+
+<code>UpdateSound</code> runs once per frame in the main loops, not in an interrupt, so music slows down when the game drops frames. <code>wSndTempo</code> is added to an 8-bit clock each frame and a carry is one tick, which gives 59.73 * tempo / 256 ticks per second.
+
+Each channel has one page of state: <code>$db00</code> pulse 1, <code>$dc00</code> pulse 2, <code>$dd00</code> wave, <code>$de00</code> noise. A track is a stream of notes (<code>$80</code>-<code>$ff</code>) and commands (<code>$00</code>-<code>$51</code>, table at <code>01:480a</code>). The nine waveforms are at <code>01:46f2</code>. Songs <code>$08</code>, <code>$13</code>, <code>$19</code>, <code>$1c</code> and <code>$24</code> are stored in bank <code>1f</code>. <code>LoadMusicData</code> (<code>00:3747</code>) copies them to WRAM before they are needed.
+
+== Sound effects ==
+
+<code>SoundEffects</code> (<code>01:48ae</code>) has 41 entries, ids <code>$01</code>-<code>$29</code>. A request is a write of the id to <code>$df56</code> (pulse 1), <code>$df57</code> (pulse 2), <code>$df58</code> (wave) or <code>$df59</code> (noise). There are no priorities. An effect replaces the one before it, and the song continues silently on that channel until the effect is over.
+
+{| class="wikitable sortable"
+! Id !! Main uses
+|-
+| <code>$03</code>, <code>$04</code>
+| explosions, hits, a shop that is too expensive
+|-
+| <code>$05</code>
+| light barrel, Krockhead barrel
+|-
+| <code>$06</code>
+| a Kong knocked back
+|-
+| <code>$07</code>, <code>$08</code>
+| banana, KONG letter
+|-
+| <code>$09</code>
+| coins, pause
+|-
+| <code>$0e</code>
+| Kong swap, extra life, cheat accepted
+|-
+| <code>$12</code>
+| DK Barrel, invincibility barrel, red balloon
+|-
+| <code>$1a</code>
+| bounces, rolls, animal attacks
+|-
+| <code>$21</code>
+| eggs of Krow and Kreepy Krow
+|-
+| <code>$27</code>
+| splash
+|}
+
+The other 29 effects, song <code>$19</code> and several driver commands are not used. They are listed in [[Unused Content/Technical]].
+
+[[Category:Technical articles]]
+[[Category:Systems]]

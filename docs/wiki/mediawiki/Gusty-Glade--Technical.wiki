@@ -1,0 +1,326 @@
+<!-- Page title: Gusty Glade/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$0d</code>
+|-
+! Header address
+| <code>10:4171</code>
+|-
+! Map address
+| <code>19:452a</code>
+|-
+! Size
+| 255 x 11 cells
+|-
+! Tileset
+| 4 (forest)
+|-
+! Music
+| <code>$0b</code>
+|-
+! Object set
+| 4
+|}
+
+How the level Gusty Glade is stored in the USA/Europe version. For a general description see [[Gusty Glade]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$0d</code>, 255 x 11 cells at <code>19:452a</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 4 (forest), 4
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$0b</code>, shared with Ghostly Grove, Web Woods, Barrel Bayou, Krockhead Klamber and Mudhole Marsh
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$00</code>, horizontal wind, list 0
+|-
+| style="text-align:right" | 7-8
+| start
+| (8,6)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (108,6)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (94,3), 1: (160,4)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>15</code>, 1: <code>16</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 3
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 6
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (84,4)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (228,8)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 3
+| -
+| (32,3), (127,8), (188,3)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (206,3)
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 5
+| <code>0c 03 00 00 00 00</code> still, points up, fires with A
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 03 00 22 00 00</code> still, fires up-right by itself
+| -
+|-
+| <code>$0f</code>
+| Hook
+| style="text-align:right" | 9
+| <code>00</code> visible
+| -
+|-
+| <code>$0f</code>
+| Hook
+| style="text-align:right" | 1
+| <code>80</code> invisible
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (253,6)
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 4
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 2
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 1
+| <code>01 00 fe 02 f8 08</code> -2 to +2 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 80</code> exit 0, invisible
+| (91,8)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| -
+| (108,6)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 3
+| -
+| (22,5), (73,2), (115,4)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>06</code> Rattly
+| (2,3)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 09 00 00</code> reward Banana Coin, animal any
+| (104,7)
+|-
+| <code>$2b</code>
+| Click-Clack
+| style="text-align:right" | 1
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| <code>$2e</code>
+| Kannon
+| style="text-align:right" | 1
+| <code>01 00 3c</code> cannonballs, delay 60
+| (192,7)
+|-
+| <code>$39</code>
+| Chest
+| style="text-align:right" | 1
+| <code>00 08 00</code> holds the letter K
+| (40,5)
+|-
+| <code>$39</code>
+| Chest
+| style="text-align:right" | 1
+| <code>00 08 02</code> holds the letter N
+| (138,8)
+|-
+| <code>$3a</code>
+| Cannonball
+| style="text-align:right" | 1
+| -
+| (146,7)
+|-
+| <code>$3b</code>
+| Bonus cannon
+| style="text-align:right" | 1
+| <code>01 00</code> exit 1, visible
+| (159,7)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 38
+| -
+| -
+|}
+
+Byte 1 of a barrel cannon is the row of <code>LaunchTable</code> (<code>03:6519</code>), see [[Barrel Cannon/Technical]].
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>15</code>
+| <code>10:4583</code>
+| Collect the Stars
+| style="text-align:right" | 20
+| style="text-align:right" | 12
+| <code>17:5066</code>
+| 21 x 7
+| <code>00</code>
+| invisible, (91,8)
+| (94,3)
+| Kremkoin
+|-
+| <code>16</code>
+| <code>10:458f</code>
+| Destroy Them All
+| style="text-align:right" | 20
+| style="text-align:right" | 5
+| <code>17:50cb</code>
+| 24 x 7
+| <code>00</code>
+| cannon, (159,7)
+| (160,4)
+| Kremkoin
+|}
+
+Objects in room <code>15</code>, start (2,5):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (18,3)
+|-
+| -
+| Stars
+| style="text-align:right" | 12
+| -
+| -
+|}
+
+Objects in room <code>16</code>, start (2,5):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 2
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 1
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$17</code>
+| Kaboing
+| style="text-align:right" | 2
+| <code>01 00 d8 00</code> jump speed -40, X speed 0
+| -
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (21,3)
+|}
+
+== Notes ==
+
+* Wind zone list 0 (<code>05:4ae7</code>), read by <code>UpdateWindZone</code> (<code>05:4a97</code>). A zone column is 32 pixels wide, the same as a map cell. Modes: 1 pushes right (+30 in the air), 2 left (-20), 3 changes direction every 128 frames. On the ground a Kong takes an eighth of the push.
+* Columns: 21-25 left, 29-34 right, 46-51 right, 122-131 right, 146-150 right, 164-174 alternating, 179-182 right, 198-214, 221-233 and 237-250 alternating.
+* The chests hold object <code>$08</code> (KONG letter) with parameters 0 and 2, so the K and the N have no map marker of their own.
+* The five late barrel cannons use swing mode with step 0 and both directions 0. They stay pointed up and fire with A.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

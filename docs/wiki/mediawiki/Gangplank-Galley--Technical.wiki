@@ -1,0 +1,354 @@
+<!-- Page title: Gangplank Galley/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$04</code>
+|-
+! Header address
+| <code>10:40bd</code>
+|-
+! Map address
+| <code>16:56ec</code>
+|-
+! Size
+| 227 x 14 cells
+|-
+! Tileset
+| 1 (ship deck)
+|-
+! Music
+| <code>$07</code>
+|-
+! Object set
+| 1
+|}
+
+How the level Gangplank Galley is stored in the USA/Europe version. For a general description see [[Gangplank Galley]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$04</code>, 227 x 14 cells at <code>16:56ec</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 1 (ship deck), 1
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$07</code>, shared with Mainbrace Mayhem, Topsail Trouble, Slime Climb, Rattle Battle, Lockjaw's Locker, Lava Lagoon and Glimmer's Galleon
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (7,8)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (99,8)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (198,7), 1: (225,6)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>07</code>, 1: <code>85</code> (bit 7 = warp to room <code>05</code>)
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 11
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 8
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$03</code>
+| Kruncha
+| style="text-align:right" | 5
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$05</code>
+| Klomp
+| style="text-align:right" | 1
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (38,6)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (74,3)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (119,5)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (179,1)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 3
+| -
+| (9,1), (135,2), (189,2)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (193,9)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 2
+| -
+| (65,1), (225,4)
+|-
+| <code>$0c</code>
+| Red Balloon
+| style="text-align:right" | 2
+| -
+| (56,10), (85,10)
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 01 00 44 00 00</code> still, fires right by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 02 00 00 00 00</code> still, fires up by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 03 00 22 00 00</code> still, fires up-right by itself
+| -
+|-
+| <code>$0e</code>
+| TNT Barrel
+| style="text-align:right" | 1
+| -
+| (148,4)
+|-
+| <code>$0f</code>
+| Hook
+| style="text-align:right" | 15
+| <code>00</code> visible
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (226,6)
+|-
+| <code>$17</code>
+| Kaboing
+| style="text-align:right" | 1
+| <code>01 00 a6 00</code> jump speed -90, X speed 0
+| -
+|-
+| <code>$17</code>
+| Kaboing
+| style="text-align:right" | 1
+| <code>01 00 ba 19</code> jump speed -70, X speed 25
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (189,10)
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>01 80</code> exit 1, invisible
+| (18,2)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| <code>00</code> next start facing right
+| (99,8)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 3
+| -
+| (28,6), (107,4), (158,4)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>02</code> Rambi
+| (96,8)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 09 00 00</code> reward Banana Coin, animal any
+| (167,8)
+|-
+| <code>$26</code>
+| Barrel
+| style="text-align:right" | 1
+| -
+| (32,10)
+|-
+| <code>$27</code>
+| Crate
+| style="text-align:right" | 1
+| -
+| -
+|-
+| <code>$39</code>
+| Chest
+| style="text-align:right" | 1
+| <code>00 0b 00</code> holds a banana bunch
+| (117,10)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 60
+| -
+| -
+|}
+
+Byte 1 of a barrel cannon is the row of <code>LaunchTable</code> (<code>03:6519</code>), see [[Barrel Cannon/Technical]].
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>07</code>
+| <code>10:44db</code>
+| Destroy Them All
+| style="text-align:right" | 20
+| style="text-align:right" | 6
+| <code>17:4264</code>
+| 33 x 11
+| <code>00</code>
+| visible, (189,10)
+| (198,7)
+| Kremkoin
+|-
+| <code>05</code>
+| <code>10:44c3</code>
+| Warp
+| style="text-align:right" | -
+| style="text-align:right" | -
+| <code>17:41be</code>
+| 9 x 7
+| <code>00</code>
+| invisible, (18,2)
+| (225,6)
+| -
+|}
+
+Objects in room <code>07</code>, start (2,7):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 2
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$01</code>
+| Neek
+| style="text-align:right" | 2
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$05</code>
+| Klomp
+| style="text-align:right" | 2
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (32,4)
+|}
+
+Objects in room <code>05</code>, start (3,4):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 1
+| -
+| (4,2)
+|-
+| <code>$1a</code>
+| Doorway
+| style="text-align:right" | 1
+| <code>00 03</code> leaves the room
+| (6,3)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 5
+| -
+| -
+|}
+
+== Notes ==
+
+* The warp entrance is in column 18 and the return position in column 225, next to the Level Target (column 226). No other warp skips as many columns.
+* Warp room <code>05</code> is shared with [[Pirate Panic/Technical|Pirate Panic]].
+
+[[Category:Technical articles]]
+[[Category:Levels]]

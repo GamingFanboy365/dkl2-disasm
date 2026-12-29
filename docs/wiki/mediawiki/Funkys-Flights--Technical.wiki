@@ -1,0 +1,73 @@
+<!-- Page title: Funky's Flights/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Routine
+| <code>02:643b</code> ShowFunkysFlights
+|-
+! Shop header
+| <code>02:6936</code>
+|-
+! Map node type
+| <code>$80</code>
+|-
+! Song
+| <code>$0d</code>
+|-
+! Object type
+| <code>$2c</code>
+|}
+
+How Funky's Flights works in the USA/Europe version. For a general description see [[Funky's Flights]].
+
+== Routine ==
+
+<code>ShowFunkysFlights</code> runs when the player selects a node of type <code>$80</code>. It returns 1 when the plane was hired. The game then sets <code>hWorld</code> to 0 and shows the map through <code>ShowWorldMapPlane</code> (<code>02:6ff1</code>).
+
+{| class="wikitable sortable"
+! Item !! Value
+|-
+| Price
+| 2 Banana Coins (BCD)
+|-
+| Free flights
+| bit 2 of the world's flag byte, set after the first payment
+|-
+| Super Game Boy
+| palette packet <code>$0d</code>, colour areas 0
+|-
+| Options
+| hire the plane, leave the airport
+|}
+
+Worlds 1-5 and 7 have a node of this type. World 6 and the main map have none.
+
+== Shop engine ==
+
+All three shops use <code>UpdateShop</code> (<code>02:6796</code>) and a header with the same layout.
+
+{| class="wikitable sortable"
+! Offset !! Contents
+|-
+| style="text-align:right" | 0, 2, 4
+| pointers to the greeting, farewell and refusal lists, four messages each
+|-
+| style="text-align:right" | 6
+| number of options
+|-
+| style="text-align:right" | 7
+| pointers to the options, then to the free variant of option 1
+|}
+
+The low two bits of <code>wFrameCounter</code> choose the message. It stays for <code>$b4</code> ticks, one every second frame, or until A or B is pressed. <code>SelectShopOption</code> (<code>02:67e7</code>) handles the choice. If there are too few coins, <code>ShopTooExpensive</code> (<code>02:684f</code>) shows a refusal and plays effect <code>$04</code>.
+
+== Flying mode ==
+
+<code>wShopState</code> = 1 marks the flight on the map. It runs the movement code an extra time per frame, swaps the tiles of the Kongs for the plane and selects song <code>$0d</code>. The test for open paths is not changed. See [[World Map/Technical]].
+
+== Unused content ==
+
+* One of Funky's four greetings is a repeat, so there are only three different ones.
+* <code>SelectShopOption</code> supports a third kind of option, a price followed by a pointer to a message. It would sell a piece of text. No shop has such an option.
+
+[[Category:Technical articles]]
+[[Category:Systems]]

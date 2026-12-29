@@ -1,0 +1,100 @@
+<!-- Page title: Screech's Sprint -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| The Flying Krock, level 1 of 2
+|-
+! Setting
+| Brambles
+|-
+! Previous
+| [[Stronghold Showdown]]
+|-
+! Next
+| [[K. Rool Duel]]
+|-
+! Bonus stages
+| 1
+|}
+
+'''Screech's Sprint''' is the first of the two levels of [[The Flying Krock]] in ''Donkey Kong Land 2''. It ends with a race through a maze of thorns.
+
+== The level ==
+
+The first half is played on foot. The Kongs climb ropes and hop between patches of flat ground, and every touch of the brambles hurts.
+
+== Animal buddies ==
+
+A barrel turns the Kongs into [[Squawks]], and a parrot called [[Screech]] is waiting for him. He takes off as soon as Squawks comes near. He always flies the same route. If he gets to the end first, the Kongs lose a life. The race is won when Squawks reaches the sign in front of the target.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Zinger]]
+| style="text-align:right" | 48
+|-
+| [[Click-Clack]]
+| style="text-align:right" | 3
+|-
+| [[Klobber]]
+| style="text-align:right" | 2
+|}
+
+== Things to find ==
+
+{| class="wikitable sortable"
+! Item !! Where
+|-
+| Letter K
+| near the start of the race, at the left side of a shaft
+|-
+| Letter O
+| along the top passage
+|-
+| Letter N
+| where the way turns down again
+|-
+| Letter G
+| in the last third of the race
+|-
+| [[Banana Coin|Banana Coins]]
+| five, spread over the level
+|-
+| [[DK Coin]]
+| in a side passage off the race course, on the left side of the map
+|}
+
+There are also three [[DK Barrel|DK Barrels]]. The [[Star Barrel]] stands at the starting line of the race.
+
+== Bonus stage ==
+
+{| class="wikitable sortable"
+! Game !! Time !! Goal !! Entrance
+|-
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| visible barrel at the end of a rope that hangs down a narrow shaft, before the race
+|}
+
+The prize is a [[Kremkoin]]. See [[Bonus Stage]] for the rules.
+
+== Trivia ==
+
+* It has the largest map of the game by area.
+* All four letters are on the race course, so there is no time for detours.
+
+== See also ==
+
+* [[Screech's Sprint/Technical|Technical details]]
+* [[The Flying Krock]]
+
+[[Category:Levels]]

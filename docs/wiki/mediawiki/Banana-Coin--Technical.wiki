@@ -1,0 +1,86 @@
+<!-- Page title: Banana Coin/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$09</code>, parameter 0
+|-
+! Init
+| <code>03:666d</code>
+|-
+! Update
+| <code>03:66c9</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$36</code>, 8 frames
+|-
+! Counter
+| <code>hBananaCoins</code> (<code>$ffb3</code>), BCD
+|}
+
+How Banana Coins and the shared coin code work in the USA/Europe version. For a general description see [[Banana Coin]].
+
+== One routine for all coins ==
+
+<code>InitCoin</code> serves the types <code>$09</code>, <code>$0a</code>, <code>$4b</code>, <code>$53</code> and <code>$54</code>. The first parameter chooses the sprite set (<code>$36</code> + parameter) and, once collected, the counter (<code>$ffb3</code> + parameter).
+
+{| class="wikitable sortable"
+! Parameter !! Coin !! Sprite set !! Counter
+|-
+| style="text-align:right" | 0
+| Banana Coin
+| <code>$36</code>
+| <code>hBananaCoins</code> (<code>$ffb3</code>)
+|-
+| style="text-align:right" | 1
+| [[Kremkoin/Technical|Kremkoin]]
+| <code>$37</code>
+| <code>hKremkoins</code> (<code>$ffb4</code>)
+|-
+| style="text-align:right" | 2
+| [[DK Coin/Technical|DK Coin]]
+| <code>$38</code>
+| <code>hDKCoins</code> (<code>$ffb5</code>)
+|-
+| style="text-align:right" | 3
+| unused coin
+| <code>$39</code>
+| <code>hSavedUnused</code> (<code>$ffb6</code>)
+|}
+
+A touched coin sets bit 7 of its slot state, plays sound 9 and changes to screen coordinates. <code>DrawCollectedCoin</code> (<code>00:1ef0</code>) moves it to the counter, at most 15 pixels per frame, and adds 1 in BCD unless the counter is <code>$99</code>. <code>FinishPickups</code> (<code>05:4def</code>) credits coins that are still on the way when a level ends.
+
+== Sources ==
+
+{| class="wikitable sortable"
+! Source !! Coins
+|-
+| Records in levels (<code>10:5e98</code>)
+| style="text-align:right" | 99
+|-
+| Chests (<code>10:63f8</code>)
+| style="text-align:right" | 4
+|-
+| No-animal signs (<code>10:64a8</code>)
+| style="text-align:right" | 9
+|-
+| <code>BossDefeatedReward</code> (<code>05:6c64</code>)
+| style="text-align:right" | 4
+|}
+
+<code>BossDefeatedReward</code> spawns the coin at the position of the player. All four bosses that use it are in bank <code>05</code>; [[King K. Rool]] has other prizes.
+
+== Saving ==
+
+<code>LoadSelectedSlot</code> (<code>02:6245</code>) loads the count from offset 9 of the slot, but <code>StartSession</code> sets it to 0 right afterwards (<code>05:4097</code>). The cheat then overwrites it with <code>$40</code>.
+
+== Unused ==
+
+* Two bonus prize records are not placed in any used room: a Banana Coin (<code>10:5ec0</code>), which only placeholder rooms contain, and the fourth coin (<code>10:5ed0</code>).
+* A chest with a Banana Coin that needs three hits (<code>10:63f0</code>) is not placed.
+* The fourth coin is described on the [[Kremkoin/Technical|Kremkoin]] page.
+
+[[Category:Technical articles]]
+[[Category:Items and objects]]

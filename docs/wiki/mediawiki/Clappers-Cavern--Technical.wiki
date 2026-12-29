@@ -1,0 +1,302 @@
+<!-- Page title: Clapper's Cavern/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$07</code>
+|-
+! Header address
+| <code>10:40f9</code>
+|-
+! Map address
+| <code>19:60a7</code>
+|-
+! Size
+| 252 x 12 cells
+|-
+! Tileset
+| 2 (ice)
+|-
+! Music
+| <code>$1e</code>
+|-
+! Object set
+| 2
+|}
+
+How the level Clapper's Cavern is stored in the USA/Europe version. For a general description see [[Clapper's Cavern]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$07</code>, 252 x 12 cells at <code>19:60a7</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 2 (ice), 2
+|-
+| style="text-align:right" | 3
+| flags
+| <code>45</code> bit 0 ice physics, bit 2 water freezes while the countdown <code>$df6f</code> runs, bit 6 liquid hurts, byte 6 is a liquid list
+|-
+| style="text-align:right" | 4
+| song
+| <code>$1e</code>, shared with Arctic Abyss and Black Ice Battle
+|-
+| style="text-align:right" | 5
+| liquid row
+| 8
+|-
+| style="text-align:right" | 6
+| liquid motion
+| <code>$ff</code>, liquid list, surface stays still
+|-
+| style="text-align:right" | 7-8
+| start
+| (6,7)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (129,5)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (175,3)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>0c</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$03</code>
+| Kruncha
+| style="text-align:right" | 4
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$03</code>
+| Kruncha
+| style="text-align:right" | 2
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 2
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 2
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (12,2)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (117,7)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (187,4)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (246,2)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 2
+| -
+| (6,2), (148,7)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (18,2)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 1
+| -
+| (24,2)
+|-
+| <code>$0c</code>
+| Red Balloon
+| style="text-align:right" | 1
+| -
+| (30,2)
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 5
+| <code>00 01 00 44 00 00</code> still, fires right by itself
+| -
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 02 00 88 00 00</code> still, fires down by itself
+| -
+|-
+| <code>$0f</code>
+| Hook
+| style="text-align:right" | 8
+| <code>80</code> invisible
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (245,7)
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 2
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 1
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 3
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 26
+| <code>01 00</code> still
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 2
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (153,3)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| -
+| (129,5)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 2
+| -
+| (50,5), (145,5)
+|-
+| <code>$52</code>
+| Clapper
+| style="text-align:right" | 3
+| <code>0a</code> 640 frames
+| (8,7), (38,7), (210,7)
+|-
+| <code>$52</code>
+| Clapper
+| style="text-align:right" | 1
+| <code>0f</code> 960 frames
+| (87,7)
+|-
+| <code>$52</code>
+| Clapper
+| style="text-align:right" | 1
+| <code>14</code> 1280 frames
+| (130,7)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 56
+| -
+| -
+|}
+
+Byte 1 of a barrel cannon is the row of <code>LaunchTable</code> (<code>03:6519</code>), see [[Barrel Cannon/Technical]].
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>0c</code>
+| <code>10:4517</code>
+| Find the Token
+| style="text-align:right" | 15
+| style="text-align:right" | -
+| <code>17:448b</code>
+| 29 x 7
+| <code>01</code>
+| visible, (153,3)
+| (175,3)
+| Kremkoin
+|}
+
+Objects in room <code>0c</code>, start (2,4):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 3
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (26,3)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 9
+| -
+| -
+|}
+
+== Notes ==
+
+* Flag bit 6 makes the water hurt on contact (<code>HandlePlayerContact</code>, <code>05:4e7c</code>), except while the countdown <code>$df6f</code> or an invincibility timer runs. Header byte 6 is <code>$ff</code>, so the surface stays still.
+* Flag bit 2 freezes the water while the countdown runs. Water cells <code>$3a</code> and up act as cell <code>$3d</code> (<code>00:295a</code>), the animation slows down (<code>05:44a8</code>) and the bubbles are hidden (<code>05:4d9f</code>).
+* A Clapper starts the countdown when stomped. One unit of its parameter lasts 64 frames, so <code>$0a</code>, <code>$0f</code> and <code>$14</code> give 640, 960 and 1280 frames.
+* Six barrel cannons in row 2, columns 3 to 31, form a chain above the first stretch of water. The K, the DK Coin, a bunch and a Red Balloon lie in their path.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

@@ -1,0 +1,57 @@
+<!-- Page title: Shuri/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$33</code>
+|-
+! Init
+| <code>03:6c7b</code>
+|-
+! Update
+| <code>03:6c88</code>
+|-
+! Contact class
+| 2
+|-
+! Sprite set
+| <code>$31</code>, 5 frames
+|-
+! Spawn record
+| <code>10:5de8</code>, 1
+|}
+
+How the Shuri works in the USA/Europe version. For a general description see [[Shuri]].
+
+== Setup ==
+
+<code>InitShuri</code> sets contact class 2 and <code>ShuriAnim</code> (<code>03:6cd4</code>), which loops frames 0-3 for 3 frames each. The type has no parameters, no gravity and no terrain collision.
+
+== Launch ==
+
+In state 0 <code>UpdateShuri</code> reads both distances from <code>hObjectDistances</code>, which are halved:
+
+{| class="wikitable sortable"
+! Test !! Limit in pixels
+|-
+| vertical, Shuri above the player
+| style="text-align:right" | 40
+|-
+| vertical, Shuri level with or below the player
+| style="text-align:right" | 60
+|-
+| horizontal, both sides
+| style="text-align:right" | 60
+|}
+
+If the player is inside, the routine reverses the sign of both values and writes them to the target speeds in slot bytes <code>$12</code> and <code>$13</code>. A distance of 60 pixels gives a speed of 30, or almost 2 pixels per frame. The direction is that of the player at this moment. The real speed follows the target with the usual smoothing, so the first part of the path can be slightly bent.
+
+<code>ShuriLaunchAnim</code> (<code>03:6ce2</code>) sets state 1, after which <code>UpdateShuri</code> only checks for a defeat. The object flies on until it is removed.
+
+<code>ShuriDefeatAnim</code> (<code>03:6ced</code>) uses frame 4.
+
+== Placement ==
+
+22 in total: 19 in three levels and three in room <code>0a</code> (Arctic Abyss). The unused room <code>0e</code> has one more.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

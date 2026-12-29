@@ -59,8 +59,8 @@ Diddy and Dixie share these values, in 1/16 pixel per frame.
 | <code>02:5235</code>, B starts the helicopter spin
 |-
 | Fall, state <code>06</code>
-| <code>02:4d25</code>
-| <code>02:52b1</code>, no spin from here
+| <code>02:4d25</code>, steers at speed <code>$1e</code>
+| <code>02:52b1</code>, steers at <code>$23</code>, no spin from here
 |-
 | Roll, state <code>04</code>
 | stays level for 20 frames after an edge

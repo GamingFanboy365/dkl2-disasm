@@ -1,0 +1,47 @@
+<!-- Page title: Kong Kollege/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Routine
+| <code>02:6308</code> ShowKongKollege, <code>02:630d</code> RunKongKollege
+|-
+! Map node type
+| <code>$81</code>
+|-
+! Song
+| <code>$0c</code>
+|-
+! Object type
+| <code>$2d</code>
+|}
+
+How Kong Kollege works in the USA/Europe version. For a general description see [[Kong Kollege]].
+
+== Routine ==
+
+<code>RunKongKollege</code> is entered with the starting value of <code>wShopState</code> in A, normally 0 for the greeting. It uses the shop engine described in [[Funky's Flights/Technical]].
+
+{| class="wikitable sortable"
+! Item !! Value
+|-
+| Price
+| 2 Banana Coins (BCD)
+|-
+| First save
+| free while bit 3 of the world's flag byte is clear. The bit is set by the save and is part of the save data
+|-
+| Service
+| <code>SaveAndShowFile</code> (<code>02:5ed5</code>)
+|}
+
+<code>SaveAndShowFile</code> calls <code>SaveCurrentGame</code> (<code>02:61b3</code>) for the slot in <code>hSaveSlot</code>, then opens the file select screen with A = 1. That mode shows only the saved file with a caption. The screen also calls <code>CheckCheatInput</code>, but the codes have no effect there, because <code>ApplyCheats</code> runs only at the start of a session.
+
+== Text ==
+
+Two of the strings (near <code>02:6c72</code>) have no <code>$ff</code> at the end. They still work, because <code>PrintString</code> (<code>00:0552</code>) also stops at any byte below <code>$20</code>, and the line count of the next message is such a byte.
+
+== Unused content ==
+
+<code>ShowKongKollegeRepeat</code> (<code>02:630b</code>) is a second entry in front of <code>RunKongKollege</code> that loads A = 1. This would skip the greeting and take two saved registers from the stack that no caller has put there. Nothing calls it.
+
+[[Category:Technical articles]]
+[[Category:Systems]]

@@ -1,0 +1,56 @@
+<!-- Page title: Rolling Barrel -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Barrel
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Used by
+| Diddy Kong, Dixie Kong
+|-
+! First level
+| Mainbrace Mayhem
+|-
+! Placed
+| 3
+|}
+
+A '''Rolling Barrel''' looks exactly like a plain [[Barrel]]. The difference shows after the throw: it does not break on the floor but rolls on in the same direction and clears the way.
+
+== How it behaves ==
+
+The Kongs pick it up and throw it like any other barrel. Once it touches the ground it starts to roll at a steady speed, a little faster than a running Kong. It knocks out every enemy it meets and keeps going. Only a wall stops it.
+
+While it is still in the hands of a Kong it is as fragile as a plain barrel: one enemy that runs into it breaks it. Throw it early, from some distance.
+
+== Where to find them ==
+
+There are only three in the whole game:
+
+{| class="wikitable sortable"
+! Level !! Rolling Barrels
+|-
+| [[Mainbrace Mayhem]]
+| style="text-align:right" | 1
+|-
+| [[Topsail Trouble]]
+| style="text-align:right" | 1
+|-
+| [[Hothead Hop]]
+| style="text-align:right" | 1
+|}
+
+== Trivia ==
+
+* It is the rarest barrel in the game.
+* Nothing tells it apart from a plain barrel before it is thrown.
+* [[Kannon]] shoots barrels with the same spinning picture, but those are enemies' weapons and break at the first contact.
+
+== See also ==
+
+* [[Rolling Barrel/Technical|Technical details]]
+
+[[Category:Barrels]]
+[[Category:Items and objects]]

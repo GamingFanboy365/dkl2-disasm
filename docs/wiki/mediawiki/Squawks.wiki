@@ -1,0 +1,98 @@
+<!-- Page title: Squawks -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Animal buddy (parrot)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Barrels
+| 11
+|-
+! Signature move
+| Flying
+|-
+! First level
+| Squawks's Shaft
+|}
+
+'''Squawks''' the Parrot is one of the five animals the Kongs can turn into. He is the only one who can fly, which makes him the guide through shafts and bramble mazes.
+
+== How to become Squawks ==
+
+Enter an [[Animal Barrel]] with his picture. The leading Kong turns into him until a [[No-Animal Sign]] changes them back.
+
+== Moves ==
+
+{| class="wikitable sortable"
+! Move !! Controls
+|-
+| Fly
+| Left or Right, faster with B held
+|-
+| Flap
+| A
+|-
+| Strong or weak flap
+| hold Up or Down while pressing A
+|-
+| Sink faster
+| Down
+|-
+| Spit an egg
+| B
+|}
+
+Squawks slowly sinks unless he flaps, so keep a steady rhythm. The eggs fly in a low arc and defeat almost every normal enemy, even [[Zinger|Zingers]] and [[Kruncha|Krunchas]]. Hold a direction while shooting and they fly further.
+
+He cannot jump on enemies. Every touch hurts, so keep a distance and aim early.
+
+== Parrot Chute Panic ==
+
+[[Parrot Chute Panic]] has its own rules. Here Squawks can neither flap nor shoot. He drifts down the shaft, and Up and Down only make him fall slower or faster.
+
+== Where to find him ==
+
+{| class="wikitable sortable"
+! Level !! Barrels !! Reward at the sign
+|-
+| [[Squawks's Shaft]]
+| style="text-align:right" | 1
+| Banana Coin
+|-
+| [[Bramble Scramble]]
+| style="text-align:right" | 2
+| none
+|-
+| [[Parrot Chute Panic]]
+| style="text-align:right" | 4
+| none
+|-
+| [[Toxic Tower]]
+| style="text-align:right" | 1
+| Banana Coin
+|-
+| [[Screech's Sprint]]
+| style="text-align:right" | 1
+| none
+|-
+| [[King Zing Sting]]
+| style="text-align:right" | 1
+| no sign
+|}
+
+One more barrel is in a bonus stage of [[Bramble Blast]].
+
+== Trivia ==
+
+* He fights a boss, [[King Zing]], and races another parrot, [[Screech]].
+* Bramble Blast has no barrel for Squawks in the level itself, but it has a sign. The Kongs return from the bonus stage as Squawks if they do not change back there, and the sign takes care of that.
+
+== See also ==
+
+* [[Squawks/Technical|Technical details]]
+* [[Rambi]], [[Enguarde]], [[Squitter]], [[Rattly]]
+
+[[Category:Characters]]
+[[Category:Animal buddies]]

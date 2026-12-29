@@ -1,0 +1,52 @@
+<!-- Page title: TNT Barrel -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Barrel
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Used by
+| Diddy Kong, Dixie Kong
+|-
+! First level
+| Gangplank Galley
+|-
+! Placed
+| 5
+|}
+
+A '''TNT Barrel''' is a barrel with the letters TNT on it. In spite of the label it is no stronger than a plain [[Barrel]] in ''Donkey Kong Land 2''.
+
+== How to use one ==
+
+Hold B next to it to pick it up and let go of B to throw it. Hold Down while letting go to set it down. It is safe to carry and does not go off by itself.
+
+It bursts on the first enemy or on the floor and defeats what it hits. The burst looks the same as that of any other barrel, reaches no further, and cannot hurt the Kongs.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! TNT Barrels
+|-
+| [[Gangplank Galley]]
+| style="text-align:right" | 1
+|-
+| [[Hornet Hole]]
+| style="text-align:right" | 2
+|-
+| [[Klobber Karnage]]
+| style="text-align:right" | 2
+|}
+
+== Trivia ==
+
+* It is one of the rarest barrels. Only [[Invincibility Barrel|Invincibility Barrels]] and [[Rolling Barrel|Rolling Barrels]] are placed less often.
+
+== See also ==
+
+* [[TNT Barrel/Technical|Technical details]]
+
+[[Category:Barrels]]
+[[Category:Items and objects]]

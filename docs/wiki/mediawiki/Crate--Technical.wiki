@@ -1,0 +1,34 @@
+<!-- Page title: Crate/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$27</code>
+|-
+! Init
+| <code>03:5d01</code>
+|-
+! Update
+| <code>03:5d0a</code>
+|-
+! Contact class
+| 9, d when thrown
+|-
+! Sprite set
+| <code>$6b</code>, 4 frames
+|-
+! Spawn record
+| <code>10:5f90</code>
+|}
+
+How the crate works in the USA/Europe version. For a general description see [[Crate]].
+
+<code>InitCrate</code> calls <code>InitTntBarrel</code> and starts <code>CrateAnim</code> (<code>03:5d18</code>), which only selects set <code>$6b</code>. <code>UpdateCrate</code> passes the same values to <code>UpdateCarriable</code> as a plain barrel does: frame 0 at rest, frame 3 when lifted, the light breaking sound and <code>BarrelBreakAnim</code>. Everything on the [[Barrel/Technical|Barrel]] page about lifting, throwing and hitting applies without a change.
+
+The two objects differ only in type, update index and sprite set. The crate has no frame that is unused, because its set ends with the last step of lifting. Its broken pieces are those of the barrels, set <code>$43</code>.
+
+The hit box entry of set <code>$6b</code> is zero. It is never needed, as the player test skips class 9 and the test for thrown objects uses fixed distances.
+
+All four placed crates use the only record. It has no parameters.
+
+[[Category:Technical articles]]
+[[Category:Items and objects]]

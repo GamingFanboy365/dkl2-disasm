@@ -1,0 +1,570 @@
+<!-- Page title: Unused Content/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Version
+| USA/Europe
+|-
+! Rooms
+| 11 of 65
+|-
+! Spawn records
+| 154 of 368
+|-
+! Songs
+| 1 of 28
+|-
+! Sound effects
+| 29 of 41, 9 more without an id
+|-
+! Sprite frames
+| 39
+|-
+! Filler
+| 57,108 bytes
+|}
+
+Everything in the USA/Europe version that the game does not use, with addresses and evidence. For a general description see [[Unused Content]].
+
+== How it was checked ==
+
+* '''Code:''' all calls, jumps, tables and pointers in banks <code>00</code>-<code>05</code> were searched for references to each routine and table.
+* '''Objects:''' the maps of all 46 levels and the 54 used rooms were decoded and followed to their spawn records.
+* '''Sprites:''' all animation scripts were walked, all code that writes set or frame numbers was read, and the frames read in 265 emulator runs were logged.
+* '''Sound:''' all writes to the request bytes, all calls of <code>PlayMusic</code> and byte 4 of all 111 headers were read.
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Map !! Contents
+|-
+| <code>24</code>
+| <code>10:4637</code>
+| <code>17:54f7</code>, 51 x 12
+| finished "collect the stars" stage: 25 seconds, 20 of 26 stars, 4 Flitters
+|-
+| <code>04</code>
+| <code>10:44b7</code>
+| <code>17:41be</code>, 9 x 7
+| placeholder, warp, rigging
+|-
+| <code>09</code>
+| <code>10:44f3</code>
+| <code>17:41be</code>
+| placeholder, warp, ship deck
+|-
+| <code>0e</code>
+| <code>10:452f</code>
+| <code>17:41be</code>
+| placeholder, warp, ice
+|-
+| <code>13</code>
+| <code>10:456b</code>
+| <code>17:41be</code>
+| placeholder, token, 20 seconds, mine
+|-
+| <code>18</code>
+| <code>10:45a7</code>
+| <code>17:41be</code>
+| placeholder, warp, forest
+|-
+| <code>1d</code>
+| <code>10:45e3</code>
+| <code>17:41be</code>
+| placeholder, warp, bramble
+|-
+| <code>21</code>
+| <code>10:4613</code>
+| <code>17:41be</code>
+| placeholder, token, 20 seconds, jungle
+|-
+| <code>22</code>
+| <code>10:461f</code>
+| <code>17:41be</code>
+| placeholder, warp, jungle
+|-
+| <code>27</code>
+| <code>10:465b</code>
+| <code>17:41be</code>
+| placeholder, warp, roller coaster
+|-
+| <code>2c</code>
+| <code>10:4697</code>
+| <code>17:41be</code>
+| placeholder, warp, volcano
+|}
+
+No level header names these rooms in bytes 17-19. Room <code>24</code> has the roller coaster tileset and object set and lies between rooms <code>23</code> and <code>25</code> of Target Terror. With exit 0 changed to <code>24</code> it loads, shows its title card and runs.
+
+The placeholders exist because room numbers come in groups of five, one group per object set. They share the map of warp <code>05</code>. Only <code>09</code> belongs to the world that map was drawn for, the others are garbled. In <code>1d</code>, <code>21</code> and <code>22</code> one object id lies beyond the end of the room's object set.
+
+== Sprites ==
+
+=== Whole sets ===
+
+{| class="wikitable sortable"
+! Set !! Address !! Contents
+|-
+| <code>$39</code>
+| <code>0b:6200</code>, tiles <code>0b:6240</code>-<code>0b:6400</code>
+| spinning coin, 8 frames
+|-
+| <code>$7c</code>
+| <code>06:7ec0</code>, tiles <code>06:7ee0</code>-<code>06:7fe0</code>
+| 4 frames of 16 x 16: two clouds of specks, two flat smudges
+|-
+| <code>$6f</code>
+| <code>06:6980</code>, tiles <code>06:69a0</code>-<code>06:6a60</code>
+| doorway, a dark hole of one frame
+|-
+| <code>$04</code>, <code>$05</code>
+| <code>06:4920</code>
+| same data as set <code>$06</code>
+|-
+| <code>$09</code>
+| <code>1e:6ea0</code>
+| same data as set <code>$10</code>
+|}
+
+The tiles of the doorway are loaded in the three warp rooms, but its object is always created in mode 0. That mode keeps bit 5 of slot byte <code>$17</code> set and <code>DrawObject</code> skips the sprite (<code>00:1df7</code>).
+
+A coin shows set <code>$36</code> plus its parameter, so parameter 3 selects set <code>$39</code>. Four records are ready for it, but none is placed.
+
+{| class="wikitable sortable"
+! Record !! Object
+|-
+| <code>10:5ea8</code>
+| coin, type <code>$09</code>
+|-
+| <code>10:5ed0</code>
+| bonus prize, type <code>$53</code>
+|-
+| <code>10:6410</code>, <code>10:6418</code>
+| chest (type <code>$39</code>) with this coin inside
+|}
+
+=== Frames of used sets ===
+
+{| class="wikitable sortable"
+! Set !! Frames !! Tiles !! Picture
+|-
+| <code>$25</code> Dixie, helicopter
+| 1
+| <code>0a:4500</code>
+| hair stretched backwards
+|-
+| <code>$26</code> Dixie, jump
+| 0, 1, 12
+| <code>0a:4aa0</code>, <code>0a:53c0</code>
+| standing, starting to crouch, falling
+|-
+| <code>$27</code> Dixie, turn
+| 0, 2
+| <code>0a:5740</code>, <code>0a:5860</code>
+| side view, front view
+|-
+| <code>$29</code> Dixie, turn on a rope
+| 1
+| <code>0a:5f40</code>
+| middle step
+|-
+| <code>$2a</code> Dixie, roll
+| 0, 3
+| <code>0a:6160</code>, <code>0a:6360</code>
+| standing, wind-up
+|-
+| <code>$45</code> Dixie, hook
+| 0
+| <code>0c:6e00</code>
+| hanging
+|-
+| <code>$4a</code> Diddy, turn on a rope
+| 1
+| <code>0d:48a0</code>
+| middle step
+|-
+| <code>$4b</code> Diddy, cartwheel
+| 0
+| <code>0d:4aa0</code>
+| a fragment, its tiles belong to frame 1
+|-
+| <code>$4c</code> Diddy, hook
+| 0
+| <code>0d:53e0</code>
+| upside down, tail not raised
+|-
+| <code>$4d</code> Diddy, pick up
+| 1, 3
+| <code>0d:5740</code>, <code>0d:58c0</code>
+| steps in between
+|-
+| <code>$4f</code> Diddy, throw
+| 1, 4, 7
+| <code>0d:6160</code>, <code>0d:6380</code>, <code>0d:65c0</code>
+| steps in between
+|-
+| <code>$58</code> Diddy, turn
+| 1
+| <code>0e:6bc0</code>
+| front view
+|-
+| <code>$59</code> Diddy, run
+| 8
+| <code>0e:7280</code>
+| a step after the loop of eight
+|-
+| <code>$53</code> Rambi, run
+| 13
+| <code>0e:5740</code>
+| turned halfway to the viewer
+|-
+| <code>$61</code> Enguarde
+| 14
+| <code>0f:63c0</code>
+| side view
+|-
+| <code>$3e</code> TNT barrel
+| 4
+| <code>0c:4c60</code>
+| tipped beyond the end-on view. The carrying code stops at frame 3
+|-
+| <code>$6a</code> barrel
+| 4
+| <code>1e:43c0</code>
+| the same
+|-
+| <code>$70</code> symbol barrels
+| 2
+| <code>0f:7b00</code>
+| minus sign
+|-
+| <code>$75</code> cannon and balls
+| 2, 3
+| <code>06:7900</code>
+| ball with short and with longer spikes
+|}
+
+== Backgrounds ==
+
+=== Replaced tiles ===
+
+These tiles are unpacked with their tileset, but the first frame of the tile animation overwrites them while the screen is still black. None of them matches an animation frame.
+
+{| class="wikitable sortable"
+! Tileset !! VRAM !! Remark
+|-
+| ice
+| <code>$8de0</code>-<code>$8dff</code>
+| a water surface
+|-
+| ship hold
+| <code>$8de0</code>-<code>$8dff</code>
+| a different water surface
+|-
+| roller coaster
+| <code>$8e00</code>-<code>$8e1f</code>
+| 
+|-
+| dungeon
+| <code>$8d70</code>-<code>$8d8f</code>
+| 
+|}
+
+=== Metatiles on no map ===
+
+Counted over all used levels and rooms. Code that changes a map while playing was not checked.
+
+{| class="wikitable sortable"
+! Tileset !! Metatiles
+|-
+| rigging
+| <code>1b</code> <code>2e</code> <code>2f</code> <code>30</code> <code>31</code> <code>32</code> <code>41</code>, with a rope end (<code>2f</code>) and a mast with rings (<code>31</code>)
+|-
+| ship deck
+| <code>1f</code> <code>30</code> <code>38</code> <code>44</code> <code>65</code> <code>66</code> <code>67</code>
+|-
+| mine
+| <code>07</code> <code>0f</code> <code>17</code> <code>1f</code> <code>36</code>
+|-
+| forest
+| <code>1a</code> <code>22</code> <code>38</code> <code>39</code> <code>3a</code> <code>3b</code> <code>41</code> <code>42</code> <code>43</code>, with a wide hollow object (<code>38</code>-<code>3b</code>) and a slope (<code>41</code>-<code>43</code>)
+|-
+| bramble
+| <code>2e</code> <code>2f</code> <code>30</code> <code>31</code>, a bush
+|-
+| jungle
+| <code>04</code> <code>19</code> <code>1a</code> <code>22</code> <code>23</code> <code>24</code> <code>25</code> <code>3f</code>, with a slope (<code>22</code>-<code>24</code>)
+|-
+| roller coaster
+| <code>1b</code> <code>26</code> <code>3a</code> <code>4d</code>
+|-
+| volcano
+| <code>0d</code> <code>0e</code> <code>15</code> <code>19</code> <code>1a</code> <code>1b</code> <code>1c</code> <code>1d</code> <code>1f</code> <code>20</code> <code>28</code> <code>4d</code> <code>4e</code> <code>4f</code>
+|-
+| marsh
+| <code>14</code> <code>32</code>
+|-
+| dungeon
+| <code>04</code>
+|-
+| beehive
+| <code>07</code> <code>0f</code> <code>17</code> <code>1e</code> <code>1f</code> <code>24</code> <code>25</code> <code>26</code> <code>27</code> <code>2d</code> <code>2e</code> <code>34</code> <code>36</code> <code>38</code> <code>45</code> <code>48</code> <code>50</code> <code>58</code> <code>6b</code>
+|-
+| ship hold
+| <code>24</code> <code>2c</code>
+|}
+
+== Objects ==
+
+=== Special records ===
+
+{| class="wikitable sortable"
+! Records !! What they would do
+|-
+| <code>10:6360</code>-<code>10:63a0</code>
+| nine doorways (type <code>$1a</code>), modes 0-2 for exits 0-2
+|-
+| <code>10:5ea0</code>
+| Kremkoin in the open (type <code>$09</code>, parameter 1)
+|-
+| <code>10:6400</code>, <code>10:6408</code>
+| chest with a Kremkoin
+|-
+| <code>10:6460</code>
+| chest with a hook
+|-
+| <code>10:6468</code>
+| chest with a DK Coin
+|-
+| <code>10:64a0</code>
+| No-Animal Sign with a DK Coin as reward
+|-
+| <code>10:64c8</code>, <code>10:64d0</code>
+| No-Animal Sign for Squawks, for Enguarde
+|-
+| <code>10:5f20</code>, <code>10:5f38</code>, <code>10:6480</code>
+| Bonus Barrel, invisible Bonus Barrel and Bonus Cannon for exit 2
+|-
+| <code>10:63c0</code>
+| Krockhead that bobs (parameter 1)
+|-
+| <code>10:5c50</code>, <code>10:5c68</code>
+| Klinger in vertical mode 1, which should follow a rope. The mode does not work, see [[Bugs/Technical]]
+|-
+| <code>10:6160</code>-<code>10:6198</code>
+| eight invisible barrel cannons (mode bit 7)
+|-
+| <code>10:6540</code>, <code>10:6560</code>
+| light barrel for 10 and 30 units of 64 frames
+|}
+
+The doorway code is complete. Mode 0 is an open entrance, mode 1 a wall that a strong attack breaks (<code>03:5778</code>), and mode 2 a picture that appears after the wall was opened. Broken walls are remembered in <code>wOpenedWalls</code> (<code>$c5af</code>), one byte per exit. The only placed record is the way out of the warp rooms, mode 0 with exit 3.
+
+=== Records by type ===
+
+{| class="wikitable sortable"
+! Object !! Unplaced !! Object !! Unplaced
+|-
+| banana formation
+| style="text-align:right" | 5 of 14
+| Kannon
+| style="text-align:right" | 5 of 8
+|-
+| Neek
+| style="text-align:right" | 2 of 9
+| ghost rope
+| style="text-align:right" | 1 of 5
+|-
+| Klinger
+| style="text-align:right" | 2 of 6
+| Lockjaw
+| style="text-align:right" | 1 of 4
+|-
+| Kruncha
+| style="text-align:right" | 4 of 8
+| Mini-Necky
+| style="text-align:right" | 3 of 6
+|-
+| Spiny
+| style="text-align:right" | 2 of 8
+| Puftup, horizontal
+| style="text-align:right" | 3 of 4
+|-
+| Klomp
+| style="text-align:right" | 3 of 8
+| Puftup, vertical
+| style="text-align:right" | 3 of 8
+|-
+| Flitter, vertical
+| style="text-align:right" | 1 of 3
+| Puftup, still
+| style="text-align:right" | 2 of 4
+|-
+| Flitter, horizontal
+| style="text-align:right" | 1 of 5
+| Zinger, circling
+| style="text-align:right" | 9 of 12
+|-
+| coin
+| style="text-align:right" | 2 of 3
+| Zinger, horizontal
+| style="text-align:right" | 3 of 5
+|-
+| barrel cannon
+| style="text-align:right" | 55 of 96
+| chest
+| style="text-align:right" | 14 of 20
+|-
+| Klampon
+| style="text-align:right" | 2 of 8
+| Bonus Cannon
+| style="text-align:right" | 1 of 3
+|-
+| Flotsam
+| style="text-align:right" | 1 of 6
+| bonus prize coin
+| style="text-align:right" | 2 of 3
+|-
+| Kaboing
+| style="text-align:right" | 9 of 14
+| light barrel
+| style="text-align:right" | 2 of 6
+|-
+| Bonus Barrel
+| style="text-align:right" | 2 of 6
+| Krook, walking
+| style="text-align:right" | 1 of 3
+|-
+| doorway
+| style="text-align:right" | 9 of 10
+| Krockhead
+| style="text-align:right" | 1 of 3
+|-
+| No-Animal Sign
+| style="text-align:right" | 3 of 11
+| total
+| style="text-align:right" | 154 of 368
+|}
+
+Most of them are missing members of a series: another direction, speed or angle. Three lists are not reached at all: 14 (one Neek, <code>10:5d60</code>), 25 (the eight invisible cannons) and 26 (four cannons, <code>10:61a0</code>).
+
+=== Other object data ===
+
+* '''Type <code>$5d</code>''' has an init and an update routine that only return (<code>05:681d</code>, <code>05:681e</code>). No record and no code uses it.
+* '''Object ids:''' 197 of the 1358 ids in the object sets are not placed.
+* '''<code>10:5a02</code>-<code>10:5a07</code>:''' two impossible ids at the end of the ship hold room set. One names list 128 of 39.
+* '''Krow, state 6''' (<code>05:6aeb</code> <code>KrowReturn</code>, paths at <code>05:6b1b</code>): flies to column 7 or 20 of row 9 and turns round. <code>KrowScript</code> (<code>05:6c8b</code>) does not contain this state.
+* '''K. Rool, state 2''' (<code>05:664c</code>) only returns, and neither of his scripts contains it.
+* '''Kreepy Krow, states 8 and 9''' are null pointers in the table at <code>05:6d0a</code>.
+
+== Kongs and animals ==
+
+* '''<code>02:4d3d</code>, <code>02:52c5</code>:''' 14 bytes each behind a <code>ret</code>, in front of the fall steering of Diddy and Dixie. With Right and B held they would keep the target speed at <code>$2d</code> or <code>$28</code>. The matching code in the jump handlers is active.
+* '''<code>02:49af</code>:''' an animation script among Rattly's, but with Squitter's sprite set <code>$5d</code> and walking speed.
+* '''<code>02:4beb</code>:''' a script for the skull cart that only waits for the ground.
+* '''States <code>$25</code>-<code>$2a</code>''' are empty for every character, and Squitter's state 04 is a stub that returns to state 00.
+* '''States <code>$23</code> and <code>$24</code>''' (swimming) are filled in for Rambi, Squawks, Squitter, Rattly and the cart. The code that starts swimming (<code>05:608a</code>) accepts only the Kongs.
+* '''Diddy, state 09''' points to Dixie's handler and sprites. Only Dixie's jump enters this state.
+* '''<code>CharacterInit</code>''' (<code>02:4021</code>): byte 3 of each entry is not read.
+* '''Script commands:''' <code>$86</code>, <code>$87</code> and <code>$94</code> for players and <code>$9e</code> for objects have handlers but occur in no script. The first sets bit 0 of <code>wPlayerFlags2</code>, which nothing tests.
+* '''<code>ClickClackLyingAnim</code>''' (<code>03:6927</code>) ends with a stop behind an endless loop.
+
+== Sound ==
+
+=== Song <code>$19</code> ===
+
+Tracks <code>1f:778e</code>-<code>1f:79e4</code>, tempo <code>$e0</code>, 56 + 1632 ticks, about 31 seconds per loop. It uses all four channels. Neither the constants passed to <code>PlayMusic</code> nor any header contain <code>$19</code>. The block that holds it is copied to WRAM at <code>$d240</code> with the others, so a level header could select it. Its purpose is unknown.
+
+=== Sound effects ===
+
+These 29 ids are not requested: <code>$01</code>, <code>$02</code>, <code>$0a</code>-<code>$0d</code>, <code>$0f</code>-<code>$11</code>, <code>$13</code>-<code>$19</code>, <code>$1b</code>-<code>$20</code>, <code>$22</code>-<code>$26</code>, <code>$28</code>, <code>$29</code>. Effect <code>$02</code> (<code>01:4ced</code>) is a rest and 56 semitones upwards from C2, one tick each, which looks like a test of the note table.
+
+Nine more effects have the normal format but no entry in the table: <code>01:4782</code>, <code>01:478d</code>, <code>01:4796</code>, <code>01:479d</code>, <code>01:47aa</code>, <code>01:47b1</code>, <code>01:47b8</code>, <code>01:47c5</code> and <code>01:47d0</code>.
+
+=== Driver and data ===
+
+* '''Song commands:''' 46 of the 82 slots at <code>01:480a</code> occur in no song, among them panning to one side, pitch sweep, tempo changes, two loop types and most of the 15 volume levels. Two slots are null.
+* '''Effect command <code>$08</code>''' (<code>01:4172</code>, pitch sweep) occurs in no effect.
+* '''<code>InitSoundHardware</code>''' (<code>01:46a1</code>) is reached only through the jump at <code>01:4007</code>, which nothing calls.
+* '''Sections without a call:''' <code>01:70a3</code> (song <code>$0b</code>, four notes), <code>01:79bb</code> (song <code>$05</code>) and <code>1f:7f27</code> (song <code>$08</code>, 46 bytes of percussion).
+* '''Waveforms''' 0, 4, 5 and 7 of the nine at <code>01:46f2</code> are not loaded by a song.
+
+== Test functions and dead code ==
+
+{| class="wikitable sortable"
+! Address !! What it does
+|-
+| <code>02:5ea5</code> <code>DebugUnlockSlot1</code>
+| selects slot 1, clears it and writes 1 to <code>$a00d</code>-<code>$a03e</code>. All worlds and the first 42 levels count as cleared. The checksum is not updated
+|-
+| <code>05:4a3a</code> <code>DebugWinLevel</code>
+| sets <code>wExitLevel</code> and <code>wLevelComplete</code> to 1
+|-
+| <code>02:7562</code>
+| the map tests Select and runs one <code>nop</code>
+|-
+| <code>02:630b</code>
+| second entry of Kong Kollege that would skip the greeting
+|-
+| <code>02:67e7</code>
+| third type of shop option: a price and a pointer to a message to buy
+|-
+| <code>00:3188</code>
+| looks up a far pointer in the table at <code>10:4009</code> and stores it at <code>$df74</code>, which nothing reads
+|-
+| <code>00:3689</code>
+| Super Game Boy colours for menus, done by <code>SetupMenuRoom</code> instead
+|-
+| <code>00:3935</code>
+| multiplication, 8 x 8 bits
+|-
+| <code>00:3956</code>
+| switches the LCD off after polling for line 144
+|-
+| <code>00:39d7</code>
+| a single <code>xor a</code> that is not reached
+|-
+| <code>00:3aad</code>
+| tilemap decoder that writes a block without gaps
+|-
+| <code>00:3ad6</code>
+| tilemap decoder that draws from right to left with <code>$80</code> added to each tile
+|-
+| <code>00:3cc8</code>
+| end of another version of the nibble reader
+|-
+| <code>03:7185</code>
+| a single <code>ret</code>
+|-
+| <code>03:774c</code>
+| clears the timer of an object slot
+|-
+| <code>05:4497</code>
+| entry 0 of the tile animation table
+|}
+
+The Select test and the shop routine run in the game, but the described part has no effect or is not reached. Nothing calls the other routines, and no tile animation asks for entry 0.
+
+== Text, screens and saved data ==
+
+* '''<code>02:7b2d</code>:''' the map entrance name of the Lost World repeats "The Flying Krock". No map node shows it.
+* '''Funky's greetings:''' two of the four list entries are the same message.
+* '''<code>04:7f8a</code>-<code>04:7f97</code>:''' the last 7 of the 34 input pairs of the demo in Rickety Race. The Kong falls after 27 pairs.
+* '''<code>04:7f98</code>-<code>04:7fa3</code>:''' six numbers from <code>$27</code> down to <code>$22</code>, each stored twice. Nothing refers to them.
+* '''<code>04:42ad</code>:''' Super Game Boy palette packet 0.
+* '''<code>04:409b</code>:''' a <code>DATA_SND</code> packet that writes a zero to <code>00:1700</code>.
+* '''World flag bit 7:''' "cleared by Dixie" is tested at <code>02:7732</code> but not set.
+* '''Save slot:''' offset <code>$0c</code> (<code>$ffb6</code>) is saved and loaded without another use, 9 bytes from offset <code>$47</code> are free, and four of the 50 level flag bytes have no level.
+* '''Level flag bit 5:''' a third bonus stage. No level has one.
+
+== Leftovers of older versions ==
+
+* '''<code>16:7bef</code>, <code>17:6424</code>, <code>19:7bcf</code>:''' the last bytes of Redhot Ride, Kreepy Krow and Stronghold Showdown again, shifted by 15, 3 and 16 bytes. These are the ends of slightly longer builds. Bank <code>17</code> has a second copy shifted by 11.
+* '''<code>03:7818</code>:''' the first 16 bytes repeat the end of <code>SetObjectAnim</code>.
+* '''<code>08:553b</code>, <code>09:569d</code>, <code>1d:4fbb</code>:''' bytes in gaps between sprites that look like pieces of hexadecimal text.
+
+== Filler ==
+
+256 regions with 57,108 bytes, 11% of the ROM, hold neither code nor data that is read. Most are ends of banks and gaps in front of the next aligned block. They contain stretches of mostly set or mostly clear bits at regular distances, typical of memory that was not written. The bytes at <code>00:0000</code>-<code>00:003f</code> and <code>00:004b</code>-<code>00:00ff</code> stand where reset and interrupt vectors would be. The game does not use those vectors.
+
+[[Category:Technical articles]]
+[[Category:Systems]]

@@ -1,0 +1,101 @@
+<!-- Page title: King Zing Sting/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$29</code>
+|-
+! Header address
+| <code>10:43a1</code>
+|-
+! Map address
+| <code>17:5f80</code>
+|-
+! Size
+| 12 x 10 cells
+|-
+! Tileset
+| 11 (beehive)
+|-
+! Music
+| <code>$23</code>
+|-
+! Object set
+| 11
+|}
+
+How the level King Zing Sting is stored in the USA/Europe version. For a general description see [[King Zing Sting]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$29</code>, 12 x 10 cells at <code>17:5f80</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 11 (beehive), 11
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$23</code>, used by all seven boss levels
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (6,5)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (5,4), unused: no Star Barrel is placed
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| none
+|-
+| style="text-align:right" | 17-19
+| rooms
+| none
+|}
+
+== Objects ==
+
+Only these objects are placed. Everything else is spawned by the script of the boss.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>03</code> Squawks
+| (6,5)
+|-
+| <code>$45</code>
+| King Zing
+| style="text-align:right" | 1
+| -
+| (6,3)
+|}
+
+== Notes ==
+
+* <code>KingZingScript</code> (<code>05:7428</code>) has five flight steps that wait for a hit. <code>KingZingFly</code> (<code>05:72f5</code>) accepts one only while he faces away from the player.
+* After the second hit state 3 sets a flag, and <code>UpdateKingZing</code> (<code>05:72a9</code>) then spawns object <code>$59</code> every 128 frames.
+* The chase (state 1) lasts for a slot timer of <code>$f0</code>, 480 frames, with speeds 8, 10, 13 and 13.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

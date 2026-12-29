@@ -1,0 +1,112 @@
+<!-- Page title: Bonus Star -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Item
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Found in
+| Collect the Stars bonus stages
+|-
+! Stages
+| 14
+|}
+
+'''Bonus Stars''' take the place of bananas in the "Collect the Stars" [[Bonus Stage|bonus stages]]. Collect enough of them before the time runs out, and the prize appears.
+
+== How they work ==
+
+The counter that normally shows bananas starts with the number of stars that are still needed and goes down to 0. Then the coin turns up, and it still has to be reached in time. In most stages it is a [[Kremkoin]]. In Klobber Karnage and Animal Antics it is a [[DK Coin]].
+
+Stars are worth nothing outside the stage. They do not count as [[Banana|bananas]], and the banana count from before is restored afterwards.
+
+== Stages ==
+
+{| class="wikitable sortable"
+! Level !! Needed !! Placed !! Seconds
+|-
+| [[Mainbrace Mayhem]]
+| style="text-align:right" | 18
+| style="text-align:right" | 18
+| style="text-align:right" | 20
+|-
+| [[Redhot Ride]]
+| style="text-align:right" | 18
+| style="text-align:right" | 18
+| style="text-align:right" | 25
+|-
+| [[Glimmer's Galleon]]
+| style="text-align:right" | 40
+| style="text-align:right" | 40
+| style="text-align:right" | 25
+|-
+| [[Bramble Scramble]]
+| style="text-align:right" | 31
+| style="text-align:right" | 31
+| style="text-align:right" | 25
+|-
+| [[Mudhole Marsh]]
+| style="text-align:right" | 5
+| style="text-align:right" | 5
+| style="text-align:right" | 20
+|-
+| [[Rambi Rumble]]
+| style="text-align:right" | 10
+| style="text-align:right" | 10
+| style="text-align:right" | 20
+|-
+| [[Krazy Koaster]]
+| style="text-align:right" | 12
+| style="text-align:right" | 34
+| style="text-align:right" | 20
+|-
+| [[Gusty Glade]]
+| style="text-align:right" | 12
+| style="text-align:right" | 12
+| style="text-align:right" | 20
+|-
+| [[Arctic Abyss]]
+| style="text-align:right" | 24
+| style="text-align:right" | 24
+| style="text-align:right" | 20
+|-
+| [[Windy Well]]
+| style="text-align:right" | 27
+| style="text-align:right" | 27
+| style="text-align:right" | 30
+|-
+| [[Dungeon Danger]]
+| style="text-align:right" | 18
+| style="text-align:right" | 18
+| style="text-align:right" | 20
+|-
+| [[Chain Link Chamber]]
+| style="text-align:right" | 16
+| style="text-align:right" | 16
+| style="text-align:right" | 20
+|-
+| [[Klobber Karnage]]
+| style="text-align:right" | 10
+| style="text-align:right" | 10
+| style="text-align:right" | 20
+|-
+| [[Animal Antics]]
+| style="text-align:right" | 23
+| style="text-align:right" | 23
+| style="text-align:right" | 40
+|}
+
+== Tips ==
+
+* In 13 of the 14 stages every single star is needed, so plan a route that never has to turn back far.
+* Krazy Koaster is the exception. It is played in a cart and has 34 stars, but only 12 of them are required.
+* Mudhole Marsh has the fewest stars, Glimmer's Galleon the most.
+
+== See also ==
+
+* [[Bonus Star/Technical|Technical details]]
+* [[Bonus Barrel]]
+
+[[Category:Items and objects]]

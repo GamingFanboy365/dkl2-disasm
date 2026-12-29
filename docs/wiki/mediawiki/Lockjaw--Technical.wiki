@@ -1,0 +1,76 @@
+<!-- Page title: Lockjaw/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$32</code>
+|-
+! Init
+| <code>03:6cf8</code>
+|-
+! Update
+| <code>03:6d2b</code>
+|-
+! Contact class
+| 2
+|-
+! Sprite sets
+| <code>$2f</code>, 11 frames, <code>$30</code>, 5 frames
+|-
+! Spawn records
+| <code>10:5dc8</code>, 4
+|}
+
+How the Lockjaw works in the USA/Europe version. For a general description see [[Lockjaw]].
+
+== Setup ==
+
+<code>InitLockjaw</code> calls <code>InitWalker</code> (<code>03:7513</code>), saves the Y position in bytes 5 and 6 of the extra data, and clears bits 0 and 1 of slot byte <code>$16</code>: no terrain collision, no gravity. The swimming speed is 10.
+
+== Update ==
+
+State 0 is swimming. <code>CheckTurnAround</code> keeps it within its range. The routine compares Y with the saved value and moves back with speed 4 or -4 if they differ. Only at the exact saved height does it look for the player. Both distances count: less than 60 pixels horizontally, less than 50 vertically.
+
+When the player is in range it:
+
+* turns towards the player,
+* stores both distances (halved, sign reversed) in extra bytes 2 and 3,
+* starts <code>LockjawBiteAnim</code> (<code>03:6e01</code>).
+
+{| class="wikitable sortable"
+! State !! Frames !! Behaviour
+|-
+| style="text-align:right" | 5
+| style="text-align:right" | 54
+| stands, set <code>$30</code>, frames 0-2 three times
+|-
+| style="text-align:right" | 6
+| style="text-align:right" | 42
+| the stored values are used as target speeds
+|-
+| style="text-align:right" | 5
+| style="text-align:right" | 36
+| stands, then swimming frames
+|}
+
+After that the script jumps back to <code>LockjawAnim</code> (<code>03:6dda</code>) and state 0. The charge is aimed only once, at the start of the 54 frames.
+
+<code>LockjawDefeatAnim</code> (<code>03:6dea</code>) uses frames 6 and 7 of set <code>$2f</code>, the turn frames 8-10.
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Range !! Left !! Right
+|-
+| one cell to each side
+| style="text-align:right" | 8
+| style="text-align:right" | 0
+|-
+| two cells to each side
+| style="text-align:right" | 12
+| style="text-align:right" | 12
+|}
+
+32 in four levels, all with movement 1. The record for one cell facing right (<code>10:5de0</code>) is not placed.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

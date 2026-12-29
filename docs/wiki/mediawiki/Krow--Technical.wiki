@@ -1,0 +1,183 @@
+<!-- Page title: Krow/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$44</code>
+|-
+! Init
+| <code>05:6a4f</code>
+|-
+! Update
+| <code>05:6a6f</code>
+|-
+! Contact class
+| 5, 0 after a hit
+|-
+! Sprite set
+| <code>$13</code>, 6 frames
+|-
+! Spawn record
+| <code>10:6500</code>
+|-
+! Hits
+| 4
+|}
+
+How both fights with Krow work in the USA/Europe version. For a general description see [[Krow]].
+
+== One object, two bosses ==
+
+The object has no parameters. <code>InitKrow</code> and <code>UpdateKrow</code> test <code>hWorld</code>: in world 1 they run <code>KrowScript</code> (<code>05:6c8b</code>), in any other world <code>KreepyKrowScript</code> (<code>05:6f22</code>). Sprites and animations are shared.
+
+A hit counts only in the swoop states and only if bits 0 and 3 of slot byte <code>$17</code> are set, which needs a thrown or held object. Waiting times below are in timer units of two frames.
+
+== Krow's Nest ==
+
+{| class="wikitable sortable"
+! State !! Routine !! Action
+|-
+| style="text-align:right" | 0
+| <code>05:6a9b</code>
+| wait
+|-
+| style="text-align:right" | 1
+| <code>05:6ab7</code>
+| fly to the top, spawn object <code>$4e</code> (parameter 0)
+|-
+| style="text-align:right" | 2
+| <code>05:6b21</code>
+| carry the egg across
+|-
+| style="text-align:right" | 3
+| <code>05:6b54</code>
+| swoop: 30 units of hovering, then the path. A hit leads to state 6
+|-
+| style="text-align:right" | 4
+| <code>05:6bbc</code>
+| go on if an egg is left, else jump back
+|-
+| style="text-align:right" | 5
+| <code>05:6bd4</code>
+| cross at the top, object <code>$4f</code> above the player every 30 units
+|-
+| style="text-align:right" | 6
+| <code>05:6aeb</code>
+| return after a hit
+|-
+| style="text-align:right" | 7
+| <code>05:6c1f</code>
+| object <code>$4e</code> (parameter 1) above the player
+|-
+| style="text-align:right" | 8
+| <code>05:6c4c</code>
+| defeated
+|-
+| style="text-align:right" | 9
+| <code>05:6b4d</code>
+| last swoop: a hit leads to a wait of 60 units, then state 8
+|}
+
+A missed swoop jumps back to state 4, so Krow swoops again for as long as an object other than himself exists.
+
+== Kreepy Krow ==
+
+{| class="wikitable sortable"
+! State !! Routine !! Action
+|-
+| style="text-align:right" | 0, 10
+| <code>05:6a9b</code>
+| wait. State 10 also breaks eggs of type <code>$50</code> that are left over
+|-
+| style="text-align:right" | 1
+| <code>05:6d7a</code>
+| swoop over the lower deck and back
+|-
+| style="text-align:right" | 2
+| <code>05:6dcd</code>
+| the same path shape over the upper deck
+|-
+| style="text-align:right" | 3
+| <code>05:6e43</code>
+| climb: spawns two hooks, drops object <code>$4f</code> every 44 units
+|-
+| style="text-align:right" | 4
+| <code>05:6dee</code>
+| four objects <code>$5a</code> from alternating sides
+|-
+| style="text-align:right" | 5
+| <code>05:6d5e</code>
+| object <code>$4e</code> at X 56
+|-
+| style="text-align:right" | 6
+| <code>05:6d20</code>
+| move back after a hit
+|-
+| style="text-align:right" | 7
+| <code>05:6ee2</code>
+| wait until the player stands, then defeated
+|}
+
+{| class="wikitable sortable"
+! Round !! Units between Mini-Neckies !! Egg parameter !! Wait before the swoop
+|-
+| style="text-align:right" | 1
+| style="text-align:right" | 60
+| style="text-align:right" | 1
+| style="text-align:right" | 35
+|-
+| style="text-align:right" | 2
+| style="text-align:right" | 50
+| style="text-align:right" | 1
+| style="text-align:right" | 35
+|-
+| style="text-align:right" | 3
+| style="text-align:right" | 40
+| style="text-align:right" | 2
+| style="text-align:right" | 35
+|-
+| style="text-align:right" | 4
+| style="text-align:right" | 30
+| style="text-align:right" | 2
+| style="text-align:right" | 25
+|}
+
+A missed swoop repeats the whole round. The hooks appear at (112, 576) and (144, 531). State 3 ends when the player stands in the top 256 pixels of the map, or falls after the launch with the camera in its top 64 pixels.
+
+== Eggs ==
+
+{| class="wikitable sortable"
+! Type !! Parameter !! Behaviour
+|-
+| <code>$4e</code>
+| style="text-align:right" | 0
+| class 5 beside Krow. Released when he enters state 0, then class 3 and bouncing
+|-
+| <code>$4e</code>
+| style="text-align:right" | 1
+| falls with class 5, does not bounce
+|-
+| <code>$4e</code>
+| style="text-align:right" | 2
+| class 3, bounces to the right
+|-
+| <code>$4f</code>
+| style="text-align:right" | -
+| class 5, ignores the floor. Breaks when the player enters a barrel (state <code>$17</code>)
+|-
+| <code>$50</code>
+| style="text-align:right" | -
+| what a <code>$4e</code> becomes on the floor: class 9, can be carried
+|}
+
+A stomp ends the bouncing at once. <code>InitKrowEgg</code> is at <code>03:43c5</code>, <code>InitEggToThrow</code> at <code>03:4546</code>.
+
+== Flight ==
+
+Every path speed is twice the distance to the next point in tiles. Both bosses sweep over 13 tiles, so their target speed is 26 in every round. State 2 of Kreepy Krow is not faster than state 1.
+
+== Unused ==
+
+States 8 and 9 in the table of Kreepy Krow (<code>05:6d0a</code>) are null pointers that no script pair uses.
+
+[[Category:Technical articles]]
+[[Category:Bosses]]

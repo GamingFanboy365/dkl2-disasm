@@ -1,0 +1,126 @@
+<!-- Page title: Completion/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Percentage
+| <code>02:60e8</code> DrawFilePercent
+|-
+! Endings
+| <code>05:406e</code> ShowEnding
+|-
+! Ranking
+| <code>05:54f3</code> SetRanking
+|-
+! Levels with an ending
+| <code>$2c</code>, <code>$2d</code>
+|}
+
+How the completion percentage and the endings work in the USA/Europe version. For a general description see [[Completion]].
+
+== Percentage ==
+
+<code>DrawFilePercent</code> goes through the 50 level flag bytes of a slot and counts bits 0 (cleared), 3, 4 and 5 (bonus stages won) in BCD. The highest possible count is 46 + 51 = 97.
+
+{| class="wikitable sortable"
+! Count !! Shown
+|-
+| style="text-align:right" | 0
+| empty slot
+|-
+| style="text-align:right" | 1-49
+| the count
+|-
+| style="text-align:right" | 50-73
+| count + 1
+|-
+| style="text-align:right" | 74-96
+| count + 3
+|-
+| style="text-align:right" | 97
+| 100
+|}
+
+The routine adds 1 from 50 on, then 2 more if the result is 75 or higher. The values 50, 75 and 76 cannot appear.
+
+== Endings ==
+
+<code>wEndingRequested</code> is set by the final bosses. <code>PlayEnding</code> (<code>00:01c0</code>) then calls <code>AutoSaveAfterEnding</code> (<code>02:5ec1</code>), <code>ShowEnding</code> and returns to the title screen.
+
+{| class="wikitable sortable"
+! Step !! Routine !! Song
+|-
+| level <code>$2d</code>
+| <code>ShowKRoolFall</code> (<code>05:52db</code>), 15 explosions
+| none
+|-
+| level <code>$2c</code>
+| <code>ShowIsleSinking</code> (<code>05:63e0</code>)
+| <code>$12</code>
+|-
+| ranking
+| <code>ShowVideoGameHeroes</code> (<code>05:5435</code>)
+| <code>$02</code>
+|-
+| cast
+| <code>ShowCast</code> (<code>05:55a3</code>)
+| <code>$24</code>
+|-
+| credits
+| <code>ShowStaffCredits</code> (<code>05:58a5</code>)
+| <code>$08</code>
+|}
+
+The ending does not depend on whether the level was cleared before.
+
+== Ranking ==
+
+<code>SetRanking</code> compares <code>hDKCoins</code> (BCD) with <code>$40</code> and <code>$30</code>. The rivals have fixed scores, <code>$39</code> and <code>$29</code>. The figures are object type <code>$48</code>, placed from left to right as third, first and second.
+
+{| class="wikitable sortable"
+! Figure !! Sprite set
+|-
+| Mario
+| <code>$7a</code>
+|-
+| Yoshi
+| <code>$7b</code>
+|-
+| Diddy
+| <code>$5b</code>
+|}
+
+The scores are drawn at <code>$9a04</code>, <code>$9a09</code> and <code>$9a0e</code>. A or B continues.
+
+== Coin totals ==
+
+{| class="wikitable sortable"
+! Source !! DK Coins !! Kremkoins
+|-
+| placed in levels
+| style="text-align:right" | 33
+| style="text-align:right" | 0
+|-
+| object type <code>$4b</code>, visible once <code>wRivalCount</code> is 0 (level <code>$16</code>)
+| style="text-align:right" | 1
+| style="text-align:right" | 0
+|-
+| bonus rooms
+| style="text-align:right" | 5
+| style="text-align:right" | 46
+|-
+| K. Rool, <code>KRoolBeatenAgain</code> (<code>05:681f</code>) in level <code>$2c</code>
+| style="text-align:right" | 1
+| style="text-align:right" | 0
+|-
+| K. Rool, <code>KRoolDropKremkoin</code> (<code>05:6780</code>) in level <code>$2d</code>
+| style="text-align:right" | 0
+| style="text-align:right" | 1
+|-
+| total
+| style="text-align:right" | 40
+| style="text-align:right" | 47
+|}
+
+K. Rool's coins are dropped only while bit 1 (DK Coin) or bit 2 (Kremkoin) of the level flags is clear.
+
+[[Category:Technical articles]]
+[[Category:Systems]]

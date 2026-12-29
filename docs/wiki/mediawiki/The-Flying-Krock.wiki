@@ -1,0 +1,65 @@
+<!-- Page title: The Flying Krock -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| World
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Levels
+| 2
+|-
+! Setting
+| Airship
+|-
+! Boss
+| [[King K. Rool]]
+|-
+! Shops
+| [[Kong Kollege]], [[Funky's Flights]]
+|-
+! Previous
+| [[K. Rool's Keep]]
+|}
+
+'''The Flying Krock''' is the last regular world of ''Donkey Kong Land 2''. It is the airship of [[King K. Rool]], and it hangs in the sky above his castle.
+
+== The world ==
+
+There are only two levels. First comes a race through brambles against the parrot [[Screech]], then the final battle for [[Donkey Kong]]. Winning it shows the ending.
+
+== Levels ==
+
+{| class="wikitable sortable"
+!  !! Level !! Special feature !! Bonus stages !! DK Coin
+|-
+| style="text-align:right" | 1
+| [[Screech's Sprint]]
+| race against Screech
+| style="text-align:right" | 1
+| in the level
+|-
+| style="text-align:right" | 2
+| [[K. Rool Duel]]
+| final boss: King K. Rool
+| style="text-align:right" | -
+| -
+|}
+
+== On the map ==
+
+The airship can be reached from [[K. Rool's Keep]] as soon as [[Stronghold Showdown]] is over. [[Kong Kollege]] and [[Funky's Flights]] stand on both sides of the first level, so there is a chance to save before the last fight.
+
+K. Rool drops a [[Kremkoin]] when he is beaten for the first time. It is the last one needed for the [[Lost World]].
+
+== Trivia ==
+
+* No other world has so few levels.
+
+== See also ==
+
+* [[The Flying Krock/Technical|Technical details]]
+* [[World Map]]
+
+[[Category:Worlds]]

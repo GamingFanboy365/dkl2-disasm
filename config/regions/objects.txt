@@ -1,7 +1,7 @@
 03:4000 4001 data BankNumber03 ; this bank's own number, read back to save and restore the mapped bank
 03:4001 411b farptrs ObjectInitTable ; 94 entries of bank, handler (big endian), indexed by init index; read at 00:2321 and 00:248d
 03:411b 4238 farptrs ObjectUpdateTable ; 95 entries of bank, handler (big endian), indexed by update index; read at 00:18ed
-03:4241 4253 objectanim SinkingShipAnim ; object animation script
+03:4241 4253 objectanim SinkingIsleAnim ; object animation script
 03:4357 4365 objectanim ScreechAnim ; object animation script
 03:4365 43c5 rows2 ScreechPath ; 48 pairs: direction bits (0 right, 1 left, 2 up, 3 down), frames; $0f ends it; read at 03:42b4
 03:44df 44e3 objectanim KrowEggAnim ; object animation script

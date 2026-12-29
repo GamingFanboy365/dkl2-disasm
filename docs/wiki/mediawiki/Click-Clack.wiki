@@ -1,0 +1,81 @@
+<!-- Page title: Click-Clack -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Enemy (beetle)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Beaten by
+| Roll, two jumps, thrown objects, animal friends
+|-
+! First level
+| Mainbrace Mayhem
+|}
+
+'''Click-Clacks''' are beetles that can be used as a weapon. A jump does not beat them. It turns them on their backs.
+
+== Behaviour ==
+
+A Click-Clack runs back and forth on a short piece of floor, about as fast as a [[Neek]]. After a jump on its shell it lies upside down with its legs in the air for a little over three seconds, then flips back and goes on.
+
+== How to deal with one ==
+
+* '''Roll into it''' to beat it at once.
+* '''Jump on it twice.''' The first jump turns it over, the second beats it.
+* '''Use it.''' Jump on it, hold B next to it to pick it up, and throw it. It beats any enemy that a barrel can beat, [[Zinger|Zingers]] included.
+
+A thrown Click-Clack is beaten when it hits an enemy or a wall. If it lands on the floor instead, it gets up and walks away, so it can be used again. Do not carry it for too long. After about seven seconds it wiggles free.
+
+Do not run into one that lies on its back while you are carrying something. It knocks the Kong back.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! Click-Clacks !! Bonus stages
+|-
+| [[Mainbrace Mayhem]]
+| style="text-align:right" | 7
+| style="text-align:right" | -
+|-
+| [[Topsail Trouble]]
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Slime Climb]]
+| style="text-align:right" | 6
+| style="text-align:right" | -
+|-
+| [[Bramble Scramble]]
+| style="text-align:right" | 11
+| style="text-align:right" | -
+|-
+| [[Mudhole Marsh]]
+| style="text-align:right" | 2
+| style="text-align:right" | -
+|-
+| [[Gusty Glade]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Screech's Sprint]]
+| style="text-align:right" | 3
+| style="text-align:right" | 3
+|-
+| Total
+| style="text-align:right" | 34
+| style="text-align:right" | 3
+|}
+
+== Trivia ==
+
+* Bramble Scramble has the most, and with 46 Zingers it has plenty of targets for them.
+
+== See also ==
+
+* [[Click-Clack/Technical|Technical details]]
+* [[Barrel]]
+* [[Bramble Scramble]]
+
+[[Category:Enemies]]

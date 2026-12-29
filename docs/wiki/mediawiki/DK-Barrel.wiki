@@ -1,0 +1,168 @@
+<!-- Page title: DK Barrel -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Barrel
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Effect
+| Brings back the second Kong
+|-
+! Placed in levels
+| 117
+|-
+! First level
+| Pirate Panic
+|}
+
+A '''DK Barrel''' contains the Kong who was lost. It is marked with the letters DK and turns slowly round.
+
+== How it works ==
+
+Touch the barrel, and it bursts open and the partner is back. The face in the status bar shows that both Kongs are there again. It does not have to be thrown: it floats in the air, and touching it is enough.
+
+If both Kongs are present, nothing happens and the barrel stays. That makes it worth remembering where one is, for use after a hit.
+
+It also works for an animal. If the partner was lost, a DK Barrel brings that protection back without ending the transformation.
+
+== Where to find them ==
+
+All 39 levels that are not boss fights have at least one. Bonus stages have none.
+
+{| class="wikitable sortable"
+! Level !! DK Barrels
+|-
+| [[Pirate Panic]]
+| style="text-align:right" | 2
+|-
+| [[Mainbrace Mayhem]]
+| style="text-align:right" | 3
+|-
+| [[Gangplank Galley]]
+| style="text-align:right" | 3
+|-
+| [[Lockjaw's Locker]]
+| style="text-align:right" | 7
+|-
+| [[Topsail Trouble]]
+| style="text-align:right" | 4
+|-
+| [[Hothead Hop]]
+| style="text-align:right" | 3
+|-
+| [[Kannon's Klaim]]
+| style="text-align:right" | 2
+|-
+| [[Lava Lagoon]]
+| style="text-align:right" | 4
+|-
+| [[Redhot Ride]]
+| style="text-align:right" | 3
+|-
+| [[Squawks's Shaft]]
+| style="text-align:right" | 4
+|-
+| [[Barrel Bayou]]
+| style="text-align:right" | 3
+|-
+| [[Glimmer's Galleon]]
+| style="text-align:right" | 5
+|-
+| [[Krockhead Klamber]]
+| style="text-align:right" | 2
+|-
+| [[Rattle Battle]]
+| style="text-align:right" | 4
+|-
+| [[Slime Climb]]
+| style="text-align:right" | 3
+|-
+| [[Hornet Hole]]
+| style="text-align:right" | 3
+|-
+| [[Target Terror]]
+| style="text-align:right" | 2
+|-
+| [[Bramble Blast]]
+| style="text-align:right" | 3
+|-
+| [[Rickety Race]]
+| style="text-align:right" | 1
+|-
+| [[Bramble Scramble]]
+| style="text-align:right" | 5
+|-
+| [[Mudhole Marsh]]
+| style="text-align:right" | 3
+|-
+| [[Rambi Rumble]]
+| style="text-align:right" | 3
+|-
+| [[Ghostly Grove]]
+| style="text-align:right" | 4
+|-
+| [[Krazy Koaster]]
+| style="text-align:right" | 2
+|-
+| [[Gusty Glade]]
+| style="text-align:right" | 3
+|-
+| [[Parrot Chute Panic]]
+| style="text-align:right" | 2
+|-
+| [[Web Woods]]
+| style="text-align:right" | 3
+|-
+| [[Arctic Abyss]]
+| style="text-align:right" | 3
+|-
+| [[Windy Well]]
+| style="text-align:right" | 4
+|-
+| [[Dungeon Danger]]
+| style="text-align:right" | 1
+|-
+| [[Clapper's Cavern]]
+| style="text-align:right" | 2
+|-
+| [[Chain Link Chamber]]
+| style="text-align:right" | 4
+|-
+| [[Toxic Tower]]
+| style="text-align:right" | 3
+|-
+| [[Jungle Jinx]]
+| style="text-align:right" | 3
+|-
+| [[Black Ice Battle]]
+| style="text-align:right" | 2
+|-
+| [[Fiery Furnace]]
+| style="text-align:right" | 2
+|-
+| [[Klobber Karnage]]
+| style="text-align:right" | 2
+|-
+| [[Animal Antics]]
+| style="text-align:right" | 2
+|-
+| [[Screech's Sprint]]
+| style="text-align:right" | 3
+|}
+
+In boss levels both Kongs start together. [[King K. Rool]] is the only boss who lets a DK Barrel fall during the fight, once in each of the two battles.
+
+== Other ways to get the partner back ==
+
+An [[Animal Barrel]] entered as the same animal has this effect too.
+
+== See also ==
+
+* [[DK Barrel/Technical|Technical details]]
+* [[Diddy Kong]]
+* [[Dixie Kong]]
+
+[[Category:Barrels]]
+[[Category:Items and objects]]

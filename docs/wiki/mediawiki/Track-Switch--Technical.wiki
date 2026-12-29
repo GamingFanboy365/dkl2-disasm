@@ -1,0 +1,133 @@
+<!-- Page title: Track Switch/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object types
+| <code>$4c</code> barrel, <code>$4d</code> gate
+|-
+! Init
+| <code>03:57a0</code>, <code>03:46d5</code>
+|-
+! Update
+| <code>03:57b2</code>, <code>03:46f0</code>
+|-
+! Contact class
+| 0 barrel, 5 closed gate
+|-
+! Sprite sets
+| <code>$70</code>, <code>$84</code>
+|-
+! Spawn records
+| <code>10:5fc8</code>-<code>10:5fe0</code>
+|}
+
+How the switches and gates of Target Terror work in the USA/Europe version. For a general description see [[Track Switch]].
+
+== Parameters ==
+
+{| class="wikitable sortable"
+! Type !! Parameter 0 !! Parameter 1
+|-
+| <code>$4c</code> barrel
+| check mark, frame 1
+| cross, frame 0
+|-
+| <code>$4d</code> gate
+| open while the switch is 1
+| open while the switch is 0
+|}
+
+The switch is <code>wTrackSwitch</code> (<code>$c5ef</code>). It is 0 at the start of a level and after a restart at the Star Barrel. <code>UpdateTrackBarrel</code> inverts it once per barrel, whatever the parameter is.
+
+== Gates ==
+
+{| class="wikitable sortable"
+! Slot state !! Meaning !! Contact class
+|-
+| style="text-align:right" | 0
+| closed
+| style="text-align:right" | 5
+|-
+| style="text-align:right" | 1
+| open
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 2
+| moving
+| style="text-align:right" | 0
+|}
+
+Opening and closing moves the gate at 4 pixels per frame for 12 frames. A contact in state 0 inverts the switch too, and the class drops to 0 at once.
+
+== Layout ==
+
+{| class="wikitable sortable"
+! X of the barrel !! Mark !! X of the gate !! Gate
+|-
+| style="text-align:right" | 398
+| check
+| style="text-align:right" | 536
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 878
+| cross
+| style="text-align:right" | 1048
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 1166
+| check
+| style="text-align:right" | 1304
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 2190
+| cross
+| style="text-align:right" | 2360
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 2862
+| check
+| style="text-align:right" | 2968
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 3758
+| check
+| style="text-align:right" | 3960
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 4814
+| cross
+| style="text-align:right" | 4952
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 5550
+| check
+| style="text-align:right" | 5624
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 6030
+| check
+| style="text-align:right" | 6264
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 6382
+| cross
+| style="text-align:right" | 6808
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 7342
+| check
+| style="text-align:right" | 7448
+| style="text-align:right" | 0
+|}
+
+With every check mark hit and every cross avoided, the switch has the right value at all 11 gates. The Star Barrel is at X 4174, and the correct value there is 0, the same as after a restart.
+
+== Dead code ==
+
+<code>03:4746</code> and <code>03:474f</code> compare the state with 2, but the tests for zero before them have already returned in that case.
+
+== Unused ==
+
+Frame 2 of set <code>$70</code>, a barrel with a minus sign, is not shown by any script or handler in bank 03.
+
+[[Category:Technical articles]]
+[[Category:Barrels]]

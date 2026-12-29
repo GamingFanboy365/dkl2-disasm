@@ -1,0 +1,90 @@
+<!-- Page title: Completion -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Progress and endings
+|-
+! Highest value
+| 100%
+|-
+! Levels
+| 46, bosses included
+|-
+! Bonus stages
+| 51
+|-
+! DK Coins
+| 40
+|}
+
+''Donkey Kong Land 2'' shows a completion percentage for every saved game. It has two endings, each followed by a ranking of video game heroes.
+
+== The percentage ==
+
+One point is given for each cleared level and for each bonus stage won. With 46 levels and 51 [[Bonus Stage|bonus stages]] that makes 97 points, which the game shows as 100%.
+
+Nothing else counts. [[DK Coin|DK Coins]], [[KONG Letters]] and the number of [[Kremkoin|Kremkoins]] do not change the percentage. Because of the way the points are turned into a percentage, 50%, 75% and 76% are never shown.
+
+For 100% both final bosses must be beaten and the [[Lost World]] finished.
+
+== The endings ==
+
+{| class="wikitable sortable"
+! Final boss !! Ending
+|-
+| [[K. Rool Duel]]
+| explosions shake the keep on top of Crocodile Isle, and a figure falls into the sea
+|-
+| [[Krocodile Kore]]
+| the Kongs watch from a cliff as Crocodile Isle sinks into the sea
+|}
+
+Both continue with the ranking, a cast of characters and the staff credits. The game saves by itself before the ending starts. Beating the boss again shows the ending again.
+
+== The ranking ==
+
+The ranking compares the DK Coins with the fixed scores of two other heroes.
+
+{| class="wikitable sortable"
+! DK Coins !! First !! Second !! Third
+|-
+| style="text-align:right" | 0-29
+| Mario (39)
+| Yoshi (29)
+| Diddy
+|-
+| style="text-align:right" | 30-39
+| Mario (39)
+| Diddy
+| Yoshi (29)
+|-
+| style="text-align:right" | 40
+| Diddy
+| Mario (39)
+| Yoshi (29)
+|}
+
+There are exactly 40 DK Coins, so only a complete collection puts Diddy on top. The figure is always Diddy, even if Dixie is in the lead.
+
+{| class="wikitable sortable"
+! DK Coins !! 
+|-
+| lying in levels
+| style="text-align:right" | 33
+|-
+| for winning in [[Rickety Race]]
+| style="text-align:right" | 1
+|-
+| bonus stages of the Lost World
+| style="text-align:right" | 5
+|-
+| dropped by K. Rool in Krocodile Kore
+| style="text-align:right" | 1
+|}
+
+== See also ==
+
+* [[Completion/Technical|Technical details]]
+* [[Save System]]
+
+[[Category:Systems]]

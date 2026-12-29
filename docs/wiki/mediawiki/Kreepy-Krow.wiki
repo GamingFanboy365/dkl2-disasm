@@ -1,0 +1,52 @@
+<!-- Page title: Kreepy Krow -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Boss level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| Gloomy Gulch, level 6 of 6
+|-
+! Setting
+| Haunted crow's nest
+|-
+! Boss
+| [[Krow]]
+|-
+! Previous
+| [[Web Woods]]
+|-
+! Next
+| [[Arctic Abyss]]
+|}
+
+'''Kreepy Krow''' is the boss level of [[Gloomy Gulch]] in ''Donkey Kong Land 2''. The ghost of [[Krow]], the first boss of the game, wants a second fight.
+
+== The fight ==
+
+Krow takes four hits. Both Kongs are there at the start of the fight.
+
+'''The first two hits.''' Four ghostly [[Mini-Necky|Mini-Neckies]] fly in from alternating sides, each one sooner than the last. Jump on them or dodge them. Then an egg falls and bounces. Stomp it or wait until it lies still, pick it up, and throw it at Krow when he swoops down.
+
+'''The climb.''' After the second hit two hooks appear. Climb up while Krow drops eggs, and jump into the [[Barrel Cannon]] above. It fires the Kongs into an arena higher up.
+
+'''The last two hits.''' The same game again, but Krow swoops faster.
+
+== Reward ==
+
+Krow leaves a Banana Coin behind. Beating him opens the way to [[K. Rool's Keep]].
+
+== Trivia ==
+
+* The level is only six blocks wide, but 22 high, because the fight moves up the mast.
+
+== See also ==
+
+* [[Kreepy Krow/Technical|Technical details]]
+* [[Gloomy Gulch]]
+
+[[Category:Levels]]
+[[Category:Bosses]]

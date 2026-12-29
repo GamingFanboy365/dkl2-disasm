@@ -1,0 +1,136 @@
+<!-- Page title: Dixie Kong/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Character
+| 1
+|-
+! State table
+| <code>02:4ee1</code>
+|-
+! Animation table
+| <code>02:4f3f</code>
+|-
+! States
+| 47
+|-
+! Acceleration
+| <code>$03</code>, on ice <code>$34</code>
+|}
+
+How Dixie works in the USA/Europe version. For a general description see [[Dixie Kong]]. Ground speeds, jump speeds and the choice of the leading Kong are the same as for [[Diddy Kong/Technical|Diddy]].
+
+== Helicopter spin ==
+
+State <code>09</code>, <code>DixieHelicopter</code> (<code>02:534c</code>), with sprite set <code>$25</code>. Only <code>DixieJump</code> (<code>02:5235</code>, state <code>05</code>) enters it, when B is newly pressed. It sets the Y speed to 0 and writes <code>$89</code> to <code>wPlayerState</code>.
+
+{| class="wikitable sortable"
+! Event !! Result
+|-
+| each frame
+| target Y speed <code>$c4</code>, which gravity turns into sinking at 10 (0.6 pixel per frame)
+|-
+| Right (forward) held
+| target X speed <code>$23</code>, the running speed
+|-
+| Left (back) held
+| turns round, X speed 0
+|-
+| B released
+| state <code>00</code>, then <code>06</code> because she is in the air
+|-
+| ground
+| state <code>00</code>, or <code>08</code> on a steep slope
+|}
+
+The jump script (<code>02:5298</code>) moves on to state <code>06</code> after 45 steps, and earlier if she hits a ceiling. <code>DixieFall</code> (<code>02:52b1</code>) does not test B. This is why the spin cannot start late in a jump, after walking off a ledge (<code>06</code>), after a bounce (<code>15</code>) or after a barrel launch (<code>18</code>). A jump from a roll or a rope is state <code>05</code>, so the spin works there.
+
+== Other differences from Diddy ==
+
+{| class="wikitable sortable"
+!  !! Dixie !! Diddy
+|-
+| Steering while falling (<code>06</code>)
+| <code>$23</code>
+| <code>$1e</code>
+|-
+| Back held in a jump or fall
+| real X speed 0 at once
+| target speed 0
+|-
+| Level flight after a roll off an edge
+| 5 frames
+| 20 frames
+|-
+| Reach of a held barrel (<code>05:428e</code>)
+| 27 x 28 units
+| 18 x 27 units
+|}
+
+A unit of the barrel test is two pixels. The roll script (<code>02:5204</code>) checks for the ground after frame 9. In the air it changes to set <code>$25</code> until she lands, but the state stays <code>04</code>, so the fall is not slowed.
+
+== Sprite sets ==
+
+{| class="wikitable sortable"
+! Set !! Use !! Set !! Use
+|-
+| <code>$22</code>
+| walk
+| <code>$2c</code>
+| crouch
+|-
+| <code>$23</code>
+| run
+| <code>$2d</code>
+| swim
+|-
+| <code>$24</code>
+| idle
+| <code>$32</code>
+| bounce, launch
+|-
+| <code>$25</code>
+| helicopter spin
+| <code>$33</code>
+| die
+|-
+| <code>$26</code>
+| jump, fall, slide
+| <code>$3f</code>
+| pick up
+|-
+| <code>$27</code>
+| turn
+| <code>$40</code>
+| carry
+|-
+| <code>$28</code>
+| climb
+| <code>$41</code>
+| throw
+|-
+| <code>$29</code>
+| turn on a rope
+| <code>$42</code>
+| stand while carrying
+|-
+| <code>$2a</code>
+| roll
+| <code>$45</code>
+| hook
+|-
+| <code>$2b</code>
+| hang
+| <code>$56</code>
+| swim turn
+|}
+
+Set <code>$78</code> is her in the cart. Sets <code>$14</code> (wind) and <code>$74</code> (honey wall) hold frames for both Kongs.
+
+== Unused content ==
+
+* '''Frames no script shows:''' <code>$25</code> frame 1, <code>$26</code> frames 0, 1 and 12, <code>$27</code> frames 0 and 2, <code>$29</code> frame 1, <code>$2a</code> frames 0 and 3, <code>$45</code> frame 0.
+* '''Faster falling:''' 14 unreachable bytes at <code>02:52c5</code> would allow speed <code>$28</code> in the air with Right and B held.
+* '''World mark:''' the map tests bit 7 of the world flags (<code>02:7732</code>) to draw Dixie's mark. For levels the bit is stored when she clears them first, for worlds nothing sets it.
+
+[[Category:Technical articles]]
+[[Category:Characters]]

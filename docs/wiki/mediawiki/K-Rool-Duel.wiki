@@ -1,0 +1,51 @@
+<!-- Page title: K. Rool Duel -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Boss level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| The Flying Krock, level 2 of 2
+|-
+! Setting
+| Dungeon room
+|-
+! Boss
+| [[King K. Rool]]
+|-
+! Previous
+| [[Screech's Sprint]]
+|}
+
+'''K. Rool Duel''' is the final level of ''Donkey Kong Land 2''. On board [[The Flying Krock]] the Kongs fight [[King K. Rool]] for the freedom of [[Donkey Kong]].
+
+== The fight ==
+
+K. Rool takes five hits. Every round follows the same pattern:
+
+* He runs from side to side and fires his gun.
+* One of the shots is a barrel. Jump on it in the air, and a [[Cannonball]] is left on the floor.
+* Then the gun sucks in air and pulls the Kongs towards him. Throw the cannonball into it. If it misses, the round starts again.
+
+The rounds get harder. In the fourth the shots come at different heights, and in the fifth the cannonballs bounce. A [[DK Barrel]] falls after the third hit, in case one Kong is missing.
+
+== Reward ==
+
+After the fifth hit Donkey Kong falls free. K. Rool also drops a [[Kremkoin]] the first time he is beaten. In the ending the keep on top of Crocodile Isle explodes, and a figure falls into the sea.
+
+That Kremkoin matters: the bonus stages give 46, and [[Klubba's Kiosk|Klubba]] asks for 47 to open the way to the [[Lost World]].
+
+== Trivia ==
+
+* K. Rool returns once more in [[Krocodile Kore]].
+
+== See also ==
+
+* [[K. Rool Duel/Technical|Technical details]]
+* [[The Flying Krock]]
+
+[[Category:Levels]]
+[[Category:Bosses]]

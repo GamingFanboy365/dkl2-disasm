@@ -1,0 +1,40 @@
+<!-- Page title: Stronghold Showdown -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Boss level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| K. Rool's Keep, level 7 of 7
+|-
+! Setting
+| Top of the castle
+|-
+! Previous
+| [[Toxic Tower]]
+|-
+! Next
+| [[Screech's Sprint]]
+|}
+
+'''Stronghold Showdown''' is the last level of [[K. Rool's Keep]] in ''Donkey Kong Land 2''. Nobody has to fight here.
+
+== What happens ==
+
+The Kongs reach the top of the castle and find [[Donkey Kong]] hanging from a rope, tied up. Before they can free him he is pulled up and out of sight. The level then ends by itself.
+
+It counts as the boss level of its world, though there is no boss, no enemy and nothing to collect. Finishing it opens the way to [[The Flying Krock]], where [[King K. Rool]] holds his prisoner.
+
+== Trivia ==
+
+* The room is nine blocks wide and five high. Only one object is placed in it: Donkey Kong.
+
+== See also ==
+
+* [[Stronghold Showdown/Technical|Technical details]]
+* [[K. Rool's Keep]]
+
+[[Category:Levels]]

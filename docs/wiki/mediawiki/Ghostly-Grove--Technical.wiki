@@ -1,0 +1,340 @@
+<!-- Page title: Ghostly Grove/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$0c</code>
+|-
+! Header address
+| <code>10:415d</code>
+|-
+! Map address
+| <code>19:4000</code>
+|-
+! Size
+| 255 x 11 cells
+|-
+! Tileset
+| 4 (forest)
+|-
+! Music
+| <code>$0b</code>
+|-
+! Object set
+| 4
+|}
+
+How the level Ghostly Grove is stored in the USA/Europe version. For a general description see [[Ghostly Grove]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$0c</code>, 255 x 11 cells at <code>19:4000</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 4 (forest), 4
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$0b</code>, shared with Gusty Glade, Web Woods, Barrel Bayou, Krockhead Klamber and Mudhole Marsh
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (3,8)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (133,6)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (201,1)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>14</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$03</code>
+| Kruncha
+| style="text-align:right" | 2
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 3
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 1
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$05</code>
+| Klomp
+| style="text-align:right" | 5
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$05</code>
+| Klomp
+| style="text-align:right" | 2
+| <code>01 02 fe 02</code> on the floor, -2 to +2 cells
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (45,1)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (102,2)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (156,4)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (218,4)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 1
+| -
+| (90,2)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (252,2)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 1
+| -
+| (112,2)
+|-
+| <code>$0f</code>
+| Hook
+| style="text-align:right" | 1
+| <code>80</code> invisible
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (251,5)
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 8
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 3
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$12</code>
+| Klampon
+| style="text-align:right" | 1
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 4
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 1
+| <code>01 00</code> still
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 1
+| <code>01 00 fe 02 f8 08</code> -2 to +2 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$15</code>
+| Zinger (horizontal)
+| style="text-align:right" | 1
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (194,7)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| -
+| (133,6)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 4
+| -
+| (18,7), (99,7), (146,5), (233,2)
+|-
+| <code>$24</code>
+| Klobber
+| style="text-align:right" | 6
+| -
+| -
+|-
+| <code>$31</code>
+| Ghost rope
+| style="text-align:right" | 14
+| <code>00</code> phase +0 frames
+| -
+|-
+| <code>$31</code>
+| Ghost rope
+| style="text-align:right" | 9
+| <code>c0</code> phase +192 frames
+| -
+|-
+| <code>$31</code>
+| Ghost rope
+| style="text-align:right" | 6
+| <code>80</code> phase +128 frames
+| -
+|-
+| <code>$31</code>
+| Ghost rope
+| style="text-align:right" | 2
+| <code>40</code> phase +64 frames
+| -
+|-
+| <code>$39</code>
+| Chest
+| style="text-align:right" | 1
+| <code>00 09 00</code> holds a Banana Coin
+| (60,6)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 93
+| -
+| -
+|}
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>14</code>
+| <code>10:4577</code>
+| Find the Token
+| style="text-align:right" | 10
+| style="text-align:right" | -
+| <code>17:4fb1</code>
+| 29 x 8
+| <code>00</code>
+| visible, (194,7)
+| (201,1)
+| Kremkoin
+|}
+
+Objects in room <code>14</code>, start (2,5):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 2
+| <code>01 00</code> still
+| -
+|-
+| <code>$31</code>
+| Ghost rope
+| style="text-align:right" | 2
+| <code>00</code> phase +0 frames
+| -
+|-
+| <code>$31</code>
+| Ghost rope
+| style="text-align:right" | 2
+| <code>80</code> phase +128 frames
+| -
+|-
+| <code>$31</code>
+| Ghost rope
+| style="text-align:right" | 2
+| <code>c0</code> phase +192 frames
+| -
+|-
+| <code>$31</code>
+| Ghost rope
+| style="text-align:right" | 1
+| <code>40</code> phase +64 frames
+| -
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (26,3)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 14
+| -
+| -
+|}
+
+== Notes ==
+
+* 31 of the 32 ghost ropes placed in levels are here. They share one 256-frame cycle, and the parameter shifts it: a rope flickers from step <code>$80</code>, fades out from <code>$c0</code> and cannot be held for about the last 32 frames (<code>03:4c25</code>).
+* The chest holds object <code>$09</code> with parameter 0, a Banana Coin.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

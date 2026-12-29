@@ -29,7 +29,8 @@ Both Kongs walk, run and jump at the same speeds. They differ in the air:
 
 - **Diddy** stays level for longer when he cartwheels off a ledge, which gives him extra
   time for a jump in mid-air.
-- **Dixie** can spin her ponytail during a jump and sink slowly across a gap. Diddy cannot.
+- **Dixie** can spin her ponytail during a jump and sink slowly across a gap. Diddy cannot. She also
+  steers faster while falling.
 
 ## Teaming up
 

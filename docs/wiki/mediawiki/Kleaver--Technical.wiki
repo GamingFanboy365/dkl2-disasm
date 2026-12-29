@@ -1,0 +1,107 @@
+<!-- Page title: Kleaver/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$46</code>
+|-
+! Init
+| <code>05:6f69</code>
+|-
+! Update
+| <code>05:6f82</code>
+|-
+! Script
+| <code>05:7193</code>, 24 steps
+|-
+! Contact class
+| 5, 0 after a hit
+|-
+! Sprite set
+| <code>$11</code>, 9 frames
+|-
+! Spawn record
+| <code>10:64f8</code>
+|-
+! Hits
+| 4
+|}
+
+How Kleaver works in the USA/Europe version. For a general description see [[Kleaver]].
+
+== States ==
+
+{| class="wikitable sortable"
+! State !! Routine !! Action
+|-
+| style="text-align:right" | 0
+| <code>05:6fa9</code>
+| fly to X 176 or 704, then 45 timer units (90 frames)
+|-
+| style="text-align:right" | 1
+| <code>05:6fea</code>
+| turn round
+|-
+| style="text-align:right" | 2
+| <code>05:6ffc</code>
+| shoot until hit
+|-
+| style="text-align:right" | 3
+| <code>05:7070</code>
+| chase, parameter = speed, until the other side is reached
+|-
+| style="text-align:right" | 4
+| <code>05:70c5</code>
+| sink while shaking
+|-
+| style="text-align:right" | 5
+| <code>05:70d7</code>
+| raise the Krockheads
+|-
+| style="text-align:right" | 6
+| <code>05:70e1</code>
+| pull back, rush over the ledge at up to 40, rise
+|-
+| style="text-align:right" | 7
+| <code>05:70f3</code>
+| follow the player overhead for 173 units
+|-
+| style="text-align:right" | 8
+| <code>05:7162</code>
+| bob down and up, turn round
+|-
+| style="text-align:right" | 9
+| <code>05:7174</code>
+| defeated
+|-
+| style="text-align:right" | 10
+| <code>05:7189</code>
+| block the buttons before the end (<code>wExitTimer</code> = <code>$ff</code>)
+|}
+
+States 2 and 7 are the only ones that accept a hit (bits 0 and 3 of slot byte <code>$17</code>). If state 7 runs out of time it writes -3 to its own parameter and jumps back to state 0.
+
+== Shots ==
+
+<code>KleaverShootAnim</code> counts three swings and fires on frame 6 of each. All shots fly at speed 25.
+
+* Swings 1 and 2, and swing 3 if a cannonball exists: fireball, type <code>$56</code>, class 5.
+* Swing 3 otherwise: barrel, type <code>$2f</code>, class 3. <code>UpdateFiredBarrel</code> (<code>03:5fa7</code>) turns it into a cannonball (<code>$3a</code>) when the player touches it in a boss level.
+
+The test looks for update index <code>$38</code>, the carriable cannonball.
+
+== The floor cannonball ==
+
+State 7 spawns type <code>$57</code> below Kleaver at Y 168. It is a puff at first, then shows sprite set <code>$75</code> for 300 frames and ends in a puff again.
+
+<code>UpdateFireCannonball</code> (<code>03:5bba</code>) keeps class 0 unless bit 5 of <code>wPlayerFlags</code>, the rolling attack, is set. Only then it becomes class 6. A contact knocks the player back (halved in level <code>$28</code>) and replaces the ball by type <code>$58</code>, a cannonball of class d with speed -80. In an emulator test jumps onto the ball had no effect and a roll launched it.
+
+== Krockheads ==
+
+State 5 sets <code>wRealHeld</code> to <code>$20</code>. It drops by one every 16 frames, so the six Krockheads (parameter 2) stay up for 512 frames.
+
+== Chase ==
+
+State 3 has the parameters 25, 27 and 30. The speed is applied towards the player in every frame, so Kleaver turns back if the player does, and the state only ends at X 176 or 704.
+
+[[Category:Technical articles]]
+[[Category:Bosses]]

@@ -1,0 +1,134 @@
+<!-- Page title: Neek -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Enemy (rat)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Beaten by
+| Jump, roll, thrown objects, animal friends
+|-
+! First level
+| Pirate Panic
+|}
+
+'''Neeks''' are rats that scurry along the ground. They are the first enemy most players meet in ''Donkey Kong Land 2'' and one of the easiest to beat.
+
+== Behaviour ==
+
+A Neek runs along the floor and never attacks on purpose. What differs is when it turns round:
+
+* Most Neeks keep to a short stretch of floor and run back and forth on it.
+* Some look ahead and turn at the edge of a platform.
+* The rest only turn at walls. These run off ledges and drop to the floor below.
+
+A Neek is faster than most other walking enemies, but still much slower than a walking Kong.
+
+== How to beat one ==
+
+Anything works. Jump on it, roll into it, or hit it with a [[Barrel|barrel]] or another thrown object. A roll is handy, because Neeks often come in rows and one roll can clear several of them.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! Neeks !! Bonus stages
+|-
+| [[Pirate Panic]]
+| style="text-align:right" | 8
+| style="text-align:right" | -
+|-
+| [[Mainbrace Mayhem]]
+| style="text-align:right" | 7
+| style="text-align:right" | -
+|-
+| [[Gangplank Galley]]
+| style="text-align:right" | 19
+| style="text-align:right" | 4
+|-
+| [[Lockjaw's Locker]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Topsail Trouble]]
+| style="text-align:right" | 7
+| style="text-align:right" | -
+|-
+| [[Hothead Hop]]
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Kannon's Klaim]]
+| style="text-align:right" | 7
+| style="text-align:right" | -
+|-
+| [[Redhot Ride]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Squawks's Shaft]]
+| style="text-align:right" | 1
+| style="text-align:right" | 6
+|-
+| [[Barrel Bayou]]
+| style="text-align:right" | 6
+| style="text-align:right" | -
+|-
+| [[Krockhead Klamber]]
+| style="text-align:right" | 3
+| style="text-align:right" | -
+|-
+| [[Rattle Battle]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Slime Climb]]
+| style="text-align:right" | 2
+| style="text-align:right" | -
+|-
+| [[Gusty Glade]]
+| style="text-align:right" | 3
+| style="text-align:right" | -
+|-
+| [[Web Woods]]
+| style="text-align:right" | 16
+| style="text-align:right" | -
+|-
+| [[Windy Well]]
+| style="text-align:right" | 5
+| style="text-align:right" | -
+|-
+| [[Dungeon Danger]]
+| style="text-align:right" | 9
+| style="text-align:right" | -
+|-
+| [[Chain Link Chamber]]
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Jungle Jinx]]
+| style="text-align:right" | 2
+| style="text-align:right" | -
+|-
+| [[Animal Antics]]
+| style="text-align:right" | 8
+| style="text-align:right" | -
+|-
+| Total
+| style="text-align:right" | 114
+| style="text-align:right" | 10
+|}
+
+== Trivia ==
+
+* Gangplank Galley has the most Neeks. Eleven of its 19 run straight on until they meet a wall.
+* Nearly all Neeks start out facing left, towards the approaching Kongs. The only two that face right are in Dungeon Danger.
+
+== See also ==
+
+* [[Neek/Technical|Technical details]]
+* [[Gangplank Galley]]
+* [[Klomp]]
+
+[[Category:Enemies]]

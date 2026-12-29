@@ -1,0 +1,76 @@
+<!-- Page title: Barrel/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$26</code>
+|-
+! Init
+| <code>03:6076</code>
+|-
+! Update
+| <code>03:607f</code>
+|-
+! Contact class
+| 9 (pick up), d when thrown
+|-
+! Sprite set
+| <code>$6a</code>, 9 frames
+|-
+! Spawn record
+| <code>10:5f88</code>
+|}
+
+How the plain barrel and the shared code of all carriable objects work in the USA/Europe version. For a general description see [[Barrel]].
+
+== Shared code ==
+
+<code>InitTntBarrel</code> (<code>03:6090</code>) is the common start of barrels, crates, chests, cannonballs and Krow's eggs: terrain collision on, class 9. <code>UpdateCarriable</code> (<code>03:7153</code>) runs the slot states.
+
+{| class="wikitable sortable"
+! State !! Meaning
+|-
+| style="text-align:right" | 0
+| rests. Both X speeds come from <code>SlopeSpeedTable</code>, so it slides on steep slopes
+|-
+| style="text-align:right" | 1
+| carried
+|-
+| style="text-align:right" | 2
+| thrown
+|-
+| style="text-align:right" | 3
+| broken
+|}
+
+<code>TryPickUp</code> (<code>02:5b85</code>) runs in the ground states of the Kongs. With B held it looks for an object of class 9 in state 0 that is between 6 pixels behind and 28 pixels in front of the Kong and within 14 pixels vertically, and enters player state <code>$19</code>.
+
+While carried, the object follows the frame of the player through eight offset tables (<code>03:732d</code>-<code>03:7399</code>), one each for lifting, holding, walking and throwing, for Diddy and for Dixie. An X offset of <code>$64</code> marks the frame of release.
+
+{| class="wikitable sortable"
+! Player state !! Leaves when
+|-
+| <code>$1a</code>-<code>$1d</code> stand, walk, jump, fall
+| B is let go: state <code>$1e</code> throws, or <code>$1f</code> puts down if Down is held on the ground
+|-
+| any other state
+| the object drops: state 2 with gravity
+|}
+
+== Throw ==
+
+On release the object gets class d, X speed 65 in the facing direction and Y speed -20, with terrain collision and gravity. In state 2 it breaks when it touches the floor or gets a contact bit.
+
+<code>HitObjectWith</code> (<code>05:41eb</code>) tests it against other objects. A hit sets the strong attack bit in classes 2 to 7 and e, in a breakable doorway wall, in a [[Bonus Barrel/Technical|Bonus Cannon]] and in a [[Click-Clack]] lying on its back. A carried object uses the same test with its own box, which is mirrored with the player and differs for Diddy and Dixie.
+
+The break routine (<code>03:7307</code>) keeps the class. From reading the code, a thrown barrel therefore still defeats enemies near it until the nine frames of <code>BarrelBreakAnim</code> (<code>03:60bb</code>) are over.
+
+== Frames ==
+
+Frames 0 to 3 are the steps of lifting and frames 5 to 8 are the rolling loop of the [[Rolling Barrel/Technical|Rolling Barrel]] and the barrel fired by [[Kannon]]. Frame 4 (<code>1e:43c0</code>), tipped beyond the end-on view, is not used because the lifting code stops at frame 3.
+
+== Leftover ==
+
+<code>03:7185</code> is a single <code>ret</code> behind an unconditional jump and is never reached.
+
+[[Category:Technical articles]]
+[[Category:Barrels]]

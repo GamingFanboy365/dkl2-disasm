@@ -1,0 +1,72 @@
+<!-- Page title: King K. Rool -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Final boss (Kremling)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Fought in
+| K. Rool Duel, Krocodile Kore
+|-
+! Beaten by
+| Cannonballs
+|-
+! Hits needed
+| 5 and 1
+|}
+
+'''King K. Rool''', called Kaptain K. Rool in this game, is the pirate leader of the Kremlings and the kidnapper of [[Donkey Kong]]. The Kongs fight him on board [[The Flying Krock]] in [[K. Rool Duel]], and once more in the [[Lost World]] level [[Krocodile Kore]].
+
+== How to hurt him ==
+
+His weapon is a blunderbuss that also works as a vacuum cleaner.
+
+# At the end of a round he fires a barrel. Jump on it and it breaks, leaving a [[Cannonball|cannonball]].
+# Pick up the cannonball.
+# He now sucks in air for four seconds and pulls the Kongs towards him. Throw the ball at him while he does so.
+
+At any other time the ball does nothing, and touching him always hurts. The cannonball blows up when the sucking ends. If you missed, the round starts again.
+
+== K. Rool Duel ==
+
+Five hits are needed. Every round begins with a run across the arena, and he gets faster each time.
+
+{| class="wikitable sortable"
+! Round !! Main attack
+|-
+| style="text-align:right" | 1
+| one cannonball
+|-
+| style="text-align:right" | 2
+| two cannonballs
+|-
+| style="text-align:right" | 3
+| four fast cannonballs
+|-
+| style="text-align:right" | 4
+| seven cannonballs at different heights
+|-
+| style="text-align:right" | 5
+| five bouncing cannonballs
+|}
+
+After the third hit he falls over for a while and a [[DK Barrel]] appears. Break it before he next stops sucking in air, because that destroys it too. The fifth hit frees Donkey Kong, throws K. Rool out of the arena and earns a [[Kremkoin]].
+
+== Krocodile Kore ==
+
+This time a '''single hit''' wins, but the chance comes late. K. Rool goes through three long attack rounds with no barrel at all. Just stay alive, and take the DK Barrel that appears after the second round. Only at the end of the fourth round does he fire the barrel you need. If you miss, only this last round is repeated. The prize is a [[DK Coin]].
+
+== Trivia ==
+
+* Each fight has its own ending. After K. Rool Duel a figure falls from the exploding keep into the sea, and after Krocodile Kore all of Crocodile Isle sinks.
+* He is not in [[Stronghold Showdown]]. There the Kongs only see Donkey Kong being pulled away.
+
+== See also ==
+
+* [[King K. Rool/Technical|Technical details]]
+
+[[Category:Bosses]]
+[[Category:Kremlings]]
+[[Category:Characters]]

@@ -128,7 +128,7 @@
 1f:4185 4200 leftover ; gap before the next table, never written: memory noise
 1f:4200 4280 rows16 FloorProfiles ; 8 profiles of 16 pixel columns, added to a tile's base height; read at 00:2bef and 00:2c3d
 1f:4280 4300 rows2 QuarterSine ; 64 pairs of cosine, sine (0-255) covering 90 degrees, read at 00:0633
-1f:4e05 4f15 rows2 HitBoxes ; 136 entries of 2 bytes by metasprite set: right/left and bottom/top nibbles in units of 2 pixels, read at 00:0eb5
+1f:4e05 4f15 rows2 HitBoxes ; 136 entries of 2 bytes by metasprite set: right/left and bottom/top nibbles in units of 4 pixels, read at 00:0eb5
 ; Gaps and bank ends that were never written: random bytes with the bias of blank memory, read by nothing
 00:3cd0 3d00 leftover ; between the last function and the Huffman tables
 04:63b7 6400 leftover ; gap before the next block

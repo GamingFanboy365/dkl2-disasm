@@ -1,0 +1,103 @@
+<!-- Page title: Black Ice Battle -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| Lost World, level 2 of 6
+|-
+! Setting
+| Ice cave
+|-
+! Previous
+| [[Jungle Jinx]]
+|-
+! Next
+| [[Fiery Furnace]]
+|-
+! Bonus stages
+| 1
+|}
+
+'''Black Ice Battle''' is the second level of the [[Lost World]] in ''Donkey Kong Land 2''. The Kongs slide down through an ice cave from top to bottom.
+
+== The level ==
+
+Nearly every slope is bare ice. The Kongs speed up on the way down and take a long time to stop, and [[Zinger|Zingers]] sit where a slide would end. Short hops and small taps on the control pad are safer than running.
+
+About two fifths of the way down two [[Barrel Cannon|Barrel Cannons]] shoot the Kongs straight down the next shaft.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Zinger]]
+| style="text-align:right" | 32
+|-
+| [[Klampon]]
+| style="text-align:right" | 9
+|-
+| [[Spiny]]
+| style="text-align:right" | 7
+|-
+| [[Klobber]]
+| style="text-align:right" | 3
+|-
+| [[Flitter]]
+| style="text-align:right" | 1
+|}
+
+== Things to find ==
+
+{| class="wikitable sortable"
+! Item !! Where
+|-
+| Letter K
+| at the end of a ledge, near the top
+|-
+| Letter O
+| at the left wall, at the head of a steep slope
+|-
+| Letter N
+| in a pit between two ledges
+|-
+| Letter G
+| in a niche at the left wall over a [[Klobber]], near the bottom
+|-
+| [[Banana Coin|Banana Coins]]
+| three, all in the open
+|-
+| [[DK Coin]]
+| prize of the bonus stage
+|}
+
+There are also two [[DK Barrel|DK Barrels]]. The [[Star Barrel]] stands about halfway through.
+
+== Bonus stage ==
+
+{| class="wikitable sortable"
+! Game !! Time !! Goal !! Entrance
+|-
+| Find the Token
+| style="text-align:right" | 15 s
+| reach the coin
+| visible barrel in a niche at the left wall, about a fifth of the way down. Two hidden hooks in front of it help to get there
+|}
+
+The prize is a DK Coin instead of the usual [[Kremkoin]]. See [[Bonus Stage]] for the rules.
+
+== Trivia ==
+
+* Its bonus stage is icy too.
+
+== See also ==
+
+* [[Black Ice Battle/Technical|Technical details]]
+* [[Lost World]]
+
+[[Category:Levels]]

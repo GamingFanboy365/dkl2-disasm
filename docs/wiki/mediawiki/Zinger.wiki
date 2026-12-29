@@ -1,0 +1,264 @@
+<!-- Page title: Zinger -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Enemy (wasp)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Beaten by
+| Thrown objects, animal friends, invincibility
+|-
+! First level
+| Mainbrace Mayhem
+|}
+
+'''Zingers''' are giant wasps covered in spikes. They are by far the most common enemy in ''Donkey Kong Land 2'' and a danger in 32 of its levels.
+
+== Behaviour ==
+
+Zingers never chase the Kongs. Each follows its own fixed path:
+
+* '''Hovering in place.''' About half of them do this, often in rows that form a wall or a narrow lane.
+* '''Up and down''' over a short distance.
+* '''From side to side''' over a short distance.
+* '''In a circle or half circle.''' There are only seven of these.
+
+== How to beat one ==
+
+Touching a Zinger hurts a Kong, be it with a jump, a roll or by accident. What works:
+
+* A thrown [[Barrel|barrel]], [[Crate|crate]], [[Chest|chest]] or other object.
+* Eggs from [[Squawks]] and webs from [[Squitter]].
+* [[Rattly]] landing on it, or [[Rambi]] running into it.
+* Any touch while an [[Invincibility Barrel]] is at work.
+
+Everybody else has to find the gap. The paths never change, so watch one round first.
+
+== King Zing's helpers ==
+
+In the fight against [[King Zing]] small Zingers appear out of puffs of smoke where he has just flown. Each hangs in the air for about three seconds and vanishes in another puff.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! In place, up and down !! Side to side !! Circling !! Bonus stages
+|-
+| [[Mainbrace Mayhem]]
+| style="text-align:right" | 3
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Topsail Trouble]]
+| style="text-align:right" | 11
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Hothead Hop]]
+| style="text-align:right" | 5
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Kannon's Klaim]]
+| style="text-align:right" | 3
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Redhot Ride]]
+| style="text-align:right" | 11
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Squawks's Shaft]]
+| style="text-align:right" | 11
+| style="text-align:right" | 5
+| style="text-align:right" | 2
+| style="text-align:right" | 5
+|-
+| [[Barrel Bayou]]
+| style="text-align:right" | 9
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 6
+|-
+| [[Krockhead Klamber]]
+| style="text-align:right" | 5
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Rattle Battle]]
+| style="text-align:right" | 9
+| style="text-align:right" | 3
+| style="text-align:right" | 1
+| style="text-align:right" | 6
+|-
+| [[Slime Climb]]
+| style="text-align:right" | 9
+| style="text-align:right" | 4
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Hornet Hole]]
+| style="text-align:right" | 8
+| style="text-align:right" | 2
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Target Terror]]
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 3
+|-
+| [[Bramble Blast]]
+| style="text-align:right" | 7
+| style="text-align:right" | 6
+| style="text-align:right" | -
+| style="text-align:right" | 7
+|-
+| [[Rickety Race]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Bramble Scramble]]
+| style="text-align:right" | 27
+| style="text-align:right" | 19
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Mudhole Marsh]]
+| style="text-align:right" | 3
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 3
+|-
+| [[Rambi Rumble]]
+| style="text-align:right" | 10
+| style="text-align:right" | 9
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Ghostly Grove]]
+| style="text-align:right" | 6
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | 2
+|-
+| [[Krazy Koaster]]
+| style="text-align:right" | 12
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Gusty Glade]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Parrot Chute Panic]]
+| style="text-align:right" | 54
+| style="text-align:right" | 10
+| style="text-align:right" | -
+| style="text-align:right" | 5
+|-
+| [[Web Woods]]
+| style="text-align:right" | 14
+| style="text-align:right" | 3
+| style="text-align:right" | -
+| style="text-align:right" | 3
+|-
+| [[Windy Well]]
+| style="text-align:right" | 29
+| style="text-align:right" | 5
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Dungeon Danger]]
+| style="text-align:right" | 3
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Clapper's Cavern]]
+| style="text-align:right" | 28
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Chain Link Chamber]]
+| style="text-align:right" | 5
+| style="text-align:right" | 11
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Toxic Tower]]
+| style="text-align:right" | 20
+| style="text-align:right" | 8
+| style="text-align:right" | -
+| style="text-align:right" | 5
+|-
+| [[Jungle Jinx]]
+| style="text-align:right" | 10
+| style="text-align:right" | 2
+| style="text-align:right" | -
+| style="text-align:right" | 2
+|-
+| [[Black Ice Battle]]
+| style="text-align:right" | 31
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | 8
+|-
+| [[Fiery Furnace]]
+| style="text-align:right" | 15
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Klobber Karnage]]
+| style="text-align:right" | 6
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Animal Antics]]
+| style="text-align:right" | 16
+| style="text-align:right" | 2
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Screech's Sprint]]
+| style="text-align:right" | 34
+| style="text-align:right" | 14
+| style="text-align:right" | -
+| style="text-align:right" | 3
+|-
+| Total
+| style="text-align:right" | 416
+| style="text-align:right" | 107
+| style="text-align:right" | 7
+| style="text-align:right" | 58
+|}
+
+== Trivia ==
+
+* Parrot Chute Panic has 64 Zingers, more than any other level has of any enemy.
+
+== See also ==
+
+* [[Zinger/Technical|Technical details]]
+* [[Flitter]]
+* [[King Zing]]
+* [[Parrot Chute Panic]]
+
+[[Category:Enemies]]

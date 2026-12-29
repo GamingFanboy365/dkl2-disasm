@@ -1,0 +1,95 @@
+<!-- Page title: Krow's Nest/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$27</code>
+|-
+! Header address
+| <code>10:4379</code>
+|-
+! Map address
+| <code>16:529a</code>
+|-
+! Size
+| 6 x 5 cells
+|-
+! Tileset
+| 0 (rigging)
+|-
+! Music
+| <code>$23</code>
+|-
+! Object set
+| 0
+|}
+
+How the level Krow's Nest is stored in the USA/Europe version. For a general description see [[Krow's Nest]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$27</code>, 6 x 5 cells at <code>16:529a</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 0 (rigging), 0
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$23</code>, used by all seven boss levels
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (3,3)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (3,3), unused: no Star Barrel is placed
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| none
+|-
+| style="text-align:right" | 17-19
+| rooms
+| none
+|}
+
+== Objects ==
+
+Only these objects are placed. Everything else is spawned by the script of the boss.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$44</code>
+| Krow
+| style="text-align:right" | 1
+| -
+| (5,2)
+|}
+
+== Notes ==
+
+* <code>InitKrow</code> (<code>05:6a4f</code>) checks <code>hWorld</code>, not the level number: in world 1 it runs <code>KrowScript</code> (<code>05:6c8b</code>), anywhere else Kreepy Krow.
+* The script has four swoops that wait for a hit (states 3, 3, 3 and 9), so Krow takes four hits.
+* The halfway cell is the same as the start cell, because the level has no Star Barrel.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

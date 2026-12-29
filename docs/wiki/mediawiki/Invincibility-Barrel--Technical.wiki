@@ -1,0 +1,84 @@
+<!-- Page title: Invincibility Barrel/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$1b</code>
+|-
+! Init
+| <code>03:57ea</code>
+|-
+! Update
+| <code>03:57f2</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$70</code>, frame 4
+|-
+! Spawn record
+| <code>10:5f48</code>
+|}
+
+How the Invincibility Barrel works in the USA/Europe version. For a general description see [[Invincibility Barrel]].
+
+== Effect ==
+
+On contact the barrel breaks and <code>UpdateInvincibilityBarrel</code> writes two values:
+
+* <code>wInvincibleTimer</code> (<code>$df30</code>) becomes <code>$ff</code>. It drops by one every second frame, which makes about 510 frames.
+* Bit 6 of <code>wPlayerFlags</code> (<code>$df12</code>) is set, the strong attack that Rambi also uses. Contact classes 1 to 7 and e then do no harm, and the enemies that are touched get the strong attack bit.
+
+An ordinary hit sets the same timer to <code>$4b</code> and leaves bit 6 alone. At timer value 1 bit 6 is cleared (<code>05:527c</code>).
+
+== Where the timer is tested ==
+
+{| class="wikitable sortable"
+! Routine !! Effect while it runs
+|-
+| player hit (<code>05:50f4</code>)
+| returns at once
+|-
+| <code>UpdateRisingLiquid</code> (<code>05:4597</code>)
+| the liquid does not rise
+|-
+| <code>HandlePlayerContact</code> (<code>05:4e7c</code>)
+| touching the liquid is ignored
+|}
+
+The effect on the liquid also follows an ordinary hit, for about 150 frames.
+
+== Sprite ==
+
+The barrel shares set <code>$70</code> with four other barrels that carry a symbol.
+
+{| class="wikitable sortable"
+! Frame !! Symbol !! Object
+|-
+| style="text-align:right" | 0, 1
+| cross, check mark
+| [[Track Switch]]
+|-
+| style="text-align:right" | 2
+| minus sign
+| '''unused'''
+|-
+| style="text-align:right" | 3
+| light rays
+| [[Light Barrel/Technical|Light Barrel]]
+|-
+| style="text-align:right" | 4
+| exclamation mark
+| this barrel
+|-
+| style="text-align:right" | 5
+| Krockhead face
+| [[Krockhead Barrel/Technical|Krockhead Barrel]]
+|}
+
+== The unused minus barrel ==
+
+Frame 2 (<code>0f:7b00</code>) is a finished drawing, but no animation script selects it, and no object handler fits it. Its purpose is unknown.
+
+[[Category:Technical articles]]
+[[Category:Barrels]]

@@ -1,0 +1,204 @@
+<!-- Page title: Gangplank Galleon/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! World number
+| 1
+|-
+! Nodes
+| <code>02:787d</code>, 8
+|-
+! Paths
+| <code>02:7925</code>
+|-
+! Tiles
+| <code>15:5889</code>
+|-
+! Tilemap
+| <code>04:6400</code>
+|-
+! SGB palette
+| <code>$14</code>
+|}
+
+How the world map of Gangplank Galleon is stored in the USA/Europe version. For a general description see [[Gangplank Galleon]].
+
+== Map data ==
+
+{| class="wikitable sortable"
+! Data !! Found through !! Address
+|-
+| tiles
+| <code>WorldMapGraphics</code> + 6 (<code>02:77b3</code>)
+| <code>15:5889</code>, 223 tiles
+|-
+| tilemap
+| the same entry
+| <code>04:6400</code>, 20 x 16 tiles
+|-
+| nodes
+| <code>WorldMapLayouts</code> + 4 (<code>02:77e1</code>)
+| <code>02:787d</code>, 8 of 8 bytes
+|-
+| paths
+| the same entry
+| <code>02:7925</code>, shared straight list
+|-
+| SGB palette
+| <code>WorldPalettes</code> (<code>02:71de</code>)
+| <code>$14</code>
+|}
+
+== Nodes ==
+
+X and Y are the node position in pixels. The four direction columns show the node that the path leads to. "Walks on" is the button that <code>LevelExitDirections</code> (<code>02:7eeb</code>) presses for the player after the level is cleared.
+
+{| class="wikitable sortable"
+! Node !! Type !! Place !! X, Y !! Left !! Right !! Up !! Down !! Scroll !! Walks on
+|-
+| style="text-align:right" | 0
+| <code>$03</code>
+| Pirate Panic
+| 20, 70
+| style="text-align:right" | -
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| right
+|-
+| style="text-align:right" | 1
+| <code>$00</code>
+| Mainbrace Mayhem
+| 65, 35
+| style="text-align:right" | 0
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 2
+| style="text-align:right" | <code>$00</code>
+| down
+|-
+| style="text-align:right" | 2
+| <code>$04</code>
+| Gangplank Galley
+| 65, 100
+| style="text-align:right" | 3
+| style="text-align:right" | -
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 3
+| <code>$81</code>
+| Kong Kollege
+| 20, 130
+| style="text-align:right" | -
+| style="text-align:right" | 4
+| style="text-align:right" | 2
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 4
+| <code>$24</code>
+| Lockjaw's Locker
+| 110, 130
+| style="text-align:right" | 3
+| style="text-align:right" | -
+| style="text-align:right" | 5
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| up
+|-
+| style="text-align:right" | 5
+| <code>$01</code>
+| Topsail Trouble
+| 110, 80
+| style="text-align:right" | -
+| style="text-align:right" | 6
+| style="text-align:right" | -
+| style="text-align:right" | 4
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 6
+| <code>$80</code>
+| Funky's Flights
+| 135, 65
+| style="text-align:right" | 5
+| style="text-align:right" | -
+| style="text-align:right" | 7
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 7
+| <code>$67</code>
+| Krow's Nest
+| 110, 40
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 6
+| style="text-align:right" | <code>$00</code>
+| down
+|}
+
+The path list is shared with other worlds. It holds straight paths only: path ''n'' leads to node ''n''.
+
+== Levels ==
+
+{| class="wikitable sortable"
+! Level !! Id !! Header !! Map !! Rooms !! Song
+|-
+| [[Pirate Panic/Technical|Pirate Panic]]
+| <code>$03</code>
+| <code>10:40a9</code>
+| <code>16:534d</code>
+| <code>06</code>, <code>05</code> (warp)
+| <code>$09</code>
+|-
+| [[Mainbrace Mayhem/Technical|Mainbrace Mayhem]]
+| <code>$00</code>
+| <code>10:406d</code>
+| <code>16:48d8</code>
+| <code>00</code> (warp), <code>01</code>
+| <code>$07</code>
+|-
+| [[Gangplank Galley/Technical|Gangplank Galley]]
+| <code>$04</code>
+| <code>10:40bd</code>
+| <code>16:56ec</code>
+| <code>07</code>, <code>05</code> (warp)
+| <code>$07</code>
+|-
+| [[Lockjaw's Locker/Technical|Lockjaw's Locker]]
+| <code>$24</code>
+| <code>10:433d</code>
+| <code>16:5aeb</code>
+| <code>3c</code> (warp)
+| <code>$07</code>
+|-
+| [[Topsail Trouble/Technical|Topsail Trouble]]
+| <code>$01</code>
+| <code>10:4081</code>
+| <code>16:4d71</code>
+| <code>00</code> (warp), <code>02</code>
+| <code>$07</code>
+|-
+| [[Krow's Nest/Technical|Krow's Nest]]
+| <code>$27</code>
+| <code>10:4379</code>
+| <code>16:529a</code>
+| -
+| <code>$23</code>
+|}
+
+== Notes ==
+
+* The last node is Krow's Nest, type <code>$67</code> = level <code>$27</code> with bit 6 set. <code>EnterMapLevel</code> (<code>02:7199</code>) copies that bit to <code>hBossLevel</code>. Beating it sets bit 0 of the flag byte of world 1, which opens the path from node 0 to node 1 (Krem Cauldron) on the main map.
+* The entrance on the main map is node 0 at (145, 200), type <code>$83</code>.
+* All five regular levels have a warp exit. Mainbrace Mayhem and Topsail Trouble share room <code>00</code>, Pirate Panic and Gangplank Galley share room <code>05</code>, and Lockjaw's Locker has room <code>3c</code>.
+
+[[Category:Technical articles]]
+[[Category:Worlds]]

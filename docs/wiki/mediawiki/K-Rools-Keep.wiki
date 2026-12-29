@@ -1,0 +1,100 @@
+<!-- Page title: K. Rool's Keep -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| World
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Levels
+| 7
+|-
+! Setting
+| Castle
+|-
+! Boss
+| none
+|-
+! Shops
+| [[Kong Kollege]], [[Funky's Flights]]
+|-
+! Previous
+| [[Gloomy Gulch]]
+|-
+! Next
+| [[The Flying Krock]]
+|}
+
+'''K. Rool's Keep''' is the fifth world of ''Donkey Kong Land 2''. It is the castle on the top of Crocodile Isle, and the Kongs climb it from the foot to the highest tower.
+
+== The world ==
+
+Three levels are set in the dungeons, two in ice caves and one in a mine shaft. Most of them lead upwards, just like the path on the map. Dangerous liquids play a part twice: [[Clapper's Cavern]] has water that hurts, and [[Toxic Tower]] has poison that rises after the Kongs.
+
+The last stop, [[Stronghold Showdown]], is a boss level without a boss. The Kongs find [[Donkey Kong]], but he is taken away in front of their eyes.
+
+== Levels ==
+
+{| class="wikitable sortable"
+!  !! Level !! Special feature !! Bonus stages !! DK Coin
+|-
+| style="text-align:right" | 1
+| [[Arctic Abyss]]
+| swimming under ice
+| style="text-align:right" | 2
+| in the level
+|-
+| style="text-align:right" | 2
+| [[Windy Well]]
+| floating on rising air
+| style="text-align:right" | 1
+| in the level
+|-
+| style="text-align:right" | 3
+| [[Dungeon Danger]]
+| climbing on chains
+| style="text-align:right" | 2
+| in the level
+|-
+| style="text-align:right" | 4
+| [[Clapper's Cavern]]
+| water that Clapper freezes
+| style="text-align:right" | 1
+| in the level
+|-
+| style="text-align:right" | 5
+| [[Chain Link Chamber]]
+| tall climb on chains
+| style="text-align:right" | 2
+| in the level
+|-
+| style="text-align:right" | 6
+| [[Toxic Tower]]
+| rising poison, three animals
+| style="text-align:right" | 1
+| in the level
+|-
+| style="text-align:right" | 7
+| [[Stronghold Showdown]]
+| Donkey Kong in ropes, no fight
+| style="text-align:right" | -
+| -
+|}
+
+== On the map ==
+
+The map is taller than the screen and scrolls. [[Kong Kollege]] is next to the first level and [[Funky's Flights]] next to [[Chain Link Chamber]].
+
+Once the last level is over, the way up to [[The Flying Krock]] opens on the main map.
+
+== Trivia ==
+
+* With seven levels it is the largest of the last four worlds.
+
+== See also ==
+
+* [[K. Rool's Keep/Technical|Technical details]]
+* [[World Map]]
+
+[[Category:Worlds]]

@@ -1,0 +1,67 @@
+<!-- Page title: Rival Cart/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object types
+| <code>$06</code> cart, <code>$42</code> rider
+|-
+! Init
+| <code>03:494c</code>, <code>03:4ad1</code>
+|-
+! Update
+| <code>03:49a3</code>, <code>03:4ae3</code>
+|-
+! Contact class
+| e (pushes)
+|-
+! Sprite sets
+| <code>$62</code>, <code>$08</code>
+|-
+! Spawn record
+| <code>10:5b48</code>
+|}
+
+How the carts of Rickety Race work in the USA/Europe version. For a general description see [[Rival Cart]].
+
+== One at a time ==
+
+<code>InitRivalCar</code> counts the objects with update index <code>$05</code>. If another cart exists, the new one is removed at once and its map marker stays active. Otherwise it spawns the rider (type <code>$42</code>), which copies position and frame of the cart and disappears with it.
+
+The five carts are placed at X 1102, 2734, 4334, 5614 and 6414 in level <code>$16</code>. They have no parameters.
+
+== Speed ==
+
+While the player is in a cart, the rival gets the X speed of the player plus a fixed amount, as speed and as target.
+
+{| class="wikitable sortable"
+! Situation !! Difference
+|-
+| ahead of the player
+| style="text-align:right" | -6
+|-
+| ahead, for 80 frames after a collision
+| style="text-align:right" | +8
+|-
+| behind the player
+| style="text-align:right" | -14
+|}
+
+If the player is not in a cart, the speed is 25. A collision is recognised by <code>wContactCooldown</code>. It pushes the player's cart by 10 speed units (<code>05:5096</code>).
+
+== Defeat and counting ==
+
+Only a stomp defeats the cart: the handler turns contact bit 1 into bit 3 and calls <code>CheckDefeated</code>. <code>RivalCarDefeatAnim</code> gives it the target speed -13.
+
+<code>wRivalCount</code> starts at 5. <code>RemoveObject</code> (<code>00:24d4</code>) lowers it whenever an object with update index <code>$05</code> is removed while the player is not a Kong. It does not ask why, so a cart that is removed because it is too far behind counts like a defeated one.
+
+At 0 the coin (type <code>$4b</code>, record <code>10:5eb0</code>, at X 8046) becomes visible and changes its update index to that of a normal coin. It stands between the No-Animal Sign and the [[Level Target]].
+
+== Place display ==
+
+Type <code>$4a</code> (<code>03:4858</code>) shows a chequered flag (set <code>$80</code>) and the digit <code>wRivalCount</code> + 1. [[Screech]] uses the same display.
+
+== Bug ==
+
+The jump state tests the wrong byte: <code>03:4a87</code> lacks an <code>ld l, a</code>, so it reads the state instead of the terrain result. The state always ends in the next update.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

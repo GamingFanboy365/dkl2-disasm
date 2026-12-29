@@ -386,19 +386,19 @@
 0f:7bc0 7e00 gfx SymbolBarrelsTiles3 ; set $70 frames 3-5, 8x16 sprites
 0f:7e00 8000 leftover ; end of bank, never written: memory noise
 1b:4000 4001 data BankNumber1B ; this bank's own number, read back to save and restore the mapped bank
-1b:4001 4072 data ClapperIdleMetasprites ; set $85: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1b:4001 4072 data ClapperSpitMetasprites ; set $85: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
 1b:4072 4080 leftover ; gap up to the next multiple of 32, never written: memory noise
-1b:4080 4600 gfx ClapperIdleTiles ; set $85 frames 0-7, 8x16 sprites
-1b:4600 4672 data ClapperBlowMetasprites ; set $86: 9 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1b:4080 4600 gfx ClapperSpitTiles ; set $85 frames 0-7, 8x16 sprites
+1b:4600 4672 data ClapperWaitMetasprites ; set $86: 9 frames; count, then per frame sprites and tile pointer, then Y, X steps
 1b:4672 4680 leftover ; gap up to the next multiple of 32, never written: memory noise
-1b:4680 4be0 gfx ClapperBlowTiles ; set $86 frames 0-8, 8x16 sprites
+1b:4680 4be0 gfx ClapperWaitTiles ; set $86 frames 0-8, 8x16 sprites
 1b:4be0 4c5f data RambiChargeMetasprites ; set $87: 6 frames; count, then per frame sprites and tile pointer, then Y, X steps
 1b:4c5f 4c60 leftover ; gap up to the next multiple of 32, never written: memory noise
 1b:4c60 5320 gfx RambiChargeTiles ; set $87 frames 0-5, 8x16 sprites
 1b:5320 5580 gfx KlompTiles2 ; set $03 frames 8-9, 8x16 sprites
-1b:5580 55a2 data SinkingShipMetasprites ; set $88: 1 frames; count, then per frame sprites and tile pointer, then Y, X steps
+1b:5580 55a2 data SinkingIsleMetasprites ; set $88: 1 frames; count, then per frame sprites and tile pointer, then Y, X steps
 1b:55a2 55c0 leftover ; gap up to the next multiple of 32, never written: memory noise
-1b:55c0 57a0 gfx SinkingShipTiles ; set $88 frames 0, 8x16 sprites
+1b:55c0 57a0 gfx SinkingIsleTiles ; set $88 frames 0, 8x16 sprites
 1b:57a0 7000 leftover ; end of bank, never written: memory noise
 1d:4000 4001 data BankNumber1D ; this bank's own number, read back to save and restore the mapped bank
 1d:4001 4020 leftover ; gap up to the next multiple of 32, never written: memory noise

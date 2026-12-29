@@ -1,0 +1,84 @@
+<!-- Page title: Krook/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object types
+| <code>$25</code> walking, <code>$29</code> standing, <code>$23</code> hook
+|-
+! Init
+| <code>03:4e21</code>, <code>03:4deb</code>, <code>03:52eb</code>
+|-
+! Update
+| <code>03:4e2e</code>, <code>03:4dfd</code>, <code>03:5318</code>
+|-
+! Contact class
+| 2, hook 5
+|-
+! Sprite sets
+| <code>$06</code>, 12 frames, <code>$07</code>, 11 frames, <code>$65</code>, 5 frames
+|-
+! Spawn records
+| <code>10:5c18</code>, 5
+|}
+
+How the Krook works in the USA/Europe version. For a general description see [[Krook]].
+
+== Two types ==
+
+'''Standing''', type <code>$29</code>: the only parameter is the facing. <code>KrookThrowLoopAnim</code> (<code>03:4e08</code>) repeats every 174 frames.
+
+'''Walking''', type <code>$25</code>: a walker with speed 8. It throws when the player is within 100 pixels horizontally and less than 20 vertically. It then turns to the player, enters state 5 and runs <code>KrookThrowAnim</code> (<code>03:4f0c</code>), 155 frames long, before it walks on.
+
+Both have class 2 and share <code>KrookDefeatAnim</code> (<code>03:4f00</code>), frame 11 of set <code>$06</code>.
+
+== The throw ==
+
+<code>ThrowKrookHook</code> (<code>03:4e7d</code>) waits for frame 6 of the throwing script, changes it to 7 so that it acts once, and spawns type <code>$23</code> 7 pixels in front and 12 above. The hook gets the facing of the Krook, its slot number and speed 45.
+
+== The hook ==
+
+{| class="wikitable sortable"
+! Phase !! Behaviour
+|-
+| out
+| speed 45 for 20 frames
+|-
+| back
+| the target speed changes by 1 per frame, down to -45
+|-
+| end
+| removed when it passes the X position where it started
+|}
+
+In a simulation of these rules it reached 115 pixels and was gone after 129 frames, before the next throw.
+
+* '''Hit.''' Any contact sets bit 0 of its state and class 0, and <code>KrookHookFallAnim</code> (<code>03:53a9</code>) lets it drop. Thrown objects have the same effect.
+* '''Krook gone.''' Once the 20 frames are over, the hook is removed as soon as the slot of its Krook is empty or marked as defeated.
+
+Both hook scripts end their loop with frame 5, but set <code>$65</code> only has frames 0-4. <code>GetSpriteTileSet</code> (<code>00:21c5</code>) limits the number to the last frame, so frame 4 is shown twice as long.
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Type !! Setting !! Placed
+|-
+| style="text-align:right" | <code>$29</code>
+| facing left
+| style="text-align:right" | 6
+|-
+| style="text-align:right" | <code>$29</code>
+| facing right
+| style="text-align:right" | 6
+|-
+| style="text-align:right" | <code>$25</code>
+| movement 1, one cell to each side
+| style="text-align:right" | 3
+|-
+| style="text-align:right" | <code>$25</code>
+| movement 3, turns where the flat floor ends
+| style="text-align:right" | 1
+|}
+
+Record <code>10:5c28</code> (walking, two cells to each side) is not placed.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

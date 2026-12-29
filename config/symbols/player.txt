@@ -150,7 +150,7 @@
 02:4810 SquitterAttack ; state 04: does nothing, webs are handled at 05:603a
 02:491e RattlyJump ; states 03 and 05
 02:4923 RattlySuperCrouch ; state 02: Select held. Released after a full charge he jumps higher
-02:495f RattlyStand ; state 00, also moves him since he hops while walking
+02:495f RattlyStand ; state 00, also moves him: he slides along with the idle animation
 02:49cf RattlyFall ; state 06
 02:49e0 RattlyLand ; state 07
 02:4ae5 CartRide ; state 00: frame and speed from the slope under the cart

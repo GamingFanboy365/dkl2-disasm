@@ -1,0 +1,105 @@
+<!-- Page title: Clapper/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$52</code>
+|-
+! Init
+| <code>03:4601</code>
+|-
+! Update
+| <code>03:4617</code>
+|-
+! Contact class
+| 0, 6 while the player falls
+|-
+! Sprite sets
+| <code>$86</code>, <code>$85</code>
+|-
+! Spawn records
+| <code>10:6518</code>, 4
+|}
+
+How Clapper works in the USA/Europe version. For a general description see [[Clapper]].
+
+== Being stomped ==
+
+<code>UpdateClapper</code> checks the stomp bit (bit 4 of <code>wPlayerFlags</code>) on every frame. Without it Clapper has contact class 0, so walking past him does nothing. With it he has class 6, and the engine knocks the player back. If the object then has the stomp bit, the routine
+
+# writes parameter 0 times 4 to the shared countdown at <code>$df6f</code>,
+# starts <code>ClapperSpitAnim</code> (<code>03:466a</code>), which sets state 1.
+
+In state 1 he has class 0. The script takes 162 steps and returns to state 0, then he can be used again.
+
+== Countdown ==
+
+The countdown drops by one every 16 frames, so one unit of the parameter lasts 64 frames. While it is not 0:
+
+{| class="wikitable sortable"
+! Where !! Effect
+|-
+| <code>05:4e7c</code>
+| the liquid no longer hurts in levels with header flag bit 6
+|-
+| <code>00:295a</code>
+| with header flag bit 2, map cells from <code>$3a</code> on count as cell <code>$3d</code>, which is solid
+|-
+| <code>05:44a5</code>
+| with flag bit 2, the water animation stops
+|-
+| <code>05:46c2</code>
+| the liquid palette is off. Below <code>$10</code>, the last 256 frames, it flickers
+|}
+
+Only Clapper's Cavern (level <code>07</code>, flags <code>$45</code>) has bit 2. In an emulator a Kong walked on the surface during the countdown and was hurt as soon as it reached 0. Lava Lagoon (level <code>25</code>, flags <code>$40</code>) has only bit 6, so there the water stays water and can be swum in.
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Parameter !! Frames !! Lava Lagoon !! Clapper's Cavern
+|-
+| style="text-align:right" | 10
+| style="text-align:right" | 640
+| style="text-align:right" | -
+| style="text-align:right" | 3
+|-
+| style="text-align:right" | 15
+| style="text-align:right" | 960
+| style="text-align:right" | 3
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 20
+| style="text-align:right" | 1280
+| style="text-align:right" | -
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 25
+| style="text-align:right" | 1600
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|}
+
+All four spawn records are in use.
+
+== Sprites ==
+
+{| class="wikitable sortable"
+! Set !! Frames !! Use
+|-
+| <code>$86</code>
+| 0-4
+| waiting
+|-
+| <code>$85</code>
+| 0-7
+| breathing in
+|-
+| <code>$86</code>
+| 5-8
+| blowing
+|}
+
+Light barrels and Krockhead barrels use the same countdown byte, but never in the same level as Clapper.
+
+[[Category:Technical articles]]
+[[Category:Characters]]

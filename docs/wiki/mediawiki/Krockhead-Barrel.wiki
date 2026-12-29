@@ -1,0 +1,72 @@
+<!-- Page title: Krockhead Barrel -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Barrel
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Effect
+| Raises Krockheads for a while
+|-
+! Placed in levels
+| 8
+|-
+! First level
+| Krockhead Klamber
+|}
+
+A '''Krockhead Barrel''' shows the face of a [[Krockhead]]. Touching it makes the Krockheads rise to the surface, so the Kongs can cross on their heads.
+
+== How it works ==
+
+The barrel does not break and cannot be carried. A touch starts a countdown. As long as it runs, the barrel flickers and the Krockheads that wait under the surface stay up. Then they sink again. Krockheads that move up and down on their own do not depend on the barrel.
+
+The time is not the same for every barrel:
+
+{| class="wikitable sortable"
+! Time !! Barrels
+|-
+| about 5 seconds
+| style="text-align:right" | 4
+|-
+| about 11 seconds
+| style="text-align:right" | 3
+|-
+| about 16 seconds
+| style="text-align:right" | 2
+|-
+| about 21 seconds
+| style="text-align:right" | 1
+|}
+
+Touch a barrel again to restart its time. If the Kongs did not make it across, that is always possible.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Place !! Barrels
+|-
+| [[Krockhead Klamber]]
+| style="text-align:right" | 5
+|-
+| [[Mudhole Marsh]]
+| style="text-align:right" | 3
+|-
+| Bonus stage in [[Fiery Furnace]]
+| style="text-align:right" | 2
+|}
+
+== Tips ==
+
+* Clear the way of enemies before touching the barrel. The countdown does not wait.
+* If the Krockheads begin to sink, jump. They stop being solid when they go down.
+
+== See also ==
+
+* [[Krockhead Barrel/Technical|Technical details]]
+* [[Light Barrel]]
+
+[[Category:Barrels]]
+[[Category:Items and objects]]

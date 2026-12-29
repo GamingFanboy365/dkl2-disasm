@@ -52,4 +52,4 @@ the two left-facing ones that turn before each jump (`10:5ba0`, `10:5ba8`). The 
 turning (just before `03:6fe8`) is complete.
 
 <!-- category Technical articles -->
-<!-- category Objects -->
+<!-- category Enemies -->

@@ -1,0 +1,46 @@
+<!-- Page title: DK Barrel/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$1c</code>
+|-
+! Init
+| <code>03:581e</code>
+|-
+! Update
+| <code>03:5826</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$71</code>, 8 frames
+|-
+! Spawn record
+| <code>10:5f50</code>
+|}
+
+How the DK Barrel works in the USA/Europe version. For a general description see [[DK Barrel]].
+
+== Behaviour ==
+
+<code>UpdateDkBarrel</code> clears contact bit 0 when it is set. It returns if bit 0 of <code>hPartnerPresent</code> is set, that is, if the partner is there. Otherwise it sets the slot state to 1, plays a sound, starts <code>BarrelBreakAnim</code> (<code>03:60bb</code>), sets the partner bit and marks the icon in the status bar for a redraw (<code>wPartnerIconDirty</code>).
+
+The character of the player is not tested, so the barrel works for all animals and in the skull cart.
+
+<code>DkBarrelAnim</code> (<code>03:5857</code>) runs through the eight frames of a full turn without a stop.
+
+The object has no parameters and a single record.
+
+== Spawned by code ==
+
+<code>KRoolDropBarrel</code> (<code>05:6769</code>), state 9 of the boss scripts, spawns the type at X <code>$90</code>, Y <code>$70</code>. The state occurs once in the script of K. Rool Duel, after the third round, and once in that of Krocodile Kore. No other code uses the type.
+
+In boss levels <code>RunLevel</code> sets <code>hPartnerPresent</code> to 1 at the start, so the Kongs begin as a pair.
+
+== Placement ==
+
+117 barrels in 39 levels, from one (Rickety Race, Dungeon Danger) to seven (Lockjaw's Locker). None is placed in a bonus or warp room.
+
+[[Category:Technical articles]]
+[[Category:Barrels]]

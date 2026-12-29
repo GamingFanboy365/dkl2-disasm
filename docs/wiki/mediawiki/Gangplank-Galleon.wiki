@@ -1,0 +1,87 @@
+<!-- Page title: Gangplank Galleon -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| World
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Number
+| 1
+|-
+! Theme
+| Pirate ship
+|-
+! Levels
+| 5 and a boss
+|-
+! Boss
+| Krow
+|-
+! Next
+| Krem Cauldron
+|}
+
+'''Gangplank Galleon''' is the first world of ''Donkey Kong Land 2''. It is a large pirate ship lying at sea, and all six levels take place on board: on the deck, up in the rigging and down in the flooded hold.
+
+The levels introduce the basics one by one. [[Pirate Panic]] is about running and jumping, [[Mainbrace Mayhem]] about climbing, [[Gangplank Galley]] brings hooks and the first animal friend, and [[Lockjaw's Locker]] goes under water. Neeks are the most common enemy.
+
+This is also the only world with warps. Each of its five regular levels hides an invisible Bonus Barrel that skips most of the level.
+
+== Levels ==
+
+{| class="wikitable sortable"
+! Level !! Setting !! Animal friend !! Bonus stages
+|-
+| [[Pirate Panic]]
+| Ship deck
+| -
+| style="text-align:right" | 1
+|-
+| [[Mainbrace Mayhem]]
+| Ship rigging
+| -
+| style="text-align:right" | 1
+|-
+| [[Gangplank Galley]]
+| Ship deck
+| [[Rambi]]
+| style="text-align:right" | 1
+|-
+| [[Lockjaw's Locker]]
+| Flooded ship hold
+| [[Enguarde]]
+| style="text-align:right" | -
+|-
+| [[Topsail Trouble]]
+| Ship rigging
+| [[Rattly]]
+| style="text-align:right" | 1
+|-
+| [[Krow's Nest]] (boss)
+| Crow's nest
+| -
+| style="text-align:right" | -
+|}
+
+The bonus stages of this world give four [[Kremkoin|Kremkoins]], and each of the five regular levels has one [[DK Coin]].
+
+== Shops ==
+
+[[Kong Kollege]] stands between Gangplank Galley and Lockjaw's Locker, and [[Funky's Flights]] between Topsail Trouble and Krow's Nest.
+
+== Boss ==
+
+[[Krow]] waits at the top of the mast in [[Krow's Nest]]. Beating him opens the way to [[Krem Cauldron]].
+
+== Trivia ==
+
+* In ''Donkey Kong Country 2'' the first world has the same name, and its levels share their names with those here. The layouts are new.
+
+== See also ==
+
+* [[World Map]]
+* [[Gangplank Galleon/Technical|Technical details]]
+
+[[Category:Worlds]]

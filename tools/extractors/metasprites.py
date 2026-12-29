@@ -36,11 +36,11 @@ SET_NAMES = ("kaboing klampon flitter klomp krook krook krook krook_throw "
              "tire bonus_barrel star_barrel doorway symbol_barrels dk_barrel no_animal_sign "
              "animal_barrels kongs_honey_wall cannon_and_cannonballs rattly diddy_cart dixie_cart "
              "falling_figure mario yoshi unused_debris klubba big_coins donkey_kong chequered_flag "
-             "krow_egg krow_egg_shards screech track_gate clapper_idle clapper_blow rambi_charge "
-             "sinking_ship").split()
+             "krow_egg krow_egg_shards screech track_gate clapper_spit clapper_wait rambi_charge "
+             "sinking_isle").split()
 # Sets that share another set's data, and sets and frames that nothing selects.
 ALIASES = {0x04: 0x06, 0x05: 0x06, 0x09: 0x10}
-UNUSED_SETS = {0x39, 0x7C}
+UNUSED_SETS = {0x39, 0x6F, 0x7C}
 UNUSED_FRAMES = {
     0x25: [1], 0x26: [0, 1, 12], 0x27: [0, 2], 0x29: [1], 0x2A: [0, 3], 0x3E: [4], 0x45: [0],
     0x4A: [1], 0x4B: [0], 0x4C: [0], 0x4D: [1, 3], 0x4F: [1, 4, 7], 0x53: [13], 0x58: [1],

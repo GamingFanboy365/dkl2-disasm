@@ -1,0 +1,45 @@
+<!-- Page title: Klubba's Kiosk -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Shop
+|-
+! Owner
+| Klubba
+|-
+! Price
+| 47 Kremkoins, once
+|-
+! Leads to
+| Lost World
+|}
+
+'''Klubba's Kiosk''' is the gate to the [[Lost World]] in ''Donkey Kong Land 2''. [[Klubba]] lets the Kongs pass for 47 [[Kremkoin|Kremkoins]].
+
+== Paying Klubba ==
+
+The kiosk stands on the main map next to [[Gloomy Gulch]] and can be reached after that world is cleared. Klubba asks for all 47 Kremkoins at once. He has to be paid only one time. After that the entrance stays open.
+
+In the Lost World the kiosk appears again as the first place on the map. From there it leads back to the main map.
+
+== Getting all 47 Kremkoins ==
+
+There are exactly 47 in the game, so not one can be missed:
+
+* 46 are the prizes of [[Bonus Stage|bonus stages]], all of them outside the Lost World. One of these is in Screech's Sprint, in the last regular world.
+* The last one is dropped by [[King K. Rool]] at the end of [[K. Rool Duel]].
+
+This means that the Lost World can only be opened after K. Rool was beaten once. The one shortcut is a [[Cheat Codes|cheat code]] that gives 47 Kremkoins at the start.
+
+== Trivia ==
+
+* Klubba's own text spells the coins "Kremcoins".
+* On the main map the kiosk shows the completion marks of the Lost World, which has no entrance of its own there.
+
+== See also ==
+
+* [[Klubba's Kiosk/Technical|Technical details]]
+* [[Funky's Flights]]
+* [[Kong Kollege]]
+
+[[Category:Systems]]

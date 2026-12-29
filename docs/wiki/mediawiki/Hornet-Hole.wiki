@@ -1,0 +1,99 @@
+<!-- Page title: Hornet Hole -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| 3, Krazy Kremland
+|-
+! Setting
+| Beehive
+|-
+! Next
+| Target Terror
+|-
+! Animal friend
+| Squitter
+|-
+! Bonus stages
+| 1
+|}
+
+'''Hornet Hole''' is the first level of Krazy Kremland. It lies inside a giant beehive whose walls and floors are partly covered with honey.
+
+== The level ==
+
+Honey changes how the Kongs move. They stick to a honey wall and can jump upwards from it, again and again, to climb a shaft. On a honey floor they stop at once. The route runs along the bottom to the right, then up, back to the left through the middle and finally to the right again along the top.
+
+Hooks hang over the gaps of the upper half. At the right side an Animal Barrel holds Squitter, whose web platforms make the way back to the left much easier. Three No-Animal Signs on the left side end his part, and none of them gives a prize.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Spiny]]
+| style="text-align:right" | 14
+|-
+| [[Zinger]]
+| style="text-align:right" | 10
+|-
+| [[Klampon]]
+| style="text-align:right" | 9
+|-
+| [[Flitter]]
+| style="text-align:right" | 2
+|}
+
+== Collectables ==
+
+{| class="wikitable sortable"
+! Item !! Place
+|-
+| Letter K
+| below the Invincibility Barrel, over a ledge in the lower part
+|-
+| Letter O
+| under Squitter's Animal Barrel at the right wall
+|-
+| Letter N
+| above a small platform with a No-Animal Sign on the left side
+|-
+| Letter G
+| in a shaft between two platforms at the top, below a hook
+|-
+| [[DK Coin]]
+| at the bottom of a honey shaft on the left side. A Klampon waits there
+|}
+
+The level also has 102 single [[Banana|bananas]], two banana bunches, four [[Banana Coin|Banana Coins]] and three [[DK Barrel|DK Barrels]] in the open.
+
+== Bonus stage ==
+
+{| class="wikitable sortable"
+! Stage !! Goal !! Time !! Entrance
+|-
+| Find the Token
+| reach the Kremkoin
+| style="text-align:right" | 20 s
+| in a small cave on the left side in the middle of the level
+|}
+
+Winning the stage earns a [[Kremkoin]].
+
+== Trivia ==
+
+* Hornet Hole has 16 hooks, more than any other level.
+* It is one of only three levels with TNT Barrels. The others are [[Gangplank Galley]] and [[Klobber Karnage]].
+
+== See also ==
+
+* [[Krazy Kremland]], the world of this level
+* Next level: [[Target Terror]]
+* [[Hornet Hole/Technical|Technical details]]
+
+[[Category:Levels]]

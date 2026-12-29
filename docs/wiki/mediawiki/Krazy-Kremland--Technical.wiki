@@ -1,0 +1,240 @@
+<!-- Page title: Krazy Kremland/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! World number
+| 3
+|-
+! Nodes
+| <code>02:7973</code>, 10
+|-
+! Paths
+| <code>02:7925</code>
+|-
+! Tiles
+| <code>15:6e37</code>
+|-
+! Tilemap
+| <code>04:6496</code>
+|-
+! SGB palette
+| <code>$13</code>
+|}
+
+How the world map of Krazy Kremland is stored in the USA/Europe version. For a general description see [[Krazy Kremland]].
+
+== Map data ==
+
+{| class="wikitable sortable"
+! Data !! Found through !! Address
+|-
+| tiles
+| <code>WorldMapGraphics</code> + 18 (<code>02:77bf</code>)
+| <code>15:6e37</code>, 253 tiles
+|-
+| tilemap
+| the same entry
+| <code>04:6496</code>, 20 x 27 tiles
+|-
+| nodes
+| <code>WorldMapLayouts</code> + 12 (<code>02:77e9</code>)
+| <code>02:7973</code>, 10 of 8 bytes
+|-
+| paths
+| the same entry
+| <code>02:7925</code>, shared straight list
+|-
+| SGB palette
+| <code>WorldPalettes</code> (<code>02:71de</code>)
+| <code>$13</code>
+|}
+
+== Nodes ==
+
+X and Y are the node position in pixels. The four direction columns show the node that the path leads to. "Walks on" is the button that <code>LevelExitDirections</code> (<code>02:7eeb</code>) presses for the player after the level is cleared.
+
+{| class="wikitable sortable"
+! Node !! Type !! Place !! X, Y !! Left !! Right !! Up !! Down !! Scroll !! Walks on
+|-
+| style="text-align:right" | 0
+| <code>$21</code>
+| Hornet Hole
+| 90, 140
+| style="text-align:right" | -
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$10</code>
+| -
+|-
+| style="text-align:right" | 1
+| <code>$81</code>
+| Kong Kollege
+| 135, 140
+| style="text-align:right" | 0
+| style="text-align:right" | -
+| style="text-align:right" | 2
+| style="text-align:right" | -
+| style="text-align:right" | <code>$10</code>
+| -
+|-
+| style="text-align:right" | 2
+| <code>$15</code>
+| Target Terror
+| 135, 100
+| style="text-align:right" | 3
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 1
+| style="text-align:right" | <code>$00</code>
+| left
+|-
+| style="text-align:right" | 3
+| <code>$0f</code>
+| Bramble Blast
+| 65, 85
+| style="text-align:right" | -
+| style="text-align:right" | 2
+| style="text-align:right" | 4
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| up
+|-
+| style="text-align:right" | 4
+| <code>$16</code>
+| Rickety Race
+| 85, 60
+| style="text-align:right" | 5
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 3
+| style="text-align:right" | <code>$00</code>
+| left
+|-
+| style="text-align:right" | 5
+| <code>$10</code>
+| Bramble Scramble
+| 37, 27
+| style="text-align:right" | -
+| style="text-align:right" | 4
+| style="text-align:right" | -
+| style="text-align:right" | 6
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 6
+| <code>$80</code>
+| Funky's Flights
+| 37, 140
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 5
+| style="text-align:right" | 7
+| style="text-align:right" | <code>$10</code>
+| -
+|-
+| style="text-align:right" | 7
+| <code>$1d</code>
+| Mudhole Marsh
+| 37, 199
+| style="text-align:right" | -
+| style="text-align:right" | 8
+| style="text-align:right" | 6
+| style="text-align:right" | -
+| style="text-align:right" | <code>$10</code>
+| right
+|-
+| style="text-align:right" | 8
+| <code>$22</code>
+| Rambi Rumble
+| 87, 177
+| style="text-align:right" | 7
+| style="text-align:right" | 9
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$10</code>
+| right
+|-
+| style="text-align:right" | 9
+| <code>$69</code>
+| King Zing Sting
+| 122, 195
+| style="text-align:right" | 8
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$10</code>
+| right
+|}
+
+The path list is shared with other worlds. It holds straight paths only: path ''n'' leads to node ''n''.
+
+== Levels ==
+
+{| class="wikitable sortable"
+! Level !! Id !! Header !! Map !! Rooms !! Song
+|-
+| [[Hornet Hole/Technical|Hornet Hole]]
+| <code>$21</code>
+| <code>10:4301</code>
+| <code>18:4adb</code>
+| <code>37</code>
+| <code>$0e</code>
+|-
+| [[Target Terror/Technical|Target Terror]]
+| <code>$15</code>
+| <code>10:4211</code>
+| <code>16:4001</code>
+| <code>23</code>, <code>25</code>
+| <code>$18</code>
+|-
+| [[Bramble Blast/Technical|Bramble Blast]]
+| <code>$0f</code>
+| <code>10:4199</code>
+| <code>18:6d33</code>
+| <code>19</code>, <code>1a</code>
+| <code>$16</code>
+|-
+| [[Rickety Race/Technical|Rickety Race]]
+| <code>$16</code>
+| <code>10:4225</code>
+| <code>16:4484</code>
+| -
+| <code>$18</code>
+|-
+| [[Bramble Scramble/Technical|Bramble Scramble]]
+| <code>$10</code>
+| <code>10:41ad</code>
+| <code>18:745e</code>
+| <code>1b</code>
+| <code>$16</code>
+|-
+| [[Mudhole Marsh/Technical|Mudhole Marsh]]
+| <code>$1d</code>
+| <code>10:42b1</code>
+| <code>18:5c68</code>
+| <code>30</code>, <code>31</code>
+| <code>$0b</code>
+|-
+| [[Rambi Rumble/Technical|Rambi Rumble]]
+| <code>$22</code>
+| <code>10:4315</code>
+| <code>18:50ad</code>
+| <code>38</code>, <code>39</code>
+| <code>$0e</code>
+|-
+| [[King Zing Sting/Technical|King Zing Sting]]
+| <code>$29</code>
+| <code>10:43a1</code>
+| <code>17:5f80</code>
+| -
+| <code>$23</code>
+|}
+
+== Notes ==
+
+* The map is 27 tiles (216 pixels) high. The scroll byte is <code>$10</code> for the nodes in the lower part and 0 for the upper four.
+* The last node is King Zing Sting, type <code>$69</code> = level <code>$29</code> with bit 6 set. Beating it sets bit 0 of the flag byte of world 3, which opens the way to node 3 (Gloomy Gulch) on the main map.
+* The entrance on the main map is node 2 at (65, 178), type <code>$85</code>.
+
+[[Category:Technical articles]]
+[[Category:Worlds]]

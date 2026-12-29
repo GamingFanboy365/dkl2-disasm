@@ -1,0 +1,115 @@
+<!-- Page title: Barrel Bayou -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| 2, Krem Cauldron
+|-
+! Setting
+| Swamp
+|-
+! Previous
+| Squawks's Shaft
+|-
+! Next
+| Glimmer's Galleon
+|-
+! Animal friend
+| Rambi
+|-
+! Bonus stages
+| 2
+|}
+
+'''Barrel Bayou''' is the sixth level of Krem Cauldron. Wooden piers cross a swamp, and barrel cannons bridge the stretches between them.
+
+== The level ==
+
+The special barrels of this level can be aimed: turn them with Left and Right and fire with A. Some also move up and down or from side to side. Take your time, because an aimed barrel does not fire by itself.
+
+Six [[Krockhead|Krockheads]] float in the swamp. They never dive, so they are safe to stand on.
+
+Rambi's Animal Barrel is on a pier shortly before the Star Barrel. A No-Animal Sign at the end of the next stretch turns him back and pays a Banana Coin.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Zinger]]
+| style="text-align:right" | 9
+|-
+| [[Flitter]]
+| style="text-align:right" | 6
+|-
+| [[Neek]]
+| style="text-align:right" | 6
+|-
+| [[Klomp]]
+| style="text-align:right" | 4
+|-
+| [[Klobber]]
+| style="text-align:right" | 2
+|-
+| [[Kaboing]]
+| style="text-align:right" | 1
+|}
+
+== Collectables ==
+
+{| class="wikitable sortable"
+! Item !! Place
+|-
+| Letter K
+| at the end of the first pier, over the gap
+|-
+| Letter O
+| low between two tree stumps, under a row of barrel cannons
+|-
+| Letter N
+| above the Bonus Cannon
+|-
+| Letter G
+| in the air next to a barrel that moves up and down
+|-
+| [[DK Coin]]
+| low over the swamp after the Star Barrel, between aimable barrels and next to a Zinger
+|}
+
+The level also has 38 single [[Banana|bananas]], two [[Banana Coin|Banana Coins]] and three [[DK Barrel|DK Barrels]] in the open.
+
+== Bonus stages ==
+
+{| class="wikitable sortable"
+! Stage !! Goal !! Time !! Entrance
+|-
+| Destroy Them All
+| 3 enemies
+| style="text-align:right" | 20 s
+| at the very start, up on the left. The aimable barrel next to it can fire the Kongs in
+|-
+| Find the Token
+| reach the Kremkoin
+| style="text-align:right" | 20 s
+| a Bonus Cannon on a small pier in the second half. The cannonball lies on the pier before it, behind a Kaboing
+|}
+
+Each of the two stages earns a [[Kremkoin]].
+
+== Trivia ==
+
+* A chest in the first quarter holds a Red Balloon and needs three hits.
+
+== See also ==
+
+* [[Krem Cauldron]], the world of this level
+* Previous level: [[Squawks's Shaft]]
+* Next level: [[Glimmer's Galleon]]
+* [[Barrel Bayou/Technical|Technical details]]
+
+[[Category:Levels]]

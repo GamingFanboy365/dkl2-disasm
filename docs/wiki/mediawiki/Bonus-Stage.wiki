@@ -1,0 +1,367 @@
+<!-- Page title: Bonus Stage -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Mini-game
+|-
+! Total
+| 51
+|-
+! Entrances
+| Bonus Barrels and Bonus Cannons
+|-
+! Prizes
+| 46 Kremkoins, 5 DK Coins
+|-
+! Time limit
+| 10 to 40 seconds
+|}
+
+A '''Bonus Stage''' is a short timed game in ''Donkey Kong Land 2''. The Kongs enter one through a [[Bonus Barrel]], and the reward for winning is a [[Kremkoin]] or a [[DK Coin]].
+
+== The three games ==
+
+{| class="wikitable sortable"
+! Game !! How to win !! Stages
+|-
+| Find the Token
+| reach the coin before the time is up
+| style="text-align:right" | 26
+|-
+| Collect the Stars
+| pick up enough [[Bonus Star|stars]], then take the coin
+| style="text-align:right" | 14
+|-
+| Destroy Them All
+| defeat every enemy, then take the coin
+| style="text-align:right" | 11
+|}
+
+A card with a picture announces the game. Press A, B or Start to skip it. In the last two games the coin appears only when the goal is reached, and it has to be picked up before the time runs out.
+
+A hit, a fall or an empty clock ends the stage without costing a life. The Kongs return to the level next to the entrance and can try again. A prize that was already won appears hollow. Touching it ends the stage as a win, but gives nothing.
+
+== All stages ==
+
+{| class="wikitable sortable"
+! Level !! Game !! Time !! Goal !! Prize
+|-
+| [[Pirate Panic]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Mainbrace Mayhem]]
+| Collect the Stars
+| style="text-align:right" | 20 s
+| 18 stars
+| Kremkoin
+|-
+| [[Gangplank Galley]]
+| Destroy Them All
+| style="text-align:right" | 20 s
+| 6 enemies
+| Kremkoin
+|-
+| [[Topsail Trouble]]
+| Destroy Them All
+| style="text-align:right" | 30 s
+| 4 enemies
+| Kremkoin
+|-
+| [[Hothead Hop]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Hothead Hop]]
+| Destroy Them All
+| style="text-align:right" | 20 s
+| 4 enemies
+| Kremkoin
+|-
+| [[Kannon's Klaim]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Lava Lagoon]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Lava Lagoon]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Redhot Ride]]
+| Collect the Stars
+| style="text-align:right" | 25 s
+| 18 stars
+| Kremkoin
+|-
+| [[Squawks's Shaft]]
+| Destroy Them All
+| style="text-align:right" | 20 s
+| 6 enemies
+| Kremkoin
+|-
+| [[Squawks's Shaft]]
+| Destroy Them All
+| style="text-align:right" | 20 s
+| 5 enemies
+| Kremkoin
+|-
+| [[Barrel Bayou]]
+| Destroy Them All
+| style="text-align:right" | 20 s
+| 3 enemies
+| Kremkoin
+|-
+| [[Barrel Bayou]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Glimmer's Galleon]]
+| Collect the Stars
+| style="text-align:right" | 25 s
+| 40 stars
+| Kremkoin
+|-
+| [[Glimmer's Galleon]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Krockhead Klamber]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Rattle Battle]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Slime Climb]]
+| Find the Token
+| style="text-align:right" | 25 s
+| reach the coin
+| Kremkoin
+|-
+| [[Hornet Hole]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Target Terror]]
+| Find the Token
+| style="text-align:right" | 15 s
+| reach the coin
+| Kremkoin
+|-
+| [[Target Terror]]
+| Find the Token
+| style="text-align:right" | 15 s
+| reach the coin
+| Kremkoin
+|-
+| [[Bramble Blast]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Bramble Blast]]
+| Destroy Them All
+| style="text-align:right" | 30 s
+| 6 enemies
+| Kremkoin
+|-
+| [[Bramble Scramble]]
+| Collect the Stars
+| style="text-align:right" | 25 s
+| 31 stars
+| Kremkoin
+|-
+| [[Mudhole Marsh]]
+| Collect the Stars
+| style="text-align:right" | 20 s
+| 5 stars
+| Kremkoin
+|-
+| [[Mudhole Marsh]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Rambi Rumble]]
+| Destroy Them All
+| style="text-align:right" | 25 s
+| 6 enemies
+| Kremkoin
+|-
+| [[Rambi Rumble]]
+| Collect the Stars
+| style="text-align:right" | 20 s
+| 10 stars
+| Kremkoin
+|-
+| [[Ghostly Grove]]
+| Find the Token
+| style="text-align:right" | 10 s
+| reach the coin
+| Kremkoin
+|-
+| [[Krazy Koaster]]
+| Collect the Stars
+| style="text-align:right" | 20 s
+| 12 stars
+| Kremkoin
+|-
+| [[Gusty Glade]]
+| Collect the Stars
+| style="text-align:right" | 20 s
+| 12 stars
+| Kremkoin
+|-
+| [[Gusty Glade]]
+| Destroy Them All
+| style="text-align:right" | 20 s
+| 5 enemies
+| Kremkoin
+|-
+| [[Parrot Chute Panic]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Parrot Chute Panic]]
+| Destroy Them All
+| style="text-align:right" | 20 s
+| 5 enemies
+| Kremkoin
+|-
+| [[Web Woods]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Arctic Abyss]]
+| Find the Token
+| style="text-align:right" | 15 s
+| reach the coin
+| Kremkoin
+|-
+| [[Arctic Abyss]]
+| Collect the Stars
+| style="text-align:right" | 20 s
+| 24 stars
+| Kremkoin
+|-
+| [[Windy Well]]
+| Collect the Stars
+| style="text-align:right" | 30 s
+| 27 stars
+| Kremkoin
+|-
+| [[Dungeon Danger]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|-
+| [[Dungeon Danger]]
+| Collect the Stars
+| style="text-align:right" | 20 s
+| 18 stars
+| Kremkoin
+|-
+| [[Clapper's Cavern]]
+| Find the Token
+| style="text-align:right" | 15 s
+| reach the coin
+| Kremkoin
+|-
+| [[Chain Link Chamber]]
+| Collect the Stars
+| style="text-align:right" | 20 s
+| 16 stars
+| Kremkoin
+|-
+| [[Chain Link Chamber]]
+| Destroy Them All
+| style="text-align:right" | 15 s
+| 4 enemies
+| Kremkoin
+|-
+| [[Toxic Tower]]
+| Find the Token
+| style="text-align:right" | 10 s
+| reach the coin
+| Kremkoin
+|-
+| [[Jungle Jinx]]
+| Find the Token
+| style="text-align:right" | 10 s
+| reach the coin
+| DK Coin
+|-
+| [[Black Ice Battle]]
+| Find the Token
+| style="text-align:right" | 15 s
+| reach the coin
+| DK Coin
+|-
+| [[Fiery Furnace]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| DK Coin
+|-
+| [[Klobber Karnage]]
+| Collect the Stars
+| style="text-align:right" | 20 s
+| 10 stars
+| DK Coin
+|-
+| [[Animal Antics]]
+| Collect the Stars
+| style="text-align:right" | 40 s
+| 23 stars
+| DK Coin
+|-
+| [[Screech's Sprint]]
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| Kremkoin
+|}
+
+== Trivia ==
+
+* Animal Antics has the longest time limit and Glimmer's Galleon the highest number of stars.
+* The clock is a little generous. One of its seconds lasts slightly longer than a real one.
+* One finished stage was left out of the game. See [[Unused Content]].
+
+== See also ==
+
+* [[Bonus Stage/Technical|Technical details]]
+* [[Completion]]
+
+[[Category:Systems]]

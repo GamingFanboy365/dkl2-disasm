@@ -1,0 +1,201 @@
+<!-- Page title: Gloomy Gulch/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! World number
+| 4
+|-
+! Nodes
+| <code>02:79c3</code>, 8
+|-
+! Paths
+| <code>02:7a03</code>
+|-
+! Tiles
+| <code>1b:7000</code>
+|-
+! Tilemap
+| <code>15:7b65</code>
+|-
+! SGB palette
+| <code>$04</code>
+|}
+
+How the world map of Gloomy Gulch is stored in the USA/Europe version. For a general description see [[Gloomy Gulch]].
+
+== Map data ==
+
+{| class="wikitable sortable"
+! Data !! Found through !! Address
+|-
+| tiles
+| <code>WorldMapGraphics</code> + 24 (<code>02:77c5</code>)
+| <code>1b:7000</code>, 227 tiles
+|-
+| tilemap
+| the same entry
+| <code>15:7b65</code>, 20 x 16 tiles
+|-
+| nodes
+| <code>WorldMapLayouts</code> + 16 (<code>02:77ed</code>)
+| <code>02:79c3</code>, 8 entries of 8 bytes
+|-
+| paths
+| the same entry
+| <code>02:7a03</code>, own list, 14 entries of 6 bytes
+|-
+| SGB palette
+| <code>WorldPalettes</code> (<code>02:71de</code>)
+| <code>$04</code>
+|}
+
+== Nodes ==
+
+X and Y are the node position in pixels. The four direction columns show the node that the path leads to. "Walks on" is the button that <code>LevelExitDirections</code> (<code>02:7eeb</code>) presses for the player after the level is cleared.
+
+{| class="wikitable sortable"
+! Node !! Type !! Place !! X, Y !! Left !! Right !! Up !! Down !! Scroll !! Walks on
+|-
+| style="text-align:right" | 0
+| <code>$0c</code>
+| Ghostly Grove
+| 15, 100
+| style="text-align:right" | -
+| style="text-align:right" | 1
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| right
+|-
+| style="text-align:right" | 1
+| <code>$17</code>
+| Krazy Koaster
+| 65, 100
+| style="text-align:right" | 0
+| style="text-align:right" | 2
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| right
+|-
+| style="text-align:right" | 2
+| <code>$0d</code>
+| Gusty Glade
+| 100, 130
+| style="text-align:right" | 1
+| style="text-align:right" | 3
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 3
+| <code>$81</code>
+| Kong Kollege
+| 140, 100
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 4
+| style="text-align:right" | 2
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 4
+| <code>$23</code>
+| Parrot Chute Panic
+| 135, 65
+| style="text-align:right" | 6
+| style="text-align:right" | -
+| style="text-align:right" | 5
+| style="text-align:right" | 3
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 5
+| <code>$80</code>
+| Funky's Flights
+| 135, 30
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 4
+| style="text-align:right" | <code>$00</code>
+| -
+|-
+| style="text-align:right" | 6
+| <code>$0e</code>
+| Web Woods
+| 70, 55
+| style="text-align:right" | 7
+| style="text-align:right" | 4
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| left
+|-
+| style="text-align:right" | 7
+| <code>$6a</code>
+| Kreepy Krow
+| 25, 40
+| style="text-align:right" | -
+| style="text-align:right" | 6
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | <code>$00</code>
+| up
+|}
+
+== Levels ==
+
+{| class="wikitable sortable"
+! Level !! Id !! Header !! Map !! Rooms !! Song
+|-
+| [[Ghostly Grove/Technical|Ghostly Grove]]
+| <code>$0c</code>
+| <code>10:415d</code>
+| <code>19:4000</code>
+| <code>14</code>
+| <code>$0b</code>
+|-
+| [[Krazy Koaster/Technical|Krazy Koaster]]
+| <code>$17</code>
+| <code>10:4239</code>
+| <code>19:4ec7</code>
+| <code>26</code>
+| <code>$18</code>
+|-
+| [[Gusty Glade/Technical|Gusty Glade]]
+| <code>$0d</code>
+| <code>10:4171</code>
+| <code>19:452a</code>
+| <code>15</code>, <code>16</code>
+| <code>$0b</code>
+|-
+| [[Parrot Chute Panic/Technical|Parrot Chute Panic]]
+| <code>$23</code>
+| <code>10:4329</code>
+| <code>19:53d7</code>
+| <code>3a</code>, <code>3b</code>
+| <code>$0e</code>
+|-
+| [[Web Woods/Technical|Web Woods]]
+| <code>$0e</code>
+| <code>10:4185</code>
+| <code>19:49ed</code>
+| <code>17</code>
+| <code>$0b</code>
+|-
+| [[Kreepy Krow/Technical|Kreepy Krow]]
+| <code>$2a</code>
+| <code>10:43b5</code>
+| <code>17:63e0</code>
+| -
+| <code>$23</code>
+|}
+
+== Notes ==
+
+* The last node is Kreepy Krow, type <code>$6a</code> = level <code>$2a</code> with bit 6 set. <code>EnterMapLevel</code> (<code>02:7199</code>) copies that bit to <code>hBossLevel</code>. Beating it sets bit 0 of the flag byte of world 4, which opens the way from Gloomy Gulch to K. Rool's Keep on the main map.
+* Path 3 goes from Kong Kollege to Parrot Chute Panic, path 11 back to Gusty Glade. Klubba's Kiosk is not on this map. It is a node of the main map, to the left of Gloomy Gulch.
+
+[[Category:Technical articles]]
+[[Category:Worlds]]

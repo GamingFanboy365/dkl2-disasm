@@ -1,0 +1,105 @@
+<!-- Page title: Spiny/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$04</code>
+|-
+! Init
+| <code>03:6a29</code>
+|-
+! Update
+| <code>03:6a36</code>
+|-
+! Contact class
+| 4 facing the player, else 5
+|-
+! Sprite set
+| <code>$21</code>, 12 frames
+|-
+! Spawn records
+| <code>10:5a88</code>, 8
+|}
+
+How the Spiny works in the USA/Europe version. For a general description see [[Spiny]].
+
+== Setup ==
+
+<code>InitSpiny</code> calls <code>InitWalker</code> (<code>03:7513</code>) with <code>SpinyAnim</code> (<code>03:6a6a</code>) and starts with contact class 4. The walking speed is 12.
+
+== Class by facing ==
+
+<code>UpdateSpiny</code> chooses the class anew in every frame. It takes the sign of the X distance in <code>hObjectDistances</code> (object minus player), combines it with the facing by XOR and gets:
+
+{| class="wikitable sortable"
+! Spiny !! Class !! Defeated by
+|-
+| faces the player
+| style="text-align:right" | 4
+| roll, strong attack
+|-
+| faces away
+| style="text-align:right" | 5
+| strong attack
+|}
+
+The player's side (<code>05:4f80</code>) makes the same distinction. Class 4 hurts on a stomp and on any touch without a roll, class 5 on every touch. With bit 6 of <code>wPlayerFlags</code> set neither class hurts: Rambi has it all the time, Rattly while he can stomp.
+
+After <code>CheckDefeated</code> the routine clears the contact bit, so a failed attack leaves no trace.
+
+{| class="wikitable sortable"
+! Script !! Address !! Frames
+|-
+| walk
+| <code>03:6a6a</code>
+| 0-7, 6 frames each
+|-
+| turn
+| <code>03:6a7c</code>
+| 8, turn, 9, 8
+|-
+| defeat
+| <code>03:6a88</code>
+| 10, 11
+|}
+
+The class changes in the middle of the turn, when <code>anim_turn</code> flips the facing.
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Movement !! Range !! Left !! Right
+|-
+| 0, turns at walls
+| -
+| style="text-align:right" | 21
+| style="text-align:right" | 0
+|-
+| 1, fixed line
+| one cell to each side
+| style="text-align:right" | 24
+| style="text-align:right" | 0
+|-
+| 1, fixed line
+| two cells to each side
+| style="text-align:right" | 5
+| style="text-align:right" | 0
+|-
+| 2, on the floor
+| one cell to each side
+| style="text-align:right" | 2
+| style="text-align:right" | 0
+|-
+| 3, turns where the flat floor ends
+| -
+| style="text-align:right" | 55
+| style="text-align:right" | 10
+|}
+
+117 in total: 105 in 17 levels and 12 in rooms <code>16</code>, <code>35</code>, <code>37</code>, <code>38</code> and <code>3a</code>. The unused room <code>18</code> has three more.
+
+== Unused settings ==
+
+<code>10:5a98</code> (movement 2, two cells) and <code>10:5ab8</code> (movement 0, facing right) are not placed.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

@@ -1,0 +1,366 @@
+<!-- Page title: Glimmer's Galleon/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$26</code>
+|-
+! Header address
+| <code>10:4365</code>
+|-
+! Map address
+| <code>18:6156</code>
+|-
+! Size
+| 85 x 51 cells
+|-
+! Tileset
+| 12 (ship hold)
+|-
+! Music
+| <code>$07</code>
+|-
+! Object set
+| 12
+|}
+
+How the level Glimmer's Galleon is stored in the USA/Europe version. For a general description see [[Glimmer's Galleon]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$26</code>, 85 x 51 cells at <code>18:6156</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 12 (ship hold), 12
+|-
+| style="text-align:right" | 3
+| flags
+| <code>88</code> bit 3 start facing left, bit 7 darkness
+|-
+| style="text-align:right" | 4
+| song
+| <code>$07</code>, shared with Mainbrace Mayhem, Topsail Trouble, Slime Climb, Gangplank Galley, Rattle Battle, Lockjaw's Locker and Lava Lagoon
+|-
+| style="text-align:right" | 5
+| liquid row
+| 3
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (46,43)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (76,11)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (40,39), 1: (46,2)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>3f</code>, 1: <code>40</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (57,40)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (31,24)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (70,14)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (16,20)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 3
+| -
+| (16,4), (28,7), (34,35)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (70,27)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 8
+| -
+| several
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (47,3)
+|-
+| <code>$16</code>
+| Flotsam
+| style="text-align:right" | 9
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$16</code>
+| Flotsam
+| style="text-align:right" | 7
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$16</code>
+| Flotsam
+| style="text-align:right" | 6
+| <code>00 00</code> turns at walls
+| -
+|-
+| <code>$16</code>
+| Flotsam
+| style="text-align:right" | 3
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$16</code>
+| Flotsam
+| style="text-align:right" | 1
+| <code>00 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (73,43)
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>01 00</code> exit 1, visible
+| (59,2)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| <code>00</code> next start facing right
+| (76,11)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 5
+| -
+| (4,13), (34,29), (36,42), (46,12), (75,34)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 2
+| <code>04</code> Enguarde
+| (25,47), (64,15)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 2
+| <code>00 ff 00 00</code> reward none, animal any
+| (24,5), (43,5)
+|-
+| <code>$32</code>
+| Lockjaw
+| style="text-align:right" | 4
+| <code>00 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$32</code>
+| Lockjaw
+| style="text-align:right" | 4
+| <code>01 01 fe 02</code> fixed line, -2 to +2 cells
+| -
+|-
+| <code>$32</code>
+| Lockjaw
+| style="text-align:right" | 2
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$33</code>
+| Shuri
+| style="text-align:right" | 4
+| -
+| -
+|-
+| <code>$35</code>
+| Puftup (horizontal)
+| style="text-align:right" | 1
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$36</code>
+| Puftup (vertical)
+| style="text-align:right" | 6
+| <code>01 00 fe 02 f8 08</code> -2 to +2 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$36</code>
+| Puftup (vertical)
+| style="text-align:right" | 3
+| <code>00 00 fc 01 f8 00</code> rises 4 cells and stays, speed 8
+| -
+|-
+| <code>$36</code>
+| Puftup (vertical)
+| style="text-align:right" | 3
+| <code>01 00 fe 01 f8 00</code> rises 2 cells and stays, speed 8
+| -
+|-
+| <code>$36</code>
+| Puftup (vertical)
+| style="text-align:right" | 1
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$37</code>
+| Puftup (still)
+| style="text-align:right" | 2
+| <code>01 00</code> inflates and deflates on the spot
+| -
+|-
+| <code>$55</code>
+| Light barrel
+| style="text-align:right" | 6
+| <code>05</code> 320 frames
+| (32,4), (39,29), (47,23), (48,33), (53,45), (65,44)
+|-
+| <code>$55</code>
+| Light barrel
+| style="text-align:right" | 6
+| <code>0f</code> 960 frames
+| (9,8), (39,8), (50,15), (52,8), (67,35), (79,32)
+|-
+| <code>$55</code>
+| Light barrel
+| style="text-align:right" | 6
+| <code>14</code> 1280 frames
+| (7,17), (17,45), (31,15), (39,39), (54,28), (78,11)
+|-
+| <code>$55</code>
+| Light barrel
+| style="text-align:right" | 1
+| <code>19</code> 1600 frames
+| (25,31)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 210
+| -
+| -
+|}
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>3f</code>
+| <code>10:477b</code>
+| Collect the Stars
+| style="text-align:right" | 25
+| style="text-align:right" | 40
+| <code>17:59ca</code>
+| 12 x 15
+| <code>00</code>
+| visible, (73,43)
+| (40,39)
+| Kremkoin
+|-
+| <code>40</code>
+| <code>10:4787</code>
+| Find the Token
+| style="text-align:right" | 20
+| style="text-align:right" | -
+| <code>17:5a87</code>
+| 21 x 15
+| <code>00</code>
+| visible, (59,2)
+| (46,2)
+| Kremkoin
+|}
+
+Objects in room <code>3f</code>, start (3,12):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (4,12)
+|-
+| -
+| Stars
+| style="text-align:right" | 40
+| -
+| -
+|}
+
+Objects in room <code>40</code>, start (17,3):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (3,12)
+|-
+| <code>$55</code>
+| Light barrel
+| style="text-align:right" | 5
+| <code>05</code> 320 frames
+| (3,6), (7,12), (8,5), (12,10), (16,4)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 18
+| -
+| -
+|}
+
+== Notes ==
+
+* Flag bit 7 selects the dark mode of <code>UpdateLiquidSplit</code> (<code>05:469a</code>): with the countdown <code>$df6f</code> at 0 it sets the background palette to <code>$ff</code>, all black. Below <code>$0c</code> it alternates with the normal palette. Sprites are not affected.
+* A Light Barrel writes parameter x 4 to <code>$df6f</code>: <code>$05</code> lasts 320 frames, <code>$0f</code> 960, <code>$14</code> 1280 and <code>$19</code> 1600.
+* Flag bit 3 makes the Kongs face left at the start.
+* Pausing also keeps the screen black while the countdown is 0 (<code>05:49e1</code>).
+
+[[Category:Technical articles]]
+[[Category:Levels]]

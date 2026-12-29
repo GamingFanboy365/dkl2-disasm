@@ -1,0 +1,63 @@
+<!-- Page title: Klubba/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$47</code>
+|-
+! Init
+| <code>03:4935</code>
+|-
+! Update
+| <code>03:493d</code>
+|-
+! Contact class
+| 0
+|-
+! Sprite set
+| <code>$7d</code>, 3 frames
+|-
+! Screen
+| <code>02:6565</code>
+|-
+! Music
+| <code>$1c</code>
+|}
+
+How Klubba and his screen work in the USA/Europe version. For a general description see [[Klubba]].
+
+== Object ==
+
+<code>ShowKlubbasKiosk</code> (<code>02:6565</code>) spawns him at X = <code>$14</code>, Y = <code>$5c</code>. The update routine is a single <code>ret</code>. <code>KlubbaAnim</code> (<code>03:493e</code>) shows frames 0 and 1, rests on frame 2 for 48 steps, goes back over frame 1 and starts again.
+
+== Paying with Kremkoins ==
+
+The shop routines know only Banana Coins. <code>SwapCoinCounters</code> (<code>02:6683</code>) exchanges <code>hBananaCoins</code> and <code>hKremkoins</code> before the shop starts and again when it ends, so the ordinary code charges Kremkoins. The price in <code>wMapAtNode</code> is <code>$47</code>, BCD for 47.
+
+Bit 4 of the flags of world 0 stores the payment. When it is set, the first option becomes "enter" and costs nothing.
+
+47 is also the maximum: 46 bonus stages award a Kremkoin (object <code>$53</code> with parameter 1) and <code>KRoolDropKremkoin</code> (<code>05:6780</code>) drops one in K. Rool Duel. The record for a Kremkoin lying in a level (<code>10:5ea0</code>) is never placed. The cheat A B A B sets the counter to 47 directly.
+
+== Texts ==
+
+{| class="wikitable sortable"
+! Data !! First text
+|-
+| greetings
+| <code>02:6ddf</code>
+|-
+| farewells
+| <code>02:6e92</code>
+|-
+| refusals
+| <code>02:6f30</code>
+|-
+| options
+| <code>02:6d9b</code> pay, <code>02:6db1</code> leave, <code>02:6dc1</code> enter
+|}
+
+== Placement ==
+
+Map nodes of type <code>$82</code>: node 5 of the main map and node 0 of the Lost World. If <code>hWorld</code> is not 0 the routine shows no screen. It sets <code>hWorld</code> to 0 and <code>hMapNode</code> to 5, which puts the Kongs on the kiosk of the main map.
+
+[[Category:Technical articles]]
+[[Category:Characters]]

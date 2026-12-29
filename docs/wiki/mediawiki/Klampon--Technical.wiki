@@ -1,0 +1,96 @@
+<!-- Page title: Klampon/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$12</code>
+|-
+! Init
+| <code>03:69af</code>
+|-
+! Update
+| <code>03:69bc</code>
+|-
+! Contact class
+| 3
+|-
+! Sprite set
+| <code>$01</code>, 11 frames
+|-
+! Spawn records
+| <code>10:5b08</code>, 8
+|}
+
+How the Klampon works in the USA/Europe version. For a general description see [[Klampon]].
+
+== Setup ==
+
+<code>InitKlampon</code> calls <code>InitWalker</code> (<code>03:7513</code>) with <code>KlamponAnim</code> (<code>03:69ee</code>) and picks contact class 3. <code>CheckDefeated</code> accepts a stomp or a strong attack for it. On the player's side (<code>05:4f72</code>) the same class hurts on a roll and on any touch without a stomp. The walking speed is 12.
+
+== Biting ==
+
+<code>UpdateKlampon</code> looks at the contact bit after <code>CheckDefeated</code>. If it is set and <code>wContactCooldown</code> is 0, the Klampon:
+
+# clears the bit,
+# takes the sign of <code>wContactX</code> and turns towards the player,
+# starts <code>KlamponBiteAnim</code> (<code>03:6a18</code>).
+
+The script stands still and runs three times through frames 0, 2, 4 and 6, 72 frames in all. Then it jumps back to the walk. It has no effect of its own: hit box and contact class stay the same, and so does the sprite set.
+
+{| class="wikitable sortable"
+! Script !! Address !! Frames
+|-
+| walk
+| <code>03:69ee</code>
+| 0-7, 6 frames each
+|-
+| turn
+| <code>03:6a00</code>
+| 8, turn, 8, 9
+|-
+| defeat
+| <code>03:6a0c</code>
+| 10
+|-
+| bite
+| <code>03:6a18</code>
+| 0, 2, 4, 6
+|}
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Movement !! Range !! Placed
+|-
+| 0, turns at walls
+| -
+| style="text-align:right" | 23
+|-
+| 1, fixed line
+| one cell to each side
+| style="text-align:right" | 22
+|-
+| 1, fixed line
+| two cells to each side
+| style="text-align:right" | 7
+|-
+| 2, on the floor
+| one cell to each side
+| style="text-align:right" | 12
+|-
+| 2, on the floor
+| two cells to each side
+| style="text-align:right" | 2
+|-
+| 3, turns where the flat floor ends
+| -
+| style="text-align:right" | 36
+|}
+
+102 in total: 88 in 15 levels and 14 in rooms <code>0c</code>, <code>16</code>, <code>29</code>, <code>37</code>, <code>38</code> and <code>3a</code>. The unused room <code>2c</code> has two more.
+
+== Unused settings ==
+
+The two records that face right (<code>10:5b38</code>, <code>10:5b40</code>) are not placed.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

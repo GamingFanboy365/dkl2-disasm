@@ -1,0 +1,134 @@
+<!-- Page title: Spiny -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Enemy (porcupine)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Beaten by
+| Roll from the front, thrown objects, animal friends
+|-
+! First level
+| Hornet Hole
+|}
+
+'''Spinies''' are porcupines. The quills on their backs make jumping on them a bad idea, but their faces are bare.
+
+== Behaviour ==
+
+A Spiny plods along the ground. Most of them turn at the edges of their platform, others walk a short fixed stretch or go on until they reach a wall. They take no notice of the Kongs.
+
+== How to beat one ==
+
+It all depends on which way the Spiny faces.
+
+{| class="wikitable sortable"
+! Attack !! Result
+|-
+| Jump on it
+| the Kong is hurt
+|-
+| Roll into its face
+| beats it
+|-
+| Roll into its back
+| the Kong is hurt
+|-
+| Thrown barrel, crate or chest
+| beats it from any side
+|}
+
+If a Spiny is walking away, wait for it to turn or jump over it, then turn and roll. [[Rattly]] is the exception to the first rule: he can jump on Spinies without harm. [[Rambi]] runs straight through them, and the shots of [[Squawks]] and [[Squitter]] work as well.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! Spinies !! Bonus stages
+|-
+| [[Hornet Hole]]
+| style="text-align:right" | 14
+| style="text-align:right" | 1
+|-
+| [[Rambi Rumble]]
+| style="text-align:right" | 15
+| style="text-align:right" | 4
+|-
+| [[Ghostly Grove]]
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Gusty Glade]]
+| style="text-align:right" | 6
+| style="text-align:right" | 2
+|-
+| [[Parrot Chute Panic]]
+| style="text-align:right" | 4
+| style="text-align:right" | 4
+|-
+| [[Web Woods]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Arctic Abyss]]
+| style="text-align:right" | 3
+| style="text-align:right" | -
+|-
+| [[Windy Well]]
+| style="text-align:right" | 7
+| style="text-align:right" | -
+|-
+| [[Dungeon Danger]]
+| style="text-align:right" | 8
+| style="text-align:right" | -
+|-
+| [[Clapper's Cavern]]
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Chain Link Chamber]]
+| style="text-align:right" | 3
+| style="text-align:right" | 1
+|-
+| [[Toxic Tower]]
+| style="text-align:right" | 10
+| style="text-align:right" | -
+|-
+| [[Jungle Jinx]]
+| style="text-align:right" | 5
+| style="text-align:right" | -
+|-
+| [[Black Ice Battle]]
+| style="text-align:right" | 7
+| style="text-align:right" | -
+|-
+| [[Fiery Furnace]]
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Klobber Karnage]]
+| style="text-align:right" | 7
+| style="text-align:right" | -
+|-
+| [[Animal Antics]]
+| style="text-align:right" | 3
+| style="text-align:right" | -
+|-
+| Total
+| style="text-align:right" | 105
+| style="text-align:right" | 12
+|}
+
+== Trivia ==
+
+* Rambi Rumble has the most, which gives Rambi plenty to do.
+* Spinies first show up in Krazy Kremland. From then on they are among the most common enemies on the ground.
+
+== See also ==
+
+* [[Spiny/Technical|Technical details]]
+* [[Rambi Rumble]]
+* [[Hornet Hole]]
+
+[[Category:Enemies]]

@@ -1,0 +1,42 @@
+<!-- Page title: Donkey Kong -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Role
+| Kidnapped hero
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Playable
+| No
+|-
+! Seen in
+| Stronghold Showdown, K. Rool Duel
+|}
+
+'''Donkey Kong''' gives the series its name, but in ''Donkey Kong Land 2'' he is the one who needs help. [[King K. Rool|Kaptain K. Rool]] has kidnapped him, and [[Diddy Kong|Diddy]] and [[Dixie Kong]] cross Crocodile Isle to get him back. He cannot be played.
+
+== Where he appears ==
+
+'''[[Stronghold Showdown]].''' At the end of K. Rool's Keep the Kongs find him tied up and hanging from a rope. There is nobody to fight here. After a few seconds he drifts to the side, is pulled up out of sight and the level counts as cleared. The rescue has to wait for the Flying Krock.
+
+'''[[K. Rool Duel]].''' He can be seen three times:
+
+# At the start he is lowered into view on his rope and pulled up again.
+# He comes down once more in the middle of the fight. A [[DK Barrel]] drops in along with him, so a missing partner can be brought back.
+# When K. Rool is beaten he comes down a last time, breaks his ropes and drops to the floor. He throws a punch as K. Rool is sent flying.
+
+He does not appear in [[Krocodile Kore]], the second fight against K. Rool.
+
+== Trivia ==
+
+* The cast list after the ending does not mention Donkey Kong, although it names the other Kongs and all five animals the Kongs can turn into.
+* Stronghold Showdown is the only boss level without a boss fight.
+
+== See also ==
+
+* [[Donkey Kong/Technical|Technical details]]
+* [[King K. Rool]]
+
+[[Category:Characters]]
+[[Category:Kongs]]

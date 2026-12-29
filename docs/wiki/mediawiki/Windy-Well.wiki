@@ -1,0 +1,104 @@
+<!-- Page title: Windy Well -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| K. Rool's Keep, level 2 of 7
+|-
+! Setting
+| Mine shaft
+|-
+! Previous
+| [[Arctic Abyss]]
+|-
+! Next
+| [[Dungeon Danger]]
+|-
+! Bonus stages
+| 1
+|}
+
+'''Windy Well''' is the second level of [[K. Rool's Keep]] in ''Donkey Kong Land 2''. The Kongs ride rising air up a narrow mine shaft.
+
+== The level ==
+
+Wherever there is a draught, the Kongs float up by themselves. Left and Right steer them, Up makes them rise a little faster and Down a little slower. [[Zinger|Zingers]] hang in the middle of the current, so steering is everything.
+
+The draught comes in sections. In between, the climb goes on over wooden platforms and [[Hook|Hooks]].
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Zinger]]
+| style="text-align:right" | 34
+|-
+| [[Spiny]]
+| style="text-align:right" | 7
+|-
+| [[Neek]]
+| style="text-align:right" | 5
+|-
+| [[Klampon]]
+| style="text-align:right" | 2
+|-
+| [[Kannon]]
+| style="text-align:right" | 1
+|}
+
+== Things to find ==
+
+{| class="wikitable sortable"
+! Item !! Where
+|-
+| Letter K
+| to the right of a platform, near the bottom
+|-
+| Letter O
+| at the right side between Zingers, in the lower third
+|-
+| Letter N
+| between two platforms, near the top
+|-
+| Letter G
+| at the right end of the top floor
+|-
+| [[Banana Coin|Banana Coins]]
+| three, all in the open
+|-
+| [[DK Coin]]
+| between two platforms at the left wall, just above the middle
+|}
+
+There are also four [[DK Barrel|DK Barrels]]. The [[Star Barrel]] stands about halfway through.
+
+== Bonus stage ==
+
+{| class="wikitable sortable"
+! Game !! Time !! Goal !! Entrance
+|-
+| Collect the Stars
+| style="text-align:right" | 30 s
+| all 27 stars
+| invisible barrel at the right side in the lower part, to the right of a platform with a Neek
+|}
+
+The prize is a [[Kremkoin]]. See [[Bonus Stage]] for the rules.
+
+== Trivia ==
+
+* It is the narrowest level apart from the boss arenas: only 11 blocks wide.
+* Its bonus stage has three [[Barrel Cannon|Barrel Cannons]] that spin and move at the same time. All 27 stars are needed.
+
+== See also ==
+
+* [[Windy Well/Technical|Technical details]]
+* [[K. Rool's Keep]]
+
+[[Category:Levels]]

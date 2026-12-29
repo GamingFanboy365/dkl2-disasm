@@ -1,0 +1,77 @@
+<!-- Page title: Puftup -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Enemy (pufferfish)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Beaten by
+| Enguarde
+|-
+! First level
+| Lava Lagoon
+|}
+
+'''Puftups''' are pufferfish. When they blow themselves up, they become round balls of spikes that fill much more of the passage.
+
+== Behaviour ==
+
+There are four kinds:
+
+* '''Swimmers''' move from side to side and never inflate.
+* '''Bobbers''' go up and down. They puff up to rise and shrink to sink.
+* '''Risers''' puff up, float a few body lengths upwards and stay there as a spiked ball.
+* '''Pulsers''' stay in one place and keep inflating and deflating.
+
+None of them hunts the Kongs or shoots its spikes.
+
+== How to deal with one ==
+
+Swimming Kongs cannot beat Puftups, inflated or not, and every touch hurts. Pass a pulser just after it has shrunk, and pass a bobber on the side it is moving away from. A riser closes a gap from below, so wait until it has stopped.
+
+[[Enguarde]] can stab all of them at any time. The spikes do not protect them from his bill.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! Swimmers !! Bobbers !! Risers !! Pulsers
+|-
+| [[Lava Lagoon]]
+| style="text-align:right" | 7
+| style="text-align:right" | 3
+| style="text-align:right" | -
+| style="text-align:right" | 2
+|-
+| [[Glimmer's Galleon]]
+| style="text-align:right" | 1
+| style="text-align:right" | 7
+| style="text-align:right" | 6
+| style="text-align:right" | 2
+|-
+| [[Arctic Abyss]]
+| style="text-align:right" | 6
+| style="text-align:right" | 5
+| style="text-align:right" | 5
+| style="text-align:right" | 6
+|-
+| Total
+| style="text-align:right" | 14
+| style="text-align:right" | 15
+| style="text-align:right" | 11
+| style="text-align:right" | 10
+|}
+
+== Trivia ==
+
+* The cast list shows two entries for Puftup.
+* The game has a setting for Puftups that stay inflated all the time, but no level uses it.
+
+== See also ==
+
+* [[Puftup/Technical|Technical details]]
+* [[Enguarde]]
+* [[Flotsam]]
+
+[[Category:Enemies]]

@@ -1,0 +1,117 @@
+<!-- Page title: Web Woods -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| Gloomy Gulch, level 5 of 6
+|-
+! Setting
+| Haunted forest
+|-
+! Previous
+| [[Parrot Chute Panic]]
+|-
+! Next
+| [[Kreepy Krow]]
+|-
+! Bonus stages
+| 1
+|}
+
+'''Web Woods''' is the fifth level of [[Gloomy Gulch]] in ''Donkey Kong Land 2''. The first half is a walk through the woods. The second half belongs to a spider.
+
+== The level ==
+
+Up to the middle the Kongs run over hills full of [[Neek|Neeks]] and Kremlings. After that the ground opens up into wide gaps with Zingers and Flitters. They are too wide to jump, so [[Squitter]] has to build his own way across.
+
+== Animal buddies ==
+
+Two barrels turn the Kongs into Squitter: one before the halfway point and one right next to the [[Star Barrel]]. Shoot a web, open it into a platform, jump on it and repeat. His webs also clear enemies out of the way. Squitter leaves at a sign just before the end and drops a Banana Coin there.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Zinger]]
+| style="text-align:right" | 17
+|-
+| [[Neek]]
+| style="text-align:right" | 16
+|-
+| [[Flitter]]
+| style="text-align:right" | 4
+|-
+| [[Kaboing]]
+| style="text-align:right" | 4
+|-
+| [[Klobber]]
+| style="text-align:right" | 4
+|-
+| [[Klomp]]
+| style="text-align:right" | 4
+|-
+| [[Kruncha]]
+| style="text-align:right" | 3
+|-
+| [[Spiny]]
+| style="text-align:right" | 1
+|}
+
+== Things to find ==
+
+{| class="wikitable sortable"
+! Item !! Where
+|-
+| Letter K
+| above a hill in the first part
+|-
+| Letter O
+| in the air before a steep hill
+|-
+| Letter N
+| above a hill after the halfway point
+|-
+| Letter G
+| in a dip, late in the level
+|-
+| [[Banana Coin|Banana Coins]]
+| one early, one near the end, one from the sign
+|-
+| [[Red Balloon]]
+| in the [[Chest]] under a hill
+|-
+| [[DK Coin]]
+| low on a ledge at the foot of a cliff, about three quarters through
+|}
+
+There are also three [[DK Barrel|DK Barrels]]. The [[Star Barrel]] stands about halfway through.
+
+== Bonus stage ==
+
+{| class="wikitable sortable"
+! Game !! Time !! Goal !! Entrance
+|-
+| Find the Token
+| style="text-align:right" | 20 s
+| reach the coin
+| visible barrel, late in the level, deep in a gap behind the letter G
+|}
+
+The prize is a [[Kremkoin]]. See [[Bonus Stage]] for the rules.
+
+== Trivia ==
+
+* A single [[Ghost Rope]] hangs early in the level, the only one outside [[Ghostly Grove]] and its bonus stage.
+
+== See also ==
+
+* [[Web Woods/Technical|Technical details]]
+* [[Gloomy Gulch]]
+
+[[Category:Levels]]

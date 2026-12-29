@@ -1,0 +1,60 @@
+<!-- Page title: Funky Kong -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Role
+| Pilot, runs Funky's Flights
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Playable
+| No
+|-
+! First game
+| Donkey Kong Country (1994)
+|}
+
+'''Funky Kong''' is the surfer of the Kong family and has been part of the series since the first ''Donkey Kong Country''. In ''Donkey Kong Land 2'' he runs [[Funky's Flights]], where he balances on his surfboard while he waits for customers.
+
+== What he offers ==
+
+Funky rents out his plane. It carries the Kongs from the current world back to the main map of Crocodile Isle. From there they can go to any world they have opened so far.
+
+{| class="wikitable sortable"
+!  !! Price
+|-
+| First flight in a world
+| style="text-align:right" | 2 Banana Coins
+|-
+| Every later flight in that world
+| style="text-align:right" | free
+|}
+
+Without enough coins he sends the Kongs away. "Leave airport" closes the screen without paying.
+
+== Where to find him ==
+
+Funky has an airport on the map of every world except the [[Lost World]]:
+
+* [[Gangplank Galleon]]
+* [[Krem Cauldron]]
+* [[Krazy Kremland]]
+* [[Gloomy Gulch]]
+* [[K. Rool's Keep]]
+* [[The Flying Krock]]
+
+The Lost World does not need one, because its kiosk leads back to the main map.
+
+== Trivia ==
+
+* Funky has a stock of greetings, goodbyes and complaints, and the game picks one at random. One greeting is in the list twice, so it comes up more often than the others.
+* When the Kongs cannot pay, he may grumble that he needs a new surfboard.
+
+== See also ==
+
+* [[Funky Kong/Technical|Technical details]]
+* [[Banana Coin]]
+* [[Wrinkly Kong]]
+
+[[Category:Characters]]
+[[Category:Kongs]]

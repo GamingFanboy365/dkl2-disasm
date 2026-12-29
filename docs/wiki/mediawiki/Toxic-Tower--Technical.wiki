@@ -1,0 +1,376 @@
+<!-- Page title: Toxic Tower/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$20</code>
+|-
+! Header address
+| <code>10:42ed</code>
+|-
+! Map address
+| <code>19:734d</code>
+|-
+! Size
+| 19 x 202 cells
+|-
+! Tileset
+| 10 (dungeon)
+|-
+! Music
+| <code>$1b</code>
+|-
+! Object set
+| 10
+|}
+
+How the level Toxic Tower is stored in the USA/Europe version. For a general description see [[Toxic Tower]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$20</code>, 19 x 202 cells at <code>19:734d</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 10 (dungeon), 10
+|-
+| style="text-align:right" | 3
+| flags
+| <code>48</code> bit 3 start facing left, bit 6 liquid hurts, byte 6 is a liquid list
+|-
+| style="text-align:right" | 4
+| song
+| <code>$1b</code>, shared with Dungeon Danger and Chain Link Chamber
+|-
+| style="text-align:right" | 5
+| liquid row
+| 201
+|-
+| style="text-align:right" | 6
+| liquid motion
+| <code>$02</code>, liquid list, rising surface (see Notes)
+|-
+| style="text-align:right" | 7-8
+| start
+| (15,200)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (10,110)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (7,152)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>36</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 5
+| <code>00 00 fe 02 f8 19</code> -2 to +2 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 3
+| <code>01 00 fe 02 f8 19</code> -2 to +2 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 3
+| <code>01 00 ff 01 f8 19</code> -1 to +1 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 6
+| <code>00 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$04</code>
+| Spiny
+| style="text-align:right" | 4
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (16,179)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (9,120)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (4,65)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (16,22)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 3
+| -
+| (10,3), (14,167), (15,82)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (2,140)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 4
+| -
+| (6,3), (14,82), (14,138), (16,82)
+|-
+| <code>$0c</code>
+| Red Balloon
+| style="text-align:right" | 3
+| -
+| (8,3), (9,3), (10,155)
+|-
+| <code>$0d</code>
+| Barrel cannon
+| style="text-align:right" | 1
+| <code>00 02 00 00 00 00</code> still, fires up by itself
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (4,4)
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 15
+| <code>01 00</code> still
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 5
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$15</code>
+| Zinger (horizontal)
+| style="text-align:right" | 8
+| <code>01 01 ff 01</code> fixed line, -1 to +1 cells
+| -
+|-
+| <code>$17</code>
+| Kaboing
+| style="text-align:right" | 3
+| <code>01 00 a6 00</code> jump speed -90, X speed 0
+| -
+|-
+| <code>$17</code>
+| Kaboing
+| style="text-align:right" | 1
+| <code>01 00 ba 00</code> jump speed -70, X speed 0
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (7,156)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| -
+| (10,110)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 3
+| -
+| (4,196), (5,96), (9,59)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>03</code> Squawks
+| (16,96)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>05</code> Squitter
+| (5,191)
+|-
+| <code>$1d</code>
+| Animal barrel
+| style="text-align:right" | 1
+| <code>06</code> Rattly
+| (5,172)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 09 00 00</code> reward Banana Coin, animal any
+| (6,17)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 ff 00 05</code> reward none, animal Squitter
+| (10,176)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>01 ff 00 00</code> reward none, animal any
+| (13,116)
+|-
+| <code>$29</code>
+| Krook (standing)
+| style="text-align:right" | 1
+| <code>00</code> facing 0
+| -
+|-
+| <code>$29</code>
+| Krook (standing)
+| style="text-align:right" | 1
+| <code>01</code> facing 1
+| -
+|-
+| -
+| Single bananas
+| style="text-align:right" | 185
+| -
+| -
+|}
+
+Byte 1 of a barrel cannon is the row of <code>LaunchTable</code> (<code>03:6519</code>), see [[Barrel Cannon/Technical]].
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>36</code>
+| <code>10:470f</code>
+| Find the Token
+| style="text-align:right" | 10
+| style="text-align:right" | -
+| <code>17:5ebf</code>
+| 21 x 9
+| <code>00</code>
+| visible, (7,156)
+| (7,152)
+| Kremkoin
+|}
+
+Objects in room <code>36</code>, start (2,6):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 3
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 5
+| <code>01 00</code> still
+| -
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (18,5)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 5
+| -
+| -
+|}
+
+== Notes ==
+
+* Flag bit 6 with header byte 6 = 2 selects <code>RisingLiquid1</code> (<code>05:467b</code>, code <code>05:4570</code>). The surface starts at row 201 and hurts on contact.
+* Each entry waits until the player stands or climbs at or above a row, then sends the surface to a new row:
+
+{| class="wikitable sortable"
+! Player at row !! Surface goes to row !! Pixels per frame
+|-
+| style="text-align:right" | 196
+| style="text-align:right" | 194
+| style="text-align:right" | 1/2
+|-
+| style="text-align:right" | 192
+| style="text-align:right" | 185
+| style="text-align:right" | 1/2
+|-
+| style="text-align:right" | 182
+| style="text-align:right" | 177
+| style="text-align:right" | 1/2
+|-
+| style="text-align:right" | 176
+| style="text-align:right" | 174
+| style="text-align:right" | 1
+|-
+| style="text-align:right" | 171
+| style="text-align:right" | 154
+| style="text-align:right" | 1/2
+|-
+| style="text-align:right" | 149
+| style="text-align:right" | 135
+| style="text-align:right" | 1/4
+|-
+| style="text-align:right" | 130
+| style="text-align:right" | 112
+| style="text-align:right" | 1/2
+|-
+| style="text-align:right" | 107
+| style="text-align:right" | 101
+| style="text-align:right" | 1/2
+|-
+| style="text-align:right" | 98
+| style="text-align:right" | 18
+| style="text-align:right" | 1/2
+|-
+| style="text-align:right" | 16
+| style="text-align:right" | 5
+| style="text-align:right" | 1/2
+|}
+
+Row 98 therefore starts a rise without a stop up to row 18. The surface waits while the player is invincible or dying. After the Star Barrel or a bonus stage it starts near the player (<code>05:4ca9</code>).
+
+[[Category:Technical articles]]
+[[Category:Levels]]

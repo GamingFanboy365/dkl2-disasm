@@ -1,0 +1,101 @@
+<!-- Page title: Krockhead -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Kremling, platform
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Beaten by
+| Cannot be beaten
+|-
+! First level
+| Hothead Hop
+|}
+
+'''Krockheads''' are crocodiles that stick only their heads out of lava or swamp water. The cast list files them under the baddies, but they are a help: Kongs use them as stepping stones.
+
+== Behaviour ==
+
+Touching a Krockhead does no harm. A Kong can stand on its snout, which sinks a tiny bit under the weight. There are three kinds in the game:
+
+* '''Steady.''' They are always up.
+* '''Timed.''' They stay under the surface until a Kong touches a [[Krockhead Barrel]]. Then all of them rise and stay up for a while. The time depends on the barrel and lasts from about 5 to 21 seconds. Another barrel starts the time again.
+* '''Springy.''' Their jaws snap open and throw the Kong high into the air, higher than a bounce off an enemy. Hold A for an even higher jump.
+
+When the time is up, a Krockhead is under the surface again within about half a second, and then it no longer carries anyone.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! Steady !! Timed !! Springy !! Bonus stages
+|-
+| [[Hothead Hop]]
+| style="text-align:right" | 16
+| style="text-align:right" | -
+| style="text-align:right" | 4
+| style="text-align:right" | -
+|-
+| [[Redhot Ride]]
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 1
+|-
+| [[Barrel Bayou]]
+| style="text-align:right" | 6
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Krockhead Klamber]]
+| style="text-align:right" | -
+| style="text-align:right" | 19
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Kleaver's Kiln]]
+| style="text-align:right" | -
+| style="text-align:right" | 6
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Mudhole Marsh]]
+| style="text-align:right" | -
+| style="text-align:right" | 11
+| style="text-align:right" | -
+| style="text-align:right" | -
+|-
+| [[Fiery Furnace]]
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | -
+| style="text-align:right" | 6
+|-
+| Total
+| style="text-align:right" | 22
+| style="text-align:right" | 36
+| style="text-align:right" | 4
+| style="text-align:right" | 7
+|}
+
+The bonus stages belong to Redhot Ride, with one steady Krockhead, and Fiery Furnace, with six timed ones and two barrels.
+
+== In the fight against Kleaver ==
+
+In [[Kleaver's Kiln]] there is no Krockhead Barrel. The six Krockheads there rise for about eight seconds at certain moments of the fight with [[Kleaver]].
+
+== Trivia ==
+
+* Springy Krockheads appear in Hothead Hop and nowhere else.
+* The game also has Krockheads that bob up and down on their own, but no level uses them.
+
+== See also ==
+
+* [[Krockhead/Technical|Technical details]]
+* [[Krockhead Barrel]]
+* [[Krockhead Klamber]]
+
+[[Category:Enemies]]
+[[Category:Kremlings]]

@@ -29,7 +29,7 @@ OBJECTS = {
     0x0C: ("Red balloon", ("03:6773",), ()),
     0x0D: ("Barrel cannon", (), ("mode: bits 0-1 movement, 2-4 aiming, 7 hidden", "launch strength",
                                         "range: left or up, right or down", "directions: at rest, firing",
-                                        "speed or swing step", "0 = fires at any time, else at stops")),
+                                        "speed or first swing step", "0 = fires at any time, else at stops")),
     0x0E: ("TNT barrel", ("03:60b8",), ()),
     0x0F: ("Hook", ("03:5b8a",), ("bit 7 invisible",)),
     0x10: ("Hot-air balloon", ("03:5afa",), ()),
@@ -73,13 +73,13 @@ OBJECTS = {
     0x36: ("Puftup (vertical)", ("03:6edb",), FLY_Y),
     0x37: ("Puftup (still)", ("03:6edb", "03:6f05"), ("flip", "0 inflates and deflates")),
     0x38: ("Zinger (circling)", ("03:6b95",), ("flip", "start angle", "end angle", "step", "radius")),
-    0x39: ("Chest", ("03:5f82",), ("reward id", "reward parameter", "extra hits")),
+    0x39: ("Chest", ("03:5f82",), ("extra hits", "reward id", "reward parameter")),
     0x3A: ("Cannonball", ("03:5de1",), ()),
     0x3B: ("Bonus cannon", ("03:5e50",), ("bonus exit", "nonzero = invisible")),
     0x3C: ("Krockhead barrel", ("03:54a1",), TIMER),
     0x3D: ("Cast screen character", ("03:4d35",), ()),
     0x3E: ("Puff", ("03:4d42",), ()),
-    0x3F: ("Falling figure (island ending)", ("03:4d56",), ()),
+    0x3F: ("Falling figure (K. Rool Duel ending)", ("03:4d56",), ()),
     0x40: ("Kong in the coaster car", (), ()),
     0x41: ("Coaster car", ("03:4ba7",), ()),
     0x42: ("Rival coaster rider", ("03:4b2d",), ()),
@@ -112,7 +112,7 @@ OBJECTS = {
     0x5D: ("Empty type (never spawned)", (), ()),
     0x5E: ("Bouncing cannonball", ("03:5cbe",), ("flip", "bounce speed")),
     0x5F: ("Screech", ("03:4357",), ()),
-    0x60: ("Sinking ship", ("03:4241",), ()),
+    0x60: ("Sinking isle", ("03:4241",), ()),
 }
 
 # Animation script commands: argument count, and which of them end a script

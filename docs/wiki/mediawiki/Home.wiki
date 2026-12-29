@@ -1,20 +1,478 @@
 <!-- Page title: Donkey Kong Land 2 disassembly -->
-Articles about ''Donkey Kong Land 2'' for the Game Boy, checked against the disassembly of the USA/Europe version. Each subject has a general article and a technical one.
+Articles about ''Donkey Kong Land 2'' for the Game Boy, checked against the disassembly of the USA/Europe version. Each subject has a general article and a technical one with addresses, settings and exact behaviour.
+
+Good places to start: [[Unused Content]], [[Bugs]], [[Cheat Codes]], [[Completion]] and [[World Map]].
+
+== Characters ==
 
 {| class="wikitable sortable"
-! Subject !! General !! Technical
+! General !! Technical
 |-
-| Diddy Kong
 | [[Diddy Kong]]
 | [[Diddy Kong/Technical]]
 |-
-| Kaboing
+| [[Dixie Kong]]
+| [[Dixie Kong/Technical]]
+|-
+| [[Donkey Kong]]
+| [[Donkey Kong/Technical]]
+|-
+| [[Rambi]]
+| [[Rambi/Technical]]
+|-
+| [[Squawks]]
+| [[Squawks/Technical]]
+|-
+| [[Enguarde]]
+| [[Enguarde/Technical]]
+|-
+| [[Squitter]]
+| [[Squitter/Technical]]
+|-
+| [[Rattly]]
+| [[Rattly/Technical]]
+|-
+| [[Clapper]]
+| [[Clapper/Technical]]
+|-
+| [[Funky Kong]]
+| [[Funky Kong/Technical]]
+|-
+| [[Wrinkly Kong]]
+| [[Wrinkly Kong/Technical]]
+|-
+| [[Klubba]]
+| [[Klubba/Technical]]
+|-
+| [[Skull Cart]]
+| [[Skull Cart/Technical]]
+|}
+
+== Bosses ==
+
+{| class="wikitable sortable"
+! General !! Technical
+|-
+| [[Krow]]
+| [[Krow/Technical]]
+|-
+| [[Kleaver]]
+| [[Kleaver/Technical]]
+|-
+| [[King Zing]]
+| [[King Zing/Technical]]
+|-
+| [[King K. Rool]]
+| [[King K. Rool/Technical]]
+|}
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! General !! Technical
+|-
+| [[Click-Clack]]
+| [[Click-Clack/Technical]]
+|-
+| [[Flitter]]
+| [[Flitter/Technical]]
+|-
+| [[Flotsam]]
+| [[Flotsam/Technical]]
+|-
 | [[Kaboing]]
 | [[Kaboing/Technical]]
 |-
-| Bonus Barrel
-| [[Bonus Barrel]]
-| [[Bonus Barrel/Technical]]
+| [[Kannon]]
+| [[Kannon/Technical]]
+|-
+| [[Klampon]]
+| [[Klampon/Technical]]
+|-
+| [[Klinger]]
+| [[Klinger/Technical]]
+|-
+| [[Klobber]]
+| [[Klobber/Technical]]
+|-
+| [[Klomp]]
+| [[Klomp/Technical]]
+|-
+| [[Krockhead]]
+| [[Krockhead/Technical]]
+|-
+| [[Krook]]
+| [[Krook/Technical]]
+|-
+| [[Kruncha]]
+| [[Kruncha/Technical]]
+|-
+| [[Lockjaw]]
+| [[Lockjaw/Technical]]
+|-
+| [[Mini-Necky]]
+| [[Mini-Necky/Technical]]
+|-
+| [[Neek]]
+| [[Neek/Technical]]
+|-
+| [[Puftup]]
+| [[Puftup/Technical]]
+|-
+| [[Rival Cart]]
+| [[Rival Cart/Technical]]
+|-
+| [[Screech]]
+| [[Screech/Technical]]
+|-
+| [[Shuri]]
+| [[Shuri/Technical]]
+|-
+| [[Spiny]]
+| [[Spiny/Technical]]
+|-
+| [[Zinger]]
+| [[Zinger/Technical]]
 |}
 
-More subjects are being added.
+== Items and barrels ==
+
+{| class="wikitable sortable"
+! General !! Technical
+|-
+| [[Animal Barrel]]
+| [[Animal Barrel/Technical]]
+|-
+| [[Banana]]
+| [[Banana/Technical]]
+|-
+| [[Banana Coin]]
+| [[Banana Coin/Technical]]
+|-
+| [[Barrel]]
+| [[Barrel/Technical]]
+|-
+| [[Barrel Cannon]]
+| [[Barrel Cannon/Technical]]
+|-
+| [[Bonus Barrel]]
+| [[Bonus Barrel/Technical]]
+|-
+| [[Bonus Star]]
+| [[Bonus Star/Technical]]
+|-
+| [[Cannonball]]
+| [[Cannonball/Technical]]
+|-
+| [[Chest]]
+| [[Chest/Technical]]
+|-
+| [[Crate]]
+| [[Crate/Technical]]
+|-
+| [[DK Barrel]]
+| [[DK Barrel/Technical]]
+|-
+| [[DK Coin]]
+| [[DK Coin/Technical]]
+|-
+| [[Invincibility Barrel]]
+| [[Invincibility Barrel/Technical]]
+|-
+| [[KONG Letters]]
+| [[KONG Letters/Technical]]
+|-
+| [[Kremkoin]]
+| [[Kremkoin/Technical]]
+|-
+| [[Krockhead Barrel]]
+| [[Krockhead Barrel/Technical]]
+|-
+| [[Light Barrel]]
+| [[Light Barrel/Technical]]
+|-
+| [[No-Animal Sign]]
+| [[No-Animal Sign/Technical]]
+|-
+| [[Red Balloon]]
+| [[Red Balloon/Technical]]
+|-
+| [[Rolling Barrel]]
+| [[Rolling Barrel/Technical]]
+|-
+| [[Star Barrel]]
+| [[Star Barrel/Technical]]
+|-
+| [[TNT Barrel]]
+| [[TNT Barrel/Technical]]
+|}
+
+== Other objects ==
+
+{| class="wikitable sortable"
+! General !! Technical
+|-
+| [[Ghost Rope]]
+| [[Ghost Rope/Technical]]
+|-
+| [[Hook]]
+| [[Hook/Technical]]
+|-
+| [[Hot-Air Balloon]]
+| [[Hot-Air Balloon/Technical]]
+|-
+| [[Level Target]]
+| [[Level Target/Technical]]
+|-
+| [[Track Switch]]
+| [[Track Switch/Technical]]
+|}
+
+== Worlds ==
+
+{| class="wikitable sortable"
+! General !! Technical
+|-
+| [[Gangplank Galleon]]
+| [[Gangplank Galleon/Technical]]
+|-
+| [[Krem Cauldron]]
+| [[Krem Cauldron/Technical]]
+|-
+| [[Krazy Kremland]]
+| [[Krazy Kremland/Technical]]
+|-
+| [[Gloomy Gulch]]
+| [[Gloomy Gulch/Technical]]
+|-
+| [[K. Rool's Keep]]
+| [[K. Rool's Keep/Technical]]
+|-
+| [[Lost World]]
+| [[Lost World/Technical]]
+|-
+| [[The Flying Krock]]
+| [[The Flying Krock/Technical]]
+|}
+
+== Levels: Gangplank Galleon ==
+
+{| class="wikitable sortable"
+! General !! Technical
+|-
+| [[Pirate Panic]]
+| [[Pirate Panic/Technical]]
+|-
+| [[Mainbrace Mayhem]]
+| [[Mainbrace Mayhem/Technical]]
+|-
+| [[Gangplank Galley]]
+| [[Gangplank Galley/Technical]]
+|-
+| [[Lockjaw's Locker]]
+| [[Lockjaw's Locker/Technical]]
+|-
+| [[Topsail Trouble]]
+| [[Topsail Trouble/Technical]]
+|-
+| [[Krow's Nest]]
+| [[Krow's Nest/Technical]]
+|}
+
+== Levels: Krem Cauldron ==
+
+{| class="wikitable sortable"
+! General !! Technical
+|-
+| [[Hothead Hop]]
+| [[Hothead Hop/Technical]]
+|-
+| [[Kannon's Klaim]]
+| [[Kannon's Klaim/Technical]]
+|-
+| [[Lava Lagoon]]
+| [[Lava Lagoon/Technical]]
+|-
+| [[Redhot Ride]]
+| [[Redhot Ride/Technical]]
+|-
+| [[Squawks's Shaft]]
+| [[Squawks's Shaft/Technical]]
+|-
+| [[Barrel Bayou]]
+| [[Barrel Bayou/Technical]]
+|-
+| [[Glimmer's Galleon]]
+| [[Glimmer's Galleon/Technical]]
+|-
+| [[Krockhead Klamber]]
+| [[Krockhead Klamber/Technical]]
+|-
+| [[Rattle Battle]]
+| [[Rattle Battle/Technical]]
+|-
+| [[Slime Climb]]
+| [[Slime Climb/Technical]]
+|-
+| [[Kleaver's Kiln]]
+| [[Kleaver's Kiln/Technical]]
+|}
+
+== Levels: Krazy Kremland ==
+
+{| class="wikitable sortable"
+! General !! Technical
+|-
+| [[Hornet Hole]]
+| [[Hornet Hole/Technical]]
+|-
+| [[Target Terror]]
+| [[Target Terror/Technical]]
+|-
+| [[Bramble Blast]]
+| [[Bramble Blast/Technical]]
+|-
+| [[Rickety Race]]
+| [[Rickety Race/Technical]]
+|-
+| [[Bramble Scramble]]
+| [[Bramble Scramble/Technical]]
+|-
+| [[Mudhole Marsh]]
+| [[Mudhole Marsh/Technical]]
+|-
+| [[Rambi Rumble]]
+| [[Rambi Rumble/Technical]]
+|-
+| [[King Zing Sting]]
+| [[King Zing Sting/Technical]]
+|}
+
+== Levels: Gloomy Gulch ==
+
+{| class="wikitable sortable"
+! General !! Technical
+|-
+| [[Ghostly Grove]]
+| [[Ghostly Grove/Technical]]
+|-
+| [[Krazy Koaster]]
+| [[Krazy Koaster/Technical]]
+|-
+| [[Gusty Glade]]
+| [[Gusty Glade/Technical]]
+|-
+| [[Parrot Chute Panic]]
+| [[Parrot Chute Panic/Technical]]
+|-
+| [[Web Woods]]
+| [[Web Woods/Technical]]
+|-
+| [[Kreepy Krow]]
+| [[Kreepy Krow/Technical]]
+|}
+
+== Levels: K. Rool's Keep ==
+
+{| class="wikitable sortable"
+! General !! Technical
+|-
+| [[Arctic Abyss]]
+| [[Arctic Abyss/Technical]]
+|-
+| [[Windy Well]]
+| [[Windy Well/Technical]]
+|-
+| [[Dungeon Danger]]
+| [[Dungeon Danger/Technical]]
+|-
+| [[Clapper's Cavern]]
+| [[Clapper's Cavern/Technical]]
+|-
+| [[Chain Link Chamber]]
+| [[Chain Link Chamber/Technical]]
+|-
+| [[Toxic Tower]]
+| [[Toxic Tower/Technical]]
+|-
+| [[Stronghold Showdown]]
+| [[Stronghold Showdown/Technical]]
+|}
+
+== Levels: Lost World ==
+
+{| class="wikitable sortable"
+! General !! Technical
+|-
+| [[Jungle Jinx]]
+| [[Jungle Jinx/Technical]]
+|-
+| [[Black Ice Battle]]
+| [[Black Ice Battle/Technical]]
+|-
+| [[Fiery Furnace]]
+| [[Fiery Furnace/Technical]]
+|-
+| [[Klobber Karnage]]
+| [[Klobber Karnage/Technical]]
+|-
+| [[Animal Antics]]
+| [[Animal Antics/Technical]]
+|-
+| [[Krocodile Kore]]
+| [[Krocodile Kore/Technical]]
+|}
+
+== Levels: The Flying Krock ==
+
+{| class="wikitable sortable"
+! General !! Technical
+|-
+| [[Screech's Sprint]]
+| [[Screech's Sprint/Technical]]
+|-
+| [[K. Rool Duel]]
+| [[K. Rool Duel/Technical]]
+|}
+
+== Systems ==
+
+{| class="wikitable sortable"
+! General !! Technical
+|-
+| [[World Map]]
+| [[World Map/Technical]]
+|-
+| [[Funky's Flights]]
+| [[Funky's Flights/Technical]]
+|-
+| [[Kong Kollege]]
+| [[Kong Kollege/Technical]]
+|-
+| [[Klubba's Kiosk]]
+| [[Klubba's Kiosk/Technical]]
+|-
+| [[Save System]]
+| [[Save System/Technical]]
+|-
+| [[Bonus Stage]]
+| [[Bonus Stage/Technical]]
+|-
+| [[Music]]
+| [[Music/Technical]]
+|-
+| [[Cheat Codes]]
+| [[Cheat Codes/Technical]]
+|-
+| [[Completion]]
+| [[Completion/Technical]]
+|-
+| [[Super Game Boy]]
+| [[Super Game Boy/Technical]]
+|-
+| [[Unused Content]]
+| [[Unused Content/Technical]]
+|-
+| [[Bugs]]
+| [[Bugs/Technical]]
+|}

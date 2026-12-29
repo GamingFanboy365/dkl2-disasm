@@ -1,0 +1,106 @@
+<!-- Page title: Kannon's Klaim -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| 2, Krem Cauldron
+|-
+! Setting
+| Mine shaft
+|-
+! Previous
+| Hothead Hop
+|-
+! Next
+| Lava Lagoon
+|-
+! Animal friend
+| none
+|-
+! Bonus stages
+| 1
+|}
+
+'''Kannon's Klaim''' is the second level of Krem Cauldron, a narrow mine shaft that goes straight up. Barrel cannons shoot the Kongs from one wooden scaffold to the next.
+
+== The level ==
+
+Most of the cannons fire straight up as soon as somebody enters. Steer a little in the air to land on the next scaffold or to reach the next cannon. Missing it means a long fall, but there is usually a scaffold below. Some cannons fire sideways instead and lead to the edges of the shaft, where the extras are.
+
+Enemies are few: seven Neeks, four Zingers, a Flitter and a Mini-Necky. Near the top a Kannon shoots cannonballs along the last scaffold.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Neek]]
+| style="text-align:right" | 7
+|-
+| [[Zinger]]
+| style="text-align:right" | 4
+|-
+| [[Flitter]]
+| style="text-align:right" | 1
+|-
+| [[Kannon]]
+| style="text-align:right" | 1
+|-
+| [[Mini-Necky]]
+| style="text-align:right" | 1
+|}
+
+== Collectables ==
+
+{| class="wikitable sortable"
+! Item !! Place
+|-
+| Letter K
+| above a barrel cannon at the right edge near the start
+|-
+| Letter O
+| at the right edge, below two hooks
+|-
+| Letter N
+| at the left edge, beside a cannon that fires to the right
+|-
+| Letter G
+| above a small scaffold on the left side near the top
+|-
+| [[DK Coin]]
+| at the right edge, above a scaffold in the second half
+|}
+
+The level also has 32 single [[Banana|bananas]], two [[Banana Coin|Banana Coins]] and two [[DK Barrel|DK Barrels]] in the open.
+
+== Bonus stage ==
+
+{| class="wikitable sortable"
+! Stage !! Goal !! Time !! Entrance
+|-
+| Find the Token
+| reach the Kremkoin
+| style="text-align:right" | 20 s
+| invisible, at the left edge just above the Star Barrel
+|}
+
+Winning the stage earns a [[Kremkoin]].
+
+== Trivia ==
+
+* In spite of its name the level has only one Kannon. It guards the last scaffold before the Level Target.
+* There is no animal friend in this level.
+
+== See also ==
+
+* [[Krem Cauldron]], the world of this level
+* Previous level: [[Hothead Hop]]
+* Next level: [[Lava Lagoon]]
+* [[Kannon's Klaim/Technical|Technical details]]
+
+[[Category:Levels]]

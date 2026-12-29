@@ -1,0 +1,106 @@
+<!-- Page title: Chest/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$39</code>
+|-
+! Init
+| <code>03:5e54</code>
+|-
+! Update
+| <code>03:5e78</code>
+|-
+! Contact class
+| 9, d when thrown
+|-
+! Sprite set
+| <code>$1b</code>, 1 frame
+|-
+! Spawn records
+| <code>10:63d0</code>, 20
+|}
+
+How the chest works in the USA/Europe version. For a general description see [[Chest]]. Lifting and throwing are described on the [[Barrel/Technical|Barrel]] page.
+
+== Parameters ==
+
+{| class="wikitable sortable"
+! Parameter !! Meaning
+|-
+| style="text-align:right" | 0
+| hits needed before the last one: 0 or 2
+|-
+| style="text-align:right" | 1
+| type of the object it drops, <code>$ff</code> would be none
+|-
+| style="text-align:right" | 2
+| parameter of that object
+|}
+
+<code>InitChest</code> copies them to bytes 0 to 2 of the extra data of the slot.
+
+== Hits ==
+
+<code>UpdateChest</code> calls <code>HitChest</code> (<code>03:5efb</code>) when contact bit 0 is set, both while the chest is carried and while it is thrown. The bit only comes from <code>HitObjectWith</code> (<code>05:41eb</code>), so the target has to be an enemy or another object that this test accepts. The terrain is tested separately:
+
+* On the floor the X speed drops to three quarters each frame until it is 0. Then the chest returns to state 0 and class 9.
+* At a wall it stops at once.
+
+<code>HitChest</code> stops the chest. Unless the slot timer is still running, it sets the timer to 5 and lowers the hit counter. The timer keeps one contact from counting several times.
+
+With the counter at 0 the chest plays the nine frames of set <code>$43</code>. At frame 2 <code>DropChestReward</code> (<code>03:5f44</code>) spawns the reward at the position of the chest.
+
+== Records ==
+
+{| class="wikitable sortable"
+! Reward !! One hit !! Three hits
+|-
+| Red Balloon
+| <code>10:63d8</code>, 2 placed
+| <code>10:63d0</code>, 2 placed
+|-
+| banana bunch
+| <code>10:63e8</code>, 1 placed
+| <code>10:63e0</code>
+|-
+| Banana Coin
+| <code>10:63f8</code>, 4 placed
+| <code>10:63f0</code>
+|-
+| Kremkoin
+| <code>10:6408</code>
+| <code>10:6400</code>
+|-
+| unused fourth coin
+| <code>10:6418</code>
+| <code>10:6410</code>
+|-
+| letter K
+| <code>10:6420</code>, 2 placed
+| <code>10:6428</code>
+|-
+| letter O
+| <code>10:6430</code>
+| <code>10:6438</code>
+|-
+| letter N
+| <code>10:6440</code>, 1 placed
+| <code>10:6448</code>
+|-
+| letter G
+| <code>10:6450</code>
+| <code>10:6458</code>
+|-
+| hook
+| <code>10:6460</code>
+| -
+|-
+| DK Coin
+| <code>10:6468</code>
+| -
+|}
+
+The 14 records without a number are not placed. The [[Hook|hook]] record leads to the same object that is placed in levels as something to hang from. The fourth coin is described under [[Kremkoin/Technical|Kremkoin]].
+
+[[Category:Technical articles]]
+[[Category:Items and objects]]

@@ -139,7 +139,7 @@ byte for these objects, so a test Klinger reversed once and then slid out of the
 use mode 1 (`10:5c50`, `10:5c68`), and neither is placed.
 
 **Circular motion** (`03:7637`, `03:76ec`): facing, start angle,
-end angle, step, radius. Equal start and end angles give a full circle.
+end angle, radius (a shift: 2 = 64 pixels, 3 = 32), step per frame. Equal start and end angles give a full circle.
 
 **Carriable objects** all use `UpdateCarriable` (`03:7153`). State 0 rests, 1 is carried, 2 thrown
 and 3 broken. While carried, the object follows the player's animation frame through
@@ -154,7 +154,7 @@ for Dixie. X = `$64` marks the frame of release.
 | 1 | row of `LaunchTable` (`03:6519`): frames without gravity, frames without steering, speed |
 | 2 | range in cells: high nibble left or up, low nibble right or down |
 | 3 | directions 0-15, clockwise from up: high nibble at rest, low nibble when firing |
-| 4 | movement speed or swing step |
+| 4 | movement speed, or the first swing step. Later steps come from the low nibble of parameter 2 |
 | 5 | 0 = can fire at any time, else only while it pauses |
 
 | Aiming | Behaviour |
@@ -256,14 +256,14 @@ Classes as above. "Source" is *map* for types with spawn records, otherwise the 
 | 35 | Puftup (horizontal) | `03:6e2b` InitPuftupHorizontal | `03:6e79` UpdatePuftupHorizontal | 19 | 2 | map | flip; turns: 0 at walls, 1 at X range, 2 at X range on the floor, 3 where the flat floor ends; left; right |
 | 36 | Puftup (vertical) | `03:6e40` InitPuftupVertical | `03:6e87` UpdatePuftupVertical | 1a | 2 | map | flip; 0 patrols the Y range, 1 broken rope mode (never placed); top; bottom; speed up; speed down |
 | 37 | Puftup (still) | `03:6e4d` InitPuftupStill | `03:6e87` UpdatePuftupVertical | 1a 19 | 2 | map | flip; 0 inflates and deflates |
-| 38 | Zinger (circling) | `03:6b5f` InitZingerCircling | `03:6b85` UpdateZingerCircling | 1e | 5 | map | flip; start angle; end angle; step; radius |
-| 39 | Chest | `03:5e54` InitChest | `03:5e78` UpdateChest | 1b | 9 | map | reward id; reward parameter; extra hits |
+| 38 | Zinger (circling) | `03:6b5f` InitZingerCircling | `03:6b85` UpdateZingerCircling | 1e | 5 | map | flip; start angle; end angle; radius; step |
+| 39 | Chest | `03:5e54` InitChest | `03:5e78` UpdateChest | 1b | 9 | map | extra hits; reward id; reward parameter |
 | 3a | Cannonball | `03:5d1b` InitCannonball | `03:5d2e` UpdateCannonball | 75 | 9 | map | - |
 | 3b | Bonus cannon | `03:5de5` InitBonusCannon | `03:5df5` UpdateBonusCannon | 75 | 0, loaded a | map | bonus exit; nonzero = invisible |
 | 3c | Krockhead barrel | `03:5436` InitKrockheadBarrel | `03:5461` UpdateKrockheadBarrel | 70 | 0 | map | duration in units of 64 frames |
 | 3d | Cast screen character | `03:4d2c` InitCastActor | `03:4d34` UpdateCastActor | 69 | 0 | code 05:5605 | - |
 | 3e | Puff | `03:4d39` InitPuff | `03:4d41` UpdatePuff | 3c | 0 | code 05:538e, 05:53c9, 05:649a | - |
-| 3f | Falling figure (island ending) | `03:4d4d` InitFallingFigure | `03:4d55` UpdateFallingFigure | 79 | 0 | code 05:53aa | - |
+| 3f | Falling figure (K. Rool Duel ending) | `03:4d4d` InitFallingFigure | `03:4d55` UpdateFallingFigure | 79 | 0 | code 05:53aa | - |
 | 40 | Kong in the coaster car | `03:4bab` InitCoasterKong | `03:4bc0` UpdateCoasterKong | 77 78 | 9 | code 05:42eb | - |
 | 41 | Coaster car | `03:4b31` InitCoasterCar | `03:4b48` UpdateCoasterCar | 62 | a | map | - |
 | 42 | Rival coaster rider | `03:4ad1` InitRivalRider | `03:4ae3` UpdateRivalRider | 08 | 9 | code 03:4992 | - |
@@ -296,25 +296,27 @@ Classes as above. "Source" is *map* for types with spawn records, otherwise the 
 | 5d | Empty type (never spawned) | `05:681d` InitEmptyObject | `05:681e` EmptyRoutine_05_681e | - | 0 | - | - |
 | 5e | Bouncing cannonball | `03:5c61` InitBouncingCannonball | `03:5c9e` UpdateBouncingCannonball | 75 | 5 | code 05:66d5 | flip; bounce speed |
 | 5f | Screech | `03:4253` InitScreech | `03:4260` UpdateScreech | 83 | 0 | map | - |
-| 60 | Sinking ship | `03:4238` InitSinkingShip | `03:4240` UpdateSinkingShip | 88 | 0 | code 05:6423 | - |
+| 60 | Sinking isle | `03:4238` InitSinkingIsle | `03:4240` UpdateSinkingIsle | 88 | 0 | code 05:6423 | - |
 
 Notes on single types:
 
 - **Coins (`$09`, `$0a`, `$4b`, `$53`, `$54`)** share one init routine. A Kremkoin or DK
   Coin that is already recorded in `hLevelFlags` appears hollow and cannot be taken.
 - **Bonus prizes (`$53`, `$54`)** stay invisible until `wBonusItemsLeft` is 0. Taking one wins the room.
-- **Kruncha** cannot be defeated by stomping or rolling. It switches to sprite set `$16`
+- **Kruncha** cannot be defeated by stomping or rolling. While calm (class 6) it only knocks the player
+  back. Any contact makes it angry: it switches to sprite set `$16`
   and class 5 until its timer ends.
 - **Spiny** changes its class with its facing: a roll works from the front, but not from behind.
 - **Mini-Necky** only dives by distance when it is above the player and within 40 (halved) pixels both ways.
 - **Level target** has no height or speed threshold. It needs a player in state 07, 15 or 1c who is not moving up
   and not standing on an object.
-- **Click-Clack** lies upside down after a stomp, can be carried, and gets up when `$64` timer steps have
-  passed or when it lands after a throw.
+- **Click-Clack** lies upside down after a stomp, can be carried, and gets up when its timer ends:
+  `$64` steps after the stomp, `$d2` after being picked up, `$3c` after being put down. It also gets up when it lands
+  after a throw.
 - **Klobber** waits as a barrel, then chases the player. A hit turns it into a carriable barrel for a while.
 - **Krockhead** parameter: 0 always up, 1 bobs, 2 up only during the shared countdown. The
   springy type throws the player.
-- **Chest**: the first two parameters are the id and parameter of the object it drops, the third the number of extra hits.
+- **Chest**: the first parameter is the number of extra hits, the next two are the id and parameter of the object it drops.
 - **No-animal sign**: changes an animal back into the lead Kong and spawns its reward.
 - **Bonus cannon** needs a cannonball (`$3a`) before it acts as a bonus barrel.
 - **Track barrels** toggle `wTrackSwitch` (`$C5EF`), which opens one group of track gates and closes the other.
@@ -332,9 +334,11 @@ of the spawn routines were traced for ids.
 - **Doorway modes** (`$1a`). Rooms only use mode 0 with exit 3, the way out. Nine more records exist for modes 0-2
   with exits 0-2 (`10:6360`-`63a0`). They describe bonus entrances in the level itself: open, behind a wall that a strong
   attack breaks (`03:5778`, remembered at `$C5AF`), and a picture shown only after the wall was opened.
-  The code is complete, but no level has one.
+  The code is complete, but no level has one. The placed doorways are mode 0, which keeps the invisible bit
+  set, so the doorway picture (set `$6f`) is never drawn.
 - **Coin parameter 3** (records `10:5ea8`, `10:5ed0`): coins normally use 0-2.
-  Value 3 selects sprite set `$39`, a small coin that nothing else shows.
+  Value 3 selects sprite set `$39`, a small coin that nothing else shows. Two chests with this coin
+  (`10:6410`, `10:6418`) and two with a Kremkoin (`10:6400`, `10:6408`) are not placed either.
 - **Kremkoins in the open**: the record for coin type `$09` with parameter 1 (`10:5ea0`) is not placed.
 - **Bonus exit 2**: no bonus barrel (`10:5f20`, `10:5f38`) or bonus cannon (`10:6480`) uses it.
 - **Bobbing Krockhead** (parameter 1, `10:63c0`): not placed.

@@ -1,0 +1,106 @@
+<!-- Page title: Click-Clack/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$2b</code>
+|-
+! Init
+| <code>03:678c</code>
+|-
+! Update
+| <code>03:67ab</code>
+|-
+! Contact class
+| 2, on its back 9, 2 or 6
+|-
+! Sprite sets
+| <code>$1f</code>, 10 frames, <code>$20</code>, 12 frames
+|-
+! Spawn records
+| <code>10:5bc8</code>, 2
+|}
+
+How the Click-Clack works in the USA/Europe version. For a general description see [[Click-Clack]].
+
+== Modes ==
+
+Click-Clack is a walker (<code>InitWalker</code>, speed 15) that keeps its mode in byte 6 of the extra data. It does not use <code>CheckDefeated</code> but tests the contact bits itself.
+
+{| class="wikitable sortable"
+! Mode !! Meaning !! Class
+|-
+| style="text-align:right" | 0
+| walks
+| style="text-align:right" | 2
+|-
+| style="text-align:right" | 1
+| turns over, <code>ClickClackFlipAnim</code> (<code>03:6944</code>)
+| style="text-align:right" | 0
+|-
+| style="text-align:right" | 3
+| lies on its back, carried or thrown
+| style="text-align:right" | see below
+|-
+| style="text-align:right" | 2
+| gets up, <code>ClickClackWakeAnim</code> (<code>03:6958</code>)
+| style="text-align:right" | 6
+|-
+| style="text-align:right" | 4
+| defeated, <code>ClickClackDefeatAnim</code> (<code>03:6938</code>)
+| style="text-align:right" | 0
+|}
+
+From mode 0 a stomp leads to mode 1, a roll or a strong attack to mode 4. In modes 2 and 3 any of the three defeats it.
+
+== On its back ==
+
+<code>UpdateClickClackLying</code> (<code>03:6859</code>) chooses the class in each frame while it rests:
+
+{| class="wikitable sortable"
+! Player !! Class !! Effect
+|-
+| holds an object
+| style="text-align:right" | 6
+| is knocked back
+|-
+| can stomp, rolls or has a strong attack
+| style="text-align:right" | 2
+| defeats it
+|-
+| else
+| style="text-align:right" | 9
+| can pick it up
+|}
+
+It is also the only resting object of class 9 that thrown objects hit. <code>HitObjectWith</code> (<code>05:41eb</code>) has a test for its update index, <code>$29</code>.
+
+== Timer ==
+
+{| class="wikitable sortable"
+! Event !! Slot timer !! Frames
+|-
+| landed on its back
+| style="text-align:right" | 100
+| style="text-align:right" | 200
+|-
+| picked up
+| style="text-align:right" | 210
+| style="text-align:right" | 420
+|-
+| put down
+| style="text-align:right" | 60
+| style="text-align:right" | 120
+|}
+
+<code>UpdateCarriable</code> has two special cases for this. When the timer ends, <code>StartClickClackWake</code> (<code>03:68b0</code>) starts mode 2. If the object is still in the hands, it takes it away and puts the player in state <code>07</code>.
+
+== After a throw ==
+
+When the flight ends, wall contact or a hit leads to mode 4. A landing without either leads to mode 2.
+
+== Placement ==
+
+34 with a range of one cell to each side and three with two cells, all with movement 2 and facing left. That is 34 in seven levels and three in room <code>1c</code> (Screech's Sprint). Both records are used.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

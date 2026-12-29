@@ -1,0 +1,70 @@
+<!-- Page title: Klobber/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$24</code>
+|-
+! Init
+| <code>03:4f28</code>
+|-
+! Update
+| <code>03:4f56</code>
+|-
+! Contact class
+| 9 or 7 as a barrel, e running
+|-
+! Sprite sets
+| <code>$6a</code> barrel, <code>$0b</code>, 9 frames, <code>$0c</code>, 6 frames
+|-
+! Spawn record
+| <code>10:5bc0</code>, 1
+|}
+
+How the Klobber works in the USA/Europe version. For a general description see [[Klobber]].
+
+The object has no parameters. Its mode is byte 0 of the extra data (<code>wObjectExtra</code>).
+
+{| class="wikitable sortable"
+! Mode !! Class !! Behaviour
+|-
+| style="text-align:right" | 0
+| 9, or 7
+| barrel, sprite set <code>$6a</code> like the real one
+|-
+| style="text-align:right" | 1
+| 0
+| wakes, 36 frames, <code>KlobberWakeAnim</code> (<code>03:50cf</code>)
+|-
+| style="text-align:right" | 3
+| e
+| runs, <code>KlobberWalkAnim</code> (<code>03:50c1</code>)
+|-
+| style="text-align:right" | 2
+| 0
+| hides, 30 frames, <code>KlobberHideAnim</code> (<code>03:50e1</code>)
+|}
+
+<code>SetKlobberBarrelClass</code> (<code>03:50af</code>) picks class 9 (can be picked up) for the Kongs and 7 for animals.
+
+== As a barrel ==
+
+It wakes when the slot timer is 0 and the player is less than 90 pixels away horizontally. The height is not checked. In the hands or in flight <code>UpdateCarriable</code> (<code>03:7153</code>) does the work and the timer is held at 80. After it was hit the timer also starts at 80, which lasts 160 frames. A strong attack on the barrel breaks it (<code>BarrelBreakAnim</code>). A thrown Klobber counts as defeated.
+
+== Running ==
+
+<code>KlobberChase</code> (<code>03:4fe9</code>) changes the target X speed by 1 per frame towards the player, by 2 while it still points the other way, up to 35. Only a Klobber on the ground is steered. At a wall the target speed is 0. Contact is handled in this order:
+
+* '''Strong attack or stomp:''' mode 2.
+* '''Anything else, rolls included:''' the Klobber recoils with X speed 30 and Y speed -40, and class e knocks the player back without damage.
+
+== Details ==
+
+* <code>InitKlobber</code> stores 5 in extra byte 1, after three <code>inc a</code> that the next load overwrites. <code>UpdateKlobber</code> does not read this byte.
+* At <code>03:5043</code> the wall test reads the contact byte instead of the terrain byte while the player is in state <code>16</code> (knocked back). The bit tested there means "stomped".
+
+== Placement ==
+
+67 in 12 levels, all from the single record.
+
+[[Category:Technical articles]]
+[[Category:Enemies]]

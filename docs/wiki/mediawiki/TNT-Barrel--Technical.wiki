@@ -1,0 +1,42 @@
+<!-- Page title: TNT Barrel/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$0e</code>
+|-
+! Init
+| <code>03:6090</code>
+|-
+! Update
+| <code>03:60aa</code>
+|-
+! Contact class
+| 9, d when thrown
+|-
+! Sprite set
+| <code>$3e</code>, 5 frames
+|-
+! Spawn record
+| <code>10:5ed8</code>
+|}
+
+How the TNT barrel works in the USA/Europe version. For a general description see [[TNT Barrel]].
+
+== Same as a barrel ==
+
+<code>UpdateTntBarrel</code> hands <code>UpdateCarriable</code> the same values as <code>UpdateBarrel</code> does: <code>BarrelBreakAnim</code>, frame 0 at rest, frame 3 when lifted and the light breaking sound. The test against other objects (<code>05:41eb</code>) has one fixed box for all thrown objects, so there is no larger blast. The rest is on the [[Barrel/Technical|Barrel]] page.
+
+The hit box entry of set <code>$3e</code> is larger than that of the plain barrel (<code>14 24</code> against <code>11 20</code>). It has no effect, because the test of the player against objects skips class 9.
+
+== Common start for others ==
+
+<code>InitTntBarrel</code> doubles as the init routine of all carriable objects: barrel, rolling barrel, crate, chest, cannonball and [[Krow/Technical|Krow]]'s egg call it and then choose their own script.
+
+It sets bit 0 (terrain collision) of slot byte <code>$16</code> twice in a row. The second instruction was probably meant to set bit 1, gravity. The barrel stays where it is placed, so this does not show, and gravity is switched on when it is thrown.
+
+== Unused frame ==
+
+Frame 4 (<code>0c:4c60</code>) shows the barrel tipped beyond its end-on view. The lifting code stops at frame 3.
+
+[[Category:Technical articles]]
+[[Category:Barrels]]

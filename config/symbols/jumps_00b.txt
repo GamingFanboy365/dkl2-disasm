@@ -110,7 +110,7 @@
 00:2953 .atMapBottom
 00:2956 .repeatLastCell
 00:295a .checkCountdown
-00:296c .swapWaterCell ; while the countdown at $df6f runs, cells from $3a up count as cell $3d (probably frozen water)
+00:296c .swapWaterCell ; while the countdown at $df6f runs, cells from $3a up count as cell $3d (frozen water)
 00:2977 .nextCell
 00:297a .readAttributes
 00:29ab .startAbove

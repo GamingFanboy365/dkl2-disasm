@@ -1,0 +1,79 @@
+<!-- Page title: Enguarde/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Character
+| 4
+|-
+! State table
+| <code>02:4246</code>
+|-
+! Animation table
+| <code>02:429e</code>
+|-
+! Acceleration
+| <code>$15</code>, under water <code>$05</code>
+|-
+! Sprite set
+| <code>$61</code>, 16 frames
+|}
+
+How Enguarde works in the USA/Europe version. For a general description see [[Enguarde]].
+
+== States ==
+
+{| class="wikitable sortable"
+! State !! Handler !! Notes
+|-
+| style="text-align:right" | <code>00</code>
+| <code>02:4337</code>
+| swim
+|-
+| style="text-align:right" | <code>01</code>
+| <code>02:440d</code>
+| turn
+|-
+| style="text-align:right" | <code>02</code>
+| <code>02:4430</code>
+| stab, X speed 35
+|-
+| style="text-align:right" | <code>03</code>
+| <code>02:42f6</code>
+| charge up while Select is held
+|-
+| style="text-align:right" | <code>04</code>
+| <code>02:4430</code>
+| dash, X speed 63
+|-
+| style="text-align:right" | <code>16</code>, <code>2b</code>
+| <code>02:440d</code>
+| knocked back, partner lost
+|}
+
+He has no states for jumping, falling or landing, and states <code>23</code> and <code>24</code> are empty.
+
+== Movement ==
+
+The forward target is <code>$1e</code> (30). <code>EnguardeVerticalMove</code> (<code>02:4399</code>) eases the vertical target by one unit per frame towards 30 up or 30 down. It also works during a stab or a dash. Without a direction the target is <code>$ba</code>, which cancels gravity.
+
+== Attacks ==
+
+* '''Stab:''' A, or an enemy in front. <code>FindAttackTarget</code> (<code>02:5b16</code>) looks for an object with contact class 2 to 7, e or f, less than 40 pixels ahead and less than 16 above or below, and starts state <code>02</code> by itself. An emulator run with a Flotsam showed the stab starting without a button.
+* '''Dash:''' the charge-up script (<code>02:4312</code>) needs 36 steps before the loop counter becomes 1. Select is only accepted while no direction is held. Released later, it starts state <code>04</code>, which lasts 57 steps.
+
+<code>05:52c4</code> sets the strong attack bit (bit 6 of <code>wPlayerFlags</code>) only in states <code>02</code> and <code>04</code>. In all other states he has neither the stomp nor the roll bit, so any contact with class 2 to 5 hurts.
+
+== Transformation ==
+
+<code>UpdateAnimalBarrel</code> (<code>03:5930</code>) treats character 4 separately: it sets his target Y speed to <code>$ba</code> so that he hovers instead of sinking out of the broken barrel.
+
+== Placement ==
+
+Ten animal barrels (type <code>$1d</code>, parameter 4, record <code>10:5f68</code>) in the four water levels. Of their nine signs, three give a banana bunch and one a Red Balloon. Room <code>3d</code> (Lava Lagoon) has a sign near its start for an Enguarde who enters the bonus stage.
+
+== Unused content ==
+
+* '''Frame 14 of set <code>$61</code>''' (<code>0f:63c0</code>), a side view, is shown by no script.
+* '''Sign for Enguarde only''' (record <code>10:64d0</code>, type <code>$1e</code> with animal 4) is never placed.
+
+[[Category:Technical articles]]
+[[Category:Characters]]

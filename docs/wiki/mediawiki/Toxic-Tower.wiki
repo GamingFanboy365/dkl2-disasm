@@ -1,0 +1,109 @@
+<!-- Page title: Toxic Tower -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Level
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! World
+| K. Rool's Keep, level 6 of 7
+|-
+! Setting
+| Dungeon with rising poison
+|-
+! Previous
+| [[Chain Link Chamber]]
+|-
+! Next
+| [[Stronghold Showdown]]
+|-
+! Bonus stages
+| 1
+|}
+
+'''Toxic Tower''' is the sixth level of [[K. Rool's Keep]] in ''Donkey Kong Land 2''. Poison rises from below while the Kongs climb the tower with three animals.
+
+== The level ==
+
+The poison hurts on contact. It does not rise all the time: each time the Kongs reach a certain height, it follows up to the next mark. From the barrel with [[Squawks]] on it rises without a stop, almost to the top.
+
+== Animal buddies ==
+
+[[Squitter]] comes first and climbs on his own webs. [[Rattly]] takes over a little higher and jumps from ledge to ledge. The third barrel, just past the halfway point, holds [[Squawks]], who flies nearly the whole upper half. His sign near the top leaves a Banana Coin, the other two leave nothing.
+
+== Enemies ==
+
+{| class="wikitable sortable"
+! Enemy !! Number
+|-
+| [[Zinger]]
+| style="text-align:right" | 28
+|-
+| [[Klinger]]
+| style="text-align:right" | 11
+|-
+| [[Spiny]]
+| style="text-align:right" | 10
+|-
+| [[Kaboing]]
+| style="text-align:right" | 4
+|-
+| [[Krook]]
+| style="text-align:right" | 2
+|}
+
+== Things to find ==
+
+{| class="wikitable sortable"
+! Item !! Where
+|-
+| Letter K
+| at the right wall, above a flight of bananas, before Rattly
+|-
+| Letter O
+| over a gap between stone blocks, below the halfway point
+|-
+| Letter N
+| in a niche at the left wall, guarded by a Krook
+|-
+| Letter G
+| at the right wall near the top
+|-
+| [[Banana Coin|Banana Coins]]
+| three in the open, one from the sign
+|-
+| [[Red Balloon|Red Balloons]]
+| one next to the bonus barrel, two at the very top to the right of the target
+|-
+| [[DK Coin]]
+| in a niche at the left wall in the lower half
+|}
+
+There are also three [[DK Barrel|DK Barrels]]. The [[Star Barrel]] stands about halfway through.
+
+== Bonus stage ==
+
+{| class="wikitable sortable"
+! Game !! Time !! Goal !! Entrance
+|-
+| Find the Token
+| style="text-align:right" | 10 s
+| reach the coin
+| visible barrel at the left wall, a little above the barrel with Rattly
+|}
+
+The prize is a [[Kremkoin]]. See [[Bonus Stage]] for the rules.
+
+== Trivia ==
+
+* It is the second tallest level of the game, after [[Parrot Chute Panic]].
+* The bonus stage gives only 10 seconds.
+
+== See also ==
+
+* [[Toxic Tower/Technical|Technical details]]
+* [[K. Rool's Keep]]
+
+[[Category:Levels]]

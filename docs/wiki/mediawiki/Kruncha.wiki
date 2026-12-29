@@ -1,0 +1,94 @@
+<!-- Page title: Kruncha -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Enemy (Kremling)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Beaten by
+| Thrown objects, animal friends, invincibility
+|-
+! First level
+| Mainbrace Mayhem
+|}
+
+'''Kruncha''' is a big, muscular Kremling. Jumping and rolling do not beat him. They only make him angry.
+
+== Behaviour ==
+
+A calm Kruncha strolls back and forth and is less dangerous than he looks. Touching him, from any side, knocks the Kong back but does not cost a hit. The touch enrages him, though:
+
+# He stops, throws up his arms and flexes for a moment.
+# For about four seconds he walks twice as fast, and now touching him hurts.
+# He calms down, but keeps the higher speed until he next turns round.
+
+== How to beat him ==
+
+* Throw something: a [[Barrel|barrel]], [[Crate|crate]], [[Chest|chest]] or [[Cannonball|cannonball]]. An object in a Kong's hands works as well.
+* Bring an animal. [[Rambi]] only has to touch him, [[Rattly]] can jump on him, and the shots of [[Squawks]] and [[Squitter]] beat him too.
+
+Without help the best plan is to jump over him while he is calm. If he is angry, keep away until he has settled down. Even then he is slower than a walking Kong.
+
+== Where to find them ==
+
+{| class="wikitable sortable"
+! Level !! Krunchas
+|-
+| [[Mainbrace Mayhem]]
+| style="text-align:right" | 2
+|-
+| [[Gangplank Galley]]
+| style="text-align:right" | 5
+|-
+| [[Hothead Hop]]
+| style="text-align:right" | 1
+|-
+| [[Redhot Ride]]
+| style="text-align:right" | 2
+|-
+| [[Slime Climb]]
+| style="text-align:right" | 3
+|-
+| [[Rambi Rumble]]
+| style="text-align:right" | 2
+|-
+| [[Ghostly Grove]]
+| style="text-align:right" | 2
+|-
+| [[Parrot Chute Panic]]
+| style="text-align:right" | 1
+|-
+| [[Web Woods]]
+| style="text-align:right" | 3
+|-
+| [[Clapper's Cavern]]
+| style="text-align:right" | 6
+|-
+| [[Jungle Jinx]]
+| style="text-align:right" | 6
+|-
+| [[Fiery Furnace]]
+| style="text-align:right" | 2
+|-
+| [[Klobber Karnage]]
+| style="text-align:right" | 1
+|-
+| Total
+| style="text-align:right" | 36
+|}
+
+== Trivia ==
+
+* Krunchas never appear in bonus stages.
+* With 36 of them in the whole game they are rarer than Klomps, the other heavy walkers.
+
+== See also ==
+
+* [[Kruncha/Technical|Technical details]]
+* [[Klomp]]
+* [[Klampon]]
+
+[[Category:Enemies]]
+[[Category:Kremlings]]

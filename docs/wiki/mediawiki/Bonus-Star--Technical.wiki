@@ -1,0 +1,43 @@
+<!-- Page title: Bonus Star/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$00</code> (banana formation)
+|-
+! Room type
+| 1
+|-
+! Tiles
+| <code>$8780</code>, 8 tiles
+|-
+! Counter
+| <code>wBonusItemsLeft</code> (<code>$c5f9</code>), BCD
+|}
+
+How the stars of the bonus stages work in the USA/Europe version. For a general description see [[Bonus Star]].
+
+== Bananas in disguise ==
+
+Stars are not objects of their own. They are the same formations in <code>wBananas</code> as [[Banana/Technical|bananas]]. When <code>wRoomType</code> is 1, two things differ:
+
+* <code>LoadLevel</code> saves <code>hBananas</code> in <code>hSavedBananas</code>, sets it to 0 and loads <code>StarTiles</code> from bank <code>1f</code> to <code>$8780</code> instead of <code>BananaTiles</code> (<code>00:312f</code> and following).
+* <code>DrawBanana</code> (<code>00:1fea</code>) takes the branch at <code>00:205d</code>. It draws two sprites per star and switches between two pictures every eighth frame. A banana is a single sprite.
+
+== Counting ==
+
+When a collected star has left the screen, <code>00:2094</code> lowers <code>wBonusItemsLeft</code>. The byte comes from byte 9 of the room header and is BCD. At 0 a sound is played and the prize coin becomes visible. <code>UpdateBananaCounter</code> (<code>00:1c10</code>) shows this number in place of <code>hBananas</code>.
+
+<code>hBananas</code> still counts up from 0 in the background. It cannot reach 100, since no room has more than 40 stars, and <code>ReturnFromBonus</code> puts the saved value back.
+
+In other bonus rooms real bananas pass the same code. It lowers <code>wBonusItemsLeft</code> if it is not 0, so a banana in a "destroy them all" room would count as a defeated enemy. None of these rooms contains bananas.
+
+== Placement ==
+
+The 14 used rooms hold 286 stars. The required number equals the number placed in all of them except room <code>26</code> (Krazy Koaster), which needs 12 of 34.
+
+== Unused ==
+
+Room <code>24</code>, another roller coaster stage, needs 20 of its 26 stars in 25 seconds. No level leads to it. See [[Bonus Barrel/Technical|Bonus Barrel]].
+
+[[Category:Technical articles]]
+[[Category:Items and objects]]

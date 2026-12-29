@@ -1,0 +1,341 @@
+<!-- Page title: Mudhole Marsh/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$1d</code>
+|-
+! Header address
+| <code>10:42b1</code>
+|-
+! Map address
+| <code>18:5c68</code>
+|-
+! Size
+| 254 x 9 cells
+|-
+! Tileset
+| 9 (marsh)
+|-
+! Music
+| <code>$0b</code>
+|-
+! Object set
+| 9
+|}
+
+How the level Mudhole Marsh is stored in the USA/Europe version. For a general description see [[Mudhole Marsh]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$1d</code>, 254 x 9 cells at <code>18:5c68</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 9 (marsh), 9
+|-
+| style="text-align:right" | 3
+| flags
+| <code>20</code> bit 5 camera holds its height in some states
+|-
+| style="text-align:right" | 4
+| song
+| <code>$0b</code>, shared with Ghostly Grove, Gusty Glade, Web Woods, Barrel Bayou and Krockhead Klamber
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (2,6)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (111,5)
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| 0: (106,1), 1: (210,1)
+|-
+| style="text-align:right" | 17-19
+| rooms
+| 0: <code>30</code>, 1: <code>31</code>
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$02</code>
+| Klinger
+| style="text-align:right" | 4
+| <code>01 00 ff 01 f8 19</code> -1 to +1 cells, speed 8 up, 25 down
+| -
+|-
+| <code>$05</code>
+| Klomp
+| style="text-align:right" | 1
+| <code>01 03</code> turns where the flat floor ends
+| -
+|-
+| <code>$07</code>
+| Flitter (vertical)
+| style="text-align:right" | 13
+| <code>01 00</code> still
+| -
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (32,6)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (108,2)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (158,5)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (253,4)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 1
+| -
+| (11,1)
+|-
+| <code>$0a</code>
+| DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (210,2)
+|-
+| <code>$0b</code>
+| Banana bunch
+| style="text-align:right" | 1
+| -
+| (26,7)
+|-
+| <code>$0f</code>
+| Hook
+| style="text-align:right" | 10
+| <code>00</code> visible
+| -
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (250,6)
+|-
+| <code>$13</code>
+| Flitter (horizontal)
+| style="text-align:right" | 11
+| <code>01 00</code> turns at walls
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 3
+| <code>01 00 ff 01 f8 08</code> -1 to +1 cells, speed 8 up, 8 down
+| -
+|-
+| <code>$18</code>
+| Bonus barrel
+| style="text-align:right" | 1
+| <code>00 00</code> exit 0, visible
+| (93,2)
+|-
+| <code>$19</code>
+| Star barrel
+| style="text-align:right" | 1
+| <code>00</code> next start facing right
+| (111,5)
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 3
+| -
+| (19,4), (76,3), (144,4)
+|-
+| <code>$1f</code>
+| Krockhead
+| style="text-align:right" | 11
+| <code>02</code> up while the countdown runs
+| -
+|-
+| <code>$24</code>
+| Klobber
+| style="text-align:right" | 3
+| -
+| -
+|-
+| <code>$2b</code>
+| Click-Clack
+| style="text-align:right" | 2
+| <code>01 02 ff 01</code> on the floor, -1 to +1 cells
+| -
+|-
+| <code>$34</code>
+| Mini-Necky
+| style="text-align:right" | 11
+| <code>01 00</code> dives when the player is near
+| -
+|-
+| <code>$34</code>
+| Mini-Necky
+| style="text-align:right" | 5
+| <code>01 01</code> dives after a delay
+| -
+|-
+| <code>$39</code>
+| Chest
+| style="text-align:right" | 1
+| <code>00 09 00</code> holds a Banana Coin
+| (44,4)
+|-
+| <code>$3a</code>
+| Cannonball
+| style="text-align:right" | 1
+| -
+| (174,6)
+|-
+| <code>$3b</code>
+| Bonus cannon
+| style="text-align:right" | 1
+| <code>01 00</code> exit 1, visible
+| (200,5)
+|-
+| <code>$3c</code>
+| Krockhead barrel
+| style="text-align:right" | 1
+| <code>05</code> 320 frames
+| (155,5)
+|-
+| <code>$3c</code>
+| Krockhead barrel
+| style="text-align:right" | 1
+| <code>0a</code> 640 frames
+| (233,5)
+|-
+| <code>$3c</code>
+| Krockhead barrel
+| style="text-align:right" | 1
+| <code>0f</code> 960 frames
+| (177,4)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 40
+| -
+| -
+|}
+
+== Rooms ==
+
+{| class="wikitable sortable"
+! Room !! Header !! Stage !! Seconds !! Goal !! Map !! Size !! Flags !! Entrance !! Returns to !! Prize
+|-
+| <code>30</code>
+| <code>10:46c7</code>
+| Collect the Stars
+| style="text-align:right" | 20
+| style="text-align:right" | 5
+| <code>17:4e48</code>
+| 25 x 8
+| <code>00</code>
+| visible, (93,2)
+| (106,1)
+| Kremkoin
+|-
+| <code>31</code>
+| <code>10:46d3</code>
+| Find the Token
+| style="text-align:right" | 20
+| style="text-align:right" | -
+| <code>17:4ecf</code>
+| 37 x 8
+| <code>00</code>
+| cannon, (200,5)
+| (210,1)
+| Kremkoin
+|}
+
+Objects in room <code>30</code>, start (2,5):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (24,4)
+|-
+| -
+| Stars
+| style="text-align:right" | 5
+| -
+| -
+|}
+
+Objects in room <code>31</code>, start (2,5):
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$07</code>
+| Flitter (vertical)
+| style="text-align:right" | 7
+| <code>01 00</code> still
+| -
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 3
+| <code>01 00</code> still
+| -
+|-
+| <code>$53</code>
+| Bonus Kremkoin
+| style="text-align:right" | 1
+| <code>01</code> Kremkoin
+| (36,4)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 19
+| -
+| -
+|}
+
+== Notes ==
+
+* All 11 Krockheads use parameter 2 and rise only while the countdown <code>$df6f</code> runs.
+* Five of the 16 Mini-Neckies dive after a delay (parameter 1), the rest when the player is near.
+* The camera code treats levels <code>$1b</code>-<code>$1d</code> separately: it uses the offset <code>$d8</code> instead of <code>$b0</code> (<code>05:5d92</code>).
+
+[[Category:Technical articles]]
+[[Category:Levels]]

@@ -1,0 +1,168 @@
+<!-- Page title: Rickety Race/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Level id
+| <code>$16</code>
+|-
+! Header address
+| <code>10:4225</code>
+|-
+! Map address
+| <code>16:4484</code>
+|-
+! Size
+| 255 x 10 cells
+|-
+! Tileset
+| 7 (roller coaster)
+|-
+! Music
+| <code>$18</code>
+|-
+! Object set
+| 7
+|}
+
+How the level Rickety Race is stored in the USA/Europe version. For a general description see [[Rickety Race]]. Cells are 32 x 32 pixels, written (column,row).
+
+== Header ==
+
+{| class="wikitable sortable"
+! Byte !! Field !! Value
+|-
+| style="text-align:right" | 0
+| map
+| <code>$16</code>, 255 x 10 cells at <code>16:4484</code>
+|-
+| style="text-align:right" | 1-2
+| tileset, object set
+| 7 (roller coaster), 7
+|-
+| style="text-align:right" | 3
+| flags
+| <code>00</code> none
+|-
+| style="text-align:right" | 4
+| song
+| <code>$18</code>, shared with Target Terror and Krazy Koaster
+|-
+| style="text-align:right" | 5
+| liquid row
+| <code>$ff</code>, none
+|-
+| style="text-align:right" | 6
+| wind
+| <code>$ff</code>, no wind
+|-
+| style="text-align:right" | 7-8
+| start
+| (2,4)
+|-
+| style="text-align:right" | 9-10
+| after the Star Barrel
+| (2,4), unused: no Star Barrel is placed
+|-
+| style="text-align:right" | 11-16
+| return from exits
+| none
+|-
+| style="text-align:right" | 17-19
+| rooms
+| none
+|}
+
+== Objects ==
+
+Parameters are the bytes of the spawn record that matter, then their meaning. Speeds are in 1/16 pixel per frame, ranges are counted from the marker.
+
+{| class="wikitable sortable"
+! Type !! Object !! Count !! Parameters !! Cells
+|-
+| <code>$06</code>
+| Rival cart
+| style="text-align:right" | 5
+| -
+| (34,3), (85,6), (135,5), (175,4), (200,4)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>00</code> K
+| (41,1)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>01</code> O
+| (93,6)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>02</code> N
+| (157,4)
+|-
+| <code>$08</code>
+| KONG letter
+| style="text-align:right" | 1
+| <code>03</code> G
+| (212,6)
+|-
+| <code>$09</code>
+| Banana Coin
+| style="text-align:right" | 2
+| -
+| (77,1), (149,3)
+|-
+| <code>$11</code>
+| Level target
+| style="text-align:right" | 1
+| -
+| (253,3)
+|-
+| <code>$14</code>
+| Zinger (vertical)
+| style="text-align:right" | 1
+| <code>01 00</code> still
+| -
+|-
+| <code>$1c</code>
+| DK Barrel
+| style="text-align:right" | 1
+| -
+| (3,2)
+|-
+| <code>$1e</code>
+| No-animal sign
+| style="text-align:right" | 1
+| <code>00 ff 00 00</code> reward none, animal any
+| (250,3)
+|-
+| <code>$41</code>
+| Coaster car
+| style="text-align:right" | 1
+| -
+| (6,5)
+|-
+| <code>$4b</code>
+| Race DK Coin
+| style="text-align:right" | 1
+| <code>02</code>
+| (251,2)
+|-
+| -
+| Single bananas
+| style="text-align:right" | 72
+| -
+| -
+|}
+
+== Notes ==
+
+* <code>ResetRivalCount</code> (<code>05:4dcf</code>) sets <code>wRivalCount</code> to 5. The DK Coin, object <code>$4b</code>, stays invisible until the count is 0.
+* A rival that is created while another one is still on screen removes itself (<code>InitRivalCar</code>, <code>03:494c</code>), so there is never more than one.
+* All exits are <code>$ff</code>, and the halfway cell repeats the start cell.
+* The demo of the title screen (<code>04:7f54</code>) is a recording for this level.
+
+[[Category:Technical articles]]
+[[Category:Levels]]

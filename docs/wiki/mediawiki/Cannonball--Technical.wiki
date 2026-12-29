@@ -1,0 +1,103 @@
+<!-- Page title: Cannonball/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object types
+| <code>$3a</code> carriable, <code>$49</code> fired, <code>$57</code> in fire, <code>$58</code> launched, <code>$5e</code> bouncing
+|-
+! Init
+| <code>03:5d1b</code> (<code>$3a</code>)
+|-
+! Update
+| <code>03:5d2e</code> (<code>$3a</code>)
+|-
+! Contact class
+| 9, d when thrown
+|-
+! Sprite set
+| <code>$75</code>, 5 frames
+|-
+! Spawn record
+| <code>10:6488</code>
+|}
+
+How cannonballs work in the USA/Europe version. For a general description see [[Cannonball]].
+
+== Types ==
+
+{| class="wikitable sortable"
+! Type !! Object !! Contact class !! Spawned by
+|-
+| <code>$3a</code>
+| can be carried
+| 9, thrown d
+| map, and barrels in boss levels
+|-
+| <code>$49</code>
+| flies straight, parameters facing and X speed
+| 5
+| [[Kannon/Technical|Kannon]], [[King K. Rool/Technical|K. Rool]]
+|-
+| <code>$57</code>
+| fire that shows a ball for a while
+| 0, to a rolling Kong 6
+| [[Kleaver/Technical|Kleaver]]
+|-
+| <code>$58</code>
+| rises with Y speed -80
+| d
+| a hit on type <code>$57</code>
+|-
+| <code>$5e</code>
+| spiked, bounces with X speed 25
+| 5
+| K. Rool
+|}
+
+== The carriable ball ==
+
+It uses <code>UpdateCarriable</code> (see [[Barrel/Technical|Barrel]]) with three differences:
+
+* '''It never breaks.''' <code>HitCannonball</code> (<code>03:5dbc</code>) plays a sound, sets the target X speed to 0, turns the X speed round at a quarter of its value and puts the ball back into state 2.
+* '''It stops on the floor.''' In state 2 the ball returns to state 0 and class 9 on the first contact with the ground.
+* '''It frees itself from walls.''' If it rests against a wall and the player is within 12 pixels, it jumps to the X position of the player (<code>03:5d2e</code> and following).
+
+<code>$49</code> loses its contact class for 10 timer steps after a touch, then hurts again.
+
+== Loading a cannon ==
+
+<code>UpdateBonusCannon</code> (<code>03:5df5</code>) needs a strong attack bit. <code>HitObjectWith</code> gives it to the cannon from any thrown or carried object. The handler then looks through the slots for an object with update index <code>$38</code>, the cannonball, and removes it. It does not check that this was the object that hit the cannon. After loading the cannon works like a [[Bonus Barrel/Technical|Bonus Barrel]].
+
+== A barrel becomes a ball ==
+
+A fired barrel (<code>$2f</code>) that breaks in the air in a boss level leaves an object of type <code>$3a</code> (<code>03:5fbe</code>). In the K. Rool fights this is where the ball to throw comes from.
+
+== Frames ==
+
+{| class="wikitable sortable"
+! Frame !! Picture !! Use
+|-
+| style="text-align:right" | 0
+| cannon
+| Bonus Cannon
+|-
+| style="text-align:right" | 1
+| smooth ball
+| types <code>$3a</code>, <code>$49</code>, <code>$58</code>
+|-
+| style="text-align:right" | 2, 3
+| ball with short and with longer spikes
+| '''unused'''
+|-
+| style="text-align:right" | 4
+| ball with big spikes
+| type <code>$5e</code>
+|}
+
+Frames 2 and 3 (<code>06:7900</code>) fit between the smooth and the spiked ball, so they were probably meant to show the spikes growing. <code>BouncingCannonballAnim</code> (<code>03:5cbe</code>) shows frame 4 from the start.
+
+== Placement ==
+
+Twelve balls are placed: one in each of the five levels with a Bonus Cannon, four in room <code>02</code> (Topsail Trouble), one in room <code>2D</code> (Barrel Bayou) and two in room <code>38</code> (Rambi Rumble).
+
+[[Category:Technical articles]]
+[[Category:Items and objects]]

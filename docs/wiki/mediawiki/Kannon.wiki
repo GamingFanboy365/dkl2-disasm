@@ -1,0 +1,77 @@
+<!-- Page title: Kannon -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Type
+| Enemy (Kremling)
+|-
+! Game
+| Donkey Kong Land 2
+|-
+! Beaten by
+| Jump, roll, thrown objects, animal friends
+|-
+! First level
+| Kannon's Klaim
+|}
+
+'''Kannon''' is a Kremling with a cannon under his arm. He never moves from his spot, but he fires without a break.
+
+== Behaviour ==
+
+Kannon always aims the same way and shoots level across the screen. It makes no difference where the Kongs are. There are two kinds of ammunition:
+
+* '''Cannonballs.''' One comes every two seconds. They fly through everything and hurt on every touch. They cannot be jumped on.
+* '''Barrels.''' Only one Kannon uses them, but he fires twice as fast. A Kong can jump on a flying barrel to break it and bounce off. Any other touch hurts, rolling included.
+
+== How to beat him ==
+
+Kannon himself goes down with one jump, one roll or one thrown object. The trick is to reach him: jump over a shot, use the pause, and move in. The shots fly too low to duck under them.
+
+== Where to find him ==
+
+{| class="wikitable sortable"
+! Level !! Cannonballs !! Barrels
+|-
+| [[Kannon's Klaim]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Squawks's Shaft]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Rattle Battle]]
+| style="text-align:right" | 1
+| style="text-align:right" | 1
+|-
+| [[Gusty Glade]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Windy Well]]
+| style="text-align:right" | 1
+| style="text-align:right" | -
+|-
+| [[Chain Link Chamber]]
+| style="text-align:right" | 2
+| style="text-align:right" | -
+|-
+| Total
+| style="text-align:right" | 7
+| style="text-align:right" | 1
+|}
+
+== Trivia ==
+
+* Kannon's Klaim has only a single Kannon. He waits near the top of the shaft.
+* There are only eight Kannons in the game, fewer than any other regular enemy.
+* [[King K. Rool]] fires the same cannonballs and barrels from his blunderbuss.
+
+== See also ==
+
+* [[Kannon/Technical|Technical details]]
+* [[Krook]]
+* [[Kannon's Klaim]]
+
+[[Category:Enemies]]
+[[Category:Kremlings]]
