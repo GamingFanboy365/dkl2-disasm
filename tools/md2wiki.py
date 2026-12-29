@@ -5,7 +5,8 @@
 
 The Markdown pages are the single source. HTML comments of the form
 <!-- infobox key=value; key=value --> and <!-- category Name --> become a
-MediaWiki infobox table and category links.
+MediaWiki infobox table and category links. Kaboing--Technical.md becomes the
+subpage "Kaboing/Technical".
 """
 import pathlib
 import re
@@ -16,7 +17,7 @@ TITLE = {"Home": "Donkey Kong Land 2 disassembly"}
 
 
 def title(stem):
-    return TITLE.get(stem, stem.replace("-", " "))
+    return TITLE.get(stem, stem.replace("--", "/").replace("-", " "))
 
 
 def inline(s):
@@ -51,8 +52,22 @@ def cells(row):
     return [c.strip().replace("\\|", "&#124;") for c in re.split(r"(?<!\\)\|", row)]
 
 
+def unwrap(lines):
+    """Join wrapped lines, because MediaWiki ends a list item at the line break."""
+    out, code, block = [], False, r"\s*([-*>] |\d+\. )|#|\||<!--|```|\s*$"
+    for ln in lines:
+        plain = not code and not re.match(block, ln)
+        if plain and out and re.match(r"\s*([-*>] |\d+\. )|(?!#|\||<!--|```)\s*\S", out[-1]):
+            out[-1] += " " + ln.strip()
+        else:
+            out.append(ln)
+        if ln.startswith("```"):
+            code = not code
+    return out
+
+
 def convert(text):
-    out, cats, src, i = [], [], text.split("\n"), 0
+    out, cats, src, i = [], [], unwrap(text.split("\n")), 0
     while i < len(src):
         ln = src[i]
         if m := re.match(r"<!-- infobox (.+?) -->", ln):
@@ -107,9 +122,9 @@ def main():
     for p in sorted((ROOT / "github").glob("*.md")):
         if p.name.startswith("_"):
             continue
-        q = dest / (title(p.stem).replace(" ", "_") + ".wiki")
+        q = dest / (p.stem + ".wiki")  # upload under the title in the first line
         want.add(q)
-        new = convert(p.read_text(encoding="utf-8"))
+        new = f"<!-- Page title: {title(p.stem)} -->\n" + convert(p.read_text(encoding="utf-8"))
         if not q.exists() or q.read_text(encoding="utf-8") != new:
             stale.append(q.name)
             if "--check" not in sys.argv:

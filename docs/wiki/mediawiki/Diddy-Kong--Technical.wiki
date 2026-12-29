@@ -1,0 +1,135 @@
+<!-- Page title: Diddy Kong/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Character
+| 0
+|-
+! State table
+| <code>02:4c11</code>
+|-
+! Animation table
+| <code>02:4c6f</code>
+|-
+! States
+| 47
+|-
+! Acceleration
+| <code>$03</code>, on ice <code>$34</code>
+|}
+
+How Diddy works in the USA/Europe version. For a general description see [[Diddy Kong]].
+
+== Selection ==
+
+<code>wPlayerCharacter</code> (<code>$df00</code>) is 0 for Diddy. <code>LoadCharacterTables</code> uses it to pick the state and animation tables. <code>hLeadKong</code> (<code>$ffac</code>) keeps the leading Kong while an animal is active, and <code>hPartnerPresent</code> tells whether the other one is along. Select swaps them only in states <code>00</code> (stand) and <code>23</code> (swim).
+
+== Speeds ==
+
+Diddy and Dixie share these values, in 1/16 pixel per frame.
+
+{| class="wikitable sortable"
+! Value !! Use
+|-
+| <code>$19</code>
+| walk
+|-
+| <code>$1e</code>
+| walk while carrying
+|-
+| <code>$23</code>
+| run
+|-
+| <code>$28</code>
+| air speed after a jump with B held
+|-
+| <code>$af</code>
+| start of a jump (-81)
+|-
+| <code>$9b</code>, <code>$91</code>
+| bounce off an enemy, the second with A held
+|}
+
+== Differences from Dixie ==
+
+{| class="wikitable sortable"
+!  !! Diddy !! Dixie
+|-
+| Jump, state <code>05</code>
+| <code>02:4ccd</code>
+| <code>02:5235</code>, B starts the helicopter spin
+|-
+| Fall, state <code>06</code>
+| <code>02:4d25</code>
+| <code>02:52b1</code>, no spin from here
+|-
+| Roll, state <code>04</code>
+| stays level for 20 frames after an edge
+| 5 frames
+|}
+
+Both rolls use <code>KongRoll</code> (<code>02:5150</code>), which loads <code>$14</code> for Diddy and <code>$05</code> for Dixie. If the roll hits an enemy with B held it starts again and gains 10 speed units, as long as the speed is below 50.
+
+== Sprite sets ==
+
+{| class="wikitable sortable"
+! Set !! Use !! Set !! Use
+|-
+| <code>$47</code>
+| walk
+| <code>$51</code>
+| die
+|-
+| <code>$48</code>
+| crouch
+| <code>$52</code>
+| swim
+|-
+| <code>$49</code>
+| climb
+| <code>$57</code>
+| swim turn
+|-
+| <code>$4a</code>
+| turn on a rope
+| <code>$58</code>
+| turn
+|-
+| <code>$4b</code>
+| cartwheel
+| <code>$59</code>
+| run
+|-
+| <code>$4c</code>
+| hook
+| <code>$5a</code>
+| stand while carrying
+|-
+| <code>$4d</code>
+| pick up
+| <code>$5b</code>
+| idle
+|-
+| <code>$4e</code>
+| carry
+| <code>$5c</code>
+| hang
+|-
+| <code>$4f</code>
+| throw
+| <code>$60</code>
+| jump
+|-
+| <code>$50</code>
+| spin
+| <code>$77</code>
+| cart
+|}
+
+== Unused content ==
+
+* '''Frames no script shows:''' <code>$4a</code> frame 1, <code>$4b</code> frame 0, <code>$4c</code> frame 0, <code>$4d</code> frames 1 and 3, <code>$4f</code> frames 1, 4 and 7, <code>$58</code> frame 1 (a front view) and <code>$59</code> frame 8.
+* '''Helicopter spin:''' Diddy's table has an entry for state <code>09</code> with Dixie's handler and Dixie's sprites. Nothing puts him in that state.
+* '''Faster falling:''' 14 unreachable bytes at <code>02:4d3d</code> would allow speed <code>$2d</code> in the air with Right and B held.
+
+[[Category:Technical articles]]
+[[Category:Characters]]

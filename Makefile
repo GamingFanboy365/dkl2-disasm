@@ -6,7 +6,7 @@ ROM     := build/dkl2.gb
 CONFIG  := $(wildcard config/*.txt config/*/*.txt config/macros.inc)
 SHA1    := 89cc4f01653a6105ee5c00e10fc65aa1437fd320
 
-.PHONY: all check progress test clean
+.PHONY: all check progress wiki test clean
 all: check
 
 baserom.gb:
@@ -25,6 +25,9 @@ $(ROM): build/main.o
 
 check: $(ROM)
 	@echo "$(SHA1)  $(ROM)" | sha1sum -c
+
+wiki:
+	$(PYTHON) tools/md2wiki.py
 
 progress: baserom.gb
 	$(PYTHON) tools/progress.py --write

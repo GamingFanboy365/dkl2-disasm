@@ -1,0 +1,20 @@
+<!-- Page title: Donkey Kong Land 2 disassembly -->
+Articles about ''Donkey Kong Land 2'' for the Game Boy, checked against the disassembly of the USA/Europe version. Each subject has a general article and a technical one.
+
+{| class="wikitable sortable"
+! Subject !! General !! Technical
+|-
+| Diddy Kong
+| [[Diddy Kong]]
+| [[Diddy Kong/Technical]]
+|-
+| Kaboing
+| [[Kaboing]]
+| [[Kaboing/Technical]]
+|-
+| Bonus Barrel
+| [[Bonus Barrel]]
+| [[Bonus Barrel/Technical]]
+|}
+
+More subjects are being added.

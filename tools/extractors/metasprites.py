@@ -17,7 +17,7 @@ KONG_LETTERS = 0x35         # four 16x16 letters stored as one frame
 LETTER_STEPS = (0x00, 0x1F91)  # Y, X steps used for them and for other 16x16 items
 SHEET_COLUMNS = 8
 
-SET_NAMES = ("krook klampon flitter klomp cat_o9_tails cat_o9_tails cat_o9_tails cat_o9_tails_spin "
+SET_NAMES = ("kaboing klampon flitter klomp krook krook krook krook_throw "
              "cart_kremling k_rool_blunderbuss klinger klobber_walk klobber_barrel kannon "
              "kannon_hurt k_rool k_rool_blunderbuss kleaver king_zing krow kongs_floating "
              "kruncha_walk kruncha_angry kruncha_hurt neek puftup_swim puftup_inflate "

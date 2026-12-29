@@ -41,5 +41,7 @@ combine those with **your own copy** of the game to generate the full RGBDS sour
 | `tools/progress.py` | progress figures (`make progress`) |
 | `tools/cdl.c` | headless emulator that logs how each ROM byte is used |
 | `docs/` | engine, formats, unused content and [bugs](docs/bugs.md) |
+| [`docs/wiki/github/`](docs/wiki/github/Home.md) | articles, one general and one technical per subject |
+| `docs/wiki/mediawiki/` | the same articles as wikitext, made by `make wiki` |
 
 See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for the config formats.

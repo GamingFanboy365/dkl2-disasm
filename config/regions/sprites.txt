@@ -1,15 +1,15 @@
 ; Metasprite sets and their tiles, see docs/sprites.md
 06:4000 4001 data BankNumber06 ; this bank's own number, read back to save and restore the mapped bank
 06:4001 419c farptrs MetaspriteSets ; 137 far pointers (bank, big-endian address) to metasprite sets, read at 00:21d5
-06:419c 4223 data KrookMetasprites ; set $00: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:419c 4223 data KaboingMetasprites ; set $00: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
 06:4223 4240 leftover ; gap up to the next multiple of 32, never written: memory noise
-06:4240 4920 gfx KrookTiles ; set $00 frames 0-7, 8x16 sprites
-06:4920 49e1 data CatO9TailsMetasprites ; set $04/$05/$06: 12 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:4240 4920 gfx KaboingTiles ; set $00 frames 0-7, 8x16 sprites
+06:4920 49e1 data KrookMetasprites ; set $04/$05/$06: 12 frames; count, then per frame sprites and tile pointer, then Y, X steps
 06:49e1 4a00 leftover ; gap up to the next multiple of 32, never written: memory noise
-06:4a00 53c0 gfx CatO9TailsTiles ; set $04/$05/$06 frames 0-11, 8x16 sprites
-06:53c0 5476 data CatO9TailsSpinMetasprites ; set $07: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
+06:4a00 53c0 gfx KrookTiles ; set $04/$05/$06 frames 0-11, 8x16 sprites
+06:53c0 5476 data KrookThrowMetasprites ; set $07: 11 frames; count, then per frame sprites and tile pointer, then Y, X steps
 06:5476 5480 leftover ; gap up to the next multiple of 32, never written: memory noise
-06:5480 5dc0 gfx CatO9TailsSpinTiles ; set $07 frames 0-10, 8x16 sprites
+06:5480 5dc0 gfx KrookThrowTiles ; set $07 frames 0-10, 8x16 sprites
 06:5dc0 5e25 data KrockheadMetasprites ; set $1d: 8 frames; count, then per frame sprites and tile pointer, then Y, X steps
 06:5e25 5e40 leftover ; gap up to the next multiple of 32, never written: memory noise
 06:5e40 6300 gfx KrockheadTiles ; set $1d frames 0-7, 8x16 sprites

@@ -70,14 +70,14 @@ after Krocodile Kore.
 
 | Set | Name | Frames | Set at | Tiles from |
 |---|---|--:|---|---|
-| 00 | Krook | 8 | `06:419c` | `06:4240` |
+| 00 | Kaboing | 8 | `06:419c` | `06:4240` |
 | 01 | Klampon | 11 | `09:40c0` | `09:4160` |
 | 02 | Flitter | 10 | `06:6f40` | `06:6fe0` |
 | 03 | Klomp | 10 | `09:55e0` | `09:56a0` |
 | 04 | same data as 06, id unused | 12 | `06:4920` | `06:4a00` |
 | 05 | same data as 06, id unused | 12 | `06:4920` | `06:4a00` |
-| 06 | Cat O9 Tails | 12 | `06:4920` | `06:4a00` |
-| 07 | Cat O9 Tails Spin | 11 | `06:53c0` | `06:5480` |
+| 06 | Krook | 12 | `06:4920` | `06:4a00` |
+| 07 | Krook Throw | 11 | `06:53c0` | `06:5480` |
 | 08 | Cart Kremling | 11 | `1e:68a0` | `1e:6920` |
 | 09 | same data as 10, id unused | 4 | `1e:6ea0` | `1e:6f20` |
 | 0a | Klinger | 8 | `07:4001` | `07:4080` |

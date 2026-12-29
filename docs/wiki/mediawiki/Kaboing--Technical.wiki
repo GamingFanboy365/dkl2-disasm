@@ -1,0 +1,87 @@
+<!-- Page title: Kaboing/Technical -->
+{| class="wikitable infobox" style="float:right; margin-left:1em"
+|-
+! Object type
+| <code>$17</code>
+|-
+! Init
+| <code>03:6f86</code>
+|-
+! Update
+| <code>03:6fb8</code>
+|-
+! Contact class
+| 2
+|-
+! Sprite set
+| <code>$00</code>, 8 frames
+|-
+! Spawn records
+| <code>10:5b50</code>, 14
+|}
+
+How the Kaboing works in the USA/Europe version. For a general description see [[Kaboing]].
+
+== Setup ==
+
+<code>InitKaboing</code> copies the facing and three parameters from the 8-byte spawn record, sets terrain collision and gravity (bits 0 and 1 of slot byte <code>$16</code>), chooses contact class 2 (a stomp, a roll or a strong attack defeats it) and starts <code>KaboingAnim</code> (<code>03:701c</code>).
+
+{| class="wikitable sortable"
+! Parameter !! Meaning !! Values in the ROM
+|-
+| style="text-align:right" | 0
+| facing, 1 = left
+| 0, 1
+|-
+| style="text-align:right" | 1
+| 1 = turn round before each jump
+| 0, 1
+|-
+| style="text-align:right" | 2
+| Y speed of the jump, signed, 1/16 pixel per frame
+| <code>$a6</code> (-90), <code>$ba</code> (-70), <code>$d8</code> (-40)
+|-
+| style="text-align:right" | 3
+| X speed of the jump
+| 0, <code>$19</code> (25)
+|}
+
+== Jump cycle ==
+
+<code>KaboingAnim</code> first sets both target speeds to 0, then shows frames 0 to 6 and holds the last one. <code>UpdateKaboing</code> does the rest:
+
+# When frame 3 appears and the slot state is 0, it sets the state to 1. If parameter 1 is set it flips the facing. Then it writes parameter 2 as Y speed and parameter 3 as X speed and target, negated when facing left.
+# When the script has reached its state 2 and the terrain result reports ground, the script starts again, which stops the movement and repeats the crouch.
+# <code>CheckDefeated</code> is called with <code>KaboingDefeatAnim</code> (<code>03:702f</code>), which uses frame 7.
+
+The forward speed of 25 equals the walking speed of the Kongs.
+
+== Placement ==
+
+{| class="wikitable sortable"
+! Setting !! Placed
+|-
+| -90, on the spot
+| style="text-align:right" | 10
+|-
+| -90, forward
+| style="text-align:right" | 4
+|-
+| -70, on the spot
+| style="text-align:right" | 9
+|-
+| -70, forward
+| style="text-align:right" | 15
+|-
+| -40, on the spot
+| style="text-align:right" | 18
+|}
+
+That makes 56 in total: 51 in 12 levels, two in room <code>16</code> (Gusty Glade) and three in room <code>35</code> (Chain Link Chamber). All of them face left.
+
+== Unused settings ==
+
+Only five of the 14 records are placed. The unplaced ones are the seven that face right and the two left-facing ones that turn before each jump (<code>10:5ba0</code>, <code>10:5ba8</code>). The code for turning (just before <code>03:6fe8</code>) is complete.
+
+[[Category:Technical articles]]
+[[Category:Objects]]
