@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert docs/wiki/github/*.md to MediaWiki markup in docs/wiki/mediawiki/.
+"""Convert wiki/github/*.md to MediaWiki markup in wiki/mediawiki/.
 
     python3 tools/md2wiki.py [--check]     --check fails if any output is out of date
 
@@ -12,7 +12,7 @@ import pathlib
 import re
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent / "docs" / "wiki"
+ROOT = pathlib.Path(__file__).resolve().parent.parent / "wiki"
 
 
 def title(stem):
